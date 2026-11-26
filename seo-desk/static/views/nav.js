@@ -131,6 +131,11 @@ export const NAV = [
     group: 'Workspace',
     items: [
       { route: 'results', label: 'Did it work?', explain: 'The verdict on each page change, 28 days on.' },
+      {
+        route: 'closed',
+        label: 'Closed',
+        explain: 'Everything marked Done, Ignored or put away, so nothing is done twice.',
+      },
       { route: 'keywords', label: 'Keywords', explain: 'The keywords you target and the page meant to win each.' },
       { route: 'competitors', label: 'Competitors', explain: 'What competing sites changed.' },
       { route: 'settings', label: 'Settings', explain: 'Data sources, schedules and the desk itself.' },

@@ -36,6 +36,7 @@ export const ROUTES = {
   ai: 'ai',
   visitors: 'visitors',
   results: 'results',
+  closed: 'closed',
   keywords: 'keywords',
   competitors: 'competitors',
   settings: 'settings',

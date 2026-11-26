@@ -294,7 +294,7 @@ export function deliberateEdits(model) {
   });
 }
 
-const VERDICT_TEXT = {
+export const VERDICT_TEXT = {
   better: 'Better',
   worse: 'Worse',
   mixed: 'Mixed',

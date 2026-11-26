@@ -28,6 +28,7 @@ const EVERY_ROUTE = [
   'ai',
   'visitors',
   'results',
+  'closed',
   'keywords',
   'competitors',
   'settings',
