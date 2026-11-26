@@ -209,6 +209,11 @@ function slippingPages(opps, { frozen, recent, today, items, decay, plan }) {
 
 // The news feeds are left out: they feed only the Newsroom page, which says when they did not answer, so
 // a feed outage never takes one of the week's places as a "broken" card.
+// A failure the desk retries by itself (its last good pull is under STUCK_HOURS old) needs nothing from
+// the founder, so it is watched, not a card: a card saying "nothing to do yourself" is moot and pushed
+// the week's small page change off the list (founder 2026-11-26). Its dot at the top still shows it.
+// Past STUCK_HOURS without a good pull it is a card again, with a task. An expired sign in is always one.
+export const STUCK_HOURS = 48;
 function failedSources(sources) {
   return (sources ?? [])
     .filter((s) => s.source !== 'news')
@@ -216,6 +221,10 @@ function failedSources(sources) {
     .map((s) => {
       const name = SOURCE_NAME[s.source] ?? s.source;
       const signIn = s.status === 'needs-sign-in';
+      const age = typeof s.ageHours === 'number' ? s.ageHours : null;
+      const retrying = !signIn && age !== null && age < STUCK_HOURS;
+      const stuck = !signIn && age !== null && age >= STUCK_HOURS;
+      const days = Math.floor((age ?? 0) / 24);
       return {
         id: `source-failed:${s.source}`,
         kind: 'source-failed',
@@ -223,15 +232,25 @@ function failedSources(sources) {
         isPageEdit: false,
         title: signIn
           ? `${name} needs you to sign in again`
-          : s.source === 'index'
-            ? `${name} did not run`
-            : `${name} did not refresh`,
+          : stuck
+            ? `${name} has not refreshed for ${days} days`
+            : s.source === 'index'
+              ? `${name} did not run`
+              : `${name} did not refresh`,
         measured: signIn ? plain(s.error) || 'The sign in has expired.' : failedText(s, name),
         fix: signIn
           ? `Sign in to ${name} again, then press Refresh now.`
-          : 'Nothing to do yourself. The desk tries again at the next morning refresh, or press Refresh now. If it fails again, the Settings page shows the full error.',
+          : stuck
+            ? `Ask Claude to find out why ${name} keeps failing. The Settings page shows the full error.`
+            : 'Nothing to do yourself. The desk tries again at the next morning refresh, or press Refresh now. If it fails again, the Settings page shows the full error.',
         test: 'Its dot at the top of the page turns green after the next refresh.',
         hypothesis: false,
+        ...(retrying
+          ? {
+              watch:
+                'The desk tries again at the next morning refresh by itself. It becomes a task only if it still has not refreshed after two days.',
+            }
+          : {}),
       };
     });
 }
@@ -834,6 +853,7 @@ export const WHY = {
     `It is this week's ${size} page change: you pinned it for this week, and its page can be edited now.`,
   planRow: (size) =>
     `It is this week's ${size} page change: the first open ${size} page improvement in your plan, and its page can be edited now.`,
+  doneEdit: (size, day) => `It is this week's ${size} page change: you marked it done on ${longDate(day)}.`,
   bestEdit: (size, measured) =>
     `It is this week's ${size} page change: the best ${size} page edit that can go in now. ${firstSentence(measured)}`,
   verdict: (n) => `${n === 1 ? 'A past change can' : `${n} past changes can`} be read now.`,
@@ -1015,6 +1035,16 @@ export function proposeTop5({
     if (doneRow) {
       add({ ...improveCard(doneRow, frozen, today, opts), size: slot }, WHY.planRow(slot));
       held.push(doneRow.page);
+      continue;
+    }
+    // So does a page edit from the desk's own suggestions marked Done this week as this size (the size
+    // picked at Done, else the card's own), so the week shows its small change done and not missing.
+    const doneOpp = ranked.find(
+      (o) => o.isPageEdit && doneThisWeek(o.id) && editSizeOf({ size: items[o.id].size ?? editSizeOf(o) }) === slot
+    );
+    if (doneOpp) {
+      add({ ...asCard(doneOpp), size: slot }, WHY.doneEdit(slot, items[doneOpp.id].doneAt));
+      if (doneOpp.page) held.push(doneOpp.page);
       continue;
     }
     if (used[slot]) continue;

@@ -601,7 +601,7 @@ function worries(week, ctx, { locked, swapIn }) {
           h(
             'summary',
             {},
-            `Watching, nothing to do yet (${watched.length}): pages that slipped but are best left alone for now`
+            `Watching, nothing to do yet (${watched.length}): pages best left alone for now and data sources the desk retries by itself`
           ),
           h(
             'ul',

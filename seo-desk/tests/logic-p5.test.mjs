@@ -738,3 +738,88 @@ test('a "waiting on you" row marked DONE in the file leaves that list', () => {
   assert.equal(list.length, 1);
   assert.match(list[0].title, /analytics filter/);
 });
+
+test('a source failure the desk retries by itself takes no card, so the week keeps its small change', () => {
+  // Google Analytics and Clarity last pulled well under two days ago: the desk retries them itself.
+  const sources = [
+    { source: 'ga4', status: 'failed', ageHours: 32, error: 'google-analytics tools/call timed out after 180000ms.' },
+    { source: 'clarity', status: 'failed', ageHours: 30, error: 'The clarity pull timed out after 10 minutes.' },
+  ];
+  const fresh = week.worries({ sources, today: TODAY });
+  assert.equal(fresh.length, 2, 'both still listed');
+  for (const w of fresh) {
+    assert.match(w.watch, /tries again at the next morning refresh/, 'watched, with the reason');
+    assert.match(w.watch, /two days/);
+  }
+  const ranked = [
+    { id: 'big1', type: 'slipping', size: 'big', isPageEdit: true, page: '/blog/big-one', score: 80 },
+    { id: 'small1', type: 'low-click-rate', isPageEdit: true, page: '/blog/small-one', score: 60 },
+  ];
+  const plan = { posts: [{ n: 1, done: false, title: 'An invented post', keyword: 'invented' }], improve: [] };
+  const top = week.proposeTop5({ plan, ranked, worries: fresh, today: TODAY });
+  assert.ok(!top.some((c) => c.slot === 'broken'), 'no card for a failure that needs nothing');
+  assert.ok(
+    top.some((c) => c.slot === 'page-edit' && c.page === '/blog/small-one'),
+    'the small change shows'
+  );
+
+  // Two days without a good pull: now it needs a look, and the card says what to do.
+  const [stuck] = week.worries({
+    sources: [{ source: 'ga4', status: 'failed', ageHours: 50, error: 'timed out' }],
+    today: TODAY,
+  });
+  assert.equal(stuck.watch, undefined);
+  assert.equal(stuck.title, 'Google Analytics has not refreshed for 2 days');
+  assert.doesNotMatch(stuck.fix, /Nothing to do yourself/);
+  assert.match(stuck.fix, /Ask Claude/);
+  const top2 = week.proposeTop5({ plan, ranked, worries: [stuck], today: TODAY });
+  assert.ok(
+    top2.some((c) => c.slot === 'broken'),
+    'a stuck source is a card'
+  );
+
+  // A sign in that expired always needs the founder.
+  const [signIn] = week.worries({
+    sources: [{ source: 'ga4', status: 'needs-sign-in', ageHours: 3, error: 'The sign in has expired.' }],
+    today: TODAY,
+  });
+  assert.equal(signIn.watch, undefined);
+});
+
+test('a page change from the desk suggestions marked Done this week stays as that week slot, shown done', () => {
+  const ranked = [
+    {
+      id: 'small1',
+      type: 'low-click-rate',
+      isPageEdit: true,
+      page: '/blog/small-one',
+      score: 60,
+      measured: 'Shown a lot.',
+    },
+    {
+      id: 'small2',
+      type: 'low-click-rate',
+      isPageEdit: true,
+      page: '/blog/small-two',
+      score: 50,
+      measured: 'Shown less.',
+    },
+  ];
+  const items = { small1: { status: 'done', doneAt: '2026-11-17', size: 'small' } };
+  const frozen = new Map([
+    ['/blog/small-one', { since: '2026-11-17', until: '2026-12-15', why: 'Done', size: 'small' }],
+  ]);
+  const top = week.proposeTop5({ plan: null, ranked, items, frozen, today: TODAY });
+  const edits = top.filter((c) => c.slot === 'page-edit');
+  assert.deepEqual(
+    edits.map((c) => c.page),
+    ['/blog/small-one'],
+    'the done change holds the small slot; no second small one'
+  );
+  assert.equal(edits[0].size, 'small');
+  assert.match(edits[0].why, /this week's small page change/);
+  // Done last week: it does not stay.
+  const old = { small1: { status: 'done', doneAt: '2026-11-10', size: 'small' } };
+  const top2 = week.proposeTop5({ plan: null, ranked, items: old, today: TODAY });
+  assert.ok(!top2.some((c) => c.page === '/blog/small-one'));
+});
