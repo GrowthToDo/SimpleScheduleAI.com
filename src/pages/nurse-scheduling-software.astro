@@ -387,6 +387,121 @@ const faqSchema = {
         SimpleScheduleAI is purpose-built for critical access hospitals with 25 or fewer beds.
       </p>
 
+      <h2>What Does a Month of AI-Built Nurse Schedules Look Like?</h2>
+      <p>
+        Here is real output from our scheduler for one made-up hospital. It is the sample hospital that comes with our
+        scheduler, not a customer, and the numbers are an illustration. We ran it on 23 November 2026 and kept the raw
+        output.
+      </p>
+      <p>
+        The hospital has a 21-bed medical-surgical and swing-bed unit with a usual census of 8 to 12. The unit has 31
+        staff on the roster: 14 RNs, 7 licensed vocational nurses (LVNs) and 10 certified nursing assistants (CNAs). Of
+        those, 25 are scheduled this month. The other 6 are per diem and agency staff the schedule did not need. Six of
+        the RNs are qualified to work as charge nurse. Shifts are 12 hours, day and night, and every shift needs a
+        charge nurse. The day shift needs 2 RNs, 1 LVN and 2 CNAs, and the night shift needs 2 RNs, 1 LVN and 1 CNA. The
+        schedule covers four weeks, 30 November to 27 December 2026, including Christmas Eve and Christmas Day. One
+        staff member is on approved vacation in the first week.
+      </p>
+      <p>
+        The scheduler built three drafts in under a second, two of them identical in this run. A flag marks a place
+        where a draft bends a fairness rule or a staff preference, such as a nurse scheduled on a day they asked to keep
+        free. A flag never breaks a compliance rule, and the manager reviews each one before approving.
+      </p>
+      <div class="not-prose my-8 overflow-x-auto">
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-300 dark:border-slate-700">
+              <th class="p-3 text-left font-semibold text-slate-900 dark:text-slate-100">Result</th>
+              <th class="p-3 text-left font-semibold text-slate-900 dark:text-slate-100">Balanced draft</th>
+              <th class="p-3 text-left font-semibold text-slate-900 dark:text-slate-100">Fairness draft</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-700 dark:text-slate-300">
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Staff slots filled</td>
+              <td class="p-3">252 of 252</td>
+              <td class="p-3">252 of 252</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Shifts with a charge nurse</td>
+              <td class="p-3">56 of 56</td>
+              <td class="p-3">56 of 56</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Compliance rules broken</td>
+              <td class="p-3">0</td>
+              <td class="p-3">0</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Overtime hours</td>
+              <td class="p-3">0</td>
+              <td class="p-3">0</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Staff over 40 hours in a week</td>
+              <td class="p-3">0</td>
+              <td class="p-3">0</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Per diem and agency shifts used</td>
+              <td class="p-3">0</td>
+              <td class="p-3">0</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Weekend shifts per staff member who works weekends, lowest to highest</td>
+              <td class="p-3">2 to 5</td>
+              <td class="p-3">2 to 4</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Flags for the manager to review</td>
+              <td class="p-3">28</td>
+              <td class="p-3">37</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Of those flags: a requested day off that was scheduled</td>
+              <td class="p-3">10</td>
+              <td class="p-3">22</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3">Of those flags: a third weekend in a row</td>
+              <td class="p-3">7</td>
+              <td class="p-3">7</td>
+            </tr>
+            <tr>
+              <td class="p-3"
+                >Of those flags: other (extra weekend shifts, a day or night shift preference, part-time hours)</td
+              >
+              <td class="p-3">11</td>
+              <td class="p-3">8</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The two drafts show a trade-off. The Fairness draft narrowed the weekend spread, so no one works more than 4
+        weekend shifts. It also scheduled more staff on days they had asked to keep free: 22 requested days off were
+        scheduled, against 10 in the Balanced draft. Choosing between them is the nurse manager's call, and that is why
+        the drafts come side by side.
+      </p>
+      <p>
+        The Cost draft matched the Balanced draft. The cost goal works by removing overtime, agency staff and nurses
+        floated in from another unit. The Balanced draft already used none of those, so the cost goal had nothing left
+        to remove. Our scheduler showed the Balanced draft in its place with the note "No better schedule was found for
+        this goal."
+      </p>
+      <p>
+        Both drafts still have problems the manager has to review. In both, 7 staff members work three weekends in a
+        row, against the unit's limit of two. The scheduler flags each of those 7 staff members by name, so the manager
+        can swap a shift before approving.
+      </p>
+      <p>
+        The same run also scheduled the hospital's 4-bed ICU; this example shows the medical-surgical unit. In the
+        service, our scheduling team checks the drafts before they reach the nurse manager, who approves one. Each run
+        gives a different but comparable schedule. In two more runs of the same hospital, every draft still filled every
+        slot, broke no compliance rule and used no overtime. The Cost draft again matched the Balanced draft in both
+        runs.
+      </p>
+
       <h2>How Much Does Nurse Scheduling Software Cost for a Small Hospital?</h2>
       <p>
         Most SaaS nurse scheduling platforms price per nurse per month, usually in the $2 to $8 range. For a critical

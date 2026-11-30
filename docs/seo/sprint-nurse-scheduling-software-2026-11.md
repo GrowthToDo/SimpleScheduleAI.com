@@ -33,7 +33,7 @@ page 3 toward page 1. The test is below; nothing here claims it will work.
 
 ## The test
 
-On 2026-12-21 (28 days after the week 2 edit, plus 2 days of data lag), compare with the baseline above:
+On 2026-12-30 (28 days after the week 2 edit, which went live 2026-11-30, plus 2 days of data lag), compare with the baseline above:
 the head term's position, the page's impressions and clicks, and which roundups now name us. The SEO Desk's
 "Did it work?" page judges the edit against a typical page. A roundup link that lands after the edit muddies the
 reading, so the result will be stated as "the page and its links together", not as the edit alone.
@@ -73,12 +73,21 @@ and ebool (free tier) submitted. Held: the Gitnux email (founder: not ready to p
 no proof, only the concept). Next: week 2, the one proof upgrade on the page (a worked example on a
 made-up 25-bed roster, labelled illustrative), which is also what an editor pitch would need later.
 
+## Week 2 status (2026-11-30)
+
+Shipped on the founder's yes 2026-11-30: the H2 "What Does a Month of AI-Built Nurse Schedules Look Like?" on
+/nurse-scheduling-software. It shows the demo hospital's 23 November run (Med-Surg, 31 staff, 4 weeks): 252 of 252
+slots, 0 compliance breaks, 0 overtime, weekend spread 2 to 5 vs 2 to 4, flags 28 vs 37, and the Cost draft matching
+Balanced. Raw output: `docs/seo/data/worked-example-2026-11-23/` (kept locally, not committed). Two judgment reviews:
+the first was NOT-READY because the preference flags were mislabelled; after the fixes the second review's two blockers
+were fixed too. The hold below runs to 2026-12-30.
+
 ## Hold list (2026-11-23, founder-approved)
 
 To keep the week 2 test readable, no other edits and no site-wide sweeps touch these pages until 30 days after
 the week 2 edit lands. The week 2 edit itself (the worked example on /nurse-scheduling-software) is the planned
 exception: it is the change being tested, and the hold starts when it goes live (28-day window plus 2 days of data lag). The test date moves with that edit; it
-is 2026-12-21 only if the edit lands on 2026-11-21.
+is 2026-12-30, since the edit went live on 2026-11-30.
 
 | Page | Why it is held |
 | --- | --- |
