@@ -219,7 +219,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service for [nurse scheduling 
 
 We track overtime risk against the 40-hour weekly FLSA overtime threshold in real time. We do not offer credential expiration tracking, multi-facility analytics dashboards, or EHR-embedded time-and-attendance. Those capabilities require infrastructure most critical access hospitals do not have and do not need at this stage. The service is built specifically for Texas critical access hospitals, where overtime and staffing rules carry real audit weight. To see those first two capabilities in action, watch the AI build a compliant schedule and rank a callout shortlist live in the [interactive simulator](/simulator).
 
-One honest limitation: if your WFM challenge is primarily a staffing shortage rather than a scheduling process problem, a managed scheduling service will not solve it. When a large share of your nurse positions are vacant, the scheduling problem is downstream of the hiring problem.
+One honest limitation: if your WFM challenge is primarily a staffing shortage rather than a scheduling process problem, a managed scheduling service will not solve it. When a large share of your nurse positions are vacant, the scheduling problem is downstream of the hiring problem. Our guide to [position control in nursing](/blog/position-control-nursing) shows how to count what each vacant position costs in overtime and agency hours.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>

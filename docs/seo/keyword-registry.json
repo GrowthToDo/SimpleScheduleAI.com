@@ -1116,5 +1116,13 @@
     "primaryKeyword": "on call schedule",
     "pillar": "/critical-access-hospital-scheduling",
     "note": "Next-15 #4, 2026-11-26. 480/mo ('on call schedule template' 140; 'on-call scheduling software' 170 is all IT tools, not targeted). SERP 2026-11-26: IT/DevOps on-call tools and template galleries; healthcare only via symplr glossary in the AI Overview. Realistic wins: nurse long tail and LLM citation (hypothesis). Gaps owned: 785.17 + FS#53, standby pay in the regular rate (778.223), Texas HSC 258 + 505.41 staffing-plan line, no CMS nurse response time, 12-nurse rotation math. Owns the PLANNED on-call rotation; the 2 AM callout stays with after-hours-callout-coverage-small-hospitals. Brief docs/seo/briefs/2026-11-nurse-on-call-schedule.md."
+  },
+  {
+    "slug": "position-control-nursing",
+    "type": "post",
+    "url": "/blog/position-control-nursing",
+    "primaryKeyword": "position control",
+    "pillar": "/critical-access-hospital-scheduling",
+    "note": "Next-15 #5, 2026-11-30. 480/mo, but the bare term is mostly engineering/motion control; healthcare part is ShiftMed tag pages and HR guides (DFS degraded, 7-8 rows). Gaps owned: budgeted vs filled vs vacant FTEs, worked pay-period hours for a 25-bed med-surg unit (under budget yet 16 OT + 12 agency hours), agency hours missing from payroll, S-3 FTE scope. Schedule side only: no payroll/HRIS, hours not dollars. Brief docs/seo/briefs/2026-11-position-control-nursing.md."
   }
 ]

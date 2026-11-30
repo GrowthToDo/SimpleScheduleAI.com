@@ -41,7 +41,7 @@ Your [staffing grid](/blog/nurse-staffing-ratios-critical-access-hospital) says 
 
 ## What Is a Nurse Staffing Relief Factor?
 
-A nurse staffing relief factor is a multiplier that tells you how many extra staff you need to cover time nurses are paid but not working. You multiply the FTEs your schedule needs by the relief factor to get the FTEs you should budget and hire.
+A nurse staffing relief factor is a multiplier that tells you how many extra staff you need to cover time nurses are paid but not working. You multiply the FTEs your schedule needs by the relief factor to get the FTEs you should budget and hire. Once those positions are budgeted, our guide to [position control in nursing](/blog/position-control-nursing) shows how to check them against the schedule each pay period.
 
 The Veterans Health Administration uses the term replacement factor. Its [staffing methodology directive](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=10117) defines it as "an estimated forecast of staff replacement to ensure nurse staffing targets are consistently met." It says the factor "calculates the percentage of time staff is away from the unit not performing direct patient care duties." Its examples include "sick leave, annual leave, leave without pay, military leave, union steward official time, continuing education and committee work."
 

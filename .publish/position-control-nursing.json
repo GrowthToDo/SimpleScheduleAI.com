@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "slug": "position-control-nursing",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:00.190Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:00.489Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:01.609Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:01.619Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:01.681Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:01.681Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:01.682Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T18:15:01.682Z",
+      "contentHash": "8d69f592c4e1af9b90bff5b7b9ad75ebd2bd6f2dce13890b09038c78a0b3a8ca"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-11-30T18:09:44.835Z",
+      "contentHash": "a6c99c84740bbcffd93dcb425192f27ac369d91260c4c603c71dc5d7ac014287"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "feature-dev:code-reviewer",
+      "setAt": "2026-11-30T18:14:51.765Z",
+      "contentHash": "4a1281bf022edfe8fc1511d37a2880182fc6ece376b3fd89251eb02ce049eec9"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "general-purpose-factcheck",
+      "setAt": "2026-11-30T18:14:51.905Z",
+      "contentHash": "4a1281bf022edfe8fc1511d37a2880182fc6ece376b3fd89251eb02ce049eec9"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-11-30T18:14:52.037Z",
+      "contentHash": "4a1281bf022edfe8fc1511d37a2880182fc6ece376b3fd89251eb02ce049eec9"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 65.2,
+        "headings": 72.7,
+        "actionability": 37.5,
+        "attention": 81.8
+      },
+      "overall": 58.1,
+      "counts": {
+        "sections": 11,
+        "rereads": 7,
+        "undefinedTerms": 16,
+        "headingsAnswered": 8,
+        "mondayActions": 3,
+        "blockedActions": 5,
+        "quitPoints": 2
+      },
+      "icp": "Nurse manager at a 25-bed rural hospital, reading once on a phone between shifts",
+      "publishDate": "2026-11-30T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "lines (full-time lines, part-time lines)",
+          "job category",
+          "relief / relief factor",
+          "staffing grid",
+          "paid FTEs",
+          "Position Control Committee",
+          "FLSA",
+          "Worksheet S-3 Part I",
+          "cost report",
+          "NSI",
+          "time to fill",
+          "payroll-only view",
+          "employment type",
+          "roster",
+          "AI-native",
+          "per diem (deferred to another post)"
+        ],
+        "mondayActions": [
+          "Ask HR or finance for my unit's budgeted positions by role, shift and FTE, and mark which are empty",
+          "Total last pay period's overtime, per diem and agency hours from the schedule",
+          "Tell whoever runs the budget report that agency hours are not in the paid FTE number"
+        ],
+        "blockedActions": [
+          "Match each kind of cover to the vacancy it replaced: open shifts are not tagged to a position, and the post gives no method",
+          "Split extra hours from overtime from the schedule: the post does not say whether that comes from the schedule, timekeeping or payroll, and the full-timers' straight-time hours below 40 are not accounted for",
+          "Run the pay-period check: no worksheet or template is given, only a list of lines",
+          "Add agency hours back into the FTE-vs-budget report: a nurse manager may not own or edit that report",
+          "Bring totals to the position control meeting: a 25-bed hospital may have no such committee, and the post does not say who to take it to otherwise"
+        ],
+        "sections": [
+          {
+            "heading": "What Is Position Control in Nursing?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Is Position Control Different From a Nurse Schedule?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Is the Difference Between Budgeted, Filled and Vacant FTEs?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does a Nurse Schedule Drift Away From Position Control?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does Position Control Look Like on a 25-Bed Hospital's Med-Surg Unit?",
+            "rereadCount": 3,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "Why Can a Nursing Unit Be Under Its FTE Budget and Still Pay Overtime?",
+            "rereadCount": 3,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does a Critical Access Hospital Report Nursing FTEs to CMS?",
+            "rereadCount": 0,
+            "answeredItsQuestion": false,
+            "quitHere": true
+          },
+          {
+            "heading": "What Should a Pay-Period Position Control Check Cover?",
+            "rereadCount": 0,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Fit With Position Control?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-11-30T18:11:00.203Z",
+      "contentHash": "a6c99c84740bbcffd93dcb425192f27ac369d91260c4c603c71dc5d7ac014287"
+    }
+  }
+}
