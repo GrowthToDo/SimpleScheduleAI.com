@@ -118,7 +118,7 @@ Here is one two-week pay period on a made-up unit, worked out in four steps. It 
 
 **Step 2: what the budget pays for.** The budget has 12.0 RN FTEs. The 840 hours of shifts take 840 ÷ 80 = 10.5 of them. The other 1.5 FTEs pay for cover when nurses take vacation or sick time.
 
-**Step 3: what is actually filled.** Two positions are empty, worth 1.5 FTEs together. So the nurses on staff add up to 10.5 FTEs, which is 840 hours. Those 840 hours cover the shifts exactly, with nothing left over for time off. On this unit, a full-time nurse works three 12-hour shifts a week (36 hours) and a part-time nurse works two (24 hours).
+**Step 3: what is actually filled.** Two RN positions are empty: one full-time position and one part-time position. On this unit, a full-time nurse works three 12-hour shifts a week, which is 36 hours, or 36 ÷ 40 = 0.9 FTE (one FTE is 40 hours a week). A part-time nurse works two shifts, which is 24 hours, or 24 ÷ 40 = 0.6 FTE. So the two empty positions add up to 0.9 + 0.6 = 1.5 FTEs. The nurses on staff add up to 12.0 − 1.5 = 10.5 FTEs, which is 10.5 × 80 = 840 hours. Those 840 hours cover the shifts exactly, with nothing left over for time off.
 
 **Step 4: two nurses take vacation.** Each takes a week off, three 12-hour shifts each. That is 2 × 3 × 12 = 72 hours the nurses on staff cannot work. So 72 hours of shifts are open, which is six 12-hour shifts. If the two empty positions were filled, the nurses in them could have worked these six shifts.
 
