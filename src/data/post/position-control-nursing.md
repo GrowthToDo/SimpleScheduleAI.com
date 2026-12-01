@@ -112,76 +112,75 @@ Each kind of cover hides a vacancy differently. Payroll records extra hours, ove
 
 ## What Does Position Control Look Like on a 25-Bed Hospital's Med-Surg Unit?
 
-Here is a worked example for one two-week pay period. It is a made-up unit to show the math, not a real hospital or a customer result.
+Here is one two-week pay period on a made-up unit, worked out in four steps. It is an example to show the math, not a real hospital or a customer result. Every number is in hours, and one FTE is 80 hours in a two-week pay period.
 
-**The unit.** A medical-surgical unit at a 25-bed hospital staffs 3 RNs on days and 2 RNs on nights, on 12-hour shifts, every day. That staffing grid is set by the unit's [staffing plan](/blog/nurse-staffing-ratios-critical-access-hospital). One pay period is 14 days, and one FTE is 80 hours in that period.
+**Step 1: what the schedule needs.** The unit staffs 3 RNs on days and 2 RNs on nights, on 12-hour shifts, as set by its [staffing plan](/blog/nurse-staffing-ratios-critical-access-hospital). The unit fills five 12-hour shifts a day. Over 14 days, the unit needs 5 × 12 × 14 = 840 hours of nursing.
 
-**Position control.** The budget is 12.0 RN FTEs, set with a relief factor for time off. The positions are 10 full-time lines at 0.9 FTE and 5 part-time lines at 0.6 FTE. A full-time nurse on three 12-hour shifts a week is 0.9 FTE, and a part-time nurse on two is 0.6. The full-time lines add up to 10 × 0.9 = 9.0 FTEs and the part-time lines to 5 × 0.6 = 3.0.
+**Step 2: what the budget pays for.** The budget has 12.0 RN FTEs. The 840 hours of shifts take 840 ÷ 80 = 10.5 of them. The other 1.5 FTEs pay for cover when nurses take vacation or sick time.
 
-**Filled and vacant.** One full-time line and one part-time line are empty. The filled positions are 9 full-time nurses and 4 part-time nurses, so 13 nurses hold 9 × 0.9 + 4 × 0.6 = 8.1 + 2.4 = 10.5 FTEs. The vacant positions are 1.5 FTEs, a vacancy rate of 1.5 divided by 12.0, or 12.5%.
+**Step 3: what is actually filled.** Two positions are empty, worth 1.5 FTEs together. So the nurses on staff add up to 10.5 FTEs, which is 840 hours. Those 840 hours cover the shifts exactly, with nothing left over for time off. On this unit, a full-time nurse works three 12-hour shifts a week (36 hours) and a part-time nurse works two (24 hours).
 
-**What the schedule needs.** Five RNs on 12-hour shifts for 14 days is 5 × 12 × 14 = 840 hours.
+**Step 4: two nurses take vacation.** Each takes a week off, three 12-hour shifts each. That is 2 × 3 × 12 = 72 hours the nurses on staff cannot work. So 72 hours of shifts are open, which is six 12-hour shifts. If the two empty positions were filled, the nurses in them could have worked these six shifts.
 
-**What the filled positions supply.** The 10.5 filled FTEs are paid 10.5 × 80 = 840 hours in the period. Two nurses take a week of vacation, three shifts each, which is 2 × 3 × 12 = 72 hours of paid time off. So the nurses on hand can work 840 − 72 = 768 hours. The schedule is 72 hours short, which is six 12-hour shifts.
-
-The shifts alone need 840 ÷ 80 = 10.5 FTEs. So 1.5 of the budget's 12.0 FTEs were there to cover time off. In this example the vacancies are also 1.5 FTEs, so every hour of vacation became an open shift. A real unit's numbers rarely match this neatly, but an empty position tends to use up time-off cover first.
-
-**How the six shifts were covered.**
+**How the six open shifts were covered.**
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="w-full text-sm border-collapse table-fixed break-words align-top">
     <thead>
       <tr class="bg-slate-100">
-        <th class="text-left p-3 border border-slate-200">Cover</th>
-        <th class="text-left p-3 border border-slate-200">Shifts</th>
+        <th class="text-left p-3 border border-slate-200">Who covered</th>
         <th class="text-left p-3 border border-slate-200">Hours</th>
-        <th class="text-left p-3 border border-slate-200">What kind of hours</th>
+        <th class="text-left p-3 border border-slate-200">How those hours are paid</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td class="p-3 border border-slate-200">Two part-time nurses each pick up one shift, going from 24 to 36 hours that week</td>
-        <td class="p-3 border border-slate-200">2</td>
+        <td class="p-3 border border-slate-200">Two part-time nurses picked up one shift each, going from 24 to 36 hours that week</td>
         <td class="p-3 border border-slate-200">24</td>
-        <td class="p-3 border border-slate-200">24 extra hours at the normal rate: above their FTE, at or under 40</td>
+        <td class="p-3 border border-slate-200">All at normal pay, because each nurse stayed under 40 hours that week</td>
       </tr>
       <tr>
-        <td class="p-3 border border-slate-200">Two full-time nurses each pick up one shift, going from 36 to 48 hours that week</td>
-        <td class="p-3 border border-slate-200">2</td>
+        <td class="p-3 border border-slate-200">Two full-time nurses picked up one shift each, going from 36 to 48 hours that week</td>
         <td class="p-3 border border-slate-200">24</td>
-        <td class="p-3 border border-slate-200">8 extra hours (36 to 40) and 16 overtime hours, 8 for each nurse past 40</td>
+        <td class="p-3 border border-slate-200">8 hours at normal pay (4 each, from 36 to 40 hours), then 16 hours of overtime (8 each, from 40 to 48 hours)</td>
       </tr>
       <tr>
         <td class="p-3 border border-slate-200">One per diem nurse</td>
-        <td class="p-3 border border-slate-200">1</td>
         <td class="p-3 border border-slate-200">12</td>
-        <td class="p-3 border border-slate-200">On payroll, usually on no budgeted position</td>
+        <td class="p-3 border border-slate-200">Normal pay, on the hospital's payroll</td>
       </tr>
       <tr>
         <td class="p-3 border border-slate-200">One agency nurse</td>
-        <td class="p-3 border border-slate-200">1</td>
         <td class="p-3 border border-slate-200">12</td>
         <td class="p-3 border border-slate-200">Billed by the agency, not on the hospital's payroll</td>
       </tr>
       <tr>
         <td class="p-3 border border-slate-200">Total</td>
-        <td class="p-3 border border-slate-200">6</td>
         <td class="p-3 border border-slate-200">72</td>
-        <td class="p-3 border border-slate-200">Every open shift filled</td>
+        <td class="p-3 border border-slate-200">Every open shift covered</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-The shifts all got covered: 768 hours from the nurses on hand plus 72 hours of cover is 840. The next section shows what the reports say about the same two weeks.
-
 ## Why Can a Nursing Unit Be Under Its FTE Budget and Still Pay Overtime?
 
-A unit can be under its FTE budget because the budget counts positions, while the schedule counts shifts that still need a nurse. In the example, payroll paid 840 hours to the filled positions, including the vacation. It also paid 60 hours of cover: 24 from the part-timers, 24 from the full-timers and 12 from the per diem nurse. That is 900 paid hours, or 900 ÷ 80 = 11.25 FTEs.
+A unit can be under its FTE budget and still pay overtime because payroll counts only the nurses on staff. An empty position pays no one, so it lowers the payroll total, while its shifts still need a nurse. Here is the same pay period seen two ways.
 
-Against a budget of 12.0 FTEs, payroll shows the unit 0.75 FTE under budget. The schedule for the same two weeks shows 72 hours of cover: 32 extra hours, 16 overtime hours, 12 per diem hours and 12 agency hours. The agency hours are not in the 11.25 at all.
+**What payroll reports.**
 
-So the under-budget number and the overtime come from the same cause: 1.5 FTEs of empty positions. The paid FTEs fell because nobody holds those positions. The overtime and agency hours rose because their shifts still had to be worked. A report that shows only paid FTEs against budget makes the vacancy look like a saving.
+- The nurses on staff are paid 840 hours. That total already includes the 72 hours of paid vacation.
+- The cover paid through payroll adds 60 hours: 24 from the part-time nurses, 24 from the full-time nurses and 12 from the per diem nurse.
+- That is 840 + 60 = 900 paid hours, or 900 ÷ 80 = 11.25 FTEs.
+- The budget is 12.0 FTEs, which is 12 × 80 = 960 hours. Payroll is 960 − 900 = 60 hours below that, or 60 ÷ 80 = 0.75 FTE, so the unit looks 0.75 FTE under budget.
+
+**What the schedule shows.**
+
+- 16 hours of overtime, from the two full-time nurses.
+- 12 hours of agency, which payroll never sees.
+- 12 hours of per diem and 32 extra hours at normal pay (24 from the part-time nurses and 8 from the full-time nurses).
+
+Both pictures come from the same two empty positions. Payroll is lower because nobody is paid for those positions. Overtime and agency hours went up because the shifts still had to be worked. A report that compares only paid FTEs with the budget makes the empty positions look like a saving.
 
 ## Does a Critical Access Hospital Report FTEs to CMS?
 
