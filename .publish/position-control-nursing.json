@@ -68,6 +68,18 @@
       "setBy": "founder (requested this fix on the live post, 2026-12-01)",
       "setAt": "2026-12-01T12:25:13.303Z",
       "contentHash": "5eb9eabe9e620a9e68e92dd9ac54231ce4137a71dd0e692aba115dc9531947f9"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-01T12:29:11.876Z",
+      "contentHash": "5eb9eabe9e620a9e68e92dd9ac54231ce4137a71dd0e692aba115dc9531947f9"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-01T12:29:12.013Z",
+      "contentHash": "5eb9eabe9e620a9e68e92dd9ac54231ce4137a71dd0e692aba115dc9531947f9"
     }
   },
   "overrides": [],
