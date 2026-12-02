@@ -104,7 +104,7 @@ The charge row is the easiest to miss. If one nurse on every shift must be charg
 
 Charge-qualified nurses are not extra people. The charge nurse is one of the two licensed nurses on each shift, so at least 5 of your 10.6 nurses (9.6 on 8-hour shifts) need to be charge-qualified before anyone takes time off. Once time off is covered, it is about 5.3 on 12-hour shifts, so 6 people in practice, and about 4.8 on 8-hour shifts, still 5 people. That is the same math as the aide line, because both put one person on every shift.
 
-Aides do not count toward the licensed-nurse rules in the next section, so count them on their own line. The two-nurse, one-aide grid is our example, not a legal minimum. Our guide to [safe staffing and nurse-to-patient ratios](/blog/nurse-staffing-ratios-critical-access-hospital) covers how a small hospital sets its own numbers. Which days each nurse works is a separate question, covered in our [12-hour nurse schedule examples](/blog/12-hour-hospital-shifts-scheduling).
+Aides do not count toward the licensed-nurse rules in the next section, so count them on their own line. The two-nurse, one-aide grid is our example, not a legal minimum. Our guide to [safe staffing and nurse-to-patient ratios](/blog/nurse-staffing-ratios-critical-access-hospital) covers how a small hospital sets its own numbers, and our guide to the [nursing staffing grid](/blog/staffing-grid-nursing) shows how to lay them out by census. Which days each nurse works is a separate question, covered in our [12-hour nurse schedule examples](/blog/12-hour-hospital-shifts-scheduling).
 
 ## What Rules Should You Write Down Before Building a Nurse Schedule?
 

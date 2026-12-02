@@ -1124,5 +1124,13 @@
     "primaryKeyword": "position control",
     "pillar": "/critical-access-hospital-scheduling",
     "note": "Next-15 #5, 2026-11-30. 480/mo, but the bare term is mostly engineering/motion control; healthcare part is ShiftMed tag pages and HR guides (DFS degraded, 7-8 rows). Gaps owned: budgeted vs filled vs vacant FTEs, worked pay-period hours for a 25-bed med-surg unit (under budget yet 16 OT + 12 agency hours), agency hours missing from payroll, S-3 FTE scope. Schedule side only: no payroll/HRIS, hours not dollars. Brief docs/seo/briefs/2026-11-position-control-nursing.md."
+  },
+  {
+    "slug": "staffing-grid-nursing",
+    "type": "post",
+    "url": "/blog/staffing-grid-nursing",
+    "primaryKeyword": "staffing grid",
+    "pillar": "/critical-access-hospital-scheduling",
+    "note": "Next-15 #6, 2026-12-02. 'staffing grid' and 'staff grid' share one DFS series (~140/mo total, not 280); 'staff grid' is web-design/school intent. NurseGrid brand demand sits in 'nursegrid' (5,400), not here. Secondary: HPPD terms (~200/mo). SERPs thin and dated. Gaps owned: a 25-bed grid by census band with RN/LVN/CNA day and night, HPPD worked from the grid in steps, low-census floor effect, swing beds vs HPRD, Texas 505.41 minimum staffing levels. Does not chase 'staffing grid template' (resources page ranks 5). Brief docs/seo/briefs/2026-12-staffing-grid-hppd.md."
   }
 ]

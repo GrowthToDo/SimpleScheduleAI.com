@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "slug": "staffing-grid-nursing",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:02.992Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:03.304Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:04.524Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:04.533Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:04.598Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:04.598Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:04.599Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T10:27:04.599Z",
+      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-02T10:17:27.395Z",
+      "contentHash": "e5d780c5e97fdbb2e31db27d06d82daed0f0d2508fc6b14d734b003b8c06cdd1"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "feature-dev:code-reviewer",
+      "setAt": "2026-12-02T10:23:50.526Z",
+      "contentHash": "4f064e94f4379ef36d5ac7ba5d3597070fe188e3f3d9b93437afad28790dbc1d"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "general-purpose-factcheck",
+      "setAt": "2026-12-02T10:23:50.666Z",
+      "contentHash": "4f064e94f4379ef36d5ac7ba5d3597070fe188e3f3d9b93437afad28790dbc1d"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-02T10:26:54.826Z",
+      "contentHash": "4f064e94f4379ef36d5ac7ba5d3597070fe188e3f3d9b93437afad28790dbc1d"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 67.9,
+        "headings": 92.3,
+        "actionability": 58.8,
+        "attention": 92.3
+      },
+      "overall": 72.8,
+      "counts": {
+        "sections": 13,
+        "rereads": 13,
+        "undefinedTerms": 12,
+        "headingsAnswered": 12,
+        "mondayActions": 10,
+        "blockedActions": 7,
+        "quitPoints": 1
+      },
+      "icp": "Nurse manager at a 25-bed rural hospital, reading once on a phone between shifts",
+      "publishDate": "2026-12-02T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "TAC",
+          "CFR",
+          "acuity tier",
+          "patient-to-licensed-staff ratio",
+          "Payroll-Based Journal (PBJ) - what it is",
+          "benchmarking databases",
+          "position control",
+          "Productive Hours",
+          "paid hours (what is included)",
+          "nurse staffing committee",
+          "uniform form",
+          "AI-native"
+        ],
+        "mondayActions": [
+          "Pull last month's midnight census and note the lowest and highest days",
+          "Write the unit's grid as a table with day and night columns and census bands",
+          "Set the bottom row at 1 RN on every shift per the Texas building rule",
+          "Mark on the grid which RN is charge and also takes patients",
+          "Write down whether the night ER nurse is the building's RN",
+          "Include swing-bed patients in the midnight count",
+          "Choose worked or paid hours for HPPD and write it at the top of the sheet",
+          "Calculate HPPD for one quiet night and one busy day",
+          "Compare HPPD with the same month last year, not with big-hospital numbers",
+          "Check the written staffing plan has per-shift numbers recalculated this year"
+        ],
+        "blockedActions": [
+          "Write your grid: no guidance on how to choose the staff count for each band, only an illustrative grid",
+          "Pick worked or paid hours: no example of how paid hours differ, and no mention of where to get either figure (payroll or timekeeping report)",
+          "Compare with the hours actually worked: does not say where the worked-hours figure comes from",
+          "Say so on the grid if the ER nurse is the only RN: does not say whether that meets the Texas RN-in-building rule or how to show it",
+          "Bring the grid to your nurse staffing committee: assumes a committee exists and does not say if one is required",
+          "Move the shift up a band when patients are sicker: method only in a linked post",
+          "Give long-stay swing-bed patients their own row: shown as an option with no guidance on whether to do it"
+        ],
+        "sections": [
+          {
+            "heading": "What Is a Staffing Grid in Nursing?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Goes in a Staffing Grid at a 25-Bed Hospital?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does Texas Require a Staffing Grid?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does a Staffing Grid Look Like for a 25-Bed Hospital's Inpatient Unit?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Is Nursing Hours per Patient Day (HPPD)?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Do You Calculate Nursing Hours per Patient Day?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Do Worked Hours or Paid Hours Go Into HPPD?",
+            "rereadCount": 2,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "Why Is HPPD So High at a Small Hospital on a Low-Census Night?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Where Do Swing-Bed Patients Fit in the Staffing Grid?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Is There a Standard HPPD for a Critical Access Hospital?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Use a Staffing Grid?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-12-02T10:19:16.182Z",
+      "contentHash": "e5d780c5e97fdbb2e31db27d06d82daed0f0d2508fc6b14d734b003b8c06cdd1"
+    }
+  }
+}
