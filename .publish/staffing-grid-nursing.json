@@ -68,6 +68,18 @@
       "setBy": "founder (requested these edits on the live post, 2026-12-02)",
       "setAt": "2026-12-02T11:37:32.787Z",
       "contentHash": "cadb5694b9cdda015fdf79be780f3b09d46ce52f8905b8d9df4e8b1355bdfe31"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-02T11:57:03.545Z",
+      "contentHash": "cadb5694b9cdda015fdf79be780f3b09d46ce52f8905b8d9df4e8b1355bdfe31"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-02T11:57:03.685Z",
+      "contentHash": "cadb5694b9cdda015fdf79be780f3b09d46ce52f8905b8d9df4e8b1355bdfe31"
     }
   },
   "overrides": [],
