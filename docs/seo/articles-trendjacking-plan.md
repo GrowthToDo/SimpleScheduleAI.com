@@ -316,3 +316,39 @@ Dropped, with reasons:
 - **Updates, not new pieces:** four items (Medicaid work requirements twice, the Medicare
   enrollment powers rule, a radiology group's rural expansion) map to
   `/articles/texas-medicaid-expansion-earliest-date`. No edit was made this week.
+
+### Detection pass 2026-12-02 (SEO Desk Newsroom, two candidates scored plus three suggestions)
+
+- **PICKED - CMS CRUSH proposed rule (CMS-6098-P), the 30-day enrollment clock.** Score 36:
+  Relevance 3 x Rising 3 x First 4 x Hook 1. Peg: released 2026-11-16, published 91 FR 74680
+  on 2026-11-19, comments close 2027-01-19 (FR API; AHA says Jan 18, so use the FR date), docket
+  CMS-2026-0826. The rule never names Critical Access Hospitals (zero hits in the 545-page text)
+  but reaches them through 42 CFR 424.516, which covers every provider type. Hook: proposed
+  424.516(d) puts all enrollment changes on a 30-day clock. Ownership, authorized/delegated
+  official, adverse-action and practice-location changes are already 30 days, so the changes
+  that move are the "new managing employee", bank, billing agency, DBA and correspondence
+  address (CMS's own examples). CMS estimates no added paperwork and certified no significant
+  impact on small rural hospitals. Do not claim a DON is a managing employee: neither the 855A
+  nor PIM ch. 10 says so. SERP for "crush rule cms critical access hospital" (DataForSEO
+  2026-12-02) has no hospital-side analysis. Brief:
+  `docs/seo/briefs/2026-12-crush-rule-enrollment-30-days.md`. No product section; footer note only. **Published 2026-12-02** as `/articles/crush-rule-medicare-enrollment-30-days` on the founder's go (proofread READY and fact-check PASS after two fix rounds; founder kept it to one topic, no sepsis FAQ).
+- **DROPPED - HHS OIG: hospitals likely leaning on Medicare's broad sepsis definition, $2.2 billion**
+  (OEI-02-24-00230, dated November 2026; Fierce Healthcare about 2026-12-01). Score 0:
+  Relevance 2 x Rising 3 x First 4 x Hook 0. The report excludes Critical Access Hospitals by
+  design: "We excluded claims from hospitals that were not paid under the Inpatient Prospective
+  Payment System (IPPS), such as long-term care hospitals, critical access hospitals, and
+  hospitals in Maryland" (methodology, read in the PDF 2026-12-02). Its fix is an IPPS MS-DRG
+  payment change, and CAH inpatient care is paid at "101 percent of the reasonable costs"
+  (42 CFR 413.70(a)(1)). The only other door, SEP-1, is voluntary for CAHs ("From CMS's
+  perspective, reporting measures from any of these programs is voluntary for CAHs", multistate
+  Flex CAH quality reporting guide FY25). "It does not apply to you" is the report's own
+  sentence, not an original hook, and the story has no staffing angle. The SERP for "oig sepsis
+  report critical access hospitals" is empty of relevant results, which reflects no demand, not
+  an opening. Possible one-line FAQ in the CRUSH piece (founder question 5).
+- **DROPPED - three other desk suggestions.** Texas Children's nurse gets a 2027 Camry (WOAI,
+  2026-12-01): a Tier 2 feel-good story with no number or rule to build on. AHA asks CMS and IRS
+  to delay ACA subsidy rules: an ask, not a new rule, with a weak CAH angle. White House
+  "President Trump Is Delivering for Rural America" (2026-11-19): a press release with no new
+  figure, and our Rural Health Transformation coverage already exists in
+  `rural-health-transformation-deadline-nurse-salaries` and
+  `texas-rural-health-transformation-signed-contracts`.

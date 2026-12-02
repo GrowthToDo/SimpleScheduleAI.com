@@ -641,6 +641,19 @@ Used by `staffing-grid-nursing` (next-15 #6). Brief: `docs/seo/briefs/2026-12-st
 - **No CAH HPPD benchmark** found at a primary source. Founder view (2026-12-01): "During our research, we found that HPPD is not a metric being used actively by critical access hospitals. They rather focus on census bands." Attribute to our research, never as a national fact.
 - Verified: 2026-12-01
 
+### CMS CRUSH proposed rule: enrollment changes on a 30-day clock (2026-12-02)
+
+Used by `/articles/crush-rule-medicare-enrollment-30-days`. Brief: `docs/seo/briefs/2026-12-crush-rule-enrollment-30-days.md` (rule PDF, eCFR, fact sheet, 855A, PIM ch. 10 read at source 2026-12-02).
+
+- Rule: "Medicare, Medicaid, and Marketplace Programs; Comprehensive Regulations to Uncover Suspicious Healthcare (CRUSH)", CMS-6098-P, RIN 0938-AV97, 91 FR 74680, published 2026-11-19 (released 2026-11-16). Comments close 2027-01-19 (Federal Register; AHA says Jan 18, do not use). Docket CMS-2026-0826. Effective "60 days after the publication of the CRUSH final rule" unless specified.
+- Current 42 CFR 424.516(e) (re-read by the main session at Cornell LII 2026-12-02): "(1) Within 30 days for a change of ownership or control (including changes in authorized official(s) or delegated official(s)), an adverse legal action, or a change, addition, or deletion of a practice location. (2) All other changes to enrollment must be reported within 90 days."
+- Proposed 424.516(d): "All changes in enrollment information must be reported to the Medicare-fee-for-service contractor within 30 calendar days of the change." CMS examples of what moves: "a new managing employee or corporate officer"; "a provider's new bank, billing agency, doing business as name, or correspondence address".
+- No added burden (CMS): COIs "must still be submitted irrespective of whether a 30-day or 90-day deadline applies." Small rural hospitals (outside an MSA, under 100 beds): certified "will not have a significant impact on the operations of a substantial number of small rural hospitals".
+- Not a revocation drive: "This proposal does not mean that CMS now intends to revoke every provider that fails to meet these reporting timeframes"; revocation under 424.535(a)(9) is "discretionary (not mandatory)".
+- Managing employee (424.502): "a general manager, business manager, administrator, director, or other individual that exercises operational or managerial control ... either under contract or through some other arrangement, whether or not the individual is a W-2 employee". 855A: "the provider must have at least one managing employee"; governmental provider "is only required to report its managing employees". PIM ch. 10: a contractor hired "to run its day-to-day-operations" "would have to be listed".
+- NEVER write that a director of nursing is a managing employee (no source names one); write it as a check of the PECOS record. The rule text never mentions critical access hospitals (grep, 545 pp.). No count of Texas hospital districts.
+- Verified: 2026-12-02
+
 ### Aiken 2002 staffing-mortality figure (7 percent)
 
 - Approved: each additional patient per nurse is associated with a 7% increase in the likelihood of dying within 30 days of admission (and a 7% increase in failure-to-rescue) — Aiken LH et al., "Hospital Nurse Staffing and Patient Mortality, Nurse Burnout, and Job Dissatisfaction," JAMA 2002;288(16):1987-1993. Cite the study directly for the number.
@@ -1166,3 +1179,4 @@ Collected for `free-nurse-scheduling-software`. Microsoft primary pages, read 20
 | 2026-11-26 | Added **Nurse on-call** entry (785.17, FS#53 Example #12, 778.223, 778.221, Texas HSC 258.001-.003, 26 TAC 505.41(o)(2)(G)(ii)(IV), CAH response-time grep, Rochester policies) for `nurse-on-call-schedule` (next-15 #4). Flagged the Texas no-substitute line missing from `mandatory-nurse-overtime-by-state`. | Claude |
 | 2026-11-30 | Added **Position control in nursing** entry (WSNA glossary definition, St. James and North Valley published processes, S-3 IPPS applicability line) for `position-control-nursing` (next-15 #5). Texas HNSS 11.6% flagged as not re-opened. | Claude |
 | 2026-12-02 | Added **Staffing grids and HPPD** entry (WA uniform form, Ferry County matrix, CDC NHSN protocol, ANJ no-standard line, 505.41(o)(2)(G) verbatim, founder HPPD view) for `staffing-grid-nursing` (next-15 #6). | Claude |
+| 2026-12-02 | Added **CMS CRUSH proposed rule** entry (424.516(e) current split re-read at Cornell, proposed 30-day clock, managing-employee definitions, revocation discretion, docket and dates) for `/articles/crush-rule-medicare-enrollment-30-days`. | Claude |

@@ -186,6 +186,8 @@ For every shift, record the emergency-care practitioner on call (physician, phys
   </div>
 </div>
 
+One record sits outside the binder: your hospital's Medicare enrollment record. CMS has proposed that every change to it, such as a new administrator, be reported within 30 days, and our article on the [CRUSH proposal](/articles/crush-rule-medicare-enrollment-30-days) covers what would change.
+
 ## What to Do When a Surveyor Arrives Unannounced?
 
 CMS surveys for CAHs can be unannounced. When a surveyor arrives, the compliance readiness checklist is:

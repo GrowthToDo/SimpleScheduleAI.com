@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "slug": "crush-rule-medicare-enrollment-30-days",
+  "collection": "article",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:53.594Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:53.870Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:54.914Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:54.931Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:54.999Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:54.999Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:55.000Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-02T12:29:55.000Z",
+      "contentHash": "912d5be9fa88018da6b4faff2daa09186a698e6af2b48a6e527f6d31bc585d8f"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-02T12:24:49.445Z",
+      "contentHash": "2585dbef91451b6cdb503406fb6f026c526be2b8b59e79556fa95dfc7bcbcccc"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "feature-dev:code-reviewer",
+      "setAt": "2026-12-02T12:29:10.960Z",
+      "contentHash": "6d491a746aecff4f7b6cdcdda572ce2d1810baec2938a7c558335bb941021b3f"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "general-purpose-factcheck",
+      "setAt": "2026-12-02T12:29:11.101Z",
+      "contentHash": "6d491a746aecff4f7b6cdcdda572ce2d1810baec2938a7c558335bb941021b3f"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-02T12:29:35.754Z",
+      "contentHash": "6d491a746aecff4f7b6cdcdda572ce2d1810baec2938a7c558335bb941021b3f"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 50,
+        "headings": 62.5,
+        "actionability": 44.4,
+        "attention": 75
+      },
+      "overall": 54,
+      "counts": {
+        "sections": 8,
+        "rereads": 5,
+        "undefinedTerms": 19,
+        "headingsAnswered": 5,
+        "mondayActions": 4,
+        "blockedActions": 5,
+        "quitPoints": 2
+      },
+      "icp": "Administrator of a 25-bed rural Texas hospital, reading once on a phone",
+      "publishDate": "2026-12-02T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "Medicare-fee-for-service contractor",
+          "delegated official",
+          "corporate officer",
+          "adverse legal action",
+          "change of ownership or control",
+          "doing business as name",
+          "revocation (practical effect on payments)",
+          "stay of enrollment",
+          "deactivation",
+          "91 FR 74680",
+          "docket",
+          "42 CFR 424.516(e)",
+          "Medicare Program Integrity Manual",
+          "self-identified Medicaid fee-for-service overpayments",
+          "FFS",
+          "Medicare Parts C and D",
+          "Medicaid managed care",
+          "Original Medicare",
+          "governmental provider"
+        ],
+        "mondayActions": [
+          "Have the business office or chief financial officer pull the PECOS record and list everyone shown as managing employee, authorized official and delegated official",
+          "Name one person who owns Medicare enrollment changes and give them a 30-day target now",
+          "Add 'file the enrollment change within 30 days' to the checklists for a leader leaving, an interim starting, a bank change and a billing-company change",
+          "Check whether the director of nursing is listed as a managing employee"
+        ],
+        "blockedActions": [
+          "Pull your enrollment record in PECOS: the article does not say who at the hospital has PECOS access or how to view or print the record",
+          "Add the 855A to four checklists: the article does not say which 855A section to update for each change or who has to sign it",
+          "Check your director of nursing's status: depends on PECOS access the article assumes I have",
+          "Comment if you have a view: the article gives no idea what a small hospital might say or why commenting matters",
+          "Judge the late-filing risk: the article never says what revocation, a stay or a deactivation would do to Medicare payments"
+        ],
+        "sections": [
+          {
+            "heading": "What Is the CRUSH Rule, and Is It Final?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does the CRUSH Rule Apply to Critical Access Hospitals?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Which Medicare Enrollment Changes Would Move From 90 Days to 30 Days?",
+            "rereadCount": 3,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Who Counts as a Managing Employee at a Small Hospital?",
+            "rereadCount": 1,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "What Happens If a Hospital Reports a Change Late?",
+            "rereadCount": 0,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "What Else in the CRUSH Rule Touches a Small Hospital?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": false,
+            "quitHere": true
+          }
+        ]
+      },
+      "scoredAt": "2026-12-02T12:26:13.560Z",
+      "contentHash": "2585dbef91451b6cdb503406fb6f026c526be2b8b59e79556fa95dfc7bcbcccc"
+    }
+  }
+}

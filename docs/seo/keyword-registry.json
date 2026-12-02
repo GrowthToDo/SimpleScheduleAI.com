@@ -1132,5 +1132,13 @@
     "primaryKeyword": "staffing grid",
     "pillar": "/critical-access-hospital-scheduling",
     "note": "Next-15 #6, 2026-12-02. 'staffing grid' and 'staff grid' share one DFS series (~140/mo total, not 280); 'staff grid' is web-design/school intent. NurseGrid brand demand sits in 'nursegrid' (5,400), not here. Secondary: HPPD terms (~200/mo). SERPs thin and dated. Gaps owned: a 25-bed grid by census band with RN/LVN/CNA day and night, HPPD worked from the grid in steps, low-census floor effect, swing beds vs HPRD, Texas 505.41 minimum staffing levels. Does not chase 'staffing grid template' (resources page ranks 5). Brief docs/seo/briefs/2026-12-staffing-grid-hppd.md."
+  },
+  {
+    "slug": "crush-rule-medicare-enrollment-30-days",
+    "type": "article",
+    "url": "/articles/crush-rule-medicare-enrollment-30-days",
+    "primaryKeyword": "crush rule medicare enrollment",
+    "pillar": "/critical-access-hospital-scheduling",
+    "note": "Newsroom 2026-12-02. CMS CRUSH proposed rule (91 FR 74680): every enrollment change on a 30-day clock. Long tail 'crush rule cms critical access hospital' uncontested (DFS 2026-12-02); head term owned by trade press. Hook: same paperwork, a third of the time, lands on managing employees/bank/billing changes. Comments close 2027-01-19. Brief docs/seo/briefs/2026-12-crush-rule-enrollment-30-days.md."
   }
 ]
