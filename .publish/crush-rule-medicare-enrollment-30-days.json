@@ -68,6 +68,18 @@
       "setBy": "founder",
       "setAt": "2026-12-02T12:29:35.754Z",
       "contentHash": "6d491a746aecff4f7b6cdcdda572ce2d1810baec2938a7c558335bb941021b3f"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-02T15:37:45.816Z",
+      "contentHash": "6d491a746aecff4f7b6cdcdda572ce2d1810baec2938a7c558335bb941021b3f"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-02T15:37:45.949Z",
+      "contentHash": "6d491a746aecff4f7b6cdcdda572ce2d1810baec2938a7c558335bb941021b3f"
     }
   },
   "overrides": [],
