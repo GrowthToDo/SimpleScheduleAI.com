@@ -88,7 +88,7 @@ Two floors sit under every Texas grid. The federal floor, [42 CFR 485.631(a)(5)]
 
 Here is an illustrative grid. It is a made-up unit to show the shape, not a real hospital or a customer result. The grid starts from these values:
 
-- One inpatient unit at a 25-bed hospital, with up to 20 patients. Acute and swing-bed patients use the same beds.
+- One medical-surgical and swing-bed unit at a 25-bed hospital, with up to 20 patients. Acute and swing-bed patients use the same beds.
 - Two 12-hour shifts a day, day and night.
 - Patients are counted once a day, at midnight.
 - The charge nurse is one of the RNs on each shift and also takes patients.
@@ -137,6 +137,8 @@ Here is an illustrative grid. It is a made-up unit to show the shape, not a real
     </tbody>
   </table>
 </div>
+
+This grid is for a medical-surgical and swing-bed unit, and it does not fit an intensive care unit (ICU). An ICU needs its own grid, built around its own patients and its own staffing rules.
 
 Band A keeps an RN on every shift because of the Texas rule above; the federal rule alone would accept an LVN. The LVN and CNA in band A come from the hospital's own plan. Above band A, each band adds staff as the patient count grows, and the night column runs a little leaner than the day column.
 
@@ -276,7 +278,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Acc
 
 At onboarding, our team sets up your grid with you as census bands for each unit. Each band maps a range of patient counts to the RNs, LVNs, CNAs and charge nurses a shift needs, with separate numbers for nights where your grid has them. We set the bands to cover your unit's full census range, so every patient count the unit can hold has a band. When you tell us a shift's census has changed, its requirement moves to the matching band, and a higher acuity level can add staff on top.
 
-SimpleScheduleAI does not calculate HPPD today. If your hospital needs HPPD, tell us at onboarding and our team can work out how to support it. SimpleScheduleAI is not right for a hospital that needs its scheduling system to report HPPD out of the box.
+SimpleScheduleAI does not calculate HPPD today. If your hospital needs HPPD, tell us and we can set it up during onboarding.
 
 SimpleScheduleAI is [nurse scheduling software](/nurse-scheduling-software) delivered as a service, using [AI nurse scheduling](/ai-nurse-scheduling) to build the drafts. Our page on [critical access hospital scheduling](/critical-access-hospital-scheduling) explains how the service fits a small hospital, and [how it works](/how-it-works) walks through a scheduling cycle.
 

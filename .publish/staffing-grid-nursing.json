@@ -5,43 +5,43 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:02.992Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:29.715Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:03.304Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:30.097Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:04.524Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:32.262Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:04.533Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:32.288Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:04.598Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:32.354Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:04.598Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:32.354Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:04.599Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:32.355Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-02T10:27:04.599Z",
-      "contentHash": "c0f2df48f544a459ef31fd07c8871c7860647cafdcf47e25d03bc31407585fa0"
+      "checkedAt": "2026-12-02T11:37:32.359Z",
+      "contentHash": "2111bb41beaa7c55986950205d5026b12601bd7859ed790321c25cd8fcd45fa7"
     }
   },
   "recorded": {
@@ -54,20 +54,20 @@
     "proofread": {
       "value": "READY",
       "setBy": "feature-dev:code-reviewer",
-      "setAt": "2026-12-02T10:23:50.526Z",
-      "contentHash": "4f064e94f4379ef36d5ac7ba5d3597070fe188e3f3d9b93437afad28790dbc1d"
+      "setAt": "2026-12-02T11:37:32.518Z",
+      "contentHash": "cadb5694b9cdda015fdf79be780f3b09d46ce52f8905b8d9df4e8b1355bdfe31"
     },
     "factCheck": {
       "value": "PASS",
       "setBy": "general-purpose-factcheck",
-      "setAt": "2026-12-02T10:23:50.666Z",
-      "contentHash": "4f064e94f4379ef36d5ac7ba5d3597070fe188e3f3d9b93437afad28790dbc1d"
+      "setAt": "2026-12-02T11:37:32.653Z",
+      "contentHash": "cadb5694b9cdda015fdf79be780f3b09d46ce52f8905b8d9df4e8b1355bdfe31"
     },
     "founderApproval": {
       "value": "YES",
-      "setBy": "founder",
-      "setAt": "2026-12-02T10:26:54.826Z",
-      "contentHash": "4f064e94f4379ef36d5ac7ba5d3597070fe188e3f3d9b93437afad28790dbc1d"
+      "setBy": "founder (requested these edits on the live post, 2026-12-02)",
+      "setAt": "2026-12-02T11:37:32.787Z",
+      "contentHash": "cadb5694b9cdda015fdf79be780f3b09d46ce52f8905b8d9df4e8b1355bdfe31"
     }
   },
   "overrides": [],
