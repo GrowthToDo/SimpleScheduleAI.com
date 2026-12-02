@@ -44,6 +44,8 @@ metadata:
 
 The phrase "nurse scheduling app" covers a wide range of products. Some are purpose-built for nursing departments. Others are generic workforce tools with a healthcare landing page. The difference is not visible on a feature list. It shows up when a nurse calls out at midnight and someone has to find a qualified replacement, on a phone, without triggering overtime.
 
+If you want a free app to run your hospital's schedule, our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers the free options. This guide covers paid apps and the mobile apps nurses use.
+
 ## Which Nurse Schedule App Do Nurses Use for Their Own Shifts?
 
 If you are a nurse looking for an app to keep track of your own shifts, a free personal calendar app does that job. Two that come up most in app store searches are the NurseGrid app and MYDUTY. Neither builds a hospital's schedule. They show the shifts you enter, or the shifts your hospital publishes if it uses the same vendor's manager tool.
