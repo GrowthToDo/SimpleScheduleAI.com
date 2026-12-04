@@ -25,6 +25,7 @@ import {
   editStatusOf,
   verdictStateOf,
   indexRequestLines,
+  researchDayCard,
 } from '../week.mjs';
 import { brief } from '../brief.mjs';
 import { competitorBrief } from '../competitor-changes.mjs';
@@ -70,6 +71,7 @@ import { CHECKS, severityOf, sortIssues } from '../audit/checks.mjs';
 import { n0, pct, sumRange } from './fmt.mjs';
 import { ownership, decayItems, competingPages } from './ext/insights.mjs';
 import { newsroomCards, newsPicks, weekCardOf } from './newsroom-model.mjs';
+import { researchDayNow } from './ext/research-day.mjs';
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -667,7 +669,12 @@ const SLOT_LABEL = {
   other: 'Open work',
 };
 // The label of a card that is neither an opportunity nor a worry, by where it came from.
-const SOURCE_LABEL = { audit: 'Technical audit', index: 'Not indexed', news: 'Newsroom piece' };
+const SOURCE_LABEL = {
+  audit: 'Technical audit',
+  index: 'Not indexed',
+  news: 'Newsroom piece',
+  'research-day': 'Monthly research day',
+};
 
 // The plain label of what a card is: the opportunity type when it came from one, else its kind.
 function cardLabel(model, card) {
@@ -855,6 +862,8 @@ export function weekModel(model) {
       newsPicks: newsPicks(model),
       // Two pages that compete for one search are never this week's two page changes together.
       competing: competingPages(model),
+      // The monthly research day, while it is due (docs/seo/research-day.md).
+      researchDay: researchDayCard(researchDayNow(model)),
     });
     const opts = { recent };
     const pool = new Map();

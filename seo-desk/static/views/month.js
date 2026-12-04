@@ -15,6 +15,7 @@
 
 import { twoLineChart } from '../chart.js';
 import { chartMarkers } from './overview.js';
+import { researchPanel } from './research-day.js';
 
 export const PRINT_TITLE = 'Monthly report';
 
@@ -133,7 +134,11 @@ export function monthText(d, fmt) {
 export async function render(el, ctx) {
   const { api, h, fmt, params } = ctx;
   const asked = String(params.get('m') ?? '').trim();
-  const d = await api.get(`/api/month${asked ? `?m=${encodeURIComponent(asked)}` : ''}`);
+  const [d, rd] = await Promise.all([
+    api.get(`/api/month${asked ? `?m=${encodeURIComponent(asked)}` : ''}`),
+    // The research day panel is extra: if it fails, the report still draws.
+    api.get('/api/research-day').catch(() => null),
+  ]);
   ctx.envelope(d);
 
   if (!d.month) {
@@ -400,6 +405,7 @@ export async function render(el, ctx) {
         )
       : null,
     d.warnings?.length ? h('p', { class: 'banner banner-warn' }, d.warnings.join(' ')) : null,
+    rd ? researchPanel(ctx, rd) : null,
     h(
       'article',
       { class: 'mr-sheet' },

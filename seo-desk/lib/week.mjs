@@ -9,6 +9,7 @@ import { addDays, daysBetween, mondayOf, todayIso } from './dates.mjs';
 import { SITE } from '../../scripts/lib/change-log-core.mjs';
 import { eligibility, editThisWeek, recentEditText, editSizeOf, planRowSize, nextMonday } from './lifecycle.mjs';
 import { longDate, longRange, plain } from './text.mjs';
+import { monthName } from './month.mjs';
 import { groupChanges, competitorWorries } from './competitor-changes.mjs';
 import { readChanges, isBatchVerdict } from './changes.mjs';
 import { LINKED_ENOUGH } from './inbound.mjs';
@@ -826,6 +827,29 @@ export function openWorkCard(w) {
   };
 }
 
+// The monthly SEO research day (lib/api/ext/research-day.mjs, docs/seo/research-day.md), as a card only
+// while it is due: from the first working day of the month until that month's report is saved.
+// rd: {month, due, state}.
+export function researchDayCard(rd) {
+  if (rd?.state !== 'due') return null;
+  const name = monthName(rd.month);
+  return {
+    id: `research-day:${rd.month}`,
+    slot: 'research',
+    title: `Run the ${name} SEO research day`,
+    measured: `Due from ${longDate(rd.due)}. There is no ${name} report in docs/seo/research-days/ yet.`,
+    action:
+      'Open Monthly report, add any notes for this month in the Research day box, press Copy prompt for Claude, and paste it into Claude Code in the SSAI website folder.',
+    test: 'The card goes away once the report is saved in docs/seo/research-days/.',
+    hypothesis: false,
+    page: null,
+    isPageEdit: false,
+    source: 'research-day',
+    oppId: null,
+    eligibility: OK_ELIGIBILITY,
+  };
+}
+
 // The worry kinds that mean something is broken: they come first in the five.
 export const BROKEN_KINDS = [
   'dropped-from-index',
@@ -856,6 +880,7 @@ export const WHY = {
   doneEdit: (size, day) => `It is this week's ${size} page change: you marked it done on ${longDate(day)}.`,
   bestEdit: (size, measured) =>
     `It is this week's ${size} page change: the best ${size} page edit that can go in now. ${firstSentence(measured)}`,
+  research: 'It is the monthly research day: once a month, from the first working day.',
   verdict: (n) => `${n === 1 ? 'A past change can' : `${n} past changes can`} be read now.`,
   index: (n) =>
     `${n === 1 ? 'This page already has' : 'These pages already have'} enough links, so asking Google is the step left, and it is not a page edit.`,
@@ -974,6 +999,7 @@ export function proposeTop5({
   indexRequests = new Map(),
   newsPicks = [],
   competing = new Map(),
+  researchDay = null,
 }) {
   const opts = { recent };
   const ok = (o) => eligibility(o, frozen, today, opts).eligible;
@@ -1086,6 +1112,9 @@ export function proposeTop5({
     add({ ...editCard, size: slot }, why);
     if (editCard.page) held.push(editCard.page);
   }
+
+  // 3b. The monthly research day, while it is due: after the page changes, so it never pushes one out.
+  if (researchDay && keep(researchDay.id)) add(researchDay, WHY.research);
 
   // 4. A verdict card, only when a change is ready to judge now.
   const v = verdictCard(due, through);

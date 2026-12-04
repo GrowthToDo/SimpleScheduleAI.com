@@ -44,7 +44,7 @@ this skill is the machinery: which pull, which script, where results go.
 | Are AI assistants citing us? | `npm run llm-citations` (`docs/seo/aeo-tracking.md`) |
 | Which pages do AI assistants send visitors to? | GA4 `run_report`, sessionSource + landingPage, US only, regex `match_type` 6 (audit step 2b) |
 | How often does Google show us in AI Overviews or AI Mode? | GSC web UI only: Performance > Generative AI (Beta), EXPORT for pages and queries (audit step 2b) |
-| What happened this month? | `docs/seo/monthly-seo-audit.md` |
+| What happened this month? | the latest report in `docs/seo/research-days/` (the monthly research day, `docs/seo/research-day.md`; before December 2026, `docs/seo/monthly-audits/`) |
 
 ## The three drop types
 
@@ -66,7 +66,8 @@ appearing for deep queries shows a "better" position with no real gain.
   weekly change-log judge" means `npm run change-log -- judge --pull`, then
   report batch verdicts first, at most 3 lines each. Do not compare one week's
   traffic with the next: at about 1,100 impressions a day that is noise.
-- **Monthly:** the audit runbook: step 0 judges past edits and runs
+- **Monthly:** the research day (`docs/seo/research-day.md`, started from the
+  desk's Monthly report page): step 7 judges past edits, step 3 runs
   `gsc-diagnose`.
 
 ## Common mistakes

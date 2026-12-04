@@ -1,5 +1,7 @@
 # Monthly SEO Audit — runbook
 
+> **Replaced on 2026-12-04 by the monthly research day (`docs/seo/research-day.md`).** Pradeep merged the two rituals; the research day now carries this audit's steps. This file stays as the method reference the research day points to (step 2b for the GA4 AI-referral pull, the near-page-one bands, the target-positions method). Do not run it as a separate ritual.
+
 Founder trigger (1st of each month, any session): **"run the monthly SEO audit"**.
 Claude executes every step, presents drafted fixes for founder review, ships only
 title/meta/H1 rewrites after approval. First run under this runbook: 2026-08-01.

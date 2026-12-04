@@ -3690,6 +3690,7 @@ a.tile.lk-tile:hover {
   }
 
   .mr-tools,
+  .rd-panel,
   .banner,
   .chart-tools {
     display: none !important;
