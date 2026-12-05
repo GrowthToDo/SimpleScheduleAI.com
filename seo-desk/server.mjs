@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { PORT } from './lib/config.mjs';
 import { routes as apiRoutes } from './lib/api.mjs';
 import { ORDER, refreshAll, refreshProgress, sourceStatus, ensureFresh, startSchedule } from './lib/refresh.mjs';
+import { startSleepWatch } from './lib/sleep-watch.mjs';
 import { plainError } from './lib/text.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -325,7 +326,10 @@ async function main() {
   server.listen(flags.port, '127.0.0.1', () => {
     const url = `http://127.0.0.1:${server.address().port}/`;
     console.log(`SEO Desk is running at ${url}`);
-    if (flags.schedule) startSchedule();
+    if (flags.schedule) {
+      startSleepWatch();
+      startSchedule();
+    }
     if (flags.open) openBrowser(url);
   });
 }

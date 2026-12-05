@@ -13,6 +13,7 @@ import { monthName } from './month.mjs';
 import { groupChanges, competitorWorries } from './competitor-changes.mjs';
 import { readChanges, isBatchVerdict } from './changes.mjs';
 import { LINKED_ENOUGH } from './inbound.mjs';
+import { SLEEP_ERROR } from './sleep-watch.mjs';
 
 const OK_ELIGIBILITY = { eligible: true, from: null };
 
@@ -225,6 +226,11 @@ function failedSources(sources) {
       const age = typeof s.ageHours === 'number' ? s.ageHours : null;
       const retrying = !signIn && age !== null && age < STUCK_HOURS;
       const stuck = !signIn && age !== null && age >= STUCK_HOURS;
+      // The Mac slept during the pull (lib/sleep-watch.mjs): the desk tries again soon after waking.
+      const slept = !signIn && String(s.error ?? '') === SLEEP_ERROR;
+      const when = slept
+        ? 'The desk tries again a few minutes after the Mac wakes'
+        : 'The desk tries again at the next morning refresh';
       const days = Math.floor((age ?? 0) / 24);
       return {
         id: `source-failed:${s.source}`,
@@ -243,13 +249,12 @@ function failedSources(sources) {
           ? `Sign in to ${name} again, then press Refresh now.`
           : stuck
             ? `Ask Claude to find out why ${name} keeps failing. The Settings page shows the full error.`
-            : 'Nothing to do yourself. The desk tries again at the next morning refresh, or press Refresh now. If it fails again, the Settings page shows the full error.',
+            : `Nothing to do yourself. ${when}, or press Refresh now. If it fails again, the Settings page shows the full error.`,
         test: 'Its dot at the top of the page turns green after the next refresh.',
         hypothesis: false,
         ...(retrying
           ? {
-              watch:
-                'The desk tries again at the next morning refresh by itself. It becomes a task only if it still has not refreshed after two days.',
+              watch: `${when} by itself. It becomes a task only if it still has not refreshed after two days.`,
             }
           : {}),
       };

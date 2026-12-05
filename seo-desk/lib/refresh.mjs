@@ -21,6 +21,7 @@ import { plainError } from './text.mjs';
 import { planTickKey, undatedPlanTicks } from './lifecycle.mjs';
 import { STALE_HOURS, DAILY_HOUR } from './config.mjs';
 import { maybeRunWeeklyAudit } from './audit/run.mjs';
+import { sleptDuring as deskSleptDuring, SLEEP_ERROR } from './sleep-watch.mjs';
 
 // One MCP process at a time, local first (index checks need its live page list). Index checks
 // run after the search sources, so a slow inspection never holds up the others. The news feeds for the
@@ -53,8 +54,14 @@ export const RETRY_CAPS = { clarity: 0, index: 1, news: 1 };
 // one retry, an hour later, so a slow spell can pass. A Clarity pull that answered with an error (a
 // limit, a bad answer) is still never retried.
 export const HANG_RETRY = { clarity: { cap: 1, afterMs: 60 * 60 * 1000 } };
-export const retryCap = (source, hung = false) =>
-  hung && HANG_RETRY[source] ? HANG_RETRY[source].cap : (RETRY_CAPS[source] ?? MAX_RETRIES_PER_DAY);
+// A pull the Mac's sleep cut short is different again (lib/sleep-watch.mjs): nothing was wrong at the
+// other end, so it is tried again soon after waking, up to three times a day. Clarity gets one such retry,
+// because its daily question limit is small.
+export const SLEEP_RETRY = { afterMs: 5 * 60 * 1000, cap: 3, caps: { clarity: 1 } };
+export const retryCap = (source, hung = false, slept = false) => {
+  if (slept) return SLEEP_RETRY.caps[source] ?? SLEEP_RETRY.cap;
+  return hung && HANG_RETRY[source] ? HANG_RETRY[source].cap : (RETRY_CAPS[source] ?? MAX_RETRIES_PER_DAY);
+};
 // A failure with no answer at all: the engine's own time limit, or a connection that timed out.
 const isHang = (e) => e?.timedOut === true || /timed out/i.test(String(e?.message ?? ''));
 // A schedule tick that fires this much later than it should means the Mac was asleep.
@@ -183,9 +190,18 @@ function recordPlanTicks(prev, next, today) {
   }
 }
 
-async function pullOne(source, puller, timeoutMs, today) {
+async function pullOne(source, puller, timeoutMs, today, sleptDuring = deskSleptDuring) {
   const prev = readJson(snapFile(source), null);
   const ctrl = new AbortController();
+  const began = Date.now();
+  // A failure while the Mac slept is recorded as that, so it is retried soon (see SLEEP_RETRY).
+  const slept = () => {
+    try {
+      return sleptDuring(began, Date.now()) === true;
+    } catch {
+      return false;
+    }
+  };
   try {
     // Index checks need the live page list from the local snapshot written just before.
     const livePages = readJson(snapFile('local'), null)?.data?.livePages ?? [];
@@ -200,6 +216,8 @@ async function pullOne(source, puller, timeoutMs, today) {
     // when every question fails). Same treatment: keep the old data, record why.
     if (snap.ok === false) {
       const status = snap.status === 'needs-sign-in' ? 'needs-sign-in' : 'failed';
+      if (status === 'failed' && slept())
+        return { status: writeFailure(source, prev, status, SLEEP_ERROR), slept: true };
       return { status: writeFailure(source, prev, status, plainError(snap.error || `The ${source} pull failed.`)) };
     }
     if (source === 'index') saveOutgoingIndex(prev, snap);
@@ -214,6 +232,7 @@ async function pullOne(source, puller, timeoutMs, today) {
   } catch (e) {
     ctrl.abort();
     const status = e?.kind === 'needs-sign-in' ? 'needs-sign-in' : 'failed';
+    if (status === 'failed' && slept()) return { status: writeFailure(source, prev, status, SLEEP_ERROR), slept: true };
     return { status: writeFailure(source, prev, status, plainError(e)), timedOut: isHang(e) };
   }
 }
@@ -221,19 +240,21 @@ async function pullOne(source, puller, timeoutMs, today) {
 // `full` is true when no `only` list was given. Only a full run that tried every source counts
 // as "today's run". A source that times out has its connection killed by the abort, so the run
 // goes on with the next one.
-async function run(names, pullers, timeoutMs, full, afterFull, now) {
+async function run(names, pullers, timeoutMs, full, afterFull, now, sleptDuring) {
   const startedAt = new Date().toISOString();
   const began = now();
   const today = todayIso();
   progress = { startedAt, finishedAt: null, current: null, queue: names, completed: {} };
   const results = {};
   const hung = new Set();
+  const asleep = new Set();
   for (const name of names) {
     progress.current = name;
     const ms = timeoutMs ?? SOURCE_TIMEOUT_MS[name] ?? PULL_TIMEOUT_MS;
-    const { status, timedOut } = await pullOne(name, pullers[name], ms, today);
+    const { status, timedOut, slept } = await pullOne(name, pullers[name], ms, today, sleptDuring);
     results[name] = status;
     if (timedOut) hung.add(name);
+    if (slept) asleep.add(name);
     progress.completed[name] = status;
   }
   const finishedAt = new Date().toISOString();
@@ -241,7 +262,7 @@ async function run(names, pullers, timeoutMs, full, afterFull, now) {
   const complete = full && names.every((n) => results[n] !== undefined && results[n] !== 'skipped');
   // The retry book is kept in memory first, so a state file that cannot be written never makes a
   // retry come round again every tick; the file is a copy.
-  const retries = nextRetries(retryBook(), results, now(), began, hung);
+  const retries = nextRetries(retryBook(), results, now(), began, hung, asleep);
   keepBook(retries, (all) => ({
     ...all,
     startedAt,
@@ -286,18 +307,20 @@ export function onRunFinished(fn) {
 // map has. The promise never rejects: a failing source becomes a failed snapshot.
 // timeoutMs, when given, is the limit for every source (tests); otherwise each source has its own.
 // afterFull runs after a completed full run (tests inject it); by default it is the weekly audit hook.
-// now (tests inject it) is the clock the retry schedule is worked out from.
+// now (tests inject it) is the clock the retry schedule is worked out from. sleptDuring (tests inject
+// it) says whether the Mac slept between two times; by default the desk's own sleep watch answers.
 export function refreshAll({
   only,
   pullers,
   timeoutMs,
   afterFull = () => maybeRunWeeklyAudit(),
   now = () => new Date(),
+  sleptDuring = deskSleptDuring,
 } = {}) {
   if (flight) return flight;
   const map = pullers ?? DEFAULT_PULLERS;
   const names = ORDER.filter((n) => (!only || only.includes(n)) && typeof map[n] === 'function');
-  flight = run(names, map, timeoutMs, !only, afterFull, now).finally(() => {
+  flight = run(names, map, timeoutMs, !only, afterFull, now, sleptDuring).finally(() => {
     flight = null;
   });
   return flight;
@@ -443,25 +466,29 @@ function keepBook(retries, build) {
 // `began` is when the run started: the attempt counts for that day even when it fails after midnight,
 // so a retry that starts before midnight never earns an extra one. nextAt is counted from `now`, the end.
 // `hung` names the sources that failed without any answer; a source in HANG_RETRY then gets that cap
-// and wait instead, and its entry says hung: true so dueRetries applies the same cap.
-export function nextRetries(prev, results, now = new Date(), began = now, hung = new Set()) {
+// and wait instead, and its entry says hung: true so dueRetries applies the same cap. `slept` names the
+// sources whose pull the Mac's sleep cut short: they get SLEEP_RETRY's cap and wait (slept: true), ahead
+// of any hang rule.
+export function nextRetries(prev, results, now = new Date(), began = now, hung = new Set(), slept = new Set()) {
   const out = { ...(prev && typeof prev === 'object' && !Array.isArray(prev) ? prev : {}) };
   const day = localDay(began);
   for (const [source, status] of Object.entries(results ?? {})) {
-    const onHang = hung.has(source) && Boolean(HANG_RETRY[source]);
-    const cap = retryCap(source, onHang);
+    const onSleep = slept.has(source);
+    const onHang = !onSleep && hung.has(source) && Boolean(HANG_RETRY[source]);
+    const cap = retryCap(source, onHang, onSleep);
     if (status !== 'failed' || cap === 0) {
       delete out[source];
       continue;
     }
     const had = out[source];
     const count = had?.day === day ? Number(had.count) || 0 : 0;
-    const wait = onHang ? HANG_RETRY[source].afterMs : RETRY_AFTER_MS;
+    const wait = onSleep ? SLEEP_RETRY.afterMs : onHang ? HANG_RETRY[source].afterMs : RETRY_AFTER_MS;
     out[source] = {
       day,
       count,
       nextAt: count < cap ? new Date(now.getTime() + wait).toISOString() : null,
       ...(onHang ? { hung: true } : {}),
+      ...(onSleep ? { slept: true } : {}),
     };
   }
   return out;
@@ -476,7 +503,7 @@ export function dueRetries({ now = new Date(), pullers } = {}) {
     const r = book[source];
     if (!r?.nextAt || typeof map[source] !== 'function') return false;
     if (!(Date.parse(r.nextAt) <= now.getTime())) return false;
-    return (r.day === day ? Number(r.count) || 0 : 0) < retryCap(source, r.hung === true);
+    return (r.day === day ? Number(r.count) || 0 : 0) < retryCap(source, r.hung === true, r.slept === true);
   });
 }
 
