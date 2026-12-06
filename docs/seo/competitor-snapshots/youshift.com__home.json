@@ -1,6 +1,6 @@
 {
  "url": "https://www.youshift.com/",
- "fetchedAt": "2026-11-01",
+ "fetchedAt": "2026-12-05",
  "title": "YouShift - The OS for Healthcare Workforce",
  "description": "YouShift is healthcare staff scheduling software. One record carries the assignment from the scheduling rule through worked time to gross pay, with AI agents coordinating the day-to-day.",
  "h1": "Stop managing your healthcare teams in spreadsheets",
@@ -20,5 +20,5 @@
  "ctas": [],
  "prices": [],
  "words": 1758,
- "bodyHash": "ff8953e6d674"
+ "bodyHash": "1ebd47dbe7e8"
 }

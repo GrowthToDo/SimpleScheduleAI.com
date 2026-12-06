@@ -143,3 +143,43 @@ Appended by `npm run sitemap-diff`. New competitor URLs feed the trendjacking ra
   - NEW: https://www.onshift.com/resources/blog/the-cost-of-uninformed-workforce-decisions
 - shiftwizard.com: unreachable (not an XML sitemap)
 - nursegrid.com: +0 / -0 since 2026-10-01
+
+## 2026-12-05
+
+- m7health.com: +6 / -2 since 2026-11-01
+  - NEW: https://www.m7health.com/blogs/the-people-behind-the-product
+  - NEW: https://www.m7health.com/blogs/three-ways-to-send-fewer-shifts-to-an-agency
+  - NEW: https://www.m7health.com/news/announcing-our-partnership-with-workday
+  - NEW: https://www.m7health.com/news/ascend-learning-acquires-m7-health
+  - NEW: https://www.m7health.com/resources/how-m7-became-ochsners-is-project-of-the-year-and-why-theyve-expanded
+  - NEW: https://www.m7health.com/resources/when-and-why-do-nurses-really-call-in
+- youshift.com: +0 / -0 since 2026-11-01
+- qgenda.com: +6 / -1 since 2026-11-01
+  - NEW: https://www.qgenda.com/blog/webinar-recap-how-to-improve-healthcare-credentialing-turnaround-without-compromising-quality/
+  - NEW: https://www.qgenda.com/product-datasheet/new-innovations/
+  - NEW: https://www.qgenda.com/webinar/behind-every-clinician-demonstrating-the-impact-of-medical-staff-services/
+  - NEW: https://www.qgenda.com/webinar/credentialing-without-compromise-balancing-speed-quality-and-risk/
+  - NEW: https://www.qgenda.com/webinar/inovas-approach-to-ambulatory-workforce-management/
+  - NEW: https://www.qgenda.com/webinar/optimizing-radiology-scheduling-balancing-complex-coverage-requirements-and-flexibility/
+- aladtec.com: unreachable (HTTP 403)
+- smartlinx.com: +0 / -0 since 2026-11-01
+- onshift.com: +0 / -1 since 2026-11-01
+- shiftwizard.com: unreachable (not an XML sitemap)
+- nursegrid.com: +17 / -77 since 2026-11-01
+  - NEW: https://nursegrid.com
+  - NEW: https://nursegrid.com/about
+  - NEW: https://nursegrid.com/cookie-policy
+  - NEW: https://nursegrid.com/for-nurses/calendar
+  - NEW: https://nursegrid.com/for-nurses/colleagues
+  - NEW: https://nursegrid.com/for-nurses/jobs
+  - NEW: https://nursegrid.com/for-nurses/nursegrid-app
+  - NEW: https://nursegrid.com/for-nurses/nursegrid-learn
+  - NEW: https://nursegrid.com/for-nurses/portfolio
+  - NEW: https://nursegrid.com/for-organizations
+  - NEW: https://nursegrid.com/for-organizations/nursegrid-manager
+  - NEW: https://nursegrid.com/for-organizations/nursegrid-talent
+  - NEW: https://nursegrid.com/for-organizations/promote
+  - NEW: https://nursegrid.com/plannery
+  - NEW: https://nursegrid.com/privacy-policy
+  - NEW: https://nursegrid.com/support/submit-ticket
+  - NEW: https://nursegrid.com/terms-of-service

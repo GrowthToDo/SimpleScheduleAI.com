@@ -1,22 +1,21 @@
 {
  "url": "https://www.nursegrid.com/",
- "fetchedAt": "2026-11-01",
- "title": "Modern Tools for Nurses & Care Teams | Nursegrid",
- "description": "Nursegrid is the #1 nurse scheduling app built by nurses, for nurses. Manage shifts, swap schedules, and grow your career with ease.",
+ "fetchedAt": "2026-12-05",
+ "title": "Nursegrid: #1 Nurse App for Scheduling & Shift Management",
+ "description": "",
  "h1": "Nursegrid is the #1 app for nurses",
  "h2s": [
+  "Sign up for:",
+  "Log in with:",
   "#NurseLife lives on Nursegrid",
-  "By nurses, for nurses",
-  "117,000+ App Store Reviews",
+  "Tools to keep everything moving forward",
   "Nurses love Nursegrid",
   "Be where nurses are",
-  "#NurseLife Supported",
-  "Make it yours",
-  "Log in to:",
-  "Sign up for:"
+  "You’re there for others—we’re here for you",
+  "Get it all on the grid"
  ],
  "ctas": [],
  "prices": [],
- "words": 676,
- "bodyHash": "ee0f99fad5ea"
+ "words": 550,
+ "bodyHash": "c80f038f892a"
 }

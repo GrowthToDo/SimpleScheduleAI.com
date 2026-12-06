@@ -1,6 +1,6 @@
 {
  "url": "https://www.m7health.com/roi-calculator",
- "fetchedAt": "2026-11-01",
+ "fetchedAt": "2026-12-05",
  "title": "Health System Nurse Staffing ROI Calculator | M7",
  "description": "",
  "h1": "Impact Calculator",
@@ -21,6 +21,6 @@
   "$12,000",
   "$20,000"
  ],
- "words": 513,
- "bodyHash": "dec959b9a4bf"
+ "words": 521,
+ "bodyHash": "24e0de78fd26"
 }

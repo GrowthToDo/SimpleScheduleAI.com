@@ -123,3 +123,43 @@ Appended by `npm run competitor-watch`. Positioning, pricing and CTA moves on wa
   - body text changed with no heading/CTA/price move (-36 words)
 - aladtec.com__home: 1 change(s) since 2026-09-01
   - body text changed with no heading/CTA/price move (-55 words)
+
+## 2026-12-05
+
+- inhouse.health__home: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+0 words)
+- inhouse.health__product: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+0 words)
+- inhouse.health__skilled-nursing: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+59 words)
+- inhouse.health__about: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+0 words)
+- inhouse.health__pr-blog: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+0 words)
+- inhouse.health__case-studies-the-center-at-lowry: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+0 words)
+- m7health.com__home: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+8 words)
+- m7health.com__platform: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+8 words)
+- m7health.com__implementation: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+8 words)
+- m7health.com__who-we-help: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+8 words)
+- m7health.com__roi-calculator: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+8 words)
+- m7health.com__blogs-critical-access-hospital-scheduling-software: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+8 words)
+- m7health.com__pricing: unreachable (HTTP 404)
+- inhouse.health__pricing: unreachable (HTTP 404)
+- youshift.com__home: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+0 words)
+- nursegrid.com__home: 4 change(s) since 2026-11-01
+  - title: "Modern Tools for Nurses & Care Teams | Nursegrid" -> "Nursegrid: #1 Nurse App for Scheduling & Shift Management"
+  - description: "Nursegrid is the #1 nurse scheduling app built by nurses, for nurses. Manage shifts, swap schedules, and grow your career with ease." -> "(none)"
+  - h2s added: "Log in with:", "Tools to keep everything moving forward", "You’re there for others—we’re here for you", "Get it all on the grid"
+  - h2s removed: "By nurses, for nurses", "117,000+ App Store Reviews", "#NurseLife Supported", "Make it yours", "Log in to:"
+- shiftwizard.com__home: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (-14 words)
+- aladtec.com__home: 1 change(s) since 2026-11-01
+  - body text changed with no heading/CTA/price move (+199 words)
