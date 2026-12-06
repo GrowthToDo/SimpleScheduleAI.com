@@ -121,3 +121,13 @@ The five real queries where GSC shows us at position 2 to 8 with zero clicks ove
 ### Web brand mentions (DataForSEO content_analysis, 2026-09-05)
 
 21 unique URLs for "simplescheduleai" / "SimpleScheduleAI"; zero for "Simple Schedule AI". **Every one is a Gartner Digital Markets regional mirror of our own three directory listings** (Capterra 1108519, GetApp 2112943, Software Advice 560696) across ccTLDs. No blog, news, forum, or LinkedIn mention exists in this index. Of 16 fetched: 12 UNLINKED by the literal href test, 4 unfetchable (ccTLD DNS from our side), 0 LINKED. Caveat: GDM routes "Visit Website" through a tracking redirect, so UNLINKED here does not mean no referral. **Conclusion: the "unlinked brand mentions" opportunity does not apply; there are no third-party mentions to convert.** Consistent with pre-launch and with content not being the acquisition channel.
+
+## 2026-12-06: monthly dataset run (December research day)
+
+Founder approved the default run (cap about $0.60). `npm run llm-citations`, no probes, no `--eval`. Spend $0.624.
+
+- **Own-domain answers: 10 ChatGPT, 10 Google AI Overviews.** The script asks for 10 per engine (`limit: 10`), so both engines are at the cap and the count no longer measures growth. Read the list instead: it now leans to higher-volume questions.
+- **New since 2026-11-01:** Google AIO now cites us for "schedule 360" (vol 390, `/blog/schedule360-alternatives`), "what does low census mean" (260) and "what is low census" (170, `/blog/low-census-small-hospital`), "smart square go" (210), "typical nurse schedule" and "nursing 12-hour shift schedules" (210 and 170, `/blog/12-hour-hospital-shifts-scheduling`), "nursing overtime pay" (170, two overtime posts). ChatGPT added "is smart square free to use?" and "do float nurses get paid more?".
+- **Dropped out of the top 10:** the four "free nurse scheduling software" variants (vol 40 each), "nurse staff software", "nursing self scheduling software", "xyz schedule nursing", and ChatGPT's "what is the q shift" and "what is shiftwizard". Dropping out of a capped top-10 list can mean higher-volume answers pushed them out, not that the citation stopped. Untested.
+- **Money keywords unchanged:** for "nurse scheduling software", "hospital staffing software", "ai nurse scheduling" and "qgenda alternatives" we are still absent. Tracked ChatGPT sources for the first: snapschedule.com, shiftboard.com, reddit.com.
+- Trend line appended to `docs/seo/aeo-trend.jsonl`.

@@ -6,15 +6,26 @@ Run on 5 December 2026 in Claude Code, from the desk prompt (`docs/seo/research-
 
 1. Google showed us much more in November but clicks rose less: 54,048 times shown (1,802 a day, +59% a day on October) and 412 clicks (13.7 a day, +23%), so the click rate fell from 1.0% to 0.8% (desk Monthly report, Search Console, 1 to 30 Nov vs 1 to 31 Oct). Most of the growth is nurse-facing posts: the 12-hour shifts post alone was shown 16,138 times.
 2. Our target keywords slipped, like for like: across the 24 target keywords with data in both months the mean place went from 13.6 to 17.0 (worse). 8 improved, 13 slipped. The money page's own search, "nurse scheduling software", went from 28.9 to 39.3 and "qgenda alternatives" from 9.1 to 29.1 (`npm run target-positions`, Search Console 1 to 30 Nov vs 1 to 29 Oct).
-3. The visits closest to a sale come from our emails, not search: US email visits engaged 51% of the time (27 of 53) against 17% for search (78 of 461); the email landing pages were /roi (28 visits), /simulator (12) and the schedule template (8) (Google Analytics, US only, 1 to 30 Nov).
-4. AI assistants sent 0 US visits in November (3 in October). The last citation check (1 November, now 34 days old) found us named in 19 listed answers but among the cited sources in 0 of 4 keyword checks (Google Analytics US with partial match; desk AI visibility page).
+3. Almost none of the visits from our emails were people. Corrected on 6 December: the 51% "engaged" rate came from link scanners. Of 83 US visits tagged as cold email (1 Oct to 5 Dec), only one came from a Texas town and 9 gave no city; the rest came from cities far from Texas such as Des Moines, Council Bluffs, Moses Lake and San Jose, 34 arrived with the hospital tag scrambled letter by letter, and none stayed longer than 20 seconds or filled in a form (Google Analytics, US, campaign and city). Replies stay the only real measure of the emails.
+4. Google's AI features now carry about a third of our search clicks: 151 clicks and 11,000 times shown from AI features, against 416 clicks in the full web report for the same days (Search Console Generative AI report and web report, 7 Nov to 4 Dec). The AI citation check (6 Dec, $0.62) found us cited in 10 ChatGPT and 10 Google AI answers, the most the check lists, but still absent for "nurse scheduling software", "hospital staffing software", "ai nurse scheduling" and "qgenda alternatives". Assistants such as ChatGPT sent 0 US visits in November.
 5. The red lights on the desk were the Mac going to sleep mid-pull, not broken services: both failures fell within seconds of the Mac waking (index check failed 10:40:45 IST, Mac woke 10:40:41; Clarity failed 13:52:58 IST, Mac woke 13:52:47; `pmset -g log`). Both refreshed fine on a retry today. Byline on /nurse-scheduling-software: present and linked to the author page, but it still says "Updated August 9, 2026" although the page gained a new section on 30 November, and its structured data carries no dates.
 
 ## Three decisions for Pradeep
 
-1. **Fix the desk so a pull cut short by the Mac sleeping is retried, not shown as failed.** Recommend yes. The evidence above shows both red lights were sleep, not Google or Clarity. The other choice is keeping the Mac awake and plugged in each morning, which depends on you remembering. A desk fix works either way.
+1. **Fix the desk so a pull cut short by the Mac sleeping is retried, not shown as failed.** Done 5 Dec (you said yes; commit 9c13e596). The evidence above shows both red lights were sleep, not Google or Clarity. The other choice is keeping the Mac awake and plugged in each morning, which depends on you remembering. A desk fix works either way.
 2. **Correct the byline date on /nurse-scheduling-software in the week of 28 December, as that week's small change.** Recommend waiting: the page was edited on 30 November and is being measured until 28 December, and changing it now would blur that reading. The fix is two lines: "Updated November 30, 2026" in the byline and the same date in the page's structured data.
-3. **Run the AI citation check now, cost about $0.30 to $0.60 (skip the $1.08 perception check).** Recommend yes. The last run is 34 days old and AI visits fell to 0, so we do not know whether assistants still name us. If you say no, next month uses the 1 November run again.
+3. **Run the AI citation check now, cost about $0.30 to $0.60 (skip the $1.08 perception check).** Done 6 Dec (you said yes; it cost $0.62; result in Summary item 4). The last run is 34 days old and AI visits fell to 0, so we do not know whether assistants still name us. If you say no, next month uses the 1 November run again.
+
+## Things to be aware of
+
+1. **Two pages lost places after their 9 November edits:** /ai-nurse-scheduling went from 9.6 to 12.2 and /critical-access-hospital-scheduling from 9.3 to 17.5 (desk, Search Console). Hypothesis only: the edit, or ordinary movement. Judge both with `npm run change-log -- judge --pull` from 9 December, then decide whether to undo.
+2. **/blog/aladtec-vs-managed-service is still not indexed** a month after the indexing request ("Discovered, currently not indexed", desk index check 5 Dec, 8 inbound links). Request indexing again; check again in the first week of January.
+3. **About 10 pages are being measured until mid to late December** (for example /blog/low-census-small-hospital to 16 Dec, /blog/cna-patient-ratio-laws-by-state to 23 Dec). Plan no edits to them before their dates; the desk's leave-alone list has the full set.
+4. **Competitor moves:** NurseGrid now calls itself the "#1 Nurse App for Scheduling & Shift Management" on its homepage; M7 announced the Ascend acquisition and a Workday partnership (`npm run competitor-watch`, 5 Dec). Watch in January whether M7's pages move toward large systems or toward small hospitals.
+5. **A GoodFirms snippet for "Simple Schedule" may still offer the retired free pilot.** The page refused our request (403). Open it yourself; if it is our listing, correct it.
+6. **Email visits in Analytics are mostly link scanners, not people.** Do not read engagement on email visits as interest. Tell-tale signs: a scrambled hospital tag, a data-centre city, a burst of 5 to 8 visits on the day a follow-up goes out, 0 seconds. The lead tracker's own visit check (Analytics pull in the tracker) already sorts these; a reply remains the measure.
+7. **The AI citation count has hit its ceiling.** The check lists at most 10 answers per engine, and both engines are at 10, so the count can no longer show growth. Read which questions are on the list instead. The four money searches are still the gap.
+8. **29 US visits from aocr.org with 0 engaged** (Google Analytics, 8 Nov to 5 Dec). Most likely automated traffic; not checked. Leave it out of any traffic reading until checked.
 
 ## The next 4 weeks
 
@@ -106,7 +117,7 @@ Top 10 pages by clicks (November): 12-hour shifts post 107 clicks (shown 16,138,
 
 Top 10 searches by times shown (November; clicks per search are hidden by Google and read as a floor): nurse manager 498 (place 46.5); allnurses.com alternatives 430 (8.6); low census meaning 298 (10.4); nurse scheduling software 242 (39.3); nursegrid manager 220 (9.9); nurse rostering software 188 (21.5); cna patient ratio laws by state 167 (16.7); low census 165 (11.0); nurse scheduling problem 155 (9.8); nurse scheduling template 155 (2.2).
 
-Visitors, US only (Google Analytics, 1 to 30 Nov vs October): search 461 visits (369), direct 209 (70), email 53 (3), AI assistants 0 (4), referral 1 (0). Top landing pages: 12-hour shifts post 128 from search; home page 71 direct; CNA ratio laws 33; free software 29; fair holiday rotation 28; /roi 28 from email; 8 best software 25. Key events recorded: 0 (unverified whether key events are set up for the contact form).
+Visitors, US only (Google Analytics, 1 to 30 Nov vs October): search 461 visits (369), direct 209 (70), email 53 (3; mostly link scanners, see the email table below), AI assistants 0 (4), referral 1 (0). Top landing pages: 12-hour shifts post 128 from search; home page 71 direct; CNA ratio laws 33; free software 29; fair holiday rotation 28; /roi 28 from email; 8 best software 25. Key events recorded: 0 (unverified whether key events are set up for the contact form).
 
 ### Target keywords (`npm run target-positions`, recorded as snapshot 2026-12-01 from Search Console 1 to 30 Nov)
 
@@ -128,9 +139,113 @@ Method limit: the tool is not a Google page, shows no AI Overview or People Also
 
 Page types we lack: directory category pages with reviews, first-party research, a named customer case study, a government-grade data page, an app-store listing. Full table: kept in the session scratchpad, not committed.
 
-### AI answers (desk AI visibility page; last check 1 November)
+### Visits from our cold emails (Google Analytics, 1 Oct to 5 Dec; lead tracker for what was sent)
 
-Named in 19 listed answers (ChatGPT 10, Google AI answers 9): category questions 7, alternatives 4, other 8, brand 0. Among cited sources in 0 of 4 keyword checks (ChatGPT). No Texas-specific split exists in the stored set. The September check found AI Overviews citing review sites (Capterra, G2, KLAS) for competitor questions (`docs/seo/llm-citation-log.md`): reviewer evidence is what gets cited.
+Sent, 19 Oct to 4 Dec (lead tracker): 42 first emails (no link, by rule), 36 first follow-ups, 36 second follow-ups, 23 final notes, 14 website check-ins.
+
+Visits tagged `email / cold`: 152 in all. 43 came from India, which is your own testing, so they are left out. Of the other 109: 83 United States, 22 with no country, 4 from Europe and Canada. The 83 US visits carry the tags of about 19 hospitals.
+
+| City the US visit came from | Visits | Note |
+| --- | --- | --- |
+| Des Moines, Iowa | 16 | data-centre city |
+| Moses Lake, Washington | 16 | |
+| Council Bluffs, Iowa | 15 | data-centre city |
+| Glenview, Illinois | 11 | |
+| San Jose, California | 9 | data-centre city |
+| City not given | 9 | |
+| Flint Hill, Phoenix, Aspen, Detroit, New York | 6 | |
+| Eastland, Texas | 1 | Eastland Memorial's tag, 30 Oct, landed on /roi, 1 page, 0 seconds |
+
+- 34 of the 83 arrived with the hospital tag scrambled letter by letter (for example "memorial-hospital" arrived as "zfzbevby-ubfcvgby"; decoded by matching against the tracker's hospital names). A person clicking the link sends the tag unchanged, so software rewrote those links before visiting.
+- Winkler County and Clay County show bursts: 5 to 8 visits on the day a follow-up went out, each a new visitor, 2 to 3 pages each, 0 seconds. That pattern is why email visits looked "engaged": Analytics counts two page views as engaged.
+- Total engaged time across all 83 visits: 88 seconds. Longest single visit: 20 seconds (Mitchell County's scrambled tag, from Des Moines). Key events (forms, bookings): 0.
+- Pages the links led to: /roi, /simulator, the schedule template, and the overtime and call-out posts.
+- How many people came through the emails: possibly one (the Eastland visit), none proven.
+
+### Traffic sources (Google Analytics, US only, 8 Nov to 5 Dec)
+
+| Source / medium | Visits | % of visits | Engaged visits | Engagement rate | Engaged time per visit | Events per visit | Events |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| google / organic | 380 | 49.4% | 62 | 16.3% | 7 s | 3.15 | 1,198 |
+| (direct) / (none) | 215 | 27.9% | 45 | 20.9% | 3 s | 3.43 | 738 |
+| email / cold | 68 | 8.8% | 30 | 44.1% | 1 s | 4.37 | 297 |
+| bing / organic | 53 | 6.9% | 19 | 35.8% | 23 s | 3.53 | 187 |
+| aocr.org / referral | 29 | 3.8% | 0 | 0% | 0 s | 3.00 | 87 |
+| duckduckgo / organic | 10 | 1.3% | 1 | 10.0% | 0 s | 2.90 | 29 |
+| yahoo / organic | 8 | 1.0% | 1 | 12.5% | 0 s | 3.13 | 25 |
+| ecosia.org / organic | 2 | 0.3% | 1 | 50.0% | 0 s | 3.50 | 7 |
+| email / (not set) | 2 | 0.3% | 1 | 50.0% | 20 s | 5.00 | 10 |
+| gemini.google.com / ai-assistant | 1 | 0.1% | 0 | 0% | 0 s | 3.00 | 3 |
+| saashub.com / referral | 1 | 0.1% | 0 | 0% | 0 s | 3.00 | 3 |
+| (not set) | 1 | 0.1% | 0 | 0% | 0 s | 3.00 | 3 |
+| **Total** | **770** | **100%** | **160** | **20.8%** | **6 s** | **3.36** | **2,587** |
+
+The email row's high engagement is scanners (see above). Bing visitors stay longest. India is left out because it holds your own test visits.
+
+### Top blog posts by type (Google Analytics, US only, 7 Sep to 5 Dec, 90 days)
+
+Time is engaged seconds per page view as Analytics records it; 0 s means Analytics recorded no engaged time for those views.
+
+**Alternatives and competitor pages**
+
+| Page | Visitors | Page views | Bounce rate | Time per view |
+| --- | --- | --- | --- | --- |
+| /blog/what-is-symplr-smart-square | 21 | 23 | 91% | 0 s |
+| /blog/nursegrid-alternatives | 19 | 24 | 90% | 0 s |
+| /blog/m7-health-vs-simplescheduleai | 11 | 11 | 64% | 0 s |
+| /blog/m7-health-alternatives | 5 | 5 | 60% | 1 s |
+| /blog/what-is-nursegrid-manager | 5 | 5 | 100% | 0 s |
+| /blog/qgenda-alternatives | 4 | 4 | 100% | 0 s |
+
+**Best tools and buying guides**
+
+| Page | Visitors | Page views | Bounce rate | Time per view |
+| --- | --- | --- | --- | --- |
+| /blog/free-nurse-scheduling-software | 61 | 64 | 68% | 1 s |
+| /blog/best-nurse-scheduling-software-2026 | 57 | 64 | 87% | 0 s |
+| /blog/nurse-scheduling-software-pricing | 14 | 20 | 81% | 0 s |
+| /blog/free-nurse-schedule-templates | 12 | 13 | 54% | 0 s |
+| /blog/best-nurse-scheduling-app | 6 | 6 | 100% | 0 s |
+| /blog/best-per-diem-nurse-scheduling-software | 6 | 6 | 100% | 0 s |
+| /blog/best-nurse-scheduling-software-critical-access-hospitals | 4 | 4 | 100% | 0 s |
+
+**How-to guides and explainers**
+
+| Page | Visitors | Page views | Bounce rate | Time per view |
+| --- | --- | --- | --- | --- |
+| /blog/12-hour-hospital-shifts-scheduling | 253 | 298 | 89% | 4 s |
+| /blog/nurse-to-patient-ratios-by-state | 69 | 78 | 83% | 3 s |
+| /blog/cna-patient-ratio-laws-by-state | 68 | 81 | 90% | 9 s |
+| /blog/fair-holiday-rotation-nurses-cah | 49 | 58 | 81% | 4 s |
+| /blog/nurse-staffing-relief-factor | 36 | 42 | 91% | 11 s |
+| /blog/critical-access-hospitals-in-texas | 34 | 37 | 89% | 10 s |
+| /blog/nurse-staffing-ratios-critical-access-hospital | 23 | 27 | 72% | 1 s |
+| /blog/8-hour-vs-12-hour-nursing-shifts | 19 | 20 | 75% | 6 s |
+| /blog/mandatory-nurse-overtime-by-state | 19 | 19 | 89% | 0 s |
+| /blog/critical-access-hospital-requirements | 15 | 18 | 60% | 5 s |
+| /blog/acuity-based-staffing-small-hospital | 14 | 16 | 87% | 3 s |
+| /blog/joint-commission-nurse-staffing-standards | 13 | 15 | 77% | 0 s |
+| /blog/how-to-reduce-nurse-overtime | 11 | 18 | 45% | 0 s |
+| /blog/what-is-the-nurse-scheduling-problem | 10 | 14 | 93% | 0 s |
+| /blog/what-is-nursing-overtime | 10 | 10 | 100% | 0 s |
+| /blog/safe-harbor-nursing-texas | 8 | 11 | 80% | 9 s |
+| /blog/low-census-small-hospital | 8 | 8 | 75% | 47 s |
+
+How-to guides bring most readers; competitor and best-tools pages bring fewer and are read for less time. /blog/how-to-reduce-nurse-overtime is inflated by email-link scanners (Winkler and Clay County bursts).
+
+### Google AI features (Search Console, Performance, Generative AI report, read in Chrome 6 Dec)
+
+| Period | Clicks | Times shown | Click rate |
+| --- | --- | --- | --- |
+| Last 28 days (7 Nov to 4 Dec) | 151 | 11,000 | 1.4% |
+| Last 3 months | 349 | 23,800 | 1.5% |
+| Full web report, 7 Nov to 4 Dec (Search Console API) | 416 | 54,535 | 0.8% |
+
+Top pages in AI features, last 28 days: 12-hour shifts post 33 clicks (3,200 shown); nurse-to-patient ratios 16 (715); holiday rotation 13 (286); free nurse scheduling software 12 (354); CNA ratio laws 8 (1,112); what is Symplr Smart Square 8 (745); relief factor 8 (346); schedule template 7 (185); CAHs in Texas 5 (93); nurse scheduling problem 4 (65). AI features click better than the web report as a whole (1.4% against 0.8%).
+
+### AI answers (`npm run llm-citations`, 6 Dec, $0.62)
+
+Cited in 10 ChatGPT and 10 Google AI answers (the check lists at most 10 per engine, so both are at the ceiling). New on Google's list: "schedule 360", "what does low census mean", "smart square go", "typical nurse schedule", "nursing overtime pay", "nursing 12-hour shift schedules", "what is low census". Off the list: the four "free nurse scheduling software" variants (40 searches each), likely pushed out by bigger questions; not tested. Still absent for the four money searches; ChatGPT's tracked sources for "nurse scheduling software" are snapschedule.com, shiftboard.com and reddit.com. Full entry in `docs/seo/llm-citation-log.md`. The 1 November check had found us in 19 listed answers (ChatGPT 10, Google 9). The September check found AI Overviews citing review sites (Capterra, G2, KLAS) for competitor questions: reviewer evidence is what gets cited.
 
 ### Competitors (`npm run sitemap-diff`, `npm run competitor-watch`, 5 Dec; logged in the dossier)
 
@@ -171,8 +286,6 @@ Still inside their window, with the earliest judging date: 6 Nov changes (4) fro
 ## Gaps and unverified
 
 - **Search results check:** done with a free web-search tool, not a live Google page; no AI Overview or People Also Ask data. A real check needs DataForSEO (its connection failed today) or you searching logged out in Chrome.
-- **AI answers:** last check 1 November; no new check without your yes (decision 3).
-- **Search Console "Generative AI" impressions for the last 28 days:** not available through the API. Can you read it in Search Console (Performance, Generative AI) and send the total?
 - **GoodFirms listing:** a search snippet for "Simple Schedule" on goodfirms.co still mentions a pilot for three Texas CAHs. The page refused our request (403), so it is unverified whether this is our listing. If it is, the retired pilot offer needs correcting there. Can you open it?
 - **Not checked:** competitor review counts on Capterra and G2; what changed in Aladtec's +199 words and M7's six new pages; Bing's current inbound-link figure (the tool returned only July data); per-page Google index status beyond one page; whether key events in Google Analytics are set up.
 - **Assumed:** November's target-keyword snapshot uses the full month (1 to 30 Nov) where October's used 1 to 29 Oct; the like-for-like set controls for the keyword mix, not for the extra day.
