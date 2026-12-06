@@ -65,14 +65,16 @@ Small changes are titles and descriptions, drafted for Pradeep's review that wee
 
 | Week | Size | Page | What to change | Evidence (Search Console, 5 Nov to 2 Dec unless stated) | Earliest date |
 |---|---|---|---|---|---|
-| 7 Dec | Big | /blog/12-hour-hospital-shifts-scheduling | Add short direct answers for "nurse schedules", "nurse shifts", "hospital shift change times" and the "how many hours do nurses work" cluster | Four runner-up searches at places 8.8 to 15.4; the plan's backlog item (about 1,790 searches a month); last edit 1 Nov, judged flat. Medium risk: this page carries much of the site's growth | 7 Dec |
-| 7 Dec | Small | /blog/what-is-nursing-overtime | New title and description | Place 7.7, shown 2,217 times, 8 clicks (0.4%) | 7 Dec (last edit 26 Oct) |
+| 7 Dec | Big | /blog/schedule360-alternatives | Alternatives-page trial (founder go 6 Dec): short sourced answer at the top, one "we make it" line under SimpleScheduleAI (it stays number 1), /roi link beside Book a call, new title and description for review | Shown 211 times at 9.7, 0 clicks; Google's AI answer cites it for "schedule 360". Last edit 20 Oct | 7 Dec |
+| 7 Dec | Small | /blog/shiftwizard-vs-managed-service | Alternatives-page trial (founder go 6 Dec): new title and description, two or three drafts for review | Shown 592 times at 7.0, 2 clicks (0.3%). Last edit 9 Sep | 7 Dec |
 | 14 Dec | Big | /blog/nurse-staffing-ratios-critical-access-hospital | Decay fix already approved (founder go 2026-11-17): keep the CAH-specific rules, point state-law readers to /blog/nurse-to-patient-ratios-by-state | Shown about 600 then 280 times a month in the plan's figures; judged worse on 5 Dec (vsSite -87% and -69%, overlapping) | 14 Dec (touched 16 Nov) |
 | 14 Dec | Small | /blog/low-census-small-hospital | New title and description that answer "low census meaning" | Page shown 2,219 times at 9.2 with 2 clicks; "low census meaning" 319 times at 10.3 | 16 Dec (published 18 Nov) |
 | 21 Dec | Big | /blog/what-is-symplr-smart-square | Add an Avantas history section from the dossier | "best alternative to avantas" 50 at 3.2 (plan, 28 days to 14 Nov); judged lost-click-same-place on 5 Dec | 21 Dec (last edit 3 Nov) |
 | 21 Dec | Small | /blog/what-is-nursegrid-manager | New title and description | "nursegrid manager" shown 219 times at 9.9, 0 clicks; NurseGrid retitled its own homepage this month | 21 Dec (last edit 8 Sep) |
 | 28 Dec | Big | /blog/what-is-a-nurse-manager | Plain definition at the top and one section for the broad "nurse manager" search | "nurse manager" shown 544 times at 46.4 (desk content-gap view) | 28 Dec (last edit 20 Oct) |
 | 28 Dec | Small | /nurse-scheduling-software | Byline date to "Updated November 30, 2026" plus the date in structured data (decision 2) | Checked live 5 Dec: byline reads "Updated August 9, 2026"; no datePublished or dateModified in the page data | 28 Dec (edited 30 Nov) |
+| 4 Jan (moved from 7 Dec on 6 Dec) | Big | /blog/12-hour-hospital-shifts-scheduling | Add short direct answers for "nurse schedules", "nurse shifts", "hospital shift change times" and the "how many hours do nurses work" cluster | Four runner-up searches at places 8.8 to 15.4; the plan's backlog item (about 1,790 searches a month); last edit 1 Nov, judged flat. Medium risk: this page carries much of the site's growth | 7 Dec |
+| 4 Jan (moved from 7 Dec on 6 Dec) | Small | /blog/what-is-nursing-overtime | New title and description | Place 7.7, shown 2,217 times, 8 clicks (0.4%) | 7 Dec (last edit 26 Oct) |
 
 ## What to stop or leave alone
 
