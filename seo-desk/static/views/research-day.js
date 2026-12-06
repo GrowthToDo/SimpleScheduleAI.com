@@ -1,10 +1,13 @@
 // The Research day panel on the Monthly report page (data: GET /api/research-day, lib/api/ext/research-day.mjs).
 // It says whether this month's research day is due or done, keeps the month's notes, copies the prompt
 // (docs/seo/research-day.md plus the desk's numbers and the notes) for Claude Code, and lists past
-// reports with their summary and three decisions. It is not printed with the report.
+// reports with their summary, three decisions and things to be aware of. It is not printed with the report.
 //
 // Pure part, tested in tests/research-day.test.mjs:
 //   statusLine(d, fmt)   the one line under the panel title
+
+// Report lines are markdown; the panel shows them as plain text, without the bold markers.
+const plain = (l) => String(l).replace(/\*\*/g, '');
 
 export function statusLine(d, fmt) {
   if (d.state === 'done') return `The ${d.monthLabel} research day is done. Its report is ${d.report.path}.`;
@@ -61,13 +64,19 @@ export function researchPanel(ctx, d) {
         ? h(
             'details',
             {},
-            h('summary', {}, 'Summary and three decisions'),
+            h(
+              'summary',
+              {},
+              r.aware?.length ? 'Summary, decisions and things to be aware of' : 'Summary and three decisions'
+            ),
             h(
               'div',
               { class: 'stack', style: { marginTop: '6px' } },
-              ...r.summary.map((l) => h('p', { class: 'item-row-line' }, l)),
+              ...r.summary.map((l) => h('p', { class: 'item-row-line' }, plain(l))),
               r.decisions?.length ? h('p', { class: 'item-row-line' }, h('strong', {}, 'Decisions:')) : null,
-              ...(r.decisions ?? []).map((l) => h('p', { class: 'item-row-line' }, l))
+              ...(r.decisions ?? []).map((l) => h('p', { class: 'item-row-line' }, plain(l))),
+              r.aware?.length ? h('p', { class: 'item-row-line' }, h('strong', {}, 'Things to be aware of:')) : null,
+              ...(r.aware ?? []).map((l) => h('p', { class: 'item-row-line' }, plain(l)))
             )
           )
         : null

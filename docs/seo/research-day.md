@@ -45,14 +45,15 @@ This is a research day. You read, measure and recommend. You do not edit any pag
 
 ## Output
 
-Save the report to `docs/seo/research-days/YYYY-MM-research-day.md` (create the folder if missing; never overwrite an earlier report). The desk reads the first two sections, so keep their headings exactly as written here. Use this order:
+Save the report to `docs/seo/research-days/YYYY-MM-research-day.md` (create the folder if missing; never overwrite an earlier report). The desk reads the first three sections, so keep their headings exactly as written here. Use this order:
 
 1. `## Summary`, at most 10 lines. The five most important findings, each with its number and where it came from. If little moved, say "little moved" and give the evidence; that is a valid finding.
 2. `## Three decisions for Pradeep`, a numbered list. Each is a clear choice with your recommendation and the reason.
-3. `## The next 4 weeks`. The weekly targets are 2 blogs, 1 trendjacking piece, and one big and one small live-page change a week on different pages (Pradeep, 2026-12-04). Give 8 blog topics, each with its target search, the page type that wins the results today, and why a CAH leader would care. Give 4 trendjacking watch topics with their trigger dates. Give 4 big and 4 small live-page changes, one of each per week, in order, each with what to change and the evidence, respecting the 28-day rule. A small change is a title, description or other short fix; a big change adds or rewrites body text. Title and description rewrites are drafted for Pradeep's review, never shipped from here, and body text is never changed only to chase clicks.
-4. `## What to stop or leave alone`, with reasons.
-5. `## Evidence tables`. Every number names its source page and date range.
-6. `## Gaps and unverified`. What you could not check and why, and what you assumed.
+3. `## Things to be aware of`, a numbered list of at most 8 items. Things that need no decision now but must not be forgotten: a page that lost places after an edit, a page still not indexed, a competitor move, a measurement trap, a claim on another site that is still unchecked. Each item says what to look at next and when. The desk shows this list beside the report and copies it into next month's prompt, so re-check last month's items first (the desk numbers below list them) and say for each what changed; drop an item only when it is settled.
+4. `## The next 4 weeks`. The weekly targets are 2 blogs, 1 trendjacking piece, and one big and one small live-page change a week on different pages (Pradeep, 2026-12-04). Give 8 blog topics, each with its target search, the page type that wins the results today, and why a CAH leader would care. Give 4 trendjacking watch topics with their trigger dates. Give 4 big and 4 small live-page changes, one of each per week, in order, each with what to change and the evidence, respecting the 28-day rule. A small change is a title, description or other short fix; a big change adds or rewrites body text. Title and description rewrites are drafted for Pradeep's review, never shipped from here, and body text is never changed only to chase clicks.
+5. `## What to stop or leave alone`, with reasons.
+6. `## Evidence tables`. Every number names its source page and date range.
+7. `## Gaps and unverified`. What you could not check and why, and what you assumed.
 
 Standards: never state a cause as a fact; mark hypotheses; say "unverified" where it applies; do not pad the list to look busy. When done, list what you did not check.
 

@@ -42,8 +42,35 @@ test('a saved report gives its summary and three decisions', () => {
   assert.deepEqual(rd.reportSections(md), {
     summary: ['1. Little moved.', '2. Clicks 40.'],
     decisions: ['1. Fix A.', '2. Fix B.', '3. Fix C.'],
+    aware: [],
   });
-  assert.deepEqual(rd.reportSections('nothing'), { summary: [], decisions: [] });
+  assert.deepEqual(rd.reportSections('nothing'), { summary: [], decisions: [], aware: [] });
+});
+
+test('a report keeps its things to be aware of, and the next prompt carries them', () => {
+  const md =
+    '## Summary\n\n1. A.\n\n## Three decisions for Pradeep\n\n1. B.\n\n## Things to be aware of\n\n1. Page X lost places.\n2. Page Y is not indexed.\n\n## The next 4 weeks\nx';
+  assert.deepEqual(rd.reportSections(md).aware, ['1. Page X lost places.', '2. Page Y is not indexed.']);
+  const reports = [
+    { kind: 'research', month: '2027-01', aware: ['1. Too new.'] },
+    { kind: 'research', month: '2026-12', aware: ['1. Page X lost places.'] },
+    { kind: 'research', month: '2026-11', aware: [] },
+  ];
+  assert.deepEqual(rd.carryOver(reports, '2027-01'), { month: '2026-12', lines: ['1. Page X lost places.'] });
+  assert.equal(rd.carryOver(reports, '2026-12'), null);
+  const text = rd.buildPrompt({
+    prompt: 'P',
+    month: '2027-01',
+    notes: '',
+    today: '2027-01-04',
+    desk: { carryOver: { month: '2026-12', lines: ['1. Page X lost places.', 'Loose line'] } },
+  });
+  assert.match(text, /Things to be aware of, from the December 2026 research day: check each one again/);
+  assert.match(text, /\n1\. Page X lost places\.\n- Loose line\n/);
+  assert.doesNotMatch(
+    rd.buildPrompt({ prompt: 'P', month: '2027-01', notes: '', today: '2027-01-04', desk: {} }),
+    /aware of/
+  );
 });
 
 test('the copied prompt carries the desk numbers and the month notes', () => {

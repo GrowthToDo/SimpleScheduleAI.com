@@ -5,7 +5,7 @@
 //
 //   firstWorkingDay(month)              the first Monday to Friday of the month (1 January skipped)
 //   extractPrompt(md)                   the prompt between the two markers, or null
-//   reportSections(md)                  {summary: [lines], decisions: [lines]} from a saved report
+//   reportSections(md)                  {summary, decisions, aware: [lines]} from a saved report
 //   researchStatus({today, months})     {month, due, state: 'not-yet' | 'due' | 'done'}
 //   buildPrompt({prompt, month, notes, desk, today})   the text the Copy button copies
 //   GET  /api/research-day              status, notes, prompt, past reports
@@ -73,8 +73,14 @@ function sectionLines(md, heading) {
   return out;
 }
 
+// aware: the report's "Things to be aware of" list, kept for future reference (founder 2026-12-06). The
+// next month's prompt carries it, so each item is checked again instead of forgotten.
 export function reportSections(md) {
-  return { summary: sectionLines(md, 'Summary').slice(0, 12), decisions: sectionLines(md, 'Three decisions') };
+  return {
+    summary: sectionLines(md, 'Summary').slice(0, 12),
+    decisions: sectionLines(md, 'Three decisions'),
+    aware: sectionLines(md, 'Things to be aware of'),
+  };
 }
 
 // months: the YYYY-MM of every saved research day report.
@@ -86,7 +92,7 @@ export function researchStatus({ today, months = [] }) {
 }
 
 // desk: {sources: [{source, status, through, error}], lastMonth: lastMonthBrief(model) or null,
-// leaveAlone: [{page, reason}]}.
+// leaveAlone: [{page, reason}], carryOver: {month, lines} or null (the last report's things to be aware of)}.
 export function buildPrompt({ prompt, month, notes, desk = {}, today }) {
   const out = [String(prompt).trim(), '', `## Desk numbers (from the SEO Desk on ${longDate(today)})`, ''];
   out.push(
@@ -118,6 +124,14 @@ export function buildPrompt({ prompt, month, notes, desk = {}, today }) {
     `Pages still being measured or left alone (${frozen.length}): do not propose a change to these before their date.`
   );
   for (const f of frozen) out.push(`- ${f.page}: ${f.reason}`);
+  const carry = desk.carryOver;
+  if (carry?.lines?.length) {
+    out.push(
+      '',
+      `Things to be aware of, from the ${monthName(carry.month)} research day: check each one again and say what changed.`
+    );
+    for (const l of carry.lines) out.push(l.startsWith('- ') || /^\d+\.\s/.test(l) ? l : `- ${l}`);
+  }
   out.push('', `## Month-specific notes for ${monthName(month)}`, '', String(notes ?? '').trim() || '(none)');
   return out.join('\n');
 }
@@ -143,6 +157,12 @@ function listReports(root) {
     ...read(REPORT_DIR, /^(\d{4}-\d{2})-research-day\.md$/, 'research'),
     ...read(OLD_AUDIT_DIR, /^(\d{4}-\d{2})\.md$/, 'audit'),
   ].sort((a, b) => b.month.localeCompare(a.month) || (a.kind === 'research' ? -1 : 1));
+}
+
+// The newest research day report before this month that has a "Things to be aware of" list.
+export function carryOver(reports, month) {
+  const r = reports.find((x) => x.kind === 'research' && x.month < month && x.aware?.length);
+  return r ? { month: r.month, lines: r.aware } : null;
 }
 
 const readNotes = () => readJson(NOTES_FILE, {}) ?? {};
@@ -179,6 +199,7 @@ export function researchDayView(model, { root = repoRoot(), today = model.today 
           sources: sourcesOf(model),
           lastMonth: lastMonthBrief(model),
           leaveAlone: leaveAloneList(model).map((f) => ({ page: f.page, reason: f.reason })),
+          carryOver: carryOver(reports, status.month),
         },
       })
     : null;
