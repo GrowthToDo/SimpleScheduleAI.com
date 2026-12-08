@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "schedule360-alternatives",
+  "collection": "post",
+  "mechanical": {},
+  "recorded": {
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-08T12:50:33.627Z",
+      "contentHash": "21ebbc5f439246686c3e5e7b557cd70e181264ebdf174c37d09867f8d3e2cc0b"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-08T12:50:33.761Z",
+      "contentHash": "21ebbc5f439246686c3e5e7b557cd70e181264ebdf174c37d09867f8d3e2cc0b"
+    }
+  },
+  "overrides": []
+}
