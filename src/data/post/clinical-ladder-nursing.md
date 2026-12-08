@@ -25,7 +25,7 @@ metadata:
 - **A clinical ladder is a set of career levels for bedside nurses.** One [American Nurse Journal article](https://www.myamericannurse.com/revising-a-clinical-ladder-program-to-increase-nurse-participation/) says ladder programs reward strong bedside practice, "frequently with financial incentives."
 - **There is no standard number of levels.** A [2023 review of ladder programs](https://doi.org/10.1111/wvn.12622) found "the lack of consistency in the number of clinical levels." Penn State Health's program, one published example, has four.
 - **We found no Texas rule requiring a clinical ladder.** The [Texas hospital licensing rule](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) requires that nurses be oriented to each unit they work on, and that their assignments match documented competency.
-- **The schedule has to carry the senior levels.** On a small unit, one senior nurse on every shift for four weeks takes the shifts of almost five full-time senior nurses. One new graduate on orientation adds more.
+- **The schedule has to carry the senior levels.** On a small unit, one senior nurse on every shift for four weeks takes the shifts of almost five full-time senior nurses. A new graduate on orientation needs a preceptor working all 12 of the new graduate's shifts. If that preceptor cannot also be the charge nurse, a unit with six senior nurses goes from 16 spare shifts to 4.
 
 ## Table of Contents
 
