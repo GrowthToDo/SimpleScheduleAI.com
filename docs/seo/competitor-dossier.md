@@ -1172,67 +1172,62 @@ and credentialing staff.
 
 ## Schedule360
 
-**Product:** Healthcare scheduling software. Broad target market across hospitals (nursing, ED, overflow), physician groups, pharmacies, urgent care, specialty clinics, call centers, and government agencies. Named enterprise customers include University of Michigan, Cleveland Clinic, Kaiser, and Target. Headquartered in Atlanta, GA. Homepage tagline: "Healthcare Scheduling Software Configured For Specialty Clinics."
+**Re-verified 2026-12-08. Read this first:**
 
-**Ratings (verified 2026-06-03):**
+- **Ownership (confirmed).** QGenda acquired Schedule360 on 2021-11-16 (HIT Consultant, https://hitconsultant.net/2021/11/16/qgenda-acquires-schedule360/ ; BusinessWire release of the same date). KLAS has listed the product as "QGenda Nurse & Staff Scheduling (formerly Schedule360)" (2022) and "QGenda Nurse & Staff Scheduling" (2023 on). Founder 2026-12-08: say QGenda renamed it, and keep it separate from QGenda's physician scheduling. This replaces the 2026-06-03 "write it standalone" direction.
+- **Vendor site lapsed.** schedule360.us registry expiry 2026-12-02 (whois, autoRenewPeriod); the site serves a Namecheap domain-parking page since then. Do NOT cite schedule360.us for anything. Founder 2026-12-08: re-source, do not mention the lapse in posts (the domain could still be renewed). Re-check before any future Schedule360 edit.
+- **Claims that only the old site supported are retired:** the "Configured For Specialty Clinics" tagline, the customer logos (University of Michigan, Cleveland Clinic, Kaiser, Target), urgent care / call centers / government agencies as markets, "free setup, free 24/7 support, free training", broadcast SMS/email/pager callouts.
 
-- Capterra: 5.0/5 (1 review; non-healthcare, small sample)
-- SelectHub: 100% user satisfaction (2 reviews; small sample)
-- KLAS: Best In KLAS 2022 (Nurse and Staff Scheduling category)
-- G2: no listing with usable review density found 2026-06-03
+**What it is (HIT Consultant, 2021-11-16):** "cloud-based software to automate nurse and staff scheduling". The platform "serves hospitals, health systems, and academic medical centers, as well as large national pharmacy chains." Features named: automated, rules-based nurse and staff scheduling, self-scheduling, shift swaps, employee preference and request management, real-time productivity and labor-cost tools, tracking of continuing education and credentialing.
 
-**Capterra URL:** https://www.capterra.com/p/129471/Staffing-Angel-RN/
-**SelectHub URL:** https://www.selecthub.com/p/employee-scheduling-software/schedule360/
-**Vendor URL:** https://schedule360.us/
+**Best in KLAS, Scheduling: Nurse & Staff (klasresearch.com/best-in-klas-ranking/scheduling-nurse-and-staff/<year>/29), checked 2026-12-08:**
 
-**Important caveat:** Independent review density is very low compared with peers. The single Capterra review is from a restaurant attendant in Brazil (May 22, 2023, 5.0/5) and is NOT representative of hospital-nursing user experience. The KLAS 2022 recognition is the strongest independent signal. For CAH posts, frame review evidence honestly: cite KLAS + the small Capterra/SelectHub samples explicitly; do NOT invent or paraphrase hospital reviewer quotes — none exist within standard review platforms as of 2026-06-03.
+- 2021: winner, "Schedule360 Employee Scheduling and Labor Management", 91.2, n=20
+- 2022: winner, "QGenda Nurse & Staff Scheduling (formerly Schedule360)", 90.4, n=21
+- 2023: winner, "QGenda Nurse & Staff Scheduling", 89.8, n=23
+- 2024: winner, "QGenda Nurse & Staff Scheduling", 92.3
+- 2025: NOT the winner. symplr AMN Healthcare Smart Square won at 89.0; QGenda Nurse & Staff Scheduling 79.5
+- 2026: symplr won (88.7); full table login-gated, QGenda score not visible
+
+**Ratings (checked 2026-12-08):**
+
+- Capterra: 5.0/5 (1 review). https://www.capterra.com/p/129471/Staffing-Angel-RN/ (page "Last updated on October 14, 2026"; script fetches get 403, read it in a browser)
+- SelectHub: "User Satisfaction Rating of 100% based on 2 user reviews from 2 recognized software review sites." https://www.selecthub.com/employee-scheduling-software/schedule360/ (old /p/ URL redirects here)
+- G2: listing page returned 403 to every fetch on 2026-12-08; not verified. Do not cite.
+
+**Important caveat:** Independent review density is very low. The single Capterra review is in Portuguese from a user on a free trial and is NOT representative of hospital-nursing experience. The KLAS awards are the strongest independent signal. Do NOT invent or paraphrase hospital reviewer quotes.
 
 ### Verified Reviewer Quotes
 
-**Only Capterra review on record (non-healthcare, retained for transparency, do NOT use in hospital-context posts as if it were a healthcare user):**
+**Only Capterra review on record (checked 2026-12-08; do NOT present as a healthcare user):**
 
-> "O Schedule360 auxílio bastante no controle dos funcionários"
+> "O Schedule360 tem me auxiliado bastante no controle dos funcionários, muito prático e fácil de usar"
 >
-> Kamilla S., Attendant, Restaurants, May 22, 2023, Capterra (translation: "Schedule360 helped greatly with employee management")
+> Kamilla S., Atendente, "I used a free trial", June 16, 2023, Capterra (translation: "Schedule360 has helped me a lot in managing staff, very practical and easy to use"). The old entry's date (May 22, 2023) and industry (Restaurants) are not shown on the live page.
 
-### SelectHub Analyst-Summarized Themes (NOT individual reviewer quotes)
+### SelectHub Analyst-Curated Pros and Cons (NOT individual reviewer quotes)
 
-Use these in posts only with the framing "SelectHub's aggregated analyst summary lists..." — never quote as if a named reviewer said it. Source: SelectHub Schedule360 page, verified 2026-06-03.
+Page wording: "the following pros & cons have been curated by a SelectHub Market Analyst". Attribute as "SelectHub Market Analyst", never to a named person: the "Riddhiman Roy" byline used in June is not on the page. Verbatim, checked 2026-12-08:
 
-**Pros (aggregated):**
+**Pros:** "Easy to Use: Users consistently praise Schedule360 for its intuitive interface"; "Time-Saving Features: Schedule360's automated features, like shift scheduling and time-off requests, streamline the process"; "Improved Communication: The platform's communication tools, such as notifications and messaging"; "Mobile Accessibility: Schedule360's mobile app allows employees to view and manage their schedules on the go".
 
-- Easy to use with intuitive interface
-- Time-saving automated features (shift scheduling, time-off requests)
-- Improved communication via notifications and messaging
-- Mobile accessibility for schedule management
+**Cons:**
 
-**Cons (aggregated):**
+- "Limited Customization: Some users find the scheduling options to be inflexible, making it difficult to accommodate unique employee needs or business requirements."
+- "Steep Learning Curve: The interface can be complex and overwhelming for new users, requiring significant time and effort to master the system."
+- "Mobile App Issues: The mobile app has been reported to have performance issues, such as slow loading times or crashes, which can disrupt scheduling and communication."
+- "Lack of Integration: Schedule360 may not integrate seamlessly with other business systems, such as payroll or time tracking software."
+- Support is no longer a listed con; the Researcher's Summary says: "A common thread in negative reviews is the lack of responsive customer support".
 
-- Limited customization flexibility for unique business needs
-- Steep learning curve for new users
-- Mobile app performance issues (slow loading, crashes)
-- Lack of seamless integration with payroll/time tracking systems
-- Poor customer support responsiveness
+**Who it suits (SelectHub Researcher's Summary):** "Schedule360 might be a good fit for larger organizations with dedicated administrative staff who can invest time in learning the system and training employees."
 
-### Product Page Compliance Coverage (verified 2026-06-03)
+### Public Capability Coverage (checked 2026-12-08)
 
-Schedule360 product page does NOT publicly cover:
+Capterra listing shows: 24/7 phone support (live rep), chat, training in person / live online / webinars / documentation / videos, and a feature list that includes "Overtime Calculation", "Float Pool Management", "Multi-Location", "Automated Scheduling".
 
-- CMS §485.635 audit trail as a default
-- FLSA overtime threshold tracking (40-hour or 8-and-80) specific to small hospitals
-- Texas Labor Code provisions
-- CAH-specific compliance defaults
+No public source found covers: CMS §485.635 audit trail as a default; overtime checked against the 40-hour FLSA workweek before publish; CAH reference customers.
 
-Product page DOES cover:
-
-- Rules-based self-scheduling
-- Broadcast notifications (SMS, email, pager)
-- Web and mobile access, reporting
-- Free setup, free 24/7 support, free online training (vendor claim)
-
-**Pricing:** Not disclosed on vendor page. SelectHub aggregated listing references $5/user/month starting tier (third-party data, vendor-unconfirmed).
-
-**Note on QGenda relationship:** Schedule360 homepage shows "A QGenda Company" tagline (verified 2026-06-03). Treat as related but DISTINCT product per founder direction (user instruction 2026-06-03): "Q-Genda and Schedule 360 are different software, so please don't mix it up while writing the blog." In blog posts, write Schedule360 as standalone product; do NOT use the QGenda relationship as the framing angle.
+**Pricing:** No vendor-published price found. Capterra: "Starting price $5 Flat Rate, Per Month" (Basic $5.00). SelectHub: "pricing starts at $5 (Monthly)", attributed to "our most recent analysis". Neither labels it vendor-supplied. Founder 2026-12-08: posts may mention the $5 listing, labelled as Capterra's and SelectHub's figure. (The June entry's "$5/user/month" was wrong: Capterra says flat rate per month.)
 
 ---
 
@@ -2096,6 +2091,7 @@ _(ScheduleAnywhere, ScheduleForward, Shiftable, and EasyShifts were added as ful
 
 | Date       | Action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-08 | **Schedule360 re-verified for the alternatives-page trial.** QGenda acquired Schedule360 2021-11-16 (HIT Consultant); KLAS lists it as QGenda Nurse & Staff Scheduling since 2022 (Best in KLAS 2021-2024, symplr Smart Square 2025). schedule360.us lapsed 2026-12-02 (whois; Namecheap parking page): every claim sourced only to it is retired. Capterra (5.0, 1 review, $5/mo flat) and SelectHub (100%, 2 reviews, $5/mo, analyst-curated pros/cons) re-read verbatim; the June 'Riddhiman Roy' attribution and paraphrased con 'quotes' corrected. G2 403, unverified. Founder decisions: name the QGenda rename, re-source without mentioning the lapse, mention the $5 listing as third-party. | Claude |
 | 2026-12-05 | Monthly `competitor-watch` + `sitemap-diff` run (December research day). 16 of 21 watched pages moved; no watched page changed a price or a CTA, and `m7health.com/pricing` and `inhouse.health/pricing` still 404. **NurseGrid homepage retitled and stripped of its meta description.** Title before: `Modern Tools for Nurses & Care Teams \| Nursegrid`; after: `Nursegrid: #1 Nurse App for Scheduling & Shift Management`. Meta description before: `Nursegrid is the #1 nurse scheduling app built by nurses, for nurses. Manage shifts, swap schedules, and grow your career with ease.`; after: none. H2s removed: `By nurses, for nurses`, `117,000+ App Store Reviews`, `#NurseLife Supported`, `Make it yours`, `Log in to:`; added: `Log in with:`, `Tools to keep everything moving forward`, `You’re there for others—we’re here for you`, `Get it all on the grid`. The sitemap moved with it: +17 / -77 URLs since 2026-11-01, new top-level sections `/for-organizations` (Manager, Talent, Promote) and `/for-nurses` (calendar, colleagues, jobs, app, learn, portfolio) plus `/plannery`. NurseGrid Manager page (https://nursegrid.com/for-organizations/nursegrid-manager, fetched 2026-12-05) re-confirmed: "$5 per month, per staff member.", "For teams of 2 to 250.", "Think critical access hospitals, hospital departments, surgery centers, clinics, and more.", CTA "Start a free trial"; pricing unchanged since 2026-09-08. **M7 Health sitemap +6 / -2:** new `/news/ascend-learning-acquires-m7-health` (headline "Ascend Learning Acquires M7 Health", September 21, 2026, "powering hundreds of hospitals and supporting tens of thousands of clinicians every day"; matches the 2026-11-03 entry, no leadership or brand change stated on the page), `/news/announcing-our-partnership-with-workday`, and four content pages (`/blogs/the-people-behind-the-product`, `/blogs/three-ways-to-send-fewer-shifts-to-an-agency`, `/resources/how-m7-became-ochsners-is-project-of-the-year-and-why-theyve-expanded`, `/resources/when-and-why-do-nurses-really-call-in`); six M7 pages (home, platform, implementation, who-we-help, roi-calculator, the CAH scheduling-software post) each grew +8 words, cause not identified. **In-House Health:** home re-read 2026-12-05, headline, "Schedule a Demo" CTA and the four tiles (incl. "2 Weeks to implement with immediate budget impact") unchanged from 2026-11-03; body hash moved on six pages, `/skilled-nursing` +59 words (1461 -> 1520). **Aladtec (TCP) home +199 words** (964 -> 1163), content not itemised (snapshot stores a hash only); `aladtec.com` sitemap still 403 to automated requests. **QGenda sitemap +6 / -1**, all credentialing, medical-staff-services, radiology and ambulatory webinars/datasheet, none nurse-scheduling or CAH. **ShiftWizard/HealthStream home -14 words, YouShift home body hash changed** (words unchanged), OnShift sitemap -1, SmartLinx and QGenda homepages unchanged. Source: `docs/seo/sitemap-snapshots/DIFFLOG.md`, `docs/seo/competitor-snapshots/WATCHLOG.md`, WebFetch of the three pages above. | Claude |
 | 2026-11-17 | M7 Health: added **Growth teardown facts** (login-driven search traffic, H1 timing 2026-03-14, Workday partnership 2026-08-25 and the integrations named in a job post, Nurse Ambassador review role 2025-09-28, first Account Executive still open, scale claims verbatim). Source: `teardowns/m7health/` (DataForSEO $0.24, Wayback, Ashby board), two job-board quotes re-checked live by the controller. | Claude |
 | 2026-11-09 | UKG section: added **Workforce Central migration and data facts** (HITL EOL + migration quotes, RSM dates, HRchitect review step, UKG historical-data 30-day rule, UKG support-policy 18-month notice) and an unverified-claims list, for the ukg-migration-small-hospital rewrite. | Claude |
