@@ -68,6 +68,18 @@
       "setBy": "founder ('Take this next blog live', 2026-12-07)",
       "setAt": "2026-12-08T10:24:24.937Z",
       "contentHash": "7eac07cfa43e7f9a51e8162ca4cbfc63f19e9a28e145a63cb6744197f8e74603"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-08T12:18:30.982Z",
+      "contentHash": "32e4ba8a5733edc90625016f9a3c9d48b1f9cd377089fcb57ec41fb474557111"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-08T12:18:31.118Z",
+      "contentHash": "32e4ba8a5733edc90625016f9a3c9d48b1f9cd377089fcb57ec41fb474557111"
     }
   },
   "overrides": [],
