@@ -80,6 +80,12 @@
       "setBy": "claude",
       "setAt": "2026-12-08T12:18:31.118Z",
       "contentHash": "32e4ba8a5733edc90625016f9a3c9d48b1f9cd377089fcb57ec41fb474557111"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder",
+      "setAt": "2026-12-08T12:19:55.038Z",
+      "contentHash": "32e4ba8a5733edc90625016f9a3c9d48b1f9cd377089fcb57ec41fb474557111"
     }
   },
   "overrides": [],
