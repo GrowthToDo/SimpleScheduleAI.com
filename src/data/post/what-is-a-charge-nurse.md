@@ -58,7 +58,7 @@ Every shift needs one qualified nurse in charge. That need is there whether or n
 
 A dedicated charge nurse with no patients is a luxury most small units keep for their heaviest days, a threshold [acuity-based staffing at a small hospital](/blog/acuity-based-staffing-small-hospital) shows how to write down.
 
-Charge is also a role people grow into rather than train for. The [American Nurse Journal](https://www.myamericannurse.com/magnet-and-the-charge-nurse-role/) reports that "many organizations lack role-specific competency-based orientation, leaving nurses to learn on the job."
+Charge is also a role people grow into rather than train for. The [American Nurse Journal](https://www.myamericannurse.com/magnet-and-the-charge-nurse-role/) reports that "many organizations lack role-specific competency-based orientation, leaving nurses to learn on the job." In one published [clinical ladder](/blog/clinical-ladder-nursing) program, charge and precepting work earned points toward a nurse's next level.
 
 ## How Is a Charge Nurse Different From a Nurse Manager?
 

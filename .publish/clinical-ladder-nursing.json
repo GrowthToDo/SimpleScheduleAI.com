@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "slug": "clinical-ladder-nursing",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:42.087Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:42.370Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:43.870Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:43.896Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:43.964Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:43.964Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:43.965Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-08T10:24:43.965Z",
+      "contentHash": "59a7e422461f5537a0c1a502261cfb6d5680edb93f7ab1643b7dbbf764ca094f"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-08T10:17:39.273Z",
+      "contentHash": "51117839306092bf51e91b44d62933da71f30817ebc59c7424f8ddd536895427"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "feature-dev:code-reviewer",
+      "setAt": "2026-12-08T10:24:24.665Z",
+      "contentHash": "7eac07cfa43e7f9a51e8162ca4cbfc63f19e9a28e145a63cb6744197f8e74603"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "general-purpose-factcheck",
+      "setAt": "2026-12-08T10:24:24.801Z",
+      "contentHash": "7eac07cfa43e7f9a51e8162ca4cbfc63f19e9a28e145a63cb6744197f8e74603"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder ('Take this next blog live', 2026-12-07)",
+      "setAt": "2026-12-08T10:24:24.937Z",
+      "contentHash": "7eac07cfa43e7f9a51e8162ca4cbfc63f19e9a28e145a63cb6744197f8e74603"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 65.2,
+        "headings": 90.9,
+        "actionability": 50,
+        "attention": 90.9
+      },
+      "overall": 68.1,
+      "counts": {
+        "sections": 11,
+        "rereads": 9,
+        "undefinedTerms": 14,
+        "headingsAnswered": 10,
+        "mondayActions": 6,
+        "blockedActions": 6,
+        "quitPoints": 1
+      },
+      "icp": "Nurse manager at a 25-bed rural hospital, reading once on a phone between shifts",
+      "publishDate": "2026-12-08T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "Magnet / Magnet recognition",
+          "BSN",
+          "precept / preceptor",
+          "probation",
+          "nurse-sensitive quality data",
+          "TAC (26 TAC 505.41, 22 TAC 217.11)",
+          "the Board's preceptor rules",
+          "charge-qualified",
+          "half time",
+          "relief factor",
+          "AI-native",
+          "paid project day / ladder days",
+          "compliance lead",
+          "mapping between ladder Levels I-IV and scheduling Levels 1-5"
+        ],
+        "mondayActions": [
+          "List who can take charge and who can precept, by shift, for the next four weeks",
+          "Count senior-nurse shifts available vs. shifts needing a senior nurse (days x shifts)",
+          "Map the next new graduate's orientation shifts onto the named preceptor's shifts before start date",
+          "Write down whether one nurse may be charge and preceptor on the same shift",
+          "Enter education/project days as time off when building the schedule",
+          "Check that orientation and competency documentation covers every unit a nurse is assigned to (26 TAC 505.41)"
+        ],
+        "blockedActions": [
+          "Confirm the details with your compliance lead: at a small hospital that is usually the nurse manager, and the post does not name which Board preceptor rule to check",
+          "Decide the charge and preceptor policy: no guidance on which choice is safer or what peer hospitals do",
+          "Count the shifts they can cover: no handling of part-time/PRN nurses or other shift lengths, and no worksheet to fill in",
+          "Check your hospital's own program terms: assumes a ladder exists; no path for a hospital without one",
+          "Check that pairing when you review the draft: only applies if you are already a SimpleScheduleAI customer",
+          "Check with ANCC if applying for Magnet: not relevant to a small rural hospital, and no next step given"
+        ],
+        "sections": [
+          {
+            "heading": "What Is a Clinical Ladder in Nursing?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Are the Levels of a Nursing Clinical Ladder?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Do Nurses Get Paid More for Moving Up a Clinical Ladder?",
+            "rereadCount": 1,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "Does Magnet Recognition Require a Clinical Ladder?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does a Clinical Ladder Help Hospitals Keep Nurses?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does Texas Require a Clinical Ladder or a Preceptor for New Nurses?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Many Senior Nurses Does a Small Unit Need to Cover Every Shift?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does a New Graduate on Orientation Change the Nurse Schedule?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Use Nurse Competency Levels?",
+            "rereadCount": 3,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-12-08T10:19:33.215Z",
+      "contentHash": "51117839306092bf51e91b44d62933da71f30817ebc59c7424f8ddd536895427"
+    }
+  }
+}

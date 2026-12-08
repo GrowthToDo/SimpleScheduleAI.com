@@ -1052,5 +1052,11 @@
     "description": "Clinician in a white coat with a stethoscope filling in a form on a clipboard in an office with shelves, face not shown (seen 2026-12-02)",
     "family": "compliance",
     "topics": ["paperwork", "forms", "enrollment", "compliance", "administration"]
+  },
+  {
+    "id": "1691139601099-932c01ec198b",
+    "description": "Two clinicians in blue scrubs and masks in a clinic room, one with a stethoscope working alongside a colleague, no patient in frame (seen 2026-12-07)",
+    "family": "ward-team",
+    "topics": ["preceptor", "mentoring", "clinical ladder", "orientation", "team"]
   }
 ]

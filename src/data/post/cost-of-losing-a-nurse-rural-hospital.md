@@ -124,7 +124,7 @@ Fair, predictable scheduling connects to retention because unfair schedules are 
 
 The mechanism is not complicated. When the same reliable nurses absorb the open shifts, the nights, and the holidays cycle after cycle, they either get used to it or they leave. At a 25-bed hospital, two or three over-burdened nurses are a resignation waiting to happen, and losing one of them restarts the $60,090 clock. We trace how that load concentrates on a few willing nurses in [nurse burnout and the CAH schedule](/blog/nurse-burnout-scheduling-cah).
 
-To be clear about the limits of this claim: no scheduling method reduces turnover by a fixed percentage, and anyone who quotes you one is guessing. What fair scheduling does is remove a known, controllable irritant. Distributing weekend and holiday load evenly before individual preferences are applied is a retention practice with no guarantee attached, and it is worth doing because it is one of the cheapest retention moves available to a rural hospital.
+Some hospitals also use a [clinical ladder](/blog/clinical-ladder-nursing) to reward nurses who stay and grow, though the published evidence that ladders keep nurses is thin. To be clear about the limits of this claim: no scheduling method reduces turnover by a fixed percentage, and anyone who quotes you one is guessing. What fair scheduling does is remove a known, controllable irritant. Distributing weekend and holiday load evenly before individual preferences are applied is a retention practice with no guarantee attached, and it is worth doing because it is one of the cheapest retention moves available to a rural hospital.
 
 ## How Does SimpleScheduleAI Help Rural Hospitals Keep Nurses?
 
