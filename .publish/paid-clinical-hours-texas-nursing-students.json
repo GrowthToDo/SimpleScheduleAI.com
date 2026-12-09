@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:55.741Z",
+      "checkedAt": "2026-12-09T10:18:07.530Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:56.044Z",
+      "checkedAt": "2026-12-09T10:18:07.816Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:57.727Z",
+      "checkedAt": "2026-12-09T10:18:10.148Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:57.744Z",
+      "checkedAt": "2026-12-09T10:18:10.165Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:57.804Z",
+      "checkedAt": "2026-12-09T10:18:10.246Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:57.804Z",
+      "checkedAt": "2026-12-09T10:18:10.246Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:57.804Z",
+      "checkedAt": "2026-12-09T10:18:10.247Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-09T10:17:57.805Z",
+      "checkedAt": "2026-12-09T10:18:10.248Z",
       "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
     }
   },
@@ -67,6 +67,18 @@
       "value": "YES",
       "setBy": "founder",
       "setAt": "2026-12-09T10:17:55.149Z",
+      "contentHash": "69af22ceb85aeb3a77d2ff24b45a41ee3874b865019c2eb230dd9379b73940df"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-09T10:54:58.113Z",
+      "contentHash": "69af22ceb85aeb3a77d2ff24b45a41ee3874b865019c2eb230dd9379b73940df"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-09T10:54:58.250Z",
       "contentHash": "69af22ceb85aeb3a77d2ff24b45a41ee3874b865019c2eb230dd9379b73940df"
     }
   },
