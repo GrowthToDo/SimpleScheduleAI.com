@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "slug": "paid-clinical-hours-texas-nursing-students",
+  "collection": "article",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:55.741Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:56.044Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:57.727Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:57.744Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:57.804Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:57.804Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:57.804Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-09T10:17:57.805Z",
+      "contentHash": "c1f3a0dc736c0ca5b7bf285924bd78a35d1a008db4480b767369a0571f9fbbc6"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-09T10:02:09.886Z",
+      "contentHash": "8025522889dd04c3c3e9ffb7173b2a3fd25c70a596cfb9552b89f70346f97a55"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "proofread-agent",
+      "setAt": "2026-12-09T10:16:18.098Z",
+      "contentHash": "69af22ceb85aeb3a77d2ff24b45a41ee3874b865019c2eb230dd9379b73940df"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "factcheck-agent",
+      "setAt": "2026-12-09T10:16:18.236Z",
+      "contentHash": "69af22ceb85aeb3a77d2ff24b45a41ee3874b865019c2eb230dd9379b73940df"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-09T10:17:55.149Z",
+      "contentHash": "69af22ceb85aeb3a77d2ff24b45a41ee3874b865019c2eb230dd9379b73940df"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 35.7,
+        "headings": 71.4,
+        "actionability": 36.4,
+        "attention": 85.7
+      },
+      "overall": 50.6,
+      "counts": {
+        "sections": 7,
+        "rereads": 8,
+        "undefinedTerms": 19,
+        "headingsAnswered": 5,
+        "mondayActions": 4,
+        "blockedActions": 7,
+        "quitPoints": 1
+      },
+      "icp": "Nurse manager at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-12-09T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "Project SNIPS",
+          "Streamlining Success in Nursing Programs in Texas",
+          "grantees",
+          "workforce boards",
+          "Aspen Institute",
+          "Policy 3.7.4 vs 3.7.4 Education Guideline",
+          "22 TAC / TAC",
+          "Nursing Practice Act section 301.004(6)",
+          "Board Rule 224.4(4)",
+          "privilege to practice",
+          "clinical teaching assistants",
+          "all the basic areas of nursing",
+          "nurse technician model",
+          "registered nursing apprenticeship",
+          "faculty member available",
+          "trained preceptors",
+          "Level 1 / Level 5",
+          "AI-native",
+          "rural workforce grants / grow-your-own"
+        ],
+        "mondayActions": [
+          "List the nurses who could precept and the shifts each usually works, especially weekends and nights",
+          "Find the nursing students already employed as aides or techs and tell charge nurses those shifts carry aide delegation limits",
+          "Work out preceptor shifts for 2 and 4 students with the post's per-four-weeks math",
+          "Raise paid student positions with the CEO or CFO before contacting any school"
+        ],
+        "blockedActions": [
+          "Ask your nearest nursing school: no guidance on who to contact or what to ask",
+          "Count nurses who meet the school's preceptor criteria: criteria and preceptor training not explained",
+          "Confirm whether a preceptor keeps their own patient assignment: no guidance on whose decision",
+          "Get the budget agreed first: no cost estimate beyond one $14/hour example",
+          "Write the agreement, supervision plan and hour count: no guidance on who drafts the agreement",
+          "Plan around faculty availability on nights and weekends: 'a faculty member available' not explained",
+          "Use rural workforce grants for tuition instead: only a link"
+        ],
+        "sections": [
+          {
+            "heading": "What Did the Texas Paid Clinical Hours Pilot Find in Its First Year?",
+            "rereadCount": 2,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does the Texas Board of Nursing Allow?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Is a Nursing Student on Your Payroll Doing Clinical Hours?",
+            "rereadCount": 3,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Which Nursing Students Can Work With a Preceptor?",
+            "rereadCount": 1,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "How Many Preceptor Shifts Do Paid Students Add to a Schedule?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          }
+        ]
+      },
+      "scoredAt": "2026-12-09T10:04:14.174Z",
+      "contentHash": "a647528ccdb12f75c010c1ffa631173717a9fcff002c92a7ea0284b773bf6415"
+    }
+  }
+}

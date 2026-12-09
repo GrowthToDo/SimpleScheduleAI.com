@@ -352,3 +352,37 @@ Dropped, with reasons:
   figure, and our Rural Health Transformation coverage already exists in
   `rural-health-transformation-deadline-nurse-salaries` and
   `texas-rural-health-transformation-signed-contracts`.
+
+### Detection pass 2026-12-09 (SEO Desk Newsroom, five suggestions plus the filtered list)
+
+- **PICKED - Paid clinical hours for Texas nursing students** (`/articles/paid-clinical-hours-texas-nursing-students`,
+  draft). Peg: Aspen Institute year-1 post on Streamlining Success in Nursing Programs in Texas,
+  2026-12-07 (read in the browser pane; 403 to scripts). The desk filtered it under (e), one
+  outlet. Score 32: Relevance 4 x Rising 2 x First 4 x Hook 1. Primary source: Texas Board of
+  Nursing 3.7.4 Education Guideline, "Practice/Education Partnership Internships", revised
+  2023-07-05 (bon.texas.gov did not resolve on 2026-12-09; read via the Internet Archive capture
+  of 2025-05-30), plus 22 TAC 215.10 and 214.10 (LII). SERP for "texas board of nursing paid
+  clinical hours students" (DataForSEO 2026-12-09): Board PDFs, Aspen, a vendor page, Facebook,
+  Texas Standard 2025; no hospital-side analysis. Hook: the preceptor shifts paid students add
+  (no more than two students per preceptor): four students on two 12-hour shifts a week need a
+  preceptor on 16 to 32 shifts in four weeks. Self-check caught that a vocational program's
+  preceptor may be any licensed nurse (214.10(i)(6)), an RN program's must be an RN. Brief:
+  `docs/seo/briefs/2026-12-paid-clinical-hours-texas-nursing-students.md`. No product section;
+  footer note only.
+- **DROPPED - Texas maternity hospitals and the perinatal bereavement device** (Everly's Law,
+  HB 37; CBS, TPR and others, 2026-12-03 to 12-07). The Texas Hospital Association reads the law
+  as not requiring any hospital to buy a device; it has no staffing or scheduling angle.
+- **DROPPED - Centene and Tenet network split at 66 hospitals.** Large-system contract dispute;
+  no Critical Access Hospital angle.
+- **DROPPED - Former Texas dental operator pays $3.9 million over Medicaid kickbacks.** Fraud
+  settlement; no hospital or staffing angle.
+- **UPDATE, not new - HHSC $37.5 million rural health care grants.** Another weekly batch of
+  Rural Texas Strong awards, a program four of our articles already cover; first ran
+  2026-11-27.
+- **DROPPED - Medicare open enrollment for Texas seniors.** A consumer story with no new rule.
+- **Checked from the filtered list and dropped:** the Rural Community Hospital Demonstration
+  extension passed the House about 2026-12-08 (Juneau Independent; Golden and Flood releases);
+  the reports come from Maine, Alaska, Nebraska and Iowa, and none we saw names a Texas hospital. Not researched
+  further (whether any Texas hospital takes part, and whether the program excludes Critical
+  Access Hospitals, are unchecked). Sherman Medical Center (Sherman, Texas) bankruptcy, WFAA
+  2026-12-07: one report; its size and status were not checked.

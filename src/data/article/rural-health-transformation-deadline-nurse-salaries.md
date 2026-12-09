@@ -135,6 +135,8 @@ Recruitment and training, not coverage. Texas received the largest first year aw
 
 Every one of those brings a clinician in over several years. None covers a shift next month. That is a reasonable answer to a pipeline problem, and a pipeline problem is not what a nurse manager holding an uncovered Saturday has. We read the Texas application rules for the scholarship route in [Can a Small Texas Hospital Use Rural Health Grants to Grow Its Own Nurses?](/articles/grow-your-own-nurses-texas-rural-grants)
 
+A school partnership can also [count paid hospital shifts toward a nursing student's clinical hours](/articles/paid-clinical-hours-texas-nursing-students), a route that needs no grant.
+
 We have covered [what that works out to per rural resident](/articles/rural-hospital-losses-nurse-staffing-cost), the lowest rate in the country.
 
 ## What Did Hospital Leaders Tell STAT About the Program?

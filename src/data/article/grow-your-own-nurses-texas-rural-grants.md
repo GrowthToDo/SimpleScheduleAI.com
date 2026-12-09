@@ -105,7 +105,7 @@ The student loan row comes from [CMS's program questions and answers](https://ww
 
 Current employees are the open question. The Daily Yonder's employee model has no matching rule in the Texas rulebook. The federal guidance gives a wider example. The [CMS workforce guide](https://www.medicaid.gov/resources-for-states/rural-health/rhtp-resources/CatE-Workforce-Info-Guide.pdf) lists "Tuition reimbursements to individuals studying to become a licensed practical nurse (LPN) who commit to serving in rural areas." Texas calls a licensed practical nurse a licensed vocational nurse, or LVN. The CMS example covers any person who commits to rural service, with no limit to recent high school graduates. The Texas rulebook does not include that example.
 
-The Texas rulebook does allow one kind of spending on current staff. Up to 10% of a grant may go to "retention activities specifically designed to support and retain individuals serving in mentorship, preceptorship, or training roles". A nurse who trains students or new hires fits that wording.
+The Texas rulebook does allow one kind of spending on current staff. Up to 10% of a grant may go to "retention activities specifically designed to support and retain individuals serving in mentorship, preceptorship, or training roles". A nurse who trains students or new hires fits that wording. Paid shifts are a second route for students. The Texas Board of Nursing lets some paid hospital shifts count toward a student's clinical hours, as [our piece on paid clinical hours for nursing students](/articles/paid-clinical-hours-texas-nursing-students) explains.
 
 ## How Many Nursing Students Could One Rural Texas Strong Grant Pay For?
 

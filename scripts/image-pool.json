@@ -1058,5 +1058,11 @@
     "description": "Two clinicians in blue scrubs and masks in a clinic room, one with a stethoscope working alongside a colleague, no patient in frame (seen 2026-12-07)",
     "family": "ward-team",
     "topics": ["preceptor", "mentoring", "clinical ladder", "orientation", "team"]
+  },
+  {
+    "id": "1783519890730-3436fd0bf965",
+    "description": "Nursing students in scrubs working around a manikin in a hospital bed in a simulation lab, no real patient (seen 2026-12-09)",
+    "family": "classroom",
+    "topics": ["nursing students", "clinical training", "simulation", "preceptor", "education"]
   }
 ]
