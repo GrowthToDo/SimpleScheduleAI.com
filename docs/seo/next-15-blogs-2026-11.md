@@ -76,7 +76,7 @@ their verdicts come due around 2026-12-09.
 | [ ]  | `/blog/what-is-a-float-pool-nurse` | "float nurse" 720/mo; GSC 19 at 49 | Check overlap with the other float post first |
 | [ ]  | `/blog/acuity-based-staffing-small-hospital` | 159 impressions at 17.5 (110/mo) | Strengthen |
 | [ ]  | `/blog/what-is-symplr-smart-square` | "best alternative to avantas" 50 at 3.2 | Add an Avantas-history section from the dossier |
-| [ ]  | `/critical-access-hospital-scheduling` | "cah staffing rules" | Done 2026-11-09 (04d9bbad): staffing-rules section added. Judge from 2026-12-09 |
+| [ ]  | `/critical-access-hospital-scheduling` | "cah staffing rules" | Done 2026-11-09 (04d9bbad): staffing-rules section added. Judged 2026-12-09: worse, lost rankings (place 10.1 to 16.5, impressions 92 to 58, -59% against the site; clicks too few). Title and description were unchanged by the edit; all 5 pages in that commit lost places. Signal, not proof |
 
 ## Drafts to retire (DONE 2026-11-09: 23 deleted on the founder's yes)
 
