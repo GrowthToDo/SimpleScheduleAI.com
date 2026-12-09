@@ -67,14 +67,14 @@
     "indexNow": {
       "value": "DONE",
       "setBy": "claude",
-      "setAt": "2026-09-05T11:33:43.404Z",
-      "contentHash": "cb533d2192842631daeecbe3711311d3cee8978e9bb521c72fcfdfe562b2fa36"
+      "setAt": "2026-12-09T06:05:06.670Z",
+      "contentHash": "a01f9b608e1f568013d38f244b865c5d46cc59f42ab28ab0daccae4e1577ac2d"
     },
     "gscSitemap": {
       "value": "DONE",
       "setBy": "claude",
-      "setAt": "2026-09-05T11:33:54.325Z",
-      "contentHash": "cb533d2192842631daeecbe3711311d3cee8978e9bb521c72fcfdfe562b2fa36"
+      "setAt": "2026-12-09T06:05:06.816Z",
+      "contentHash": "a01f9b608e1f568013d38f244b865c5d46cc59f42ab28ab0daccae4e1577ac2d"
     }
   },
   "overrides": []
