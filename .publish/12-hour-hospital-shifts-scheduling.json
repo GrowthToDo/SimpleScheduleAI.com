@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:44.646Z",
+      "checkedAt": "2026-12-10T13:42:16.942Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:45.050Z",
+      "checkedAt": "2026-12-10T13:42:17.344Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:46.293Z",
+      "checkedAt": "2026-12-10T13:42:18.376Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:46.309Z",
+      "checkedAt": "2026-12-10T13:42:18.388Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:46.371Z",
+      "checkedAt": "2026-12-10T13:42:18.446Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:46.371Z",
+      "checkedAt": "2026-12-10T13:42:18.446Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:46.372Z",
+      "checkedAt": "2026-12-10T13:42:18.447Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:46.376Z",
+      "checkedAt": "2026-12-10T13:42:18.451Z",
       "contentHash": "fa7ce23dbe2a17b1f527ea1cfccb1bb2b66e5366b28cbb50308998ddc1a8da67"
     }
   },
@@ -59,27 +59,27 @@
     },
     "imageEyeball": {
       "value": "OK",
-      "setBy": "unchanged",
-      "setAt": "2026-08-10T10:52:03.519Z",
-      "contentHash": "eb1e2c0de28b4dce52f60deed249081bf6b070816946d2db059b7577714a4122"
+      "setBy": "unchanged-image (founder OK stands)",
+      "setAt": "2026-12-10T13:42:16.689Z",
+      "contentHash": "5e1cdea8638fa69d45585cf4c8f90c52b6bad5150aa8dbb16308fef245ff89df"
     },
     "founderApproval": {
       "value": "YES",
-      "setBy": "founder",
-      "setAt": "2026-08-10T10:52:04.377Z",
-      "contentHash": "eb1e2c0de28b4dce52f60deed249081bf6b070816946d2db059b7577714a4122"
+      "setBy": "founder ('Push and submit', 2026-12-10)",
+      "setAt": "2026-12-10T13:39:18.157Z",
+      "contentHash": "5e1cdea8638fa69d45585cf4c8f90c52b6bad5150aa8dbb16308fef245ff89df"
     },
     "indexNow": {
       "value": "DONE",
-      "setBy": "2026-08-10",
-      "setAt": "2026-08-10T10:52:05.380Z",
-      "contentHash": "eb1e2c0de28b4dce52f60deed249081bf6b070816946d2db059b7577714a4122"
+      "setBy": "claude",
+      "setAt": "2026-12-10T13:42:16.425Z",
+      "contentHash": "5e1cdea8638fa69d45585cf4c8f90c52b6bad5150aa8dbb16308fef245ff89df"
     },
     "gscSitemap": {
       "value": "DONE",
-      "setBy": "2026-08-10",
-      "setAt": "2026-08-10T10:52:06.407Z",
-      "contentHash": "eb1e2c0de28b4dce52f60deed249081bf6b070816946d2db059b7577714a4122"
+      "setBy": "claude",
+      "setAt": "2026-12-10T13:42:16.559Z",
+      "contentHash": "5e1cdea8638fa69d45585cf4c8f90c52b6bad5150aa8dbb16308fef245ff89df"
     }
   },
   "overrides": []

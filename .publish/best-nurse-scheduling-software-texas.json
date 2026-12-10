@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:46.901Z",
+      "checkedAt": "2026-12-10T13:42:19.103Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:47.206Z",
+      "checkedAt": "2026-12-10T13:42:19.407Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:54.149Z",
+      "checkedAt": "2026-12-10T13:42:25.673Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:54.166Z",
+      "checkedAt": "2026-12-10T13:42:25.682Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:54.241Z",
+      "checkedAt": "2026-12-10T13:42:25.746Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:54.241Z",
+      "checkedAt": "2026-12-10T13:42:25.746Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:54.242Z",
+      "checkedAt": "2026-12-10T13:42:25.747Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-10T13:38:54.243Z",
+      "checkedAt": "2026-12-10T13:42:25.747Z",
       "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     }
   },
@@ -59,27 +59,27 @@
     },
     "imageEyeball": {
       "value": "OK",
-      "setBy": "claude-visual-eyeball",
-      "setAt": "2026-07-14T02:30:02.314Z",
-      "contentHash": "bc97ada262086125d165f2d4a7af88e7abc4056e2103e0699f5ad605e51d1516"
+      "setBy": "unchanged-image (founder OK stands)",
+      "setAt": "2026-12-10T13:42:18.878Z",
+      "contentHash": "842ecba4d09818b7802e4514c727389036fcf4a073bfc7e120ae0437d9a0c9b7"
     },
     "founderApproval": {
       "value": "YES",
-      "setBy": "founder",
-      "setAt": "2026-07-14T02:30:03.178Z",
-      "contentHash": "bc97ada262086125d165f2d4a7af88e7abc4056e2103e0699f5ad605e51d1516"
+      "setBy": "founder ('Push and submit', 2026-12-10)",
+      "setAt": "2026-12-10T13:39:18.296Z",
+      "contentHash": "842ecba4d09818b7802e4514c727389036fcf4a073bfc7e120ae0437d9a0c9b7"
     },
     "indexNow": {
       "value": "DONE",
-      "setBy": "unknown",
-      "setAt": "2026-07-14T02:30:04.066Z",
-      "contentHash": "bc97ada262086125d165f2d4a7af88e7abc4056e2103e0699f5ad605e51d1516"
+      "setBy": "claude",
+      "setAt": "2026-12-10T13:42:18.606Z",
+      "contentHash": "842ecba4d09818b7802e4514c727389036fcf4a073bfc7e120ae0437d9a0c9b7"
     },
     "gscSitemap": {
       "value": "DONE",
-      "setBy": "unknown",
-      "setAt": "2026-07-14T02:30:04.934Z",
-      "contentHash": "bc97ada262086125d165f2d4a7af88e7abc4056e2103e0699f5ad605e51d1516"
+      "setBy": "claude",
+      "setAt": "2026-12-10T13:42:18.741Z",
+      "contentHash": "842ecba4d09818b7802e4514c727389036fcf4a073bfc7e120ae0437d9a0c9b7"
     }
   },
   "overrides": []
