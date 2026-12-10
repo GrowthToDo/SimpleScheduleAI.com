@@ -588,7 +588,12 @@ function check(file) {
       if (!inHtml && /^\s{0,3}<[a-zA-Z!/]/.test(line)) inHtml = true;
       if (!inHtml) return;
       const md = line.match(/\[[^\]\n]+\]\((?:\/|https?:)[^)\s]*\)/);
-      if (md) fail('Markdown link inside an HTML block renders as raw text — use <a href="...">', bodyOffset + i + 1, md[0].slice(0, 100));
+      if (md)
+        fail(
+          'Markdown link inside an HTML block renders as raw text — use <a href="...">',
+          bodyOffset + i + 1,
+          md[0].slice(0, 100)
+        );
     });
   }
 
