@@ -4,6 +4,8 @@ Risk-ranked audit of every LIVE post in `src/data/post` (48 files) + `src/data/a
 
 Method: grep-first across the confirmed-live file list (cross-checked against `draft:` frontmatter), plus `npm run check-blog -- --live` for structural WARNs. Every finding below was verified by direct file read, not taken from a subagent's self-report (two general-purpose subagents were spawned for this task but returned no usable findings after several turns; all data here was gathered directly).
 
+> **Factual-accuracy workstream (2026-12-10):** the full fact audit of the 20 live April bulk-import posts, with per-line findings, is in [`fact-audit-2026-12-april-posts.md`](fact-audit-2026-12-april-posts.md).
+
 ## Per-class totals
 
 | Class | Description | Live hits found |
