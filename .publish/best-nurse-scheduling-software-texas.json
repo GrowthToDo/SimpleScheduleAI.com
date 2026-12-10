@@ -5,52 +5,57 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-07-17T10:11:45.740Z",
-      "contentHash": "ef87ae49060500eb08742ad0051f5af6f5b54746a1a5828364aa5afa9f045626"
+      "checkedAt": "2026-12-10T13:38:46.901Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-07-17T10:11:47.193Z",
-      "contentHash": "ef87ae49060500eb08742ad0051f5af6f5b54746a1a5828364aa5afa9f045626"
+      "checkedAt": "2026-12-10T13:38:47.206Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-07-17T10:11:54.803Z",
-      "contentHash": "ef87ae49060500eb08742ad0051f5af6f5b54746a1a5828364aa5afa9f045626"
+      "checkedAt": "2026-12-10T13:38:54.149Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-07-17T10:11:54.827Z",
-      "contentHash": "ef87ae49060500eb08742ad0051f5af6f5b54746a1a5828364aa5afa9f045626"
+      "checkedAt": "2026-12-10T13:38:54.166Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-07-17T10:11:55.045Z",
-      "contentHash": "ef87ae49060500eb08742ad0051f5af6f5b54746a1a5828364aa5afa9f045626"
+      "checkedAt": "2026-12-10T13:38:54.241Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-07-17T10:11:55.045Z",
-      "contentHash": "ef87ae49060500eb08742ad0051f5af6f5b54746a1a5828364aa5afa9f045626"
+      "checkedAt": "2026-12-10T13:38:54.241Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-07-17T10:11:55.047Z",
-      "contentHash": "ef87ae49060500eb08742ad0051f5af6f5b54746a1a5828364aa5afa9f045626"
+      "checkedAt": "2026-12-10T13:38:54.242Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T13:38:54.243Z",
+      "contentHash": "98a5c35223a1168d0ce65c239564897bbac0811b67657fc22048c3f1a13ffed8"
     }
   },
   "recorded": {
     "proofread": {
       "value": "READY",
       "setBy": "feature-dev:code-reviewer",
-      "setAt": "2026-07-14T02:30:00.480Z",
-      "contentHash": "bc97ada262086125d165f2d4a7af88e7abc4056e2103e0699f5ad605e51d1516"
+      "setAt": "2026-12-10T13:38:46.534Z",
+      "contentHash": "842ecba4d09818b7802e4514c727389036fcf4a073bfc7e120ae0437d9a0c9b7"
     },
     "factCheck": {
       "value": "PASS",
-      "setBy": "claude-dossier-verified",
-      "setAt": "2026-07-14T02:30:01.411Z",
-      "contentHash": "bc97ada262086125d165f2d4a7af88e7abc4056e2103e0699f5ad605e51d1516"
+      "setBy": "general-purpose-factcheck",
+      "setAt": "2026-12-10T13:38:46.672Z",
+      "contentHash": "842ecba4d09818b7802e4514c727389036fcf4a073bfc7e120ae0437d9a0c9b7"
     },
     "imageEyeball": {
       "value": "OK",

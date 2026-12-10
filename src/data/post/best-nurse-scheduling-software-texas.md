@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-07-13T00:00:00Z
-updateDate: 2026-10-20T00:00:00Z
+updateDate: 2026-12-10T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Best Nurse Scheduling Software for Texas Hospitals in 2026'
 excerpt: >
@@ -508,7 +508,7 @@ UKG is an enterprise workforce management suite covering scheduling, time and at
 
 Texas hospitals operate under a layered compliance environment that generic scheduling software vendors rarely address explicitly.
 
-**Federal FLSA overtime (there is no Texas state overtime law):** Overtime for Texas hospitals is governed entirely by the federal [Fair Labor Standards Act](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), which requires time-and-a-half after 40 hours in a workweek. The healthcare "8-and-80" option allows an alternative calculation: time-and-a-half after 8 hours in a day OR 80 hours in a 14-day period. It requires a written agreement and must be tracked at the individual shift level. Most scheduling software supports standard FLSA but requires specific configuration for the 8-and-80 calculation.
+**Federal FLSA overtime (there is no Texas state overtime law):** Overtime for Texas hospitals is governed entirely by the federal [Fair Labor Standards Act](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), which requires time-and-a-half after 40 hours in a workweek. The healthcare "8-and-80" option allows an alternative calculation: time-and-a-half after 8 hours in a day OR 80 hours in a 14-day period. It needs an agreement with each nurse, made before the work is done. The agreement need not be written, but an unwritten one needs a dated record of its terms. The method must be tracked at the individual shift level. Most scheduling software supports standard FLSA but requires specific configuration for the 8-and-80 calculation.
 
 **Texas Labor Code Chapter 62 (minimum wage, not overtime):** [Texas Labor Code Chapter 62](https://statutes.capitol.texas.gov/Docs/LA/htm/LA.62.htm) is a state minimum-wage statute; it contains no overtime provision, and §62.151 exempts employees already covered by the FLSA. In other words, Texas adds no state overtime layer on top of the federal rule, so a "Texas overtime" configuration is not a real requirement to shop for.
 
@@ -582,7 +582,7 @@ Texas has 92 certified Critical Access Hospitals (Rural Health Information Hub, 
 
 **Q: What is the FLSA 8 and 80 rule for Texas hospital nurses?**
 
-The FLSA healthcare worker exemption allows hospitals and residential care facilities to use a 14-day pay period for overtime calculation instead of the standard 7-day week. Overtime is owed on hours past 8 in a day and on hours past 80 in the 14-day period. These are two separate triggers rather than a choice between them: [29 CFR 778.601(d)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-B/part-778/subpart-G/section-778.601) applies the daily one "whether or not more than 80 hours are worked in the period," which is why the method costs more, not less, on a 12-hour roster. This requires a prior written agreement between employer and employee. Scheduling software that tracks only weekly FLSA overtime will miscalculate overtime for Texas nurses on the 8 and 80 plan.
+The FLSA healthcare worker exemption allows hospitals and residential care facilities to use a 14-day pay period for overtime calculation instead of the standard 7-day week. Overtime is owed on hours past 8 in a day and on hours past 80 in the 14-day period. Both triggers apply. [29 CFR 778.601(d)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-B/part-778/subpart-G/section-778.601) applies the daily one "whether or not more than 80 hours are worked in the period," so on a roster of three or four 12-hour shifts a week, a hospital usually pays more overtime under this method than under the standard 40-hour week. The method needs an agreement between the hospital and each nurse, made before the work is done. [29 CFR 778.601(c)](https://www.law.cornell.edu/cfr/text/29/778.601) says it need not be in writing. If it is not, [29 CFR 516.23(b)](https://www.law.cornell.edu/cfr/text/29/516.23) requires a record of its terms and the date it was made. Scheduling software that tracks only weekly FLSA overtime will miscalculate overtime for Texas nurses on the 8 and 80 plan.
 
 **Q: Does Texas HHSC require specific scheduling documentation from hospitals?**
 
