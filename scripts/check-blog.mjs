@@ -1435,8 +1435,10 @@ function check(file) {
   });
   // Count actual CTA BOXES by the canonical box background, not booking links
   // (a post may legitimately have an inline cal.com link in a "What to Do" step
-  // without that being a second CTA box).
-  const ctaBoxCount = (bodyText.match(/rounded-xl bg-primary\/5/g) || []).length;
+  // without that being a second CTA box). `rounded-xl bg-blue-50` is the older
+  // template box: still counted so a copy pasted from an old template is caught.
+  // Info boxes write `rounded-xl border ... bg-blue-50`, so they do not match.
+  const ctaBoxCount = (bodyText.match(/rounded-xl bg-(?:primary\/5|blue-50)\b/g) || []).length;
   if (ctaBoxCount > 1) {
     fail(`More than one CTA box (${ctaBoxCount}): exactly one CTA box per post, after "What to Do This Week"`, 0, '');
   }

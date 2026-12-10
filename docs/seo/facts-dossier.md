@@ -228,13 +228,13 @@ Used by `/articles/texas-medicaid-expansion-earliest-date`. Brief: `docs/seo/bri
 - **Second fact-check (2026-11-09), corrections that matter beyond this article:** sec. 71112 ALSO cuts back payment for everyone else: for applications from the first quarter after December 31, 2026, coverage reaches back to "the second month before the month in which the individual made application" (subparagraph (B)), against one month for expansion adults (subparagraph (A)) and three months under the old 1396a(a)(34). So from January 1, 2027 current Texas Medicaid applicants get two months, expansion or not. Work hours are verified at application and at renewal (state may check more often), never write "monthly checks". 42 CFR 430.20 sets the date for federal matching funds (first day of the quarter filed, and not before statewide operation), not a coverage start date. Provider-tax schedule (71115) applies to a tax in place on July 4, 2025, capped at the lower of the state's own percent and the schedule; non-expansion states stay at their existing percent. South Dakota vote date and amendment-fixed start date: cite Ballotpedia (Amendment D), July 1, 2023 also on KFF's tracker.
 - Verified: 2026-11-09.
 
-### NSI 2025
+### NSI current edition
 
-- Approved figures: average cost to replace one staff RN = $61,110; national RN turnover = 16.4% (2025 report, CY2024 data)
+- **Cite the 2026 edition** (NSI National Health Care Retention & RN Staffing Report, CY2025 data) for anything written now: average cost to turn over one bedside RN = $60,090; hospital RN turnover = 17.6%. Full figure set and its 2026-08-11 verification: "National staffing & turnover (2026 NSI report...)" below.
+- 2025 edition (CY2024 data): $61,110 per staff RN; 16.4% turnover. Use only with an explicit "2025 report" label — e.g. pages written while it was the current edition (two July 2026 articles cite it that way). Never mix editions in one piece.
 - Wrong: $52,350 (unverified prior-edition figure — do not assert)
-- Note: the NSI PDF URL is a rolling filename and now serves the 2026 edition; keep the citation label "2025 NSI National Health Care Retention and RN Staffing Report". Do not mix editions: the 2026 edition (CY2025 data) reports 17.6% turnover and $60,090 per staff RN — those are NOT the 2025-report figures above.
-- URL: https://www.nsinursingsolutions.com/Documents/Library/NSI_National_Health_Care_Retention_Report.pdf
-- Verified: 2026-07-04 (URL resolves, now serving 2026 edition; 2025-report figures cross-verified via secondary citations since the 2025 PDF is no longer at this URL)
+- URL (rolling filename, always serves the latest edition, so a link labeled "2025 report" now opens the 2026 PDF): https://www.nsinursingsolutions.com/Documents/Library/NSI_National_Health_Care_Retention_Report.pdf
+- Verified: 2026 figures 2026-08-11 (live read); 2025 figures 2026-07-04 via secondary citations (the 2025 PDF is no longer at this URL). Section retitled from "NSI 2025" on 2026-12-10, when the facts-rules messages still named the 2025 figures as current.
 
 ### NNU fact sheet
 

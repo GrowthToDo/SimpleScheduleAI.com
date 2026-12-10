@@ -34,17 +34,18 @@ export const FACTS_RULES = [
     trigger: /\$52,?350|\$52K/i,
     bad: /\$52,?350|\$52K/i,
     requires: null,
-    anchor: 'facts-dossier.md#nsi-2025',
-    message: 'stale NSI figure; 2025 report = $61,110 ($61K short form)',
+    anchor: 'facts-dossier.md#nsi-current-edition',
+    message:
+      'stale NSI figure; current (2026) report = $60,090 per bedside RN ($61,110 is the 2025 report: only with an explicit 2025 label)',
   },
   {
     id: 'nsi-2024-turnover',
     trigger: /18\.4\s?(%|percent)/,
     bad: /18\.4\s?(%|percent)/,
     requires: null,
-    anchor: 'facts-dossier.md#nsi-2025',
+    anchor: 'facts-dossier.md#nsi-current-edition',
     message:
-      'stale NSI turnover rate; 2025 report = 16.4% (facts-ok + explicit year label if citing an older edition deliberately)',
+      'stale NSI turnover rate; current (2026) report = 17.6% (2025 report = 16.4%; facts-ok + explicit year label if citing an older edition deliberately)',
   },
   {
     id: 'nnu-date',
