@@ -115,7 +115,7 @@ The table below covers customer focus, public ratings, and setup time across the
         <td class="py-3 text-slate-600 dark:text-slate-400">Onboarding 3 to 5 business days; first schedule inside two weeks</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Aladtec by [TCP](/blog/best-tcp-alternative-for-cah)</td>
+        <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Aladtec by <a class="underline" href="/blog/best-tcp-alternative-for-cah">TCP</a></td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Public safety agencies (fire, EMS, law enforcement)</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">G2: 4.5/5 (94 reviews)<br>Capterra: 4.6/5 (17 reviews; small sample)</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Not published; ask TCP</td>

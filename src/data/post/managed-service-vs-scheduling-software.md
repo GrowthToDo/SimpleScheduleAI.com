@@ -94,7 +94,7 @@ CAHs face three structural constraints that make the self-serve app model consis
       <p class="text-xs font-bold text-white">Compliance Config Complexity</p>
     </div>
     <div class="px-4 py-3">
-      <p class="text-xs text-slate-700 dark:text-slate-300">FLSA 8-and-80, CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), Texas Labor Code. Configuring these correctly requires expertise most CAH staff do not have.</p>
+      <p class="text-xs text-slate-700 dark:text-slate-300">FLSA 8-and-80, CMS <a class="underline" href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635">§485.635</a>, Texas Labor Code. Configuring these correctly requires expertise most CAH staff do not have.</p>
     </div>
   </div>
 </div>

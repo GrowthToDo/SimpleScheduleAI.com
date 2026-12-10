@@ -83,7 +83,7 @@ The market in 2026 splits cleanly into three tiers: enterprise platforms for lar
         <td class="py-3 text-slate-600 dark:text-slate-400 align-top">$1,000/mo up to 20 nurses; $1,500/mo for 21 to 40</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">Aladtec by [TCP](/blog/best-tcp-alternative-for-cah)</td>
+        <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">Aladtec by <a class="underline" href="/blog/best-tcp-alternative-for-cah">TCP</a></td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">Public safety agencies (fire, EMS, law enforcement)</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">Capterra: 4.6/5 (17 reviews; small sample)</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">2-4 weeks</td>

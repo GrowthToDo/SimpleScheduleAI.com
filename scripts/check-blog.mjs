@@ -570,6 +570,28 @@ function check(file) {
     }
   });
 
+  // 1b. No markdown link inside an HTML block. In CommonMark a line that
+  //     starts with a tag opens an HTML block that runs to the next blank
+  //     line, and markdown inside it is NOT parsed, so `[FLSA](https://...)`
+  //     ships to readers as literal brackets. Found live on 2026-12-10 in 7
+  //     posts (table cells, card text, Our Take boxes). Use <a href> there.
+  {
+    let inHtml = false;
+    let inFence = false;
+    body.forEach((line, i) => {
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+      if (inFence) return;
+      if (line.trim() === '') {
+        inHtml = false;
+        return;
+      }
+      if (!inHtml && /^\s{0,3}<[a-zA-Z!/]/.test(line)) inHtml = true;
+      if (!inHtml) return;
+      const md = line.match(/\[[^\]\n]+\]\((?:\/|https?:)[^)\s]*\)/);
+      if (md) fail('Markdown link inside an HTML block renders as raw text — use <a href="...">', bodyOffset + i + 1, md[0].slice(0, 100));
+    });
+  }
+
   // 2. No AI-tone phrases in our voice (blockquotes exempt — verbatim quotes
   //    can contain the word, our paraphrasing cannot). The canonical italic
   //    author-bio line is also exempt: its exact wording ("He serves as Deputy

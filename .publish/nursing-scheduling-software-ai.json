@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "nursing-scheduling-software-ai",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:41.530Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:41.809Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:42.678Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:42.694Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:42.871Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:42.871Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:42.872Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:03:42.877Z",
+      "contentHash": "7032f9b291551e8f6756e2b386b6c8fdc0acea019b49a75a9a4f0f205cb1ef1c"
+    }
+  },
+  "recorded": {
+    "proofread": {
+      "value": "READY",
+      "setBy": "proofread agent round 3 (2026-12-10); its six named wording fixes applied verbatim",
+      "setAt": "2026-12-10T14:03:43.033Z",
+      "contentHash": "a5e207c3d77b2b1e1f9039ebcef54e17f6312b2c107f6fc9cb7c1a43f447ff21"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "fact-check agents rounds 1-3 (2026-12-10); inventory, registry, escalation.ts, dossier canon",
+      "setAt": "2026-12-10T14:03:43.167Z",
+      "contentHash": "a5e207c3d77b2b1e1f9039ebcef54e17f6312b2c107f6fc9cb7c1a43f447ff21"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "unchanged-image (founder OK stands)",
+      "setAt": "2026-12-10T14:03:43.300Z",
+      "contentHash": "a5e207c3d77b2b1e1f9039ebcef54e17f6312b2c107f6fc9cb7c1a43f447ff21"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder ('Push and submit', 2026-12-10)",
+      "setAt": "2026-12-10T16:18:31.622Z",
+      "contentHash": "a5e207c3d77b2b1e1f9039ebcef54e17f6312b2c107f6fc9cb7c1a43f447ff21"
+    }
+  },
+  "overrides": []
+}

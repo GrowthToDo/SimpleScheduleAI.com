@@ -125,7 +125,7 @@ These questions surface operational fit faster than feature checklists do. Use t
   </div>
   <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
     <div class="mb-3 rounded-lg bg-blue-700 px-3 py-2 text-center text-sm font-bold text-white">3. Compliance</div>
-    <p class="text-sm text-slate-600 dark:text-slate-300">"Show me the audit-trail export for CMS §485.635. Show me the [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) 8-and-80 overtime rule configuration."</p>
+    <p class="text-sm text-slate-600 dark:text-slate-300">"Show me the audit-trail export for CMS §485.635. Show me the <a class="underline" href="https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime">FLSA</a> 8-and-80 overtime rule configuration."</p>
   </div>
   <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
     <div class="mb-3 rounded-lg bg-blue-700 px-3 py-2 text-center text-sm font-bold text-white">4. Mobile Workflow</div>

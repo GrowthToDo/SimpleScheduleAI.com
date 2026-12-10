@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "best-nurse-scheduling-software-2026",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:18.577Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:18.893Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:20.552Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:20.560Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:20.758Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:20.758Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:20.759Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T14:02:20.760Z",
+      "contentHash": "a699192dc7f3e0ff905f899698ab58e956084b3779640b5271a9040c40f1d6c2"
+    }
+  },
+  "recorded": {
+    "proofread": {
+      "value": "READY",
+      "setBy": "render-fix review agent (2026-12-10); md link -> <a>, no text change",
+      "setAt": "2026-12-10T14:02:20.921Z",
+      "contentHash": "09f571f31cfe359e0499015d0bd0467fa21bd3f14a58bb71c2b23c7e88d0fe7b"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "render-fix review agent (2026-12-10); no new or altered claim",
+      "setAt": "2026-12-10T14:02:21.059Z",
+      "contentHash": "09f571f31cfe359e0499015d0bd0467fa21bd3f14a58bb71c2b23c7e88d0fe7b"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "unchanged-image (founder OK stands)",
+      "setAt": "2026-12-10T14:02:21.196Z",
+      "contentHash": "09f571f31cfe359e0499015d0bd0467fa21bd3f14a58bb71c2b23c7e88d0fe7b"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder ('Push and submit', 2026-12-10)",
+      "setAt": "2026-12-10T16:18:31.896Z",
+      "contentHash": "09f571f31cfe359e0499015d0bd0467fa21bd3f14a58bb71c2b23c7e88d0fe7b"
+    }
+  },
+  "overrides": []
+}
