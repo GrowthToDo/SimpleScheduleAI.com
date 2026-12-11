@@ -38,7 +38,11 @@ Clean: `what-is-nursing-overtime`, `home-health-care-scheduling-vs-hospital`.
   what-is-clinical-scheduling (1,386 CAHs Oct 2026 via RHIhub, holiday wording, volume claims),
   what-is-per-diem-nursing (ANA per diem vs PRN distinction, no "paid by the day", no 20-30%, NLC).
   Facts dossier updated (BLS May 2025, CAH count, 482.23(b)(1)).
-- Still to fix: Batches D, A and E, plus the "found while fixing" items below.
+- Fixed 2026-12-11 (Batch D, Excel post done in batch 1): what-is-nurse-rostering (485.631(a)(5)
+  for on-duty, Shift Admin removed, volume claims), nurse-rostering-vs-scheduling-software
+  (485.608(d) for licensure, hard qualification rules named, 8-10 nurse threshold removed),
+  nurse-schedule-generator (40-hour week, competency not certification, registry shortlist wording).
+- Still to fix: Batches A and E, plus the "found while fixing" items below.
 
 ## Batch C (software buyers) — 23 WRONG / 23 UNSUPPORTED
 Cross-cutting: (1) "CMS 485.635 requires staffing records/audit trail" FALSE (485.635 has no staffing-record language; on-duty rule = 485.631(a)(5)). (2) SSAI callout shortlist "certification match / fairness history" FALSE (inventory 4.5/4.6). (3) "30-60 min per callout" vs interview canon "45 min at best, 2-3 h when 4-5 called".

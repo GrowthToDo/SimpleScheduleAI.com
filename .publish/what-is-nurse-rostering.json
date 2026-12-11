@@ -5,64 +5,69 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-07-08T17:13:46.737Z",
-      "contentHash": "6d011664b15c7a33f095e2c8a19bd5c4fb61e40d7465d1214c450f7b3eb8bb74"
+      "checkedAt": "2026-12-11T17:29:20.107Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-07-08T17:13:48.209Z",
-      "contentHash": "6d011664b15c7a33f095e2c8a19bd5c4fb61e40d7465d1214c450f7b3eb8bb74"
+      "checkedAt": "2026-12-11T17:29:20.378Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-07-08T17:13:50.336Z",
-      "contentHash": "6d011664b15c7a33f095e2c8a19bd5c4fb61e40d7465d1214c450f7b3eb8bb74"
+      "checkedAt": "2026-12-11T17:29:21.257Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-07-08T17:13:50.370Z",
-      "contentHash": "6d011664b15c7a33f095e2c8a19bd5c4fb61e40d7465d1214c450f7b3eb8bb74"
+      "checkedAt": "2026-12-11T17:29:21.275Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-07-08T17:13:50.469Z",
-      "contentHash": "6d011664b15c7a33f095e2c8a19bd5c4fb61e40d7465d1214c450f7b3eb8bb74"
+      "checkedAt": "2026-12-11T17:29:21.333Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-07-08T17:13:50.469Z",
-      "contentHash": "6d011664b15c7a33f095e2c8a19bd5c4fb61e40d7465d1214c450f7b3eb8bb74"
+      "checkedAt": "2026-12-11T17:29:21.333Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-07-08T17:13:50.470Z",
-      "contentHash": "6d011664b15c7a33f095e2c8a19bd5c4fb61e40d7465d1214c450f7b3eb8bb74"
+      "checkedAt": "2026-12-11T17:29:21.334Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:29:21.338Z",
+      "contentHash": "45d92b7f965a2ea4fb30c230e26ea240621bd49b987828fda3b3044790b4b471"
     }
   },
   "recorded": {
     "proofread": {
       "value": "READY",
-      "setBy": "fable-reconfirm-founder-feedback-pass",
-      "setAt": "2026-07-08T17:13:51.120Z",
-      "contentHash": "ad0560f094e5836f545b5a9bc1057beb332f9f4c4ec5af783196d1207b919642"
+      "setBy": "fact-audit Batch D 2026-12-11: proofread pass READY after its fixes applied verbatim; fact-check optional softenings (most->often/many) and added 485.631/485.608 sources",
+      "setAt": "2026-12-11T17:29:21.494Z",
+      "contentHash": "6575015b3b9ef59d59b91fc7e0638d6342f4f0782b696737639964ea27a4f76c"
     },
     "factCheck": {
-      "value": "NOT_REQUIRED",
-      "setBy": "fable",
-      "setAt": "2026-07-08T17:13:51.786Z",
-      "contentHash": "ad0560f094e5836f545b5a9bc1057beb332f9f4c4ec5af783196d1207b919642"
+      "value": "PASS",
+      "setBy": "fact-audit Batch D 2026-12-11: fact-check agent PASS (485.631(a)(5), 485.608(d) via LII, inventory hard rules, escalation.ts sort)",
+      "setAt": "2026-12-11T17:29:21.628Z",
+      "contentHash": "6575015b3b9ef59d59b91fc7e0638d6342f4f0782b696737639964ea27a4f76c"
     },
     "imageEyeball": {
       "value": "OK",
-      "setBy": "fable-visual-check",
-      "setAt": "2026-07-08T17:13:52.404Z",
-      "contentHash": "ad0560f094e5836f545b5a9bc1057beb332f9f4c4ec5af783196d1207b919642"
+      "setBy": "founder 2026-12-11: 'Push and submit' (told it counts as image OK; images unchanged)",
+      "setAt": "2026-12-11T17:30:23.457Z",
+      "contentHash": "6575015b3b9ef59d59b91fc7e0638d6342f4f0782b696737639964ea27a4f76c"
     },
     "founderApproval": {
       "value": "YES",
-      "setBy": "founder",
-      "setAt": "2026-07-08T17:13:52.999Z",
-      "contentHash": "ad0560f094e5836f545b5a9bc1057beb332f9f4c4ec5af783196d1207b919642"
+      "setBy": "founder 2026-12-11: 'Push and submit'",
+      "setAt": "2026-12-11T17:30:23.587Z",
+      "contentHash": "6575015b3b9ef59d59b91fc7e0638d6342f4f0782b696737639964ea27a4f76c"
     },
     "indexNow": {
       "value": "DONE",
