@@ -401,6 +401,7 @@ All verified from loaded primary pages/PDFs on 2026-07-13; collected for the pla
 
 **CAH landscape**
 
+- **1,386 CAHs as of October 2026** — RHIhub topic guide (https://www.ruralhealthinfo.org/topics/critical-access-hospitals), citing the Flex Monitoring Team list; read 2026-12-10. Supersedes the July figure below; cite RHIhub for the October count.
 - 1,388 certified CAHs in the US (July 2026) — Flex Monitoring Team, Historical CAH Data. URL: https://www.flexmonitoring.org/historical-cah-data-0 (series: 1,381 Jan 2026, 1,383 Apr 2026, 1,388 Jul 2026 — the page publishes a new count roughly quarterly, so re-verify before any outreach push). Verified 2026-08-11 (live page read; site swept 1,383 -> 1,388 same day). NSI 2026 figures re-verified UNCHANGED the same day: 17.6% turnover, 8.6% vacancy, $60,090 per RN, 43 unfilled FTEs, 33.1% of hospitals above 10% vacancy, 527 hospitals across 40 states.
 - 197 rural hospital closures/conversions since January 2005 (109 complete + 88 converted); 154 since 2010 — UNC Sheps Center rural closures tracker, page updated 12/4/25. URL: https://www.shepscenter.unc.edu/programs-projects/rural-health/rural-hospital-closures/ — Wrong: 195 (stale snippet); NO per-state Texas total is stated (never hand-count the table).
 - 94% of CAH CEOs reported nursing staff difficult to recruit; 86% reported retention challenges — Flex Monitoring policy brief (Feb 2023; survey of CAH CEOs Mar-May 2022, n=155 of 404, 38% response). URL: https://www.flexmonitoring.org/sites/flexmonitoring.umn.edu/files/media/CAH_workforce_during_COVID_Barriers_and_facilitators_for_recruiting_and_retaining_staff_2025.pdf — always carry the 2022-survey date.
@@ -432,6 +433,7 @@ All verified from loaded primary pages/PDFs on 2026-07-13; collected for the pla
 - Approved wording (verbatim reg text): "The nursing service must have adequate numbers of licensed registered nurses, licensed practical (vocational) nurses, and other personnel to provide nursing care to all patients as needed."
 - No numeric nurse-to-patient ratio appears anywhere in 482.23. Pin-cite for the adequate-numbers clause: 482.23(b) (Standard: Staffing and delivery of care) — the lead sentence of (b), not (b)(1).
 - Wrong: claiming any federal numeric ratio exists.
+- 482.23(b)(1) verbatim: "The hospital must provide 24-hour nursing services furnished or supervised by a registered nurse, and have a licensed practical nurse or registered nurse on duty at all times, except for rural hospitals that have in effect a 24-hour nursing waiver granted under § 488.54(c) of this chapter." Use for: the contrast with the CAH rule (485.631(a)(5), a nurse on duty whenever there is an inpatient), always with the rural-waiver qualifier. Wrong: calling the CAH on-duty rule "specific to CAHs" or "stricter". Verified 2026-12-10 at Cornell LII; used in what-is-a-critical-access-hospital.
 - Section covers: Condition of Participation: Nursing services (general hospitals).
 - URL: https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-C/section-482.23
 - Verified: 2026-07-04 (via Cornell LII cross-check; eCFR bot-blocks automated fetches)
@@ -766,8 +768,8 @@ Verified 2026-08-19 for the `nurse-manager-vs-charge-nurse` post. Every figure b
 
 **BLS pay and occupation codes (bls.gov blocks WebFetch and curl; page-verified via Playwright):**
 
-- Registered nurses: "The median annual wage for registered nurses was $93,600 in May 2024." Quick Facts labels it "2024 Median Pay", $45.00/hour. SOC **29-1141**.
-- Medical and health services managers: "The median annual wage for medical and health services managers was $117,960 in May 2024." Quick Facts "2024 Median Pay", $56.71/hour. SOC **11-9111**.
+- Registered nurses: "The median annual wage for registered nurses was $97,550 in May 2025." Quick Facts labels it "2025 Median Pay", $46.90/hour. SOC **29-1141**. (Was $93,600, May 2024; OOH rolled over to May 2025 data, page-verified via Playwright 2026-12-11.)
+- Medical and health services managers: "The median annual wage for medical and health services managers was $123,860 in May 2025." Quick Facts "2025 Median Pay", $59.55/hour. SOC **11-9111**. (Was $117,960, May 2024; page-verified 2026-12-11.)
 - **THE STRONG CLAIM, and it is ours to make:** the 2018 SOC detailed-occupation list contains NO entry for "Nurse Manager" and NO entry for "Charge Nurse". Verified against the full list at bls.gov/soc/2018/major_groups.htm. Charge nurses are counted inside Registered Nurses (29-1141); nurse managers inside Medical and Health Services Managers (11-9111). The BLS medical-and-health-services-managers page does not name "nurse manager" anywhere.
 - Use for: the honest reframe that every competing article quotes an aggregator salary for a job title the federal wage survey does not track. NOT usable for: a "charge nurse salary" or "nurse manager salary" figure. Those do not exist at BLS; never manufacture one by averaging aggregators.
 - Always state the survey month ("May 2024"), because the OOH Quick Facts label says only "2024".

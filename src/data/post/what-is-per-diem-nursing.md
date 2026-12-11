@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-06-21T00:00:00Z
-updateDate: 2026-06-21T00:00:00Z
+updateDate: 2026-12-11T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'What Is Per Diem Nursing? How It Works in Critical Access Hospitals'
 excerpt: >
@@ -18,13 +18,13 @@ metadata:
   canonical: 'https://simplescheduleai.com/blog/what-is-per-diem-nursing'
 ---
 
-Per diem nursing, also called PRN nursing, means working on an as-needed, day-by-day basis without a guaranteed schedule. Per diem nurses are called to cover shifts when full-time staff are unavailable, due to callouts, vacations, or census spikes. Per diem rates commonly run a premium over staff base pay, in exchange for no benefits such as health insurance or paid time off and no guaranteed minimum hours. The term comes from the Latin "per diem," meaning "by the day." In critical access hospitals, per diem nurses are the primary flexible staffing mechanism for covering gaps without an agency.
+Per diem nursing means working on an as-needed basis without a guaranteed schedule. Many hospitals use "PRN" for the same role, though the two terms are not always identical. Per diem nurses are called to cover shifts when full-time staff are unavailable, due to callouts, vacations, or census spikes. Per diem rates usually carry a premium over staff base pay, in exchange for no benefits such as health insurance or paid time off and no guaranteed minimum hours. In a critical access hospital, a per diem pool is how a gap gets covered without calling an agency or pushing staff into overtime.
 
 ## Key Takeaways
 
 - The core trade is flexibility for security: a higher hourly rate in return for no set schedule, no guaranteed hours, and no benefits.
-- Per diem rates commonly run a premium over staff base pay, often estimated in the 20-30% range, paid in lieu of benefits and guaranteed hours.
-- "Per diem" describes an employment status (paid by the day). "PRN" is the clinical term for the same as-needed arrangement, and the two are often used interchangeably.
+- Per diem rates usually carry a premium over staff base pay, paid in place of benefits and guaranteed hours. The size varies by region and facility, and there is no federal benchmark.
+- Per diem and PRN are often used interchangeably, but the American Nurses Association separates them. A PRN nurse is usually tied to one facility and its minimum-hours policy; a per diem nurse can work for several facilities, with no minimum and no benefits.
 - A maintained per diem pool is the main alternative to costly agency nurses, who add an agency margin on top of the nurse's pay.
 - For a critical access hospital, an up-to-date per diem availability list is the key to fast callout coverage and to meeting the staffing requirement under [42 CFR §485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631).
 - The same discipline that maintains the pool is what good [nurse scheduling software](/nurse-scheduling-software) automates: tracking who is available and ranking who to call first.
@@ -43,15 +43,15 @@ Per diem nursing, also called PRN nursing, means working on an as-needed, day-by
 
 ## What Is the Difference Between Per Diem and PRN Nursing?
 
-In practice, per diem and PRN describe the same arrangement from two angles. "PRN" stands for "pro re nata," the clinical Latin term meaning "as the situation requires." "Per diem" is the employment-status term, meaning "by the day." Both refer to a nurse who works on an as-needed basis with no guaranteed hours.
+"PRN" stands for "pro re nata," Latin for "as the situation requires." "Per diem" is Latin for "by the day," though per diem nurses are paid by the hour for each shift they work. Both terms describe a nurse who works as needed with no guaranteed hours, and many hospitals use them for the same role.
 
-The distinction matters mostly in how each word is used. PRN is the term you see on a unit's staffing plan or a shift assignment: it describes the work being as-needed. Per diem is the term used in payroll, recruiting, and benefits discussions: it describes the nurse's status as paid per day worked rather than salaried. Most facilities use the two interchangeably, and a nurse hired into a "PRN pool" and one hired "per diem" are generally the same role.
+Where the terms do differ, the [American Nurses Association](https://www.nursingworld.org/content-hub/resources/nursing-resources/per-diem-nursing/) draws the line this way. A PRN nurse is usually attached to one facility, may have to meet its minimum-hours policy, and may receive some workplace benefits. A per diem nurse can work for several facilities, has no minimum-hours requirement, and gets no benefits. Definitions vary by employer, so check how your own hospital's policy uses each term.
 
 ## Why Do Per Diem Nurses Earn a Pay Premium?
 
 Per diem nurses are paid a premium over staff base pay because that premium stands in for everything they do not receive: health insurance, paid time off, retirement contributions, and a guaranteed number of hours. The hourly rate is higher, but the total compensation package is structured differently from a benefited staff role.
 
-The size of the premium has no single federal benchmark, and it varies by region, specialty, and facility. A common estimate is that per diem rates run in the 20-30% range above staff base pay for the same role. The [American Nurses Association](https://www.nursingworld.org/content-hub/resources/nursing-resources/per-diem-nursing/) frames the mechanism plainly: per diem pay is set higher to compensate for the absence of benefits and schedule security. Treat the specific percentage as an estimate, not a fixed rate, and confirm local numbers with the facility.
+The size of the premium has no single federal benchmark, and it varies by region, specialty, and facility. The [American Nurses Association](https://www.nursingworld.org/content-hub/resources/nursing-resources/per-diem-nursing/) notes that per diem roles usually pay more, and that the nurse gives up benefits and full-time job security in return. Confirm local rates with the facility.
 
 ## Is Per Diem Nursing Worth It for a Nurse?
 
@@ -78,7 +78,7 @@ A functioning per diem pool at a critical access hospital typically includes:
 
 Managing a [per diem pool](/blog/prn-pool-critical-access-hospital) requires active maintenance. Availability must be tracked, since per diem nurses may be available on specific days only, may have blackout periods, or may be juggling availability across multiple employers. Nurse managers often maintain this via text chains, informal agreements, or shared spreadsheets, none of which scale well when coverage gaps become urgent.
 
-One recurring problem is availability list decay. A nurse added 18 months ago may have moved, taken a job elsewhere, or changed their available days, and an out-of-date list means calling people for shifts they cannot accept during an already stressful callout. The hospitals that hold coverage most reliably maintain the pool on a schedule rather than rebuild it during a crisis, which is harder to do with [limited IT](/blog/nurse-scheduling-no-it-department-rural-hospital) to lean on.
+One recurring problem is availability list decay. A nurse added 18 months ago may have moved, taken a job elsewhere, or changed their available days, and an out-of-date list means calling people for shifts they cannot accept during an already stressful callout. Keeping the pool current on a set schedule, instead of rebuilding it during a crisis, is what makes the pool usable at 5 a.m. That upkeep is harder with [limited IT](/blog/nurse-scheduling-no-it-department-rural-hospital) to lean on.
 
 ## How Does Per Diem Nursing Differ from Agency Nursing?
 
@@ -102,13 +102,13 @@ Per diem and agency nurses both provide flexible, non-permanent coverage, but th
         <tr>
           <td class="border border-slate-300 p-3 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100 align-top">Employer</td>
           <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Hospital employee</td>
-          <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Direct, paid by the day</td>
+          <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Direct, paid per shift worked</td>
           <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Staffing agency</td>
         </tr>
         <tr>
           <td class="border border-slate-300 p-3 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100 align-top">Cost to the hospital</td>
           <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Base wage plus benefits</td>
-          <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Base wage plus a premium (est. 20-30%), no benefits</td>
+          <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Base wage plus a premium that varies by facility, no benefits</td>
           <td class="border border-slate-300 p-3 dark:border-slate-700 align-top">Agency bill rate (nurse pay plus agency margin)</td>
         </tr>
         <tr>
@@ -134,7 +134,7 @@ Per diem and agency nurses both provide flexible, non-permanent coverage, but th
   </div>
 </figure>
 
-**Per diem nurses** are employed directly by the hospital, or contracted individually. They know the facility, its EMR system, its protocols, and often its patients. Onboarding cost is minimal or zero for former staff. The premium above base rates, commonly estimated in the 20-30% range, is paid directly by the hospital.
+**Per diem nurses** are employed directly by the hospital, or contracted individually. They know the facility, its EMR system, its protocols, and often its patients. Onboarding cost is minimal or zero for former staff. The premium above base rates is paid directly by the hospital, with no agency margin on top.
 
 **Agency nurses**, also called travel nurses on longer assignments, come through a staffing agency. The agency charges a bill rate that includes its margin on top of the nurse's pay, so the effective cost runs well above a direct per diem rate once agency margin, benefits load, and orientation time are factored in. For short-notice day coverage at a small rural hospital, that gap is the core reason CAHs prefer per diem when they can fill the shift internally.
 
@@ -148,7 +148,7 @@ An unstructured callout process introduces delay and inconsistency. Under [42 CF
 
 ## How Does SimpleScheduleAI Help With Per Diem Coverage?
 
-SimpleScheduleAI is nurse scheduling software we build and operate ourselves, delivered as a service: the AI builds the schedule, our scheduling team checks it, and you approve. For per diem coverage specifically, the service tracks per diem availability, including which PRN staff have not submitted theirs yet, and when a shift opens it produces a ranked callout shortlist of who to contact first, with staff options ahead of per diem and agency. Gaps get filled from a list instead of a frantic phone tree. See the AI rank a per diem callout shortlist and build a compliant schedule live in the [interactive simulator](/simulator). It is built for Texas Critical Access Hospitals, and the availability data and ranked shortlist are what make callouts an executable checklist rather than a judgment call. One honest limitation: SimpleScheduleAI is not the right fit for large multi-site health systems, hospitals outside Texas today, or facilities that want only a self-serve app with no managed help. To see [how SimpleScheduleAI works](/how-it-works) and how it fits [scheduling for Critical Access Hospitals](/critical-access-hospital-scheduling), start there, or [book a call with our team](https://cal.com/gautham-8bdvdx/30min).
+SimpleScheduleAI is nurse scheduling software we build and operate ourselves, delivered as a service: the AI builds the schedule, our scheduling team checks it, and you approve. For per diem coverage specifically, the service tracks per diem availability, including which PRN staff have not submitted theirs yet. When a shift opens, the service produces a ranked callout shortlist of who to contact first, with straight-time options ranked ahead of overtime. Gaps get filled from a list instead of a frantic phone tree. See the AI rank a per diem callout shortlist and build a compliant schedule live in the [interactive simulator](/simulator). It is built for Texas Critical Access Hospitals, and the availability data and ranked shortlist are what make callouts an executable checklist rather than a judgment call. One honest limitation: SimpleScheduleAI is not the right fit for large multi-site health systems, hospitals outside Texas today, or facilities that want only a self-serve app with no managed help. To see [how SimpleScheduleAI works](/how-it-works) and how it fits [scheduling for Critical Access Hospitals](/critical-access-hospital-scheduling), start there, or [book a call with our team](https://cal.com/gautham-8bdvdx/30min).
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
@@ -160,13 +160,13 @@ SimpleScheduleAI is nurse scheduling software we build and operate ourselves, de
 ## Frequently Asked Questions
 
 **Q: How does per diem nursing pay work, and what can you earn?**
-Per diem nurses are paid an hourly rate set above the standard base rate for the role, commonly estimated in the 20-30% range, in lieu of benefits and schedule guarantees. There is no single salary figure: they are paid only for shifts they accept and work, with no guaranteed minimum hours, so annual earnings depend entirely on how many shifts they pick up. Some facilities add a small on-call fee for held availability windows. Confirm current local rates with the hiring facility or registry.
+Per diem nurses are paid an hourly rate set above the standard base rate for the role, in lieu of benefits and schedule guarantees. There is no single salary figure: they are paid only for shifts they accept and work, with no guaranteed minimum hours, so annual earnings depend entirely on how many shifts they pick up. Some facilities add a small on-call fee for held availability windows. Confirm current local rates with the hiring facility or registry.
 
 **Q: Can a per diem nurse work at more than one hospital?**
-Yes. Many per diem nurses hold spots in more than one facility's pool to stack enough shifts together, which is part of why availability tracking matters for the hospitals that rely on them. The practical limits are holding an active license for each state and managing overlapping commitments.
+Yes. Many per diem nurses hold spots in more than one facility's pool to stack enough shifts together, which is part of why availability tracking matters for the hospitals that rely on them. The practical limits are licensure and overlapping commitments. A nurse needs a license valid in each state where they work, and a multistate license under the Nurse Licensure Compact covers every state that has implemented the compact, including Texas.
 
 **Q: What is the difference between per diem and agency nursing?**
-Per diem nurses are directly employed or individually contracted by the hospital and typically know the facility. Agency nurses come through a staffing company that adds its margin on top of the nurse's pay, so the effective cost runs higher, and they require facility orientation. Per diem is the preferred model for critical access hospitals because it is less expensive and operationally smoother once the pool exists.
+Per diem nurses are directly employed or individually contracted by the hospital and typically know the facility. Agency nurses come through a staffing company that adds its margin on top of the nurse's pay, so the effective cost runs higher, and they require facility orientation. For a critical access hospital, a per diem pool usually costs less than agency cover because there is no agency margin. Per diem nurses who already know the unit also need less orientation.
 
 **Q: Is per diem the best scheduling option for a 25-bed hospital?**
 A maintained per diem pool is usually the most cost-effective first line for a small facility, ahead of agency staffing. The constraint is keeping the pool and its availability current. Pairing the pool with [scheduling software for a 25-bed hospital](/blog/best-scheduling-software-25-bed-hospital) that tracks availability and ranks callouts is what makes it dependable in practice.

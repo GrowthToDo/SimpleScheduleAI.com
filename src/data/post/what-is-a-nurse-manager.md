@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-08-22T00:00:00Z
+updateDate: 2026-12-11T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'What Is a Nurse Manager? Role and Scheduling Duties'
 excerpt: >
@@ -41,7 +42,7 @@ At a large hospital, the nurse manager is a dedicated administrative position. A
 
 In that setting, scheduling is not a background task that happens between other duties. For many nurse managers at small hospitals, scheduling occupies a significant and measurable share of their workweek.
 
-How much of the week does that take? In our interviews with more than 30 nurse managers, the consistent answer was 8 to 12 hours in a typical week, as an average across the 4-6 week scheduling cycle. The rhythm is lumpy: the schedule build lands once per cycle, while swap requests and callout cover can land in any week. That is an estimate from those conversations, not a measured time study. The activity-by-activity split is in our guide to [where nurse manager scheduling time actually goes](/blog/nurse-manager-scheduling-time-breakdown).
+How much of the week does that take? In our interviews with more than 30 nurse managers, the consistent answer was 8 to 12 hours in a typical week, as an average across a 4-week scheduling cycle. The rhythm is lumpy: the schedule build lands once per cycle, while swap requests and callout cover can land in any week. That is an estimate from those conversations, not a measured time study. The activity-by-activity split is in our guide to [where nurse manager scheduling time actually goes](/blog/nurse-manager-scheduling-time-breakdown).
 
 Put your own rate against it and the number gets concrete. At an illustrative $50 an hour loaded rate, 10 hours a week is about $26,000 a year of leadership time going into a task most facilities have never formally measured. Run that math with your own figure rather than ours. It also excludes the downstream cost of scheduling errors, unnecessary overtime, compliance gaps, and the retention effect of a schedule staff consider unfair.
 
@@ -55,7 +56,7 @@ We cover the full comparison separately, including whether a charge nurse counts
 
 The nurse manager's scheduling work breaks down into several distinct tasks, each with its own time and complexity profile:
 
-**Schedule construction:** [Building the initial draft schedule](/blog/nursing-staff-scheduling-small-hospital) for the next 4-6 week period. This involves matching staff availability, credential requirements, contract constraints (maximum hours, minimum rest periods), and patient coverage requirements. In our interview-based model, the initial build at a 20-nurse critical access hospital working in Excel takes 4 to 6 hours per cycle.
+**Schedule construction:** [Building the initial draft schedule](/blog/nursing-staff-scheduling-small-hospital) for the next 4-week period. This involves matching staff availability, credential requirements, contract constraints (maximum hours, minimum rest periods), and patient coverage requirements. In our interview-based model, the initial build at a 20-nurse critical access hospital working in Excel takes 4 to 6 hours per cycle.
 
 **Request management:** Processing time-off requests, shift swap requests, and availability changes from staff. These arrive continuously and require the manager to update the schedule, verify that coverage remains intact, and communicate decisions back to staff.
 
@@ -76,7 +77,7 @@ A nurse manager's typical day includes reviewing staffing for the current and up
 Our own interviews with more than 30 nurse managers put it at 8 to 12 hours per week across all the related tasks: schedule construction, callout management, swap requests, and overtime tracking. At an illustrative $50 an hour loaded rate, 10 of those hours a week works out to roughly $26,000 a year of leadership time, which could otherwise go to staff development, patient care, or planning. Use your own rate to get your own number.
 
 **Q: How much does a nurse manager make?**
-There is no federal wage figure for the title. The 2018 Standard Occupational Classification list contains no entry for nurse manager; BLS counts the role inside medical and health services managers (SOC 11-9111), where the median annual wage was $117,960 in May 2024. For comparison, registered nurses (SOC 29-1141) had a median of $93,600 in May 2024. Salary sites quoting a precise nurse manager salary are averaging job postings, not citing the federal survey.
+There is no federal wage figure for the title. The 2018 Standard Occupational Classification list contains no entry for nurse manager; BLS counts the role inside medical and health services managers (SOC 11-9111), where the median annual wage was $123,860 in May 2025. For comparison, registered nurses (SOC 29-1141) had a median of $97,550 in May 2025. Salary sites quoting a precise nurse manager salary are averaging job postings, not citing the federal survey.
 
 **Q: Who does the nurse manager report to?**
 At most hospitals the nurse manager reports to the director of nursing or the chief nursing officer. At a Critical Access Hospital those layers often collapse, and the nurse manager may be the director of nursing, reporting straight to the administrator or CEO. In Texas the top of that chain is set by state licensing, which requires nursing services under a chief nursing officer who is an RN. The federal critical access hospital rules require no nursing leadership title at all.
@@ -92,9 +93,9 @@ For more on how SimpleScheduleAI supports nurse managers at critical access hosp
 
 ## Sources
 
-[1] Medical and health services managers, median annual wage $117,960 in May 2024, SOC 11-9111. [U.S. Bureau of Labor Statistics](https://www.bls.gov/ooh/management/medical-and-health-services-managers.htm). The 2018 Standard Occupational Classification detailed occupation list contains no entry for "nurse manager" or "charge nurse": [bls.gov/soc](https://www.bls.gov/soc/2018/major_groups.htm). Verified 2026-08-19.
+[1] Medical and health services managers, median annual wage $123,860 in May 2025, SOC 11-9111. [U.S. Bureau of Labor Statistics](https://www.bls.gov/ooh/management/medical-and-health-services-managers.htm). The 2018 Standard Occupational Classification detailed occupation list contains no entry for "nurse manager" or "charge nurse": [bls.gov/soc](https://www.bls.gov/soc/2018/major_groups.htm). Verified 2026-12-11.
 
-[2] Registered nurses, median annual wage $93,600 in May 2024, SOC 29-1141. [U.S. Bureau of Labor Statistics, Occupational Outlook Handbook](https://www.bls.gov/ooh/healthcare/registered-nurses.htm). Verified 2026-08-19.
+[2] Registered nurses, median annual wage $97,550 in May 2025, SOC 29-1141. [U.S. Bureau of Labor Statistics, Occupational Outlook Handbook](https://www.bls.gov/ooh/healthcare/registered-nurses.htm). Verified 2026-12-11.
 
 [3] U.S. Department of Labor, Wage and Hour Division, Fair Labor Standards Act. [dol.gov](https://www.dol.gov/agencies/whd/flsa).
 

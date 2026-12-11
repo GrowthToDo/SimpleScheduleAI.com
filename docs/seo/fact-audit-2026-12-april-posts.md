@@ -34,7 +34,11 @@ Clean: `what-is-nursing-overtime`, `home-health-care-scheduling-vs-hospital`.
   nursing-scheduling-software-ai callout timing re-attributed to "our estimate from nurse manager
   interviews" (the time-breakdown post frames the figures as a model). Each passed fact-check and
   proofread agents (four rounds); verdicts in `.publish/`.
-- Still to fix: the rest of Batches B, D, A and E, plus the two "found while fixing" items below.
+- Fixed 2026-12-11 (Batch B): what-is-a-nurse-manager (BLS May 2025, 4-week cycle),
+  what-is-clinical-scheduling (1,386 CAHs Oct 2026 via RHIhub, holiday wording, volume claims),
+  what-is-per-diem-nursing (ANA per diem vs PRN distinction, no "paid by the day", no 20-30%, NLC).
+  Facts dossier updated (BLS May 2025, CAH count, 482.23(b)(1)).
+- Still to fix: Batches D, A and E, plus the "found while fixing" items below.
 
 ## Batch C (software buyers) — 23 WRONG / 23 UNSUPPORTED
 Cross-cutting: (1) "CMS 485.635 requires staffing records/audit trail" FALSE (485.635 has no staffing-record language; on-duty rule = 485.631(a)(5)). (2) SSAI callout shortlist "certification match / fairness history" FALSE (inventory 4.5/4.6). (3) "30-60 min per callout" vs interview canon "45 min at best, 2-3 h when 4-5 called".
@@ -73,4 +77,5 @@ Source extracts: scratchpad/fcB/
 
 - Six more live posts rendered a markdown link as raw text inside an HTML block (aladtec-vs-managed-service, best-nurse-scheduling-software-2026, m7-health-vs-simplescheduleai, managed-service-vs-scheduling-software, onshift-alternatives, shiftwizard-vs-managed-service). Fixed to `<a>` tags; check-blog now fails this (rule 1b).
 - m7-health-vs-simplescheduleai and managed-service-vs-scheduling-software carry the same "CMS §485.635 documentation" misattribution (485.635 has no staffing-record language). Not yet fixed.
+- "Agency always last" on the callout shortlist is not what the callout ranker does (`src/lib/callout/escalation.ts` sorts eligible/ineligible, then straight-time before overtime, then score; agency gets the lowest source bonus and a "last resort" caution but a straight-time agency nurse can outrank an overtime staff nurse). Only the coverage-request ranker (`find-candidates.ts`) keeps agency last. Found 2026-12-11 by grep "agency always last|agency last|agency comes last|agency at the bottom" in: december-nurse-callout-surge-cah, qgenda-vs-shiftwizard-vs-simplescheduleai, prn-pool-critical-access-hospital, what-is-a-float-pool-nurse, what-is-nursing-overtime, what-is-nursegrid-manager, src/pages/product.astro. Each hit still needs reading in context. Not yet fixed.
 - nurse-manager-scheduling-time-breakdown L113: "filtered by overtime status, certification, and availability" — certifications are not consulted by any rule (inventory §6.5). Not yet fixed.
