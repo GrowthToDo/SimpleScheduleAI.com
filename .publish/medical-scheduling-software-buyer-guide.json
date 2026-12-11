@@ -71,15 +71,15 @@
     },
     "indexNow": {
       "value": "DONE",
-      "setBy": "2026-08-10",
-      "setAt": "2026-08-10T10:55:57.850Z",
-      "contentHash": "8befa82bb0a86c481ac481413568b6e509ec6130fefa69b67516d68c8f330944"
+      "setBy": "2026-12-11 after deploy 9ef8850e verified live: IndexNow HTTP 200 (160 URLs)",
+      "setAt": "2026-12-11T17:14:47.727Z",
+      "contentHash": "30ddc4c8724748875975c007aa23cf1407faaec2ea61358ed8dba86de74e5cb3"
     },
     "gscSitemap": {
       "value": "DONE",
-      "setBy": "2026-08-10",
-      "setAt": "2026-08-10T10:55:59.024Z",
-      "contentHash": "8befa82bb0a86c481ac481413568b6e509ec6130fefa69b67516d68c8f330944"
+      "setBy": "2026-12-11 sitemap-index.xml resubmitted 17:14",
+      "setAt": "2026-12-11T17:14:47.860Z",
+      "contentHash": "30ddc4c8724748875975c007aa23cf1407faaec2ea61358ed8dba86de74e5cb3"
     }
   },
   "overrides": []
