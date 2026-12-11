@@ -138,8 +138,8 @@ These repeatedly slip past agent passes. Check each explicitly.
       ("stores the group assignments", "automatically applies rotation rules", audit-trail
       "reason codes", shortlist "in seniority order" — all inventions caught on live posts).
       Claimable product truths ONLY: (a) weekend fairness with a per-nurse count carried across
-      periods; holidays only through a calendar-year check that flags imbalance (no carryover in
-      the generator); nights and charge are NOT balanced, though a per-nurse count can be read off
+      periods; holidays "balanced against the team's average within each schedule" (never "across the
+      year" or "carried over"); holiday list set at onboarding; nights and charge are NOT balanced, though a per-nurse count can be read off
       the schedule record on request (inventory "Holidays, nights and charge counts",
       code-verified 2026-10-15); (b) ranked callout replacement candidates with reasons = skills,
       role, charge coverage, overtime risk (never seniority); (c) every schedule change logged

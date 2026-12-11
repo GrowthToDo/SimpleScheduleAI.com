@@ -25,6 +25,17 @@ Every other line below is still an agent finding: re-check each before editing.
 
 Clean: `what-is-nursing-overtime`, `home-health-care-scheduling-vs-hospital`.
 
+## Fix status
+
+- Fixed 2026-12-10 (cc4a72ac): nurse-scheduling-software-vs-excel, nursing-scheduling-software-ai.
+- Fixed 2026-12-11: healthcare-staffing-software-small-hospitals, hospital-staffing-software-features-cah,
+  medical-scheduling-software-buyer-guide, free-nurse-schedule-templates,
+  what-is-a-critical-access-hospital (CFR 485.606/.610/.620, 482.23(b)(1), RHIhub 101% + sequestration).
+  nursing-scheduling-software-ai callout timing re-attributed to "our estimate from nurse manager
+  interviews" (the time-breakdown post frames the figures as a model). Each passed fact-check and
+  proofread agents (four rounds); verdicts in `.publish/`.
+- Still to fix: the rest of Batches B, D, A and E, plus the two "found while fixing" items below.
+
 ## Batch C (software buyers) — 23 WRONG / 23 UNSUPPORTED
 Cross-cutting: (1) "CMS 485.635 requires staffing records/audit trail" FALSE (485.635 has no staffing-record language; on-duty rule = 485.631(a)(5)). (2) SSAI callout shortlist "certification match / fairness history" FALSE (inventory 4.5/4.6). (3) "30-60 min per callout" vs interview canon "45 min at best, 2-3 h when 4-5 called".
 - nursing-scheduling-software-ai: table "Manager time per cycle" 8-12h is weekly (L97-101); L52 4-6h is Excel build not software, "20-30 min review" vs 1-2h/wk; ML/"learns" claims L152/L184/L192 (engine deterministic); L78 "calibration 2-4 weeks" vs 3-5 business days + 2 weeks, also L204; callout 4 criteria L64/L196; L146 certifications; L72 underclaims (Level1 needs Level5); L64/L111/L196 30-60 min; L112 15-30 min unsourced; L136 "premium tiers"; L134/137 "CMS audit trail" row; L156 pilot; L200 API Healthcare = symplr.

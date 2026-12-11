@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "what-is-a-critical-access-hospital",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:56.653Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:56.910Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:58.320Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:58.332Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:58.332Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:58.332Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:58.333Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-10T16:33:58.333Z",
+      "contentHash": "faedec71b7e1147e95d94f27d72cce91bb61ca0216461e1375841b437a8b6f9f"
+    }
+  },
+  "recorded": {
+    "proofread": {
+      "value": "READY",
+      "setBy": "fact-audit fix 2026-12-10: reviewer rounds (final pass a5d5); final-pass wording fixes applied verbatim except CAH sequestration line (reworded to RHIhub's 'as of April 1, 2013'); image unchanged, founder OK stands",
+      "setAt": "2026-12-10T16:33:58.474Z",
+      "contentHash": "11c2f0339ee4afe7776c14cd4189a3c933940759c21c27721a83cafc651c37a4"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "fact-audit fix 2026-12-10: final reviewer pass FACTCHECK PASS on all edited lines",
+      "setAt": "2026-12-10T16:34:17.729Z",
+      "contentHash": "11c2f0339ee4afe7776c14cd4189a3c933940759c21c27721a83cafc651c37a4"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder 2026-12-11: 'Push and submit' (told it counts as image OK; images unchanged)",
+      "setAt": "2026-12-11T17:11:52.184Z",
+      "contentHash": "11c2f0339ee4afe7776c14cd4189a3c933940759c21c27721a83cafc651c37a4"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder 2026-12-11: 'Push and submit'",
+      "setAt": "2026-12-11T17:11:52.315Z",
+      "contentHash": "11c2f0339ee4afe7776c14cd4189a3c933940759c21c27721a83cafc651c37a4"
+    }
+  },
+  "overrides": []
+}

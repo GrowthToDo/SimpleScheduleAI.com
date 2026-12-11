@@ -61,7 +61,7 @@ AI scheduling addresses four specific problems that manual scheduling handles po
 
 **Multiple draft options.** Manual scheduling produces one schedule, the one the manager built. AI scheduling produces multiple options representing different optimization priorities: a cost-optimized schedule (lowest overtime), a fairness-optimized schedule (most equitable distribution of undesirable shifts), and a balanced schedule (reasonable trade-offs across both). The nurse manager chooses based on the current cycle's priorities.
 
-**Ranked callout replacement.** When a nurse calls out, finding the best available replacement by hand means checking each nurse's availability, skills, unit competency, charge qualification, and overtime hours. In our interviews with nurse managers, the whole callout took 45 minutes at best, from that search to phoning until someone agreed. A callout took 2 to 3 hours when four or five nurses had to be called. AI ranking applies those checks at once and removes the search, surfacing a ranked list in seconds.
+**Ranked callout replacement.** When a nurse calls out, finding the best available replacement by hand means checking each nurse's availability, skills, unit competency, charge qualification, and overtime hours. By our estimate from nurse manager interviews, the whole callout takes 45 minutes at best, from that search to phoning until someone agrees. A callout takes 2 to 3 hours when four or five nurses have to be called. AI ranking applies those checks at once and removes the search, surfacing a ranked list in seconds.
 
 **Proactive overtime risk identification.** AI scheduling tracks cumulative hours per nurse across the cycle and flags overtime risk before it materializes. Rather than discovering that a nurse has worked 38 hours and will hit overtime if she covers Thursday's callout, the system identifies this risk during schedule building, not on Friday morning.
 
@@ -193,7 +193,7 @@ Accuracy depends on data quality and on the rules set up at onboarding. For a CA
 
 **Q: How does AI nursing scheduling handle last-minute callouts?**
 
-When a nurse calls out, the AI system first flags who cannot take the shift. The flagged nurses are anyone on leave or short on rest, a per-diem nurse who did not offer that date, and anyone unable to cover a charge slot. The system ranks the rest by skill match, competency for the unit, charge coverage, and overtime risk, with straight-time nurses first, and returns the shortlist in seconds. The nurse manager contacts the top-ranked nurse. In our interviews, the whole callout, from finding candidates to phoning until someone agrees, took 45 minutes at best and 2 to 3 hours when several nurses had to be called. The shortlist removes the search.
+When a nurse calls out, the AI system first flags who cannot take the shift. The flagged nurses are anyone on leave or short on rest, a per-diem nurse who did not offer that date, and anyone unable to cover a charge slot. The system ranks the rest by skill match, competency for the unit, charge coverage, and overtime risk, with straight-time nurses first, and returns the shortlist in seconds. The nurse manager contacts the top-ranked nurse. By our estimate from nurse manager interviews, the whole callout, from finding candidates to phoning until someone agrees, takes 45 minutes at best and 2 to 3 hours when several nurses have to be called. The shortlist removes the search.
 
 **Q: Do you need IT infrastructure to use AI nurse scheduling?**
 
