@@ -5,64 +5,69 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-09-29T07:14:25.579Z",
-      "contentHash": "3276192ebdbbe70f022e6469829bc3700b18de98b75cbee4c666b2559f31bc03"
+      "checkedAt": "2026-12-12T04:55:42.315Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-09-29T07:14:27.313Z",
-      "contentHash": "3276192ebdbbe70f022e6469829bc3700b18de98b75cbee4c666b2559f31bc03"
+      "checkedAt": "2026-12-12T04:55:42.591Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-09-29T07:14:29.095Z",
-      "contentHash": "3276192ebdbbe70f022e6469829bc3700b18de98b75cbee4c666b2559f31bc03"
+      "checkedAt": "2026-12-12T04:55:43.581Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-09-29T07:14:29.141Z",
-      "contentHash": "3276192ebdbbe70f022e6469829bc3700b18de98b75cbee4c666b2559f31bc03"
+      "checkedAt": "2026-12-12T04:55:43.598Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-09-29T07:14:29.160Z",
-      "contentHash": "3276192ebdbbe70f022e6469829bc3700b18de98b75cbee4c666b2559f31bc03"
+      "checkedAt": "2026-12-12T04:55:43.608Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-09-29T07:14:29.160Z",
-      "contentHash": "3276192ebdbbe70f022e6469829bc3700b18de98b75cbee4c666b2559f31bc03"
+      "checkedAt": "2026-12-12T04:55:43.608Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-09-29T07:14:29.161Z",
-      "contentHash": "3276192ebdbbe70f022e6469829bc3700b18de98b75cbee4c666b2559f31bc03"
+      "checkedAt": "2026-12-12T04:55:43.610Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:55:43.610Z",
+      "contentHash": "a2bf33471200a4d7046f3c61f45a4c645e5e2e0118d244d4f688d7859e6f1c9f"
     }
   },
   "recorded": {
     "proofread": {
       "value": "READY",
-      "setBy": "main-session",
-      "setAt": "2026-09-29T07:14:30.069Z",
-      "contentHash": "cf2f10ac0c315e47d6d86196946afcb8dfb7d0095b8b3a14df05241a16b9bebc"
+      "setBy": "proofread agent + final review agent; all fixes applied 2026-12-12",
+      "setAt": "2026-12-12T04:55:43.891Z",
+      "contentHash": "ea9da73a5947e4df979dc190b7e503a1fecaf17f636d64e8a5a11c20485545e0"
     },
     "factCheck": {
       "value": "PASS",
-      "setBy": "main-session",
-      "setAt": "2026-09-29T07:14:31.335Z",
-      "contentHash": "cf2f10ac0c315e47d6d86196946afcb8dfb7d0095b8b3a14df05241a16b9bebc"
+      "setBy": "fact-check agent (4 FAIL fixed) + final review agent 2026-12-12",
+      "setAt": "2026-12-12T04:55:43.757Z",
+      "contentHash": "ea9da73a5947e4df979dc190b7e503a1fecaf17f636d64e8a5a11c20485545e0"
     },
     "founderApproval": {
       "value": "YES",
-      "setBy": "founder",
-      "setAt": "2026-09-29T07:14:33.588Z",
-      "contentHash": "cf2f10ac0c315e47d6d86196946afcb8dfb7d0095b8b3a14df05241a16b9bebc"
+      "setBy": "founder: Push and submit 2026-12-12",
+      "setAt": "2026-12-12T04:58:13.757Z",
+      "contentHash": "ea9da73a5947e4df979dc190b7e503a1fecaf17f636d64e8a5a11c20485545e0"
     },
     "imageEyeball": {
       "value": "OK",
-      "setBy": "founder",
-      "setAt": "2026-09-29T07:14:32.593Z",
-      "contentHash": "cf2f10ac0c315e47d6d86196946afcb8dfb7d0095b8b3a14df05241a16b9bebc"
+      "setBy": "founder: Push and submit 2026-12-12 (images unchanged)",
+      "setAt": "2026-12-12T04:58:13.630Z",
+      "contentHash": "ea9da73a5947e4df979dc190b7e503a1fecaf17f636d64e8a5a11c20485545e0"
     },
     "indexNow": {
       "value": "DONE",
@@ -102,7 +107,13 @@
       "publishDate": "2026-09-25T00:00:00Z",
       "postType": "mofu",
       "observations": {
-        "undefinedTerms": ["PRN", "R", "§258.004(b)", "straight time", "time and a half"],
+        "undefinedTerms": [
+          "PRN",
+          "R",
+          "§258.004(b)",
+          "straight time",
+          "time and a half"
+        ],
         "mondayActions": [
           "List current PRN nurses with unit clearance and last shift date",
           "Set a due date for next cycle's PRN availability and send the request today",

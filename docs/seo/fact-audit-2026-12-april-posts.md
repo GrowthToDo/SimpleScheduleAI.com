@@ -56,7 +56,19 @@ Clean: `what-is-nursing-overtime`, `home-health-care-scheduling-vs-hospital`.
   credential audit trail, first schedule inside two weeks, EHR FAQ now names MEDITECH and TruBridge
   workforce modules, volume and duration claims removed), free-nurse-scheduling-software (FS#54
   title, Connecteam HIPAA account is a paid add-on).
-- Still to fix: the "found while fixing" items below.
+- Fixed 2026-12-12 (found while fixing): agency-last shortlist claims in what-is-a-float-pool-nurse,
+  what-is-nursing-overtime, qgenda-vs-shiftwizard-vs-simplescheduleai, prn-pool-critical-access-hospital
+  and what-is-nursegrid-manager (now "agency flagged as a last resort"); §485.635 staffing-record
+  claims replaced with Appendix W wording in m7-health-vs-simplescheduleai,
+  managed-service-vs-scheduling-software, qgenda-vs-shiftwizard-vs-simplescheduleai and
+  nurse-scheduling-no-it-department-rural-hospital; time-breakdown "filtered by certification";
+  Fact Sheet #54 titles in the three remaining posts. december-nurse-callout-surge-cah,
+  prn-pool L85, how-to-handle-nurse-callouts and mandatory-nurse-overtime-by-state give the reader a
+  call order to follow, which is advice, not a product claim; left as is.
+- Still open (founder decision): src/pages/product.astro caption and the live v4e product video
+  narration say "Nurses without overtime first, agency last". The callout ranker does not keep agency
+  last (a straight-time agency nurse outranks an overtime staff nurse). Either re-cut the video line
+  or change escalation.ts to keep agency last, as find-candidates.ts already does.
 
 ## Batch C (software buyers) — 23 WRONG / 23 UNSUPPORTED
 Cross-cutting: (1) "CMS 485.635 requires staffing records/audit trail" FALSE (485.635 has no staffing-record language; on-duty rule = 485.631(a)(5)). (2) SSAI callout shortlist "certification match / fairness history" FALSE (inventory 4.5/4.6). (3) "30-60 min per callout" vs interview canon "45 min at best, 2-3 h when 4-5 called".

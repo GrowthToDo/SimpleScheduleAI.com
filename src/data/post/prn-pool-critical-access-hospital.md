@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-09-28T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'How to Set Up a PRN Pool at a Critical Access Hospital'
 excerpt: >
@@ -120,16 +121,16 @@ Other states set their own rules. Our [state guide to mandatory nurse overtime](
 
 Scheduling software can handle the date-keeping and the math: collecting available dates, building the schedule around them, ranking who to call and checking hours against overtime. Recruiting, credential verification, orientation and paying for the hours actually worked stay with HR, your credentialing process and your payroll or time clock system.
 
-| PRN pool job                                           | Who usually handles it               | Does SimpleScheduleAI do it?                                      |
-| ------------------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------- |
-| Recruiting PRN nurses                                  | HR and the nurse manager             | No                                                                |
-| License and certification checks, including expiry     | HR or a credentialing system         | No                                                                |
-| Orientation to each unit                               | Unit educator                        | No                                                                |
-| Collecting available dates and chasing missing replies | Scheduling software or a spreadsheet | Yes: tracks dates and flags PRN nurses who have not sent theirs   |
-| Building the schedule around those dates               | Scheduling software                  | Yes: a PRN nurse is never scheduled on a date they did not offer  |
-| Ranking who to call when a shift opens                 | Scheduling software                  | Yes: straight-time candidates rank ahead of overtime, agency last |
-| Checking hours against the 40-hour workweek            | Scheduling software or payroll       | Yes, for hours on the schedules it holds                          |
-| Recording hours worked and paying them                 | Time clock and payroll               | No                                                                |
+| PRN pool job                                           | Who usually handles it               | Does SimpleScheduleAI do it?                                                          |
+| ------------------------------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------- |
+| Recruiting PRN nurses                                  | HR and the nurse manager             | No                                                                                    |
+| License and certification checks, including expiry     | HR or a credentialing system         | No                                                                                    |
+| Orientation to each unit                               | Unit educator                        | No                                                                                    |
+| Collecting available dates and chasing missing replies | Scheduling software or a spreadsheet | Yes: tracks dates and flags PRN nurses who have not sent theirs                       |
+| Building the schedule around those dates               | Scheduling software                  | Yes: a PRN nurse is never scheduled on a date they did not offer                      |
+| Ranking who to call when a shift opens                 | Scheduling software                  | Yes: straight-time candidates rank ahead of overtime; agency flagged as a last resort |
+| Checking hours against the 40-hour workweek            | Scheduling software or payroll       | Yes, for hours on the schedules it holds                                              |
+| Recording hours worked and paying them                 | Time clock and payroll               | No                                                                                    |
 
 When you ask a vendor about PRN support, ask about each row separately. A tool can be strong on the schedule and have nothing for credentials, or the reverse.
 

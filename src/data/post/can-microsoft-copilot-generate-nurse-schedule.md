@@ -178,7 +178,7 @@ Use Copilot for a fast draft or a reformat if you are comfortable verifying cove
 1. eCFR, [42 CFR 485.631, Condition of Participation: Staffing and Staff Responsibilities (Critical Access Hospitals)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) (the on-duty licensed nurse requirement is at (a)(5))
 2. eCFR, [42 CFR 485.635, Condition of Participation: Provision of Services (Critical Access Hospitals)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) (nursing services standard at paragraph (d))
 3. Microsoft, [Microsoft 365 Copilot product page](https://www.microsoft.com/en-us/microsoft-365/copilot)
-4. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Hours Worked](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
+4. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Calculating Overtime Pay](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling service built for Critical Access Hospitals in Texas. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)

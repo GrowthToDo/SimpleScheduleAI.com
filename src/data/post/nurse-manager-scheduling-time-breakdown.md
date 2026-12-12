@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-07-10T00:00:00Z
-updateDate: 2026-07-10T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Where the 10 Hours of Nurse Manager Scheduling Time Actually Goes'
 excerpt: >
@@ -110,7 +110,7 @@ Three of the five are substantially reducible with the right tools: building the
 
 **Building the schedule** is the most straightforward to automate. A tool that generates a draft schedule respecting shift rules, overtime constraints, and fairness requirements eliminates the majority of the 4 to 6 hour build time. The nurse manager's role shifts from builder to reviewer.
 
-**Securing callout and absence cover** is reducible with a tool that immediately surfaces a ranked replacement list filtered by overtime status, certification, and availability. The 45-minute-to-3-hour phone sequence becomes a short review of a ranked list and one or two calls. Frequency of callouts does not change, but the time per event drops.
+**Securing callout and absence cover** is reducible with a tool that immediately surfaces a ranked replacement list ordered by overtime risk, competency for the unit, and availability. The 45-minute-to-3-hour phone sequence becomes a short review of a ranked list and one or two calls. Frequency of callouts does not change, but the time per event drops.
 
 **Adjusting the published schedule** is partly reducible from two directions: fairness tooling reduces the complaint rate that generates change requests (a roster that distributes nights, weekends, and holidays visibly and equitably produces fewer disputes), and cleaner initial drafts leave fewer errors to correct. The human conversations that remain are irreducible.
 

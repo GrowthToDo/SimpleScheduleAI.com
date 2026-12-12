@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-09-08T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'What Is NurseGrid Manager? Pricing, Coverage Alerts and Callouts Reviewed (2026)'
 excerpt: >
@@ -293,7 +294,7 @@ Put the five demo questions above to SimpleScheduleAI and the answers are these.
       <tr class="bg-slate-50">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Callout replacement</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Filtered list plus open-shift broadcast; manager picks and calls</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Top 3 candidates with reasons, ranked by skill match, competency for the unit, charge coverage and overtime risk; straight-time above overtime, agency last; manager picks and calls</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Top 3 candidates with reasons, ranked by skill match, competency for the unit, charge coverage and overtime risk; straight-time above overtime, agency flagged as a last resort; manager picks and calls</td>
       </tr>
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Weekend and night fairness over time</td>

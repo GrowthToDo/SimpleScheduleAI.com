@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-05-15T00:00:00Z
-updateDate: 2026-10-19T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'If You Buy Nurse Scheduling Software, Who Builds the Schedule Each Week?'
 excerpt: >
@@ -94,7 +94,7 @@ CAHs face three structural constraints that make the self-serve app model consis
       <p class="text-xs font-bold text-white">Compliance Config Complexity</p>
     </div>
     <div class="px-4 py-3">
-      <p class="text-xs text-slate-700 dark:text-slate-300">FLSA 8-and-80, CMS <a class="underline" href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635">§485.635</a>, Texas Labor Code. Configuring these correctly requires expertise most CAH staff do not have.</p>
+      <p class="text-xs text-slate-700 dark:text-slate-300">FLSA 8-and-80, CMS staffing rules (<a class="underline" href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631">§485.631</a>), Texas Health and Safety Code Chapter 258. Someone on staff has to configure each of these rules correctly.</p>
     </div>
   </div>
 </div>
@@ -160,9 +160,9 @@ The key differences between scheduling software and a managed service are who bu
         <td class="py-3 text-slate-600 dark:text-slate-400 align-top">Service implements and maintains</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100 align-top">CMS §485.635 documentation</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400 align-top">Varies by platform; often manual</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400 align-top">Automatic, always current</td>
+        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100 align-top">Staffing schedule record for a CMS survey</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400 align-top">Varies by platform</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400 align-top">Posted schedule and change log kept each cycle</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100 align-top">Callout replacement</td>
@@ -322,7 +322,7 @@ The workflow has four steps:
 
 3. **Callout management.** When a nurse calls out, the manager uses the callout module to generate a ranked replacement list in under two minutes. The list is filtered by unit competency requirements and sorted by overtime risk. The manager confirms the replacement.
 
-4. **Documentation maintenance.** [CMS §485.635](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals) staffing documentation is maintained automatically throughout each scheduling cycle. Pre-survey preparation takes under 30 minutes.
+4. **Documentation maintenance.** The posted schedule and a change log of every substitution are kept automatically through each scheduling cycle, ready when a [CMS surveyor reviews staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf).
 
 The total nurse manager time investment per scheduling cycle is under two hours. [See how the managed service works](/how-it-works).
 
@@ -372,7 +372,7 @@ The nurse manager retains decision authority in both models. She reviews and app
 
 **How does a managed scheduling service handle urgent callout replacements?**
 
-In a managed service like SimpleScheduleAI, the nurse manager uses the callout module to generate a ranked replacement list in under two minutes. The list is pre-filtered by unit competency requirements and sorted by overtime risk. The manager reviews the list, selects the best option, and makes the call. The service handles the preparation; the manager makes the confirmation decision. The total time from callout to confirmed replacement is typically under 15 minutes.
+With SimpleScheduleAI, the nurse manager uses the callout module to generate a ranked replacement list in under two minutes. The list is pre-filtered by unit competency requirements and sorted by overtime risk. The manager reviews the list, selects the best option, and makes the call. The service handles the preparation; the manager makes the confirmation decision. How fast the shift is filled depends on how quickly the first nurse answers.
 
 **Is a managed scheduling service more expensive than scheduling software?**
 

@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-10-26T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'What Is Nursing Overtime? How the 40-Hour Rule Works'
 excerpt: >
@@ -102,7 +103,7 @@ Texas does limit whether a hospital can require extra work. [Health and Safety C
 
 SimpleScheduleAI is an AI-native nurse scheduling service for [critical access hospital scheduling](/critical-access-hospital-scheduling) in Texas. AI builds your schedule, our scheduling team checks it, you approve.
 
-The [AI nurse scheduling](/ai-nurse-scheduling) behind each draft counts every nurse's scheduled hours in each week against the FLSA overtime threshold of 40 hours. A nurse who can cover a shift without going past 40 is used first. When a nurse calls out, the replacement shortlist ranks straight-time candidates above overtime ones, with agency last, as the [callout guide](/blog/how-to-handle-nurse-callouts) explains.
+The [AI nurse scheduling](/ai-nurse-scheduling) behind each draft counts every nurse's scheduled hours in each week against the FLSA overtime threshold of 40 hours. A nurse who can cover a shift without going past 40 is used first. When a nurse calls out, the replacement shortlist ranks straight-time candidates above overtime ones and flags agency nurses as a last resort, as the [callout guide](/blog/how-to-handle-nurse-callouts) explains.
 
 Five limits on that overtime check:
 

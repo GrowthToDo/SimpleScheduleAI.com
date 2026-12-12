@@ -219,7 +219,7 @@ Three four-week cycles is a reasonable first pass. On a small roster, one cycle 
 
 1. NSI Nursing Solutions, [2026 National Health Care Retention and RN Staffing Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf)
 2. CDC NIOSH, [Work-Hour Training for Nurses, Module 9: why night shifts are difficult](https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/02.html)
-3. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Hours Worked](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
+3. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Calculating Overtime Pay](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling service built for Critical Access Hospitals in Texas. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)

@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-05-18T00:00:00Z
-updateDate: 2026-08-19T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'M7 Health vs SimpleScheduleAI: Ochsner Scale or CAH Fit? (2026)'
 excerpt: >
@@ -118,7 +118,7 @@ Callout coverage is where the model difference becomes most concrete. A nurse ca
 
 With a scheduling platform the hospital operates itself, the workflow is: log in, find available qualified nurses for that shift, contact them in sequence until someone agrees, log the schedule change, and update the documentation trail. M7's platform references shift-filling and AI-assisted gap coverage. At a large system with a central staffing office, a coordinator handles this function at any hour. At a standalone CAH with no central staffing, the nurse manager running this query at 5:30 a.m. is often also the person going on shift at 7:00 a.m.
 
-With SimpleScheduleAI, the nurse manager contacts the service and receives a ranked replacement list with available, qualified nurses in under two minutes. Credentials are already confirmed. The documentation, including who was scheduled, who called out, and who replaced them, is handled by the service. You can watch the AI build a compliant schedule and rank that callout shortlist live in the [interactive simulator](/simulator).
+With SimpleScheduleAI, the nurse manager contacts the service and receives a ranked replacement list with available, qualified nurses in under two minutes. Staff nurses not trained for the unit are left off the list. The documentation, including who was scheduled, who called out, and who replaced them, is handled by the service. You can watch the AI build a compliant schedule and rank that callout shortlist live in the [interactive simulator](/simulator).
 
 This matters because [42 CFR §485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires Critical Access Hospitals to have a registered nurse, clinical nurse specialist, or licensed practical nurse on duty whenever the CAH has one or more inpatients. Callout replacements must be documented with credentials at the time of substitution, not reconstructed after the fact. A replacement whose qualifications are not confirmed in the record is a documentation gap surveyors flag. The difference between logging it yourself in a platform at 5:30 a.m. and having it logged for you is real in those conditions.
 
@@ -167,9 +167,9 @@ The honest comparison is not feature by feature. It is model against model. M7 H
         <td class="py-3 text-slate-600 dark:text-slate-400">Built in: <a href="https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime" class="underline">FLSA</a> defaults</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">CMS <a class="underline" href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635">§485.635</a> documentation</td>
+        <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">Staffing schedule record for a CMS survey</td>
         <td class="py-3 pr-3 text-slate-600 dark:text-slate-400">Not documented on the product page</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">Maintained automatically each cycle</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Posted schedule and a change log of substitutions, kept each cycle</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">Callout replacement</td>
@@ -234,7 +234,7 @@ First, who builds and maintains the schedule each week, hospital staff or the ve
 
 Second, what does the hospital have to connect or configure before go-live, and who does that work? If the answer involves payroll, timekeeping, or EHR integration and the hospital has limited IT, the realistic owner of that work is the nurse manager or CNO, on top of clinical shifts.
 
-Third, how is [CMS §485.635](https://www.ecfr.gov/current/title-42/section-485.635) documentation produced and kept current, and what happens to it when staff turn over? Ask each vendor to show a sample of the exact records a surveyor would see, not a description of them.
+Third, how is the staffing schedule record that [CMS surveyors review](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) produced and kept current, and what happens to it when staff turn over? Ask each vendor to show a sample of the exact records a surveyor would see, not a description of them.
 
 Fourth, can the vendor name a reference customer that matches your facility: a single Critical Access Hospital at 25 beds or fewer with no dedicated scheduler? A reference at a 47-hospital system does not predict how the product behaves at a 25-bed one. The staffing context is the variable that matters.
 
@@ -253,7 +253,7 @@ Write the answers down before any demo. A demo shows what the software can do. T
 
 2. **Audit your IT and scheduling capacity honestly.** List who would integrate, configure, and maintain a scheduling platform week over week. If that list is empty or is one person who also takes clinical shifts, software you run yourself is the wrong model regardless of features.
 
-3. **Ask any enterprise vendor two direct questions.** Request a named Critical Access Hospital or standalone rural reference customer, and ask for documented CMS §485.635 support and FLSA overtime threshold tracking. Treat any vendor outcome figure as a claim until you see independent confirmation.
+3. **Ask any enterprise vendor two direct questions.** Request a named Critical Access Hospital or standalone rural reference customer. Then ask how the platform keeps the posted schedule and every substitution on record for a CMS survey, and how it tracks the FLSA overtime threshold. Treat any vendor outcome figure as a claim until you see independent confirmation.
 
 4. **Ask who does the scheduling work in week six.** Setup help and ongoing operation are different promises. Get both answered before you sign: who configures it on day one, and who rebuilds the schedule every cycle after that.
 
@@ -283,7 +283,7 @@ For more context, see how [AI nurse scheduling](/ai-nurse-scheduling) works as a
 
 [4] Ochsner Health and ScionHealth M7 Health partnership PR. Cited as evidence of enterprise deployment scale, not as product reviews.
 
-[5] CMS Conditions of Participation §485.635 for Critical Access Hospitals. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
+[5] CMS State Operations Manual, Appendix W (survey guidance for Critical Access Hospitals). [cms.gov](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf).
 
 [6] FLSA healthcare overtime guidance. [U.S. Department of Labor, Fact Sheet #54](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime).
 
@@ -317,9 +317,9 @@ Compare by model, not feature list. Ask who operates the system day to day, who 
 
 Yes. M7 publishes a Critical Access Hospital page describing low-lift implementation for small rural hospitals, with setup handled by its team and a dedicated account manager per nurse manager. That page names no individual hospital; it describes onboarding across Utah, Mississippi and Alabama. Its named hospital references come through the ScionHealth partnership, which is a multi-hospital enterprise. So ask M7 directly for a reference at 25 beds or fewer, independent of a parent system, that ran setup without internal IT. Their platform integrates with payroll, timekeeping, EHR and ERP systems, so also resolve what the hospital is responsible for connecting.
 
-**What does CMS §485.635 require for nurse scheduling documentation?**
+**What staffing records do CMS surveyors review at a Critical Access Hospital?**
 
-[42 CFR §485.635](https://www.ecfr.gov/current/title-42/section-485.635) requires Critical Access Hospitals to document nursing care for each inpatient and maintain staffing policies reviewed at least biennially. Surveyors examine three records: the published schedule, time and attendance records showing who actually worked, and a credential log confirming qualifications at the time of each shift. Discrepancies between the scheduled nurse and the nurse who worked are the most common finding. The 24/7 RN requirement means callout replacements must be documented with credentials, not just names, at the time of the substitution.
+CMS survey guidance ([Appendix W](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf)) tells surveyors to review staffing schedules and daily census records when checking that staffing is sufficient under [42 CFR §485.631(a)(3)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631). Appendix W also tells surveyors to check that written staffing schedules follow the hospital's own policies. No federal rule sets a format for scheduling records. Keep the posted schedule and a record of each substitution, and keep license verification in HR or a credentialing log.
 
 ---
 

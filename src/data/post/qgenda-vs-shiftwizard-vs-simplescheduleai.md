@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-09-09T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'QGenda vs ShiftWizard vs SimpleScheduleAI: Who Each One Is Built For (2026)'
 excerpt: >
@@ -164,7 +165,7 @@ Two needs come up in every conversation with a small-hospital nurse manager, and
 
 **A plan for the callout at 3 a.m.** Every product here will show you an open shift. The question at a small hospital is which of the four people who could cover it you should call first. That depends on who is near overtime, who is signed off for the unit, and who can take charge if the nurse who called out was holding it. Working that out by hand at 3 a.m., on a phone, is where the hours go. Our own interviews with more than 30 nurse managers put scheduling at 8 to 12 hours a week when built by hand, with covering callouts the largest single piece ([how that week breaks down](/blog/nurse-manager-scheduling-time-breakdown)).
 
-SimpleScheduleAI is built around both. The rules for each of your units are mapped at onboarding, and the engine counts a nurse working outside her home unit as a cost rather than treating each department as its own separate roster. And a callout produces a ranked shortlist of replacements with the reason for each name, ordered so nurses who are not yet into overtime come before those who are, and agency last. The nurse manager still picks up the phone. What the shortlist takes away is the guesswork about who to try first.
+SimpleScheduleAI is built around both. The rules for each of your units are mapped at onboarding, and the engine counts a nurse working outside her home unit as a cost rather than treating each department as its own separate roster. And a callout produces a ranked shortlist of replacements with the reason for each name, ordered so nurses who are not yet into overtime come before those who are. Agency nurses are flagged as a last resort. The nurse manager still picks up the phone. What the shortlist takes away is the guesswork about who to try first.
 
 ## Who Should Not Buy SimpleScheduleAI?
 
@@ -288,7 +289,7 @@ No. Scheduling sits upstream of payroll and separate from the medical record. Th
 
 **Do any of them handle CMS documentation for a Critical Access Hospital?**
 
-Both QGenda and ShiftWizard are built for hospitals and both keep schedule records, but neither publishes a Critical Access Hospital audit export on its product pages, so ask each to show you the actual file. [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) is the federal rule a surveyor checks you against, and what it wants to see is who was scheduled, who changed it, and when. SimpleScheduleAI logs every schedule change with a timestamp and exports that trail. Check any vendor's answer against the requirements in [critical access hospital scheduling](/critical-access-hospital-scheduling).
+Both QGenda and ShiftWizard are built for hospitals and both keep schedule records, but neither publishes a Critical Access Hospital audit export on its product pages, so ask each to show you the actual file. CMS survey guidance ([Appendix W](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf)) tells surveyors to review staffing schedules, and no federal rule sets a record format. SimpleScheduleAI logs every schedule change with a timestamp and exports that trail. Check any vendor's answer against the requirements in [critical access hospital scheduling](/critical-access-hospital-scheduling).
 
 **How does each handle overtime before the schedule posts?**
 
@@ -312,7 +313,7 @@ That is the most common answer at 25 beds, and it is worth naming out loud in th
 
 [6] G2 lists ShiftWizard's average time to implement as 3 months, averaged from its own reviewers. Page-verified 2026-08-09, re-confirmed 2026-08-14.
 
-[7] CMS Conditions of Participation §485.635 for Critical Access Hospitals. [eCFR, Title 42, Part 485, Subpart F](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
+[7] CMS State Operations Manual, Appendix W (survey guidance for Critical Access Hospitals). [cms.gov](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf).
 
 [8] FLSA overtime for hospitals and residential care. [U.S. Department of Labor, Fact Sheet #54](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime).
 

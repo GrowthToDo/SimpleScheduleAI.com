@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "nurse-scheduling-no-it-department-rural-hospital",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:23.078Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:23.362Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:24.805Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:24.822Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:25.154Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:25.154Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:25.156Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:56:25.157Z",
+      "contentHash": "bd0a42a16b13ee416e552fcf1e2720082b631b5380d1760fbf670c01363c3ef5"
+    }
+  },
+  "recorded": {
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "fact-check agent (4 FAIL fixed) + final review agent 2026-12-12",
+      "setAt": "2026-12-12T04:56:25.331Z",
+      "contentHash": "2c2db78db45087c3535af9c716236ee5eb8e2208f0482b12399241b59182e401"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "proofread agent + final review agent; all fixes applied 2026-12-12",
+      "setAt": "2026-12-12T04:56:25.462Z",
+      "contentHash": "2c2db78db45087c3535af9c716236ee5eb8e2208f0482b12399241b59182e401"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder: Push and submit 2026-12-12 (images unchanged)",
+      "setAt": "2026-12-12T04:58:16.512Z",
+      "contentHash": "2c2db78db45087c3535af9c716236ee5eb8e2208f0482b12399241b59182e401"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder: Push and submit 2026-12-12",
+      "setAt": "2026-12-12T04:58:16.648Z",
+      "contentHash": "2c2db78db45087c3535af9c716236ee5eb8e2208f0482b12399241b59182e401"
+    }
+  },
+  "overrides": []
+}

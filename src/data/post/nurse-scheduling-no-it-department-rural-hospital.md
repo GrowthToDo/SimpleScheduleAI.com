@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-06-05T00:00:00Z
-updateDate: 2026-06-06T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Nurse Scheduling at a Rural Hospital With No IT Department: 6 Models'
 excerpt: >
@@ -22,7 +22,7 @@ metadata:
 
 Your CFO says scheduling is a solved problem because the schedule got posted last cycle. Your nurse manager spent her Saturday rebuilding it after three callouts and a credential expiry no one caught. Both of those statements are true at the same time, and the gap between them is what this post is about.
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals with no IT department. It accepts an Excel roster upload, returns drafts within a 3 to 5 day go-live window, and tracks the 40-hour weekly FLSA overtime threshold against a CMS §485.635 audit trail. The six models below are how rural hospitals actually do this today, with or without a vendor.
+SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals with no IT department. It accepts an Excel roster upload, takes 3 to 5 business days to onboard, and delivers the first schedule inside two weeks. The service tracks the 40-hour weekly FLSA overtime threshold and keeps a change log ready for a CMS survey. The six models below are how rural hospitals actually do this today, with or without a vendor.
 
 ## Key Takeaways
 
@@ -50,7 +50,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Acc
 
 A director of nursing or charge nurse writes the cycle by hand on a whiteboard, a printed grid, or a wall calendar in the nurses' station. There is zero software learning curve, zero subscription cost, and the schedule is visible to every nurse who walks past it. The model works until the first callout, and then it stops working.
 
-The hidden cost of paper is not the paper. It is what paper cannot do. Callout coverage becomes a phone chase: the charge nurse calls down a list, marks who picked up, and crosses out a line. Running overtime totals are not tracked at all because no column adds them up. When a CMS surveyor asks for the staffing record under [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) [1], the audit trail is reconstructed from memory, sticky notes, and whatever the previous nurse manager left in the drawer. Reconstructed records are the single most common gap surveyors flag, and they show up only after the cycle is over and the original schedule has been erased. For what a survey-ready staffing record must contain, see [staying CMS compliant with nurse scheduling](/blog/how-to-stay-cms-compliant-nurse-scheduling).
+The hidden cost of paper is not the paper. It is what paper cannot do. Callout coverage becomes a phone chase: the charge nurse calls down a list, marks who picked up, and crosses out a line. Running overtime totals are not tracked at all because no column adds them up. When a [CMS surveyor reviews staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) [1], the record is reconstructed from memory, sticky notes, and whatever the previous nurse manager left in the drawer. A reconstructed record is weak evidence, and its gaps show up only after the cycle is over and the original schedule has been erased. For what a survey-ready staffing record must contain, see [staying CMS compliant with nurse scheduling](/blog/how-to-stay-cms-compliant-nurse-scheduling).
 
 ## What Does Excel Scheduling Cost a Nurse Manager Each Cycle?
 
@@ -101,7 +101,7 @@ The hidden cost depends on the vendor. Most managed offerings do not include a n
 
 SimpleScheduleAI is available to Critical Access Hospitals in Texas only, so the managed-service detail below describes one state and one licensing context.
 
-The service takes an [Excel roster upload](/how-it-works) rather than requiring the nurse manager to encode every rule in a portal. Onboarding is 3 to 5 business days from upload and the first approved draft arrives inside two weeks: our AI builds the draft, our scheduling team checks it, and the nurse manager approves it. The scheduler tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold and references [FLSA Fact Sheet #54](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) [3] for the healthcare-specific framework. See the AI build a compliant schedule and track overtime live in the [interactive simulator](/simulator). Every draft, swap, and callout replacement is logged into a [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) [1] audit trail by default, so the surveyor-ready record is a byproduct of the workflow rather than a Saturday reconstruction. The service is built for Texas HHSC hospital licensing context [4], not for hospitals in states with different staffing-ratio statutes. For the underlying engine, see our [AI nurse scheduling](/ai-nurse-scheduling) overview, and for the CAH-specific framing, the [nurse scheduling software](/nurse-scheduling-software) and [Critical Access Hospital scheduling](/critical-access-hospital-scheduling) hubs.
+The service takes an [Excel roster upload](/how-it-works) rather than requiring the nurse manager to encode every rule in a portal. Onboarding is 3 to 5 business days from upload and the first approved draft arrives inside two weeks: our AI builds the draft, our scheduling team checks it, and the nurse manager approves it. The scheduler tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold and references [FLSA Fact Sheet #54](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) [3] for the healthcare-specific framework. See the AI build a compliant schedule and track overtime live in the [interactive simulator](/simulator). Every draft, swap, and callout replacement is logged into a change log by default, ready when a [CMS surveyor reviews staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) [1]. That logging makes the surveyor-ready record a byproduct of the workflow rather than a Saturday reconstruction. The service is built for Texas HHSC hospital licensing context [4], not for hospitals in states with different staffing-ratio statutes. For the underlying engine, see our [AI nurse scheduling](/ai-nurse-scheduling) overview, and for the CAH-specific framing, the [nurse scheduling software](/nurse-scheduling-software) and [Critical Access Hospital scheduling](/critical-access-hospital-scheduling) hubs.
 
 One honest limitation: SimpleScheduleAI is not the right fit for hospitals outside Texas, for facilities above 50 beds with their own dedicated HR scheduling team, or for nurse managers who specifically want their staff to self-schedule directly in a portal without manager review. For the self-scheduling tradeoff specifically, see [self-scheduling problems at a Critical Access Hospital](/blog/self-scheduling-problems-critical-access-hospital). For the broader CAH staffing software landscape, see [hospital staff scheduling software for Critical Access](/blog/hospital-staff-scheduling-software-critical-access).
 
@@ -129,11 +129,11 @@ One honest limitation: SimpleScheduleAI is not the right fit for hospitals outsi
 
 ## Sources
 
-[1] Centers for Medicare & Medicaid Services. Conditions of Participation for Critical Access Hospitals, 42 CFR §485.635. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635). Verified 2026-06-05.
+[1] Centers for Medicare & Medicaid Services. State Operations Manual, Appendix W (survey guidance for Critical Access Hospitals). [cms.gov](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). Verified 2026-12-11.
 
 [2] Health Resources & Services Administration. Health Workforce Shortage Areas dataset. [data.hrsa.gov](https://data.hrsa.gov/topics/health-workforce/shortage-areas). Verified 2026-06-05. NSI National Health Care Retention Report is referenced for context on agency rate multiples; no direct hyperlink in body per source list scope.
 
-[3] U.S. Department of Labor, Wage and Hour Division. Fact Sheet #54: The Health Care Industry and Hours Worked. [dol.gov](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime). Verified 2026-06-05.
+[3] U.S. Department of Labor, Wage and Hour Division. Fact Sheet #54: The Health Care Industry and Calculating Overtime Pay. [dol.gov](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime). Verified 2026-06-05.
 
 [4] Rural Health Information Hub. Critical Access Hospitals topic guide. [ruralhealthinfo.org](https://www.ruralhealthinfo.org/topics/critical-access-hospitals). Verified 2026-06-05.
 
@@ -151,9 +151,9 @@ Yes, and most do today. The six models in this guide all work without internal I
 
 Scheduling software is a tool the nurse manager logs into and configures herself. A managed service is a vendor that builds the schedule from a roster upload and returns drafts for approval. For a CAH with no IT department and a clinically active nurse manager, the managed service model removes the build work, while software shifts that work into a portal.
 
-**Q: How does SimpleScheduleAI handle the CMS §485.635 audit trail requirement?**
+**Q: What record does SimpleScheduleAI keep for a CMS survey?**
 
-Every draft, every swap, and every callout replacement is logged automatically into an audit trail keyed to the worked schedule. When a CMS surveyor asks for the staffing record, the trail is exportable as a cycle-level document. The record is a byproduct of the workflow rather than a separate report the nurse manager has to assemble before the survey window.
+Every draft, every swap, and every callout replacement is logged automatically into an audit trail keyed to the worked schedule. When a CMS surveyor reviews staffing schedules, the trail is exportable as a cycle-level document. The record is a byproduct of the workflow rather than a separate report the nurse manager has to assemble before the survey window.
 
 **Q: Does SimpleScheduleAI work outside Texas?**
 
