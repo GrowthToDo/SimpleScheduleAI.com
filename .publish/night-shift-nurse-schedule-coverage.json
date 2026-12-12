@@ -68,6 +68,18 @@
       "setBy": "founder: Push and submit 2026-12-12",
       "setAt": "2026-12-12T04:31:14.277Z",
       "contentHash": "30a6e869a8342badff8529276129bfc39113639b552c4afd4160d66a307f7702"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "IndexNow 160 URLs HTTP 200, 2026-12-12",
+      "setAt": "2026-12-12T04:33:33.809Z",
+      "contentHash": "30a6e869a8342badff8529276129bfc39113639b552c4afd4160d66a307f7702"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "GSC sitemap-index resubmitted 2026-12-12 04:33",
+      "setAt": "2026-12-12T04:33:33.944Z",
+      "contentHash": "30a6e869a8342badff8529276129bfc39113639b552c4afd4160d66a307f7702"
     }
   },
   "overrides": []
