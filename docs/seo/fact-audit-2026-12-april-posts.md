@@ -50,7 +50,13 @@ Clean: `what-is-nursing-overtime`, `home-health-care-scheduling-vs-hospital`.
   fixed, consecutive-day cap per nurse), night-shift-nurse-schedule-coverage (485.631(a)(5) added,
   485.635(d)(1) "provide or assign", CARE "all medical staff", shortlist wording, nights not
   balanced, volume and "more reliable" claims removed).
-- Still to fix: Batch E, plus the "found while fixing" items below.
+- Fixed 2026-12-12 (Batch E; free-nurse-schedule-templates was done in batches 2-3):
+  healthcare-workforce-management-cah (485.635(d) provide or assign + PA supervision, 485.618 for
+  24-hour emergency, 1,386 CAHs Oct 2026, 8-12 h credited to our interviews, no "real time" or
+  credential audit trail, first schedule inside two weeks, EHR FAQ now names MEDITECH and TruBridge
+  workforce modules, volume and duration claims removed), free-nurse-scheduling-software (FS#54
+  title, Connecteam HIPAA account is a paid add-on).
+- Still to fix: the "found while fixing" items below.
 
 ## Batch C (software buyers) — 23 WRONG / 23 UNSUPPORTED
 Cross-cutting: (1) "CMS 485.635 requires staffing records/audit trail" FALSE (485.635 has no staffing-record language; on-duty rule = 485.631(a)(5)). (2) SSAI callout shortlist "certification match / fairness history" FALSE (inventory 4.5/4.6). (3) "30-60 min per callout" vs interview canon "45 min at best, 2-3 h when 4-5 called".
@@ -91,3 +97,4 @@ Source extracts: scratchpad/fcB/
 - m7-health-vs-simplescheduleai and managed-service-vs-scheduling-software carry the same "CMS §485.635 documentation" misattribution (485.635 has no staffing-record language). Not yet fixed.
 - "Agency always last" on the callout shortlist is not what the callout ranker does (`src/lib/callout/escalation.ts` sorts eligible/ineligible, then straight-time before overtime, then score; agency gets the lowest source bonus and a "last resort" caution but a straight-time agency nurse can outrank an overtime staff nurse). Only the coverage-request ranker (`find-candidates.ts`) keeps agency last. Found 2026-12-11 by grep "agency always last|agency last|agency comes last|agency at the bottom" in: december-nurse-callout-surge-cah, qgenda-vs-shiftwizard-vs-simplescheduleai, prn-pool-critical-access-hospital, what-is-a-float-pool-nurse, what-is-nursing-overtime, what-is-nursegrid-manager, src/pages/product.astro. Each hit still needs reading in context. Not yet fixed.
 - nurse-manager-scheduling-time-breakdown L113: "filtered by overtime status, certification, and availability" — certifications are not consulted by any rule (inventory §6.5). Not yet fixed.
+- Fact Sheet #54 cited as "The Health Care Industry and Hours Worked" (the real title is "The Health Care Industry and Calculating Overtime Pay") in can-microsoft-copilot-generate-nurse-schedule, nurse-scheduling-metrics-small-hospital and nurse-scheduling-no-it-department-rural-hospital. Fixed in free-nurse-scheduling-software (Batch E); the other three not yet fixed.

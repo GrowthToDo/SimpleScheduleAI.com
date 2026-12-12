@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "healthcare-workforce-management-cah",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:08.924Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:09.204Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:11.249Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:11.265Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:11.595Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:11.595Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:11.597Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:11.602Z",
+      "contentHash": "22455b09d1cb86ae6fa7fb125b59958b41aee23cba610d2fe5d54c2ae998e69f"
+    }
+  },
+  "recorded": {
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "fact-check agent (workforce FAIL fixed) + final review PASS 2026-12-12",
+      "setAt": "2026-12-12T04:43:11.758Z",
+      "contentHash": "298769b638b0f2d8da2a179bf8d0f649f48fd9894e68ead516788b306e0ab19f"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "proofread agent + final review agent; all fixes applied 2026-12-12",
+      "setAt": "2026-12-12T04:43:11.896Z",
+      "contentHash": "298769b638b0f2d8da2a179bf8d0f649f48fd9894e68ead516788b306e0ab19f"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder: Push and submit 2026-12-12 (images unchanged)",
+      "setAt": "2026-12-12T04:44:25.338Z",
+      "contentHash": "298769b638b0f2d8da2a179bf8d0f649f48fd9894e68ead516788b306e0ab19f"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder: Push and submit 2026-12-12",
+      "setAt": "2026-12-12T04:44:25.477Z",
+      "contentHash": "298769b638b0f2d8da2a179bf8d0f649f48fd9894e68ead516788b306e0ab19f"
+    }
+  },
+  "overrides": []
+}

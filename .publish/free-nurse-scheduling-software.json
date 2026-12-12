@@ -5,52 +5,69 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-09-01T11:06:23.290Z",
-      "contentHash": "93fa377d7ab085add381262722fadb5a5929fea2572dbeaa338371a9ccea1c1f"
+      "checkedAt": "2026-12-12T04:43:12.253Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-09-01T11:06:25.413Z",
-      "contentHash": "93fa377d7ab085add381262722fadb5a5929fea2572dbeaa338371a9ccea1c1f"
+      "checkedAt": "2026-12-12T04:43:12.542Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-09-01T11:06:36.962Z",
-      "contentHash": "93fa377d7ab085add381262722fadb5a5929fea2572dbeaa338371a9ccea1c1f"
+      "checkedAt": "2026-12-12T04:43:33.548Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-09-01T11:06:36.992Z",
-      "contentHash": "93fa377d7ab085add381262722fadb5a5929fea2572dbeaa338371a9ccea1c1f"
+      "checkedAt": "2026-12-12T04:43:33.565Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-09-01T11:06:37.137Z",
-      "contentHash": "93fa377d7ab085add381262722fadb5a5929fea2572dbeaa338371a9ccea1c1f"
+      "checkedAt": "2026-12-12T04:43:33.792Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-09-01T11:06:37.137Z",
-      "contentHash": "93fa377d7ab085add381262722fadb5a5929fea2572dbeaa338371a9ccea1c1f"
+      "checkedAt": "2026-12-12T04:43:33.792Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-09-01T11:06:37.139Z",
-      "contentHash": "93fa377d7ab085add381262722fadb5a5929fea2572dbeaa338371a9ccea1c1f"
+      "checkedAt": "2026-12-12T04:43:33.794Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-12T04:43:33.795Z",
+      "contentHash": "d974892020922fc943f378896a5ea209e71db93979afaf1107f3c9a743e66fc7"
     }
   },
   "recorded": {
     "factCheck": {
       "value": "PASS",
-      "setBy": "kt-first-reorder-no-claims-changed",
-      "setAt": "2026-09-01T11:06:38.404Z",
-      "contentHash": "b0393bafa0c7f7872c5627f9e6a0c0d4a75b278f3be277182e66a5a94b7ff1e3"
+      "setBy": "fact-check agent (workforce FAIL fixed) + final review PASS 2026-12-12",
+      "setAt": "2026-12-12T04:43:33.971Z",
+      "contentHash": "ec6b2170ac4d5d26dd324a61dca011d5eae61d78fcfdd18b112cfb8e8fa8eef1"
     },
     "proofread": {
-      "value": "PASS",
-      "setBy": "claude-kt-first",
-      "setAt": "2026-09-01T11:06:39.848Z",
-      "contentHash": "b0393bafa0c7f7872c5627f9e6a0c0d4a75b278f3be277182e66a5a94b7ff1e3"
+      "value": "READY",
+      "setBy": "proofread agent + final review agent; all fixes applied 2026-12-12",
+      "setAt": "2026-12-12T04:43:34.101Z",
+      "contentHash": "ec6b2170ac4d5d26dd324a61dca011d5eae61d78fcfdd18b112cfb8e8fa8eef1"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder: Push and submit 2026-12-12 (images unchanged)",
+      "setAt": "2026-12-12T04:44:25.763Z",
+      "contentHash": "ec6b2170ac4d5d26dd324a61dca011d5eae61d78fcfdd18b112cfb8e8fa8eef1"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder: Push and submit 2026-12-12",
+      "setAt": "2026-12-12T04:44:25.903Z",
+      "contentHash": "ec6b2170ac4d5d26dd324a61dca011d5eae61d78fcfdd18b112cfb8e8fa8eef1"
     }
   },
   "overrides": []

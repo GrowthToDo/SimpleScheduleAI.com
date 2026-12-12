@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-06-27T00:00:00Z
-updateDate: 2026-11-03T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Free Nurse Scheduling Software, Plus a Free Excel Template (2026)'
 excerpt: >
@@ -61,7 +61,7 @@ The free options a search for this term surfaces fall into four buckets.
 
 **Personal shift calendars.** [NurseGrid](https://nursegrid.com/for-nurses/calendar/) is free for individual nurses and is built as a personal shift tracker. The free product is a calendar a nurse keeps for themselves, not an employer-side scheduling system. NurseGrid Manager, the version a unit would use to build and publish schedules, is a paid product; confirm current pricing and any trial directly on its [product page](https://nursegrid.com/for-organizations/nursegrid-manager/).
 
-**Small-team workforce apps with a free tier.** [Connecteam](https://connecteam.com/pricing/) offers a free Small Business plan for up to 10 users with scheduling, time tracking, and messaging. [Sling](https://getsling.com/) offers a free tier for shift scheduling and team communication. Both are general workforce tools, so they do not advertise healthcare-specific compliance or certification logic on their pricing pages.
+**Small-team workforce apps with a free tier.** [Connecteam](https://connecteam.com/pricing/) offers a free Small Business plan for up to 10 users with scheduling, time tracking, and messaging. Connecteam's pricing page lists a HIPAA-registered account as a paid option with additional fees. [Sling](https://getsling.com/) offers a free tier for shift scheduling and team communication. Apart from that HIPAA add-on, both are general workforce tools with no healthcare-specific compliance or certification logic advertised on their pricing pages.
 
 **Scheduling inside software you already pay for.** On Microsoft Teams, your hospital may already have [Microsoft Shifts](https://support.microsoft.com/en-us/office/get-started-in-shifts-5f3e30d8-1821-4904-be26-c3cd25a497d6). Microsoft calls Shifts the scheduling and time tracking app "included with Microsoft Teams" in its own guide. Microsoft lists no separate charge for Shifts, but [each person who uses it needs a Teams license](https://learn.microsoft.com/en-us/microsoftteams/expand-teams-across-your-org/shifts/manage-the-shifts-app-for-your-organization-in-teams). Ask your IT contact whether your nurses, aides and PRN staff have a Teams license. Shifts is switched on by default for everyone with a license, though IT can block it.
 
@@ -209,7 +209,7 @@ Free tools do not remove the compliance and callout work; they just do not help 
 
 ## Sources
 
-1. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Hours Worked](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
+1. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Calculating Overtime Pay](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
 2. Texas Workforce Commission, [Texas Payday Law](https://www.twc.texas.gov/programs/wage-and-hour/texas-payday-law)
 3. FindLaw, [Texas Health and Safety Code 257.004, nurse staffing committee](https://codes.findlaw.com/tx/health-and-safety-code/health-safety-sect-257-004/)
 4. NurseGrid, [NurseGrid Manager product page](https://nursegrid.com/for-organizations/nursegrid-manager/)
