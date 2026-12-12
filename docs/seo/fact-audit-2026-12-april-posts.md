@@ -42,7 +42,15 @@ Clean: `what-is-nursing-overtime`, `home-health-care-scheduling-vs-hospital`.
   for on-duty, Shift Admin removed, volume claims), nurse-rostering-vs-scheduling-software
   (485.608(d) for licensure, hard qualification rules named, 8-10 nurse threshold removed),
   nurse-schedule-generator (40-hour week, competency not certification, registry shortlist wording).
-- Still to fix: Batches A and E, plus the "found while fixing" items below.
+- Fixed 2026-12-11 (Batch A): texas-nursing-overtime-compliance-cah (Labor Code §62.151 / §61.003
+  scope, HSC 258 "extra hours or extra days" and the good-faith-effort exception, 485.608(d)
+  licensure, 485.631(a)(3), Appendix W wording, 29 CFR 516.5 retention, no CMS schedule-retention
+  rule), 12-hour-hospital-shifts-scheduling (coverage and weekend arithmetic, Rogers 2004 + current
+  ANA fatigue statement, 36-hour guard consistent, fatigue limits as coded: 10 h rest and 60 h
+  fixed, consecutive-day cap per nurse), night-shift-nurse-schedule-coverage (485.631(a)(5) added,
+  485.635(d)(1) "provide or assign", CARE "all medical staff", shortlist wording, nights not
+  balanced, volume and "more reliable" claims removed).
+- Still to fix: Batch E, plus the "found while fixing" items below.
 
 ## Batch C (software buyers) — 23 WRONG / 23 UNSUPPORTED
 Cross-cutting: (1) "CMS 485.635 requires staffing records/audit trail" FALSE (485.635 has no staffing-record language; on-duty rule = 485.631(a)(5)). (2) SSAI callout shortlist "certification match / fairness history" FALSE (inventory 4.5/4.6). (3) "30-60 min per callout" vs interview canon "45 min at best, 2-3 h when 4-5 called".

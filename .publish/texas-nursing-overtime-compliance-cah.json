@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "texas-nursing-overtime-compliance-cah",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:47:50.804Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:47:51.095Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:21.245Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:21.294Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:21.727Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:21.727Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:21.730Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:21.735Z",
+      "contentHash": "a9228849cc79fa8bc1308b857d2c108dfa67e95e4716040f15da48c224b2eaaf"
+    }
+  },
+  "recorded": {
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "fact-check agent round 1 FAIL fixed; final review agent PASS 2026-12-11",
+      "setAt": "2026-12-11T17:48:21.949Z",
+      "contentHash": "347f707c0906500b59b1087676167ca3530efd0e68fa5e98f3f1c9e5ebdceee8"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "proofread agent + final review agent; all fixes applied verbatim 2026-12-11",
+      "setAt": "2026-12-11T17:48:22.093Z",
+      "contentHash": "347f707c0906500b59b1087676167ca3530efd0e68fa5e98f3f1c9e5ebdceee8"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder: Push and submit 2026-12-12 (images unchanged)",
+      "setAt": "2026-12-12T04:31:13.311Z",
+      "contentHash": "347f707c0906500b59b1087676167ca3530efd0e68fa5e98f3f1c9e5ebdceee8"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder: Push and submit 2026-12-12",
+      "setAt": "2026-12-12T04:31:13.456Z",
+      "contentHash": "347f707c0906500b59b1087676167ca3530efd0e68fa5e98f3f1c9e5ebdceee8"
+    }
+  },
+  "overrides": []
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "night-shift-nurse-schedule-coverage",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:24.631Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:24.909Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:25.981Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:25.995Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:26.200Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:26.200Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:26.202Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T17:48:26.203Z",
+      "contentHash": "f97f50b2355965ef6882f72cb2194a9e1f4e650e780817ee9a5ceac82fbdd04c"
+    }
+  },
+  "recorded": {
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "fact-check agent round 1 FAIL fixed; final review agent PASS 2026-12-11",
+      "setAt": "2026-12-11T17:48:26.383Z",
+      "contentHash": "30a6e869a8342badff8529276129bfc39113639b552c4afd4160d66a307f7702"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "proofread agent + final review agent; all fixes applied verbatim 2026-12-11",
+      "setAt": "2026-12-11T17:48:26.520Z",
+      "contentHash": "30a6e869a8342badff8529276129bfc39113639b552c4afd4160d66a307f7702"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder: Push and submit 2026-12-12 (images unchanged)",
+      "setAt": "2026-12-12T04:31:14.129Z",
+      "contentHash": "30a6e869a8342badff8529276129bfc39113639b552c4afd4160d66a307f7702"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder: Push and submit 2026-12-12",
+      "setAt": "2026-12-12T04:31:14.277Z",
+      "contentHash": "30a6e869a8342badff8529276129bfc39113639b552c4afd4160d66a307f7702"
+    }
+  },
+  "overrides": []
+}

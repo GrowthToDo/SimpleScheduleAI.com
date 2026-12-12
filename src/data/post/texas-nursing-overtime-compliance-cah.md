@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-06-18T00:00:00Z
-updateDate: 2026-10-26T00:00:00Z
+updateDate: 2026-12-11T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Texas Nursing Overtime Compliance: Guide for Critical Access Hospitals'
 excerpt: >
@@ -20,18 +20,18 @@ metadata:
   canonical: 'https://simplescheduleai.com/blog/texas-nursing-overtime-compliance-cah'
 ---
 
-Texas critical access hospitals operate under three simultaneous compliance frameworks for nursing staffing: federal FLSA overtime rules, CMS Conditions of Participation (§485.631 and §485.635), and Texas Labor Code Chapter 62. Each is audited by a different body, and each requires different documentation. For the staffing picture underneath these rules, the [2026 Texas nurse staffing numbers](/blog/nurse-staffing-texas-2026) show why the overtime math bites hardest at small hospitals: they run the state's highest nurse turnover. For a market view of what rural Texas facilities actually run day to day, see [what rural Texas hospitals use for nurse scheduling in 2026](/blog/rural-texas-hospital-nurse-scheduling-2026).
+Texas critical access hospitals operate under three simultaneous compliance frameworks for nursing staffing: federal FLSA overtime rules, CMS Conditions of Participation (§485.631 and §485.635), and Texas state law. The Texas law that matters most here is the Health and Safety Code limit on mandatory overtime. Each of the three frameworks is audited by a different body, and each requires different documentation. For the staffing picture underneath these rules, the [2026 Texas nurse staffing numbers](/blog/nurse-staffing-texas-2026) show why the overtime math bites hardest at small hospitals: they run the state's highest nurse turnover. For a market view of what rural Texas facilities actually run day to day, see [what rural Texas hospitals use for nurse scheduling in 2026](/blog/rural-texas-hospital-nurse-scheduling-2026).
 
 For a CAH, the compliance risk is less about breaking a rule than about being unable to prove, during a CMS survey, that it followed one. A facility can schedule correctly and still fall short on documentation. This guide breaks down five recurring compliance gaps and the records that protect a CAH against findings.
 
 ## Key Takeaways
 
-- Texas CAHs face three overlapping compliance frameworks, each with different documentation requirements: [FLSA overtime rules](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), [CMS Conditions of Participation (§485.631 staffing and §485.635 services)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), and the [Texas Minimum Wage Act (Labor Code Chapter 62)](https://www.twc.texas.gov/).
-- Texas restricts more than pay. [Health and Safety Code Chapter 258](https://law.justia.com/codes/texas/health-and-safety-code/title-4/subtitle-b/chapter-258/) prohibits a hospital from requiring a nurse to work hours beyond her scheduled shifts, and a nurse may refuse mandatory overtime. Retaliation against her is separately prohibited.
+- Texas CAHs face three overlapping compliance frameworks, each with different documentation requirements: [FLSA overtime rules](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), [CMS Conditions of Participation (§485.631 staffing and §485.635 services)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), and [Texas Health and Safety Code Chapter 258](https://law.justia.com/codes/texas/health-and-safety-code/title-4/subtitle-b/chapter-258/).
+- Under [Health and Safety Code Chapter 258](https://law.justia.com/codes/texas/health-and-safety-code/title-4/subtitle-b/chapter-258/), a hospital cannot require a nurse to work extra hours or extra days beyond her schedule, and a nurse may refuse mandatory overtime. Retaliation against her is separately prohibited.
 - The 8-and-80 FLSA alternative requires an agreement with each nurse made before the work period, not a retroactive policy decision, and it does not stop daily overtime on 12-hour shifts. The agreement need not be written, but an unwritten one needs a dated record of its terms.
-- Five recurring compliance gaps each map to a specific FLSA or CMS requirement: missing 8-and-80 agreements, no schedule change logs, untracked credential expirations, improper meal break auto-deductions, and incomplete on-call/callback records.
-- CMS compliance requires both the original posted schedule AND documentation of actual coverage; substitution events must be logged with credentials for the replacing nurse.
-- FLSA requires payroll and hours records for three years; CMS best practice suggests maintaining scheduling documentation for five years.
+- Five recurring compliance gaps each map to an FLSA or CMS requirement: missing 8-and-80 agreements, no change logs, no record of current licenses, improper meal break auto-deductions, and incomplete on-call/callback records.
+- Surveyors review staffing schedules, so keep the posted schedule and a record of who actually covered each shift, with each substitution logged under the covering nurse's name.
+- FLSA requires payroll records for three years. No CMS rule we found sets a retention period for nurse schedules, so set one in hospital policy.
 
 ## Table of Contents
 
@@ -81,15 +81,18 @@ Key FLSA requirements for Texas CAHs:
 
 ## What Texas-specific requirements apply to Critical Access Hospital nurse scheduling?
 
-Texas overlays three state-level frameworks on top of federal FLSA requirements:
-the Texas Labor Code, Texas HHSC nursing regulations, and Health and Safety Code
-Chapter 258, which governs whether a nurse can be required to work overtime at all.
+Three bodies of Texas law sit alongside the federal FLSA: the Texas Labor Code,
+Texas HHSC hospital licensing rules, and Health and Safety Code Chapter 258. Chapter 258
+governs whether a nurse can be required to work overtime at all.
 
-**Texas Labor Code Chapter 62** is the Texas Minimum Wage Act. It adopts the federal wage floor and largely defers to
-FLSA; Texas does not impose a separate overtime standard, so overtime for hospital
-nurses is governed by federal FLSA. The payroll and hours records that prove overtime
-compliance must be retained for at least three years under FLSA, and Texas wage-payment
-complaints are handled by the [Texas Workforce Commission](https://www.twc.texas.gov/).
+**The Texas Labor Code** adds no overtime standard of its own. Chapter 62, the Texas
+Minimum Wage Act, does not apply to anyone covered by the FLSA
+([§62.151](https://texas.public.law/statutes/tex._labor_code_section_62.151)), so overtime for hospital nurses is governed by federal FLSA.
+Chapter 61, the Texas Payday Law, sets when wages must be paid, but it does not apply
+to the state or a political subdivision ([§61.003](https://texas.public.law/statutes/tex._labor_code_section_61.003)), which leaves out
+hospital-district CAHs. Payday Law wage claims at private hospitals go to the
+[Texas Workforce Commission](https://www.twc.texas.gov/). FLSA payroll records must be
+kept for at least three years.
 
 **Texas HHSC nursing regulations** apply to licensed hospital facilities. The
 [Texas Health and Human Services Commission](https://www.hhs.texas.gov/)
@@ -120,18 +123,18 @@ the intersection of these requirements creates a compliance profile that looks l
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">U.S. Department of Labor</td>
       </tr>
       <tr class="align-top">
-        <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100">Texas Labor Code Ch. 62</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">Minimum wage and state wage-payment rules</td>
+        <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100">Texas Labor Code Ch. 61 (Payday Law)</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">When wages are paid, at private hospitals only. Ch. 62 minimum wage does not apply to FLSA-covered staff</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">Texas Workforce Commission</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100">CMS CoP §485.631 and §485.635</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">Staffing levels and documentation</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">Staffing levels and services</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">CMS surveyors</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100">Texas HSC Ch. 258</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">Whether a nurse can be required to work past her scheduled shift</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">Whether a nurse can be required to work extra hours or days</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">Texas HHSC, on nurse complaint</td>
       </tr>
       <tr class="align-top">
@@ -149,7 +152,7 @@ may still have CMS documentation gaps, and vice versa.
 
 ## Can a Texas hospital require a nurse to work mandatory overtime?
 
-Generally no. [Texas Health and Safety Code Chapter 258](https://law.justia.com/codes/texas/health-and-safety-code/title-4/subtitle-b/chapter-258/) prohibits a hospital from requiring a nurse to work hours beyond her scheduled shifts, and a nurse may refuse mandatory overtime. Chapter 258 covers registered nurses and licensed vocational nurses. It excludes prescheduled on-call time and brief handoff or documentation time at shift boundaries.
+Generally no. [Texas Health and Safety Code Chapter 258](https://law.justia.com/codes/texas/health-and-safety-code/title-4/subtitle-b/chapter-258/) prohibits a hospital from requiring a nurse to work extra hours or extra days beyond her schedule, and a nurse may refuse mandatory overtime. Chapter 258 covers registered nurses and licensed vocational nurses. It excludes prescheduled on-call time and brief handoff or documentation time at shift boundaries.
 
 Four narrow exceptions apply:
 
@@ -158,7 +161,7 @@ Four narrow exceptions apply:
 3. An emergency the hospital could not reasonably have anticipated.
 4. A procedure in progress that the nurse cannot safely leave.
 
-Before using the third exception, the hospital must first attempt voluntary overtime, agency nurses and off-duty volunteers. Retaliation against a nurse who refuses is separately prohibited under §258.005.
+Under the third exception, the hospital must, as far as possible, make a good-faith effort to cover the need with volunteers, per diem or agency nurses, or floats. Retaliation against a nurse who refuses is separately prohibited under §258.005.
 
 Keep this separate from everything else on this page. The rest of this guide is about overtime PAY, which is a federal FLSA question. Chapter 258 is about overtime ASSIGNMENT, meaning whether you can make somebody stay. Texas sets no state overtime pay rule, and people hear that and conclude Texas does not regulate nurse overtime. On assignment, Texas is one of the stricter states. For how the other states handle the same question, see [mandatory nurse overtime by state](/blog/mandatory-nurse-overtime-by-state).
 
@@ -186,12 +189,12 @@ shown as worked were actually covered by a licensed, credentialed nurse. CMS
 requires a registered nurse, clinical nurse specialist, or licensed practical nurse on
 duty whenever the CAH has inpatients, and surveyors expect accurate, retrievable records that prove it.
 
-**Gap 3: Credential expiration not tracked in the scheduling system.** A nurse with
-an expired BLS or lapsed license renewal may appear eligible on the schedule when they
-are not. If a CMS surveyor or Joint Commission reviewer asks whether a nurse who worked
-a specific shift held current credentials on that date, "we assumed it was current"
-is not an acceptable answer. The scheduling system or a parallel credentialing log must
-confirm credential currency at the time of each shift.
+**Gap 3: No record that each nurse's license was current.** A nurse with an expired
+BLS or a lapsed license renewal can still appear on the schedule.
+[42 CFR 485.608(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.608) requires CAH staff to be licensed, certified, or registered
+under applicable law. If a surveyor asks whether a nurse who worked a specific shift
+held a current license that day, "we assumed it was current" is a weak answer. Keep
+each nurse's license status in HR or a credentialing log and check it before assigning.
 
 **Gap 4: Meal break deductions on shifts where breaks weren't taken.** Automatic
 30-minute meal break deductions are a common payroll practice, and nurses often work
@@ -213,19 +216,18 @@ when on-call time is paid and the fields an on-call record should hold.
 Under the CMS Conditions of Participation, a CAH must be able to show with accurate,
 retrievable records that the staffing required by
 [§485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631)
-actually happened, and that it followed the patient-care policies under
-[§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
-In practice, the following documentation must exist and be retrievable:
+actually happened. Appendix W tells surveyors to review staffing schedules and daily
+census records, so expect them to ask for the following:
 
-**Master schedule (posted and actual).** CMS surveyors will ask to see the posted
+**Master schedule (posted and actual).** Expect surveyors to review the posted
 schedule alongside documentation of who actually worked. If a scheduled nurse was
 replaced by a float or per diem nurse, the replacement must be documented, not just
 the original assignment. Facilities that post a schedule and never update it when
 substitutions occur create an immediate discrepancy that surveyors flag.
 
 **Daily staffing logs.** Neither CMS nor Texas sets a fixed nurse-to-patient ratio, but
-the CMS Conditions of Participation require evidence that staffing was adequate for
-patient acuity. A daily log showing census and nurse coverage provides the
+§485.631(a)(3) requires staff "sufficient to provide the services essential to the
+operation of the CAH." A daily log showing census and nurse coverage provides the
 documented link between patient needs and staffing decisions.
 
 **Credential verification records.** Documentation that each nurse who worked a given
@@ -237,24 +239,26 @@ assignments.
 **Overtime and hours records (FLSA compliance).** Payroll records showing actual hours
 worked, overtime paid, and the basis for overtime calculation (7-day workweek or
 8-and-80 period) must be maintained for at least three years under FLSA. Texas
-wage-payment disputes are handled by the Texas Workforce Commission.
+Payday Law wage claims at private hospitals go to the Texas Workforce Commission.
 
 **Callout and coverage logs.** Documentation of each callout event, how the shift was
-covered, and any agency nurse credentials used. For agency nurses in
-particular, the facility must document that the agency nurse held current credentials;
-relying on the agency's assurance is not sufficient for CMS purposes.
+covered, and which agency nurse covered it. For agency nurses, keep the agency's
+license verification for each nurse on file, so the record shows the covering nurse
+was licensed.
 
 ## How does SimpleScheduleAI help with compliance?
 
-SimpleScheduleAI is [nurse scheduling software](/nurse-scheduling-software) delivered as
-a managed service, with built-in compliance documentation. Every schedule change is
+SimpleScheduleAI is an AI-native nurse scheduling service built on our own
+[nurse scheduling software](/nurse-scheduling-software), with built-in compliance documentation. Every schedule change is
 logged automatically: original assignment, substitution, who covered, and timestamps.
-This audit trail is maintained as part of the service and available for export if a CMS
-survey or TWC audit requires documentation.
+This audit trail is maintained as part of the service and available for export if a surveyor or a wage
+claim calls for it.
 
 We build the 40-hour weekly FLSA overtime threshold into the [AI nurse scheduling](/ai-nurse-scheduling) logic, flagging nurses who are
 approaching the FLSA overtime threshold before shifts are assigned, not after the
-payroll run. Competency level and role are held on each nurse's profile. See the AI build a compliant schedule and flag overtime risk live in the [interactive simulator](/simulator).
+payroll run. Competency level and role are held on each nurse's profile. The service
+does not track license or certification expiry; keep those records in HR or your
+credentialing system. See the AI build a compliant schedule and flag overtime risk live in the [interactive simulator](/simulator).
 
 One honest limitation: we document what happens within the scheduling system. If
 callout events are handled outside the system, managed by text or verbal
@@ -274,7 +278,7 @@ be complete.
 ## What to Do This Week
 
 1. Confirm you have an 8-and-80 agreement for every nurse, made before the work period it applies to. A signed, dated copy on file is the easiest proof. An unwritten agreement needs a record of its terms and date. Using the 8-and-80 method without a prior agreement is back-pay exposure today.
-2. Pull last month's posted schedule and compare it to who actually worked. Every callout substitution should have a logged replacement with the covering nurse's credentials. Gaps here are a common CMS survey finding.
+2. Pull last month's posted schedule and compare it to who actually worked. Every callout substitution should have a logged replacement showing who covered.
 3. Check that your scheduling or credentialing log flags license, BLS, and certification expirations before a nurse is assigned, not after. If you are shopping for a tool, our guide to the [best nurse scheduling software for Texas hospitals](/blog/best-nurse-scheduling-software-texas) compares eight platforms on exactly this kind of compliance handling.
 4. Review your meal-break policy. If nurses work through auto-deducted breaks, that is FLSA back-pay exposure; document the interruptions or stop auto-deducting.
 5. If assembling this proof by hand is the real burden, [see how SimpleScheduleAI works](/how-it-works) or [book a call](https://cal.com/gautham-8bdvdx/30min) to have the audit trail maintained for you.
@@ -300,27 +304,25 @@ the arrangement. Without a prior agreement, overtime is calculated on the standa
 
 **Q: What does CMS look for in CAH staffing records during a survey?**
 
-CMS surveyors check that the staffing required by §485.631 (a qualified nurse on duty
-whenever there are inpatients) actually happened, using the records and patient-care
-policies under §485.635: posted schedules, actual shifts worked, credential currency for
-each nurse on each shift, and documented coverage for any substitutions. Discrepancies between posted
-and actual schedules are a common finding and can escalate to a Condition-level
-deficiency if widespread.
+CMS surveyors check that the staffing required by §485.631 (a licensed nurse on duty
+whenever there are inpatients) actually happened. [Appendix W](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) tells surveyors to
+review written staffing schedules against the CAH's staffing policies, so expect
+questions about posted schedules, shifts actually worked, and coverage for
+substitutions. A widespread staffing problem can be cited at the Condition level.
 
 **Q: How long must Texas CAHs keep nursing overtime records?**
 
-FLSA requires payroll and hours records be kept for at least three years.
-CMS survey requirements effectively extend this: surveyors can review records for
-any survey period, which may extend further back for facilities with prior deficiencies.
-Best practice is maintaining scheduling and payroll documentation for five years.
+FLSA requires payroll records be kept for at least three years. No CMS rule we
+found sets a retention period for nurse schedules, so write one into hospital policy
+and keep schedules at least as long as the payroll records they support.
 
 ## A Note on Sources
 
 1. FLSA healthcare overtime, including the Section 7(j) 8-and-80 rule. [U.S. Department of Labor, Fact Sheet #54](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime).
 2. Critical Access Hospital Conditions of Participation, 42 CFR Part 485: [§485.631 (staffing and staff responsibilities)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) and [§485.635 (provision of services)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
-3. Texas Labor Code Chapter 62, the Texas Minimum Wage Act, administered by the [Texas Workforce Commission](https://www.twc.texas.gov/).
+3. Texas Labor Code [§62.151](https://texas.public.law/statutes/tex._labor_code_section_62.151) (Minimum Wage Act does not apply to FLSA-covered persons) and [§61.003](https://texas.public.law/statutes/tex._labor_code_section_61.003) (Payday Law excludes the state and political subdivisions); [Texas Health and Safety Code Chapter 258](https://law.justia.com/codes/texas/health-and-safety-code/title-4/subtitle-b/chapter-258/).
 4. Texas hospital licensing and staffing adequacy. [Texas Health and Human Services Commission (HHSC)](https://www.hhs.texas.gov/).
-5. Payroll record retention and inspection. [Texas Workforce Commission](https://www.twc.texas.gov/).
+5. Payroll record retention under the FLSA, 29 CFR 516.5. [Cornell Legal Information Institute](https://www.law.cornell.edu/cfr/text/29/516.5).
 6. The 8-and-80 agreement or understanding, which need not be in writing if a record is kept. [29 CFR 778.601, Cornell Legal Information Institute](https://www.law.cornell.edu/cfr/text/29/778.601).
 
 **Methodology note:** This guide summarizes federal and Texas regulatory requirements as of the date shown and is not legal advice. On-call compensability, meal-break treatment, and the 8-and-80 method depend on facility-specific facts; confirm your policies with employment counsel before relying on them.
