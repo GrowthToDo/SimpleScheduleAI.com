@@ -71,15 +71,15 @@
     },
     "indexNow": {
       "value": "DONE",
-      "setBy": "main-session",
-      "setAt": "2026-10-27T15:35:08.959Z",
-      "contentHash": "344bd9ccd0736d8265b33ccae8753ede187f7432b009fb76dd00487ac2f0d9b0"
+      "setBy": "IndexNow 160 URLs HTTP 200, 2026-12-12",
+      "setAt": "2026-12-12T05:00:17.904Z",
+      "contentHash": "9da56303b63bba63bde90041072030a434f1f50ab84f282d7f6dff48ce465a8c"
     },
     "gscSitemap": {
       "value": "DONE",
-      "setBy": "main-session",
-      "setAt": "2026-10-27T15:35:10.904Z",
-      "contentHash": "344bd9ccd0736d8265b33ccae8753ede187f7432b009fb76dd00487ac2f0d9b0"
+      "setBy": "GSC sitemap-index resubmitted 2026-12-12 05:00",
+      "setAt": "2026-12-12T05:00:18.034Z",
+      "contentHash": "9da56303b63bba63bde90041072030a434f1f50ab84f282d7f6dff48ce465a8c"
     }
   },
   "overrides": [],
@@ -166,9 +166,7 @@
             "rereadCount": 1,
             "answeredItsQuestion": true,
             "quitHere": false,
-            "friction": [
-              "'the overtime rate is 1.5 times a figure higher than her base pay'"
-            ]
+            "friction": ["'the overtime rate is 1.5 times a figure higher than her base pay'"]
           },
           {
             "heading": "How Do You Calculate Nurse Overtime Pay With a Shift Differential?",
@@ -212,9 +210,7 @@
             "rereadCount": 1,
             "answeredItsQuestion": true,
             "quitHere": false,
-            "friction": [
-              "'Your manager approves.' The reader IS the manager. Same line repeats in the CTA box"
-            ]
+            "friction": ["'Your manager approves.' The reader IS the manager. Same line repeats in the CTA box"]
           },
           {
             "heading": "What to Do This Week",

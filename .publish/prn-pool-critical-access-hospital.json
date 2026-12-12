@@ -71,15 +71,15 @@
     },
     "indexNow": {
       "value": "DONE",
-      "setBy": "main-session",
-      "setAt": "2026-09-29T07:16:50.026Z",
-      "contentHash": "cf2f10ac0c315e47d6d86196946afcb8dfb7d0095b8b3a14df05241a16b9bebc"
+      "setBy": "IndexNow 160 URLs HTTP 200, 2026-12-12",
+      "setAt": "2026-12-12T05:00:18.707Z",
+      "contentHash": "ea9da73a5947e4df979dc190b7e503a1fecaf17f636d64e8a5a11c20485545e0"
     },
     "gscSitemap": {
       "value": "DONE",
-      "setBy": "main-session",
-      "setAt": "2026-09-29T07:16:51.011Z",
-      "contentHash": "cf2f10ac0c315e47d6d86196946afcb8dfb7d0095b8b3a14df05241a16b9bebc"
+      "setBy": "GSC sitemap-index resubmitted 2026-12-12 05:00",
+      "setAt": "2026-12-12T05:00:18.842Z",
+      "contentHash": "ea9da73a5947e4df979dc190b7e503a1fecaf17f636d64e8a5a11c20485545e0"
     }
   },
   "overrides": [],
@@ -107,13 +107,7 @@
       "publishDate": "2026-09-25T00:00:00Z",
       "postType": "mofu",
       "observations": {
-        "undefinedTerms": [
-          "PRN",
-          "R",
-          "§258.004(b)",
-          "straight time",
-          "time and a half"
-        ],
+        "undefinedTerms": ["PRN", "R", "§258.004(b)", "straight time", "time and a half"],
         "mondayActions": [
           "List current PRN nurses with unit clearance and last shift date",
           "Set a due date for next cycle's PRN availability and send the request today",
