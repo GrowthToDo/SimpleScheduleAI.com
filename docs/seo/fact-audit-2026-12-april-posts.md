@@ -65,10 +65,11 @@ Clean: `what-is-nursing-overtime`, `home-health-care-scheduling-vs-hospital`.
   Fact Sheet #54 titles in the three remaining posts. december-nurse-callout-surge-cah,
   prn-pool L85, how-to-handle-nurse-callouts and mandatory-nurse-overtime-by-state give the reader a
   call order to follow, which is advice, not a product claim; left as is.
-- Still open (founder decision): src/pages/product.astro caption and the live v4e product video
-  narration say "Nurses without overtime first, agency last". The callout ranker does not keep agency
-  last (a straight-time agency nurse outranks an overtime staff nurse). Either re-cut the video line
-  or change escalation.ts to keep agency last, as find-candidates.ts already does.
+- Still open: src/pages/product.astro caption and the live v4e product video narration say "Nurses
+  without overtime first, agency last". Founder ruling 2026-12-12: the ranker is wrong, not the
+  copy; escalation.ts is being changed to keep agency last (as find-candidates.ts already does). Once
+  that ships, the video and caption are true as they stand, and the five posts fixed on 2026-12-12
+  ("agency flagged as a last resort") may go back to "agency last" after a code check.
 
 ## Batch C (software buyers) — 23 WRONG / 23 UNSUPPORTED
 Cross-cutting: (1) "CMS 485.635 requires staffing records/audit trail" FALSE (485.635 has no staffing-record language; on-duty rule = 485.631(a)(5)). (2) SSAI callout shortlist "certification match / fairness history" FALSE (inventory 4.5/4.6). (3) "30-60 min per callout" vs interview canon "45 min at best, 2-3 h when 4-5 called".
