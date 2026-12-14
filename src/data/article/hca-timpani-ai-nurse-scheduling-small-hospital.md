@@ -73,13 +73,13 @@ For a small hospital, the claim that Timpani's records could not be audited rais
 
 A requested day off can be a rule or a preference, and you should know which before you sign. A rule is something the software will never break, such as approved leave. A preference is something the software balances against covering every shift, cost and fairness, and it can be overridden. HCA's own figure shows red days can be overridden. The sources do not say whether any requests are protected as rules.
 
-HCA has given two figures: 98 percent of requests met (2025) and 1 percent overridden (2026). The two figures come from different years, and HCA has not explained the gap in the sources we read. The example below uses the 1 percent figure. It is illustrative, not a real hospital or a customer result, and shows what that rate would mean if a vendor's software matched it.
+HCA has given two figures: 98 percent of requests met (2025) and 1 percent overridden (2026). HCA has not explained the gap in the sources we read. The example below uses the 1 percent figure. It is illustrative, not a real hospital or a customer result.
 
-1. A hospital has 15 nurses. Each asks for 4 days off in every four-week schedule.
+1. A hospital has 15 nurses. A full-time nurse on 12-hour shifts works 3 shifts a week, so 12 shifts in 28 days leaves about 16 days off. The schedule sets most of those days. Say each nurse asks for 4 specific dates off.
 2. A year has 13 four-week schedules, so the staff makes 15 × 4 × 13 = 780 requests in a year.
 3. If 1 percent of those requests are scheduled anyway, that is 780 × 0.01 = 7.8, about 8 a year.
 
-On a 15-nurse staff, about eight times a year, a nurse you know works a day they asked to have off. You want to know in advance which requests the software may override.
+On a 15-nurse staff, about eight times a year, a nurse you know works a day they asked to have off. If each nurse asks for 8 dates per four-week schedule, that comes to about 16 a year. You want to know in advance which requests the software may override.
 
 ## Who Can Change a Schedule That an AI Built?
 
