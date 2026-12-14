@@ -57,6 +57,18 @@
       "setBy": "founder: take it live",
       "setAt": "2026-09-01T05:47:09.749Z",
       "contentHash": "5228f6e8bad19924e4253f5472286774c6545cafa77fbba7408dfa29c514e7e7"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "IndexNow 161 URLs HTTP 200, 2026-12-14",
+      "setAt": "2026-12-14T17:28:19.077Z",
+      "contentHash": "4ee8b051b51421a712900f8d72afcf983a171fb5d6baf1b25ad93e713da82e35"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "GSC sitemap-index resubmitted 2026-12-14 17:28",
+      "setAt": "2026-12-14T17:28:19.214Z",
+      "contentHash": "4ee8b051b51421a712900f8d72afcf983a171fb5d6baf1b25ad93e713da82e35"
     }
   },
   "overrides": []
