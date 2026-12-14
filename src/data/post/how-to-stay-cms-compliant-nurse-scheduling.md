@@ -34,7 +34,7 @@ This guide covers what CMS actually evaluates in CAH nurse staffing, the three r
 - Surveyors cite the records, not your intentions. A CAH can have the right nurse on every shift and still draw a finding if it cannot produce the schedule, the worked record, and the credential proof a surveyor asks for.
 - Three documents form the core of a defensible CMS staffing record: the published schedule, the time and attendance record (who actually worked), and a credential log (what qualifications each nurse held at the time of each shift).
 - The biggest compliance risk in nurse scheduling is a published schedule that shows coverage but does not match reality. If a nurse called out and was replaced, the replacement and their credentials must be documented. A schedule showing the original nurse's name and a payroll record showing someone else's is a discrepancy that surveyors notice.
-- A scheduling system that logs every change, with who made it and when, removes most of the manual assembly. SimpleScheduleAI keeps that change record by default. Several general scheduling apps keep a change history too, so check how far back yours goes.
+- A scheduling system that logs every change, with what changed and when, removes most of the manual assembly. SimpleScheduleAI keeps that change record by default. Several general scheduling apps keep a change history too, so check how far back yours goes.
 
 ## Table of Contents
 
@@ -216,7 +216,7 @@ Most general-purpose scheduling software (Deputy, When I Work, standard workforc
 
 Nursing-specific platforms such as NurseGrid Manager are better suited to healthcare but still require manual setup and maintenance to connect credential records to scheduling records in a format that satisfies CMS documentation requests.
 
-[SimpleScheduleAI](/how-it-works) uses [AI nurse scheduling](/ai-nurse-scheduling) to build each schedule. Hard rules, such as a charge-qualified nurse on every shift and minimum rest between shifts, are checked before a schedule can be published. Every change after that, including each callout replacement, is logged with who made it, when, and what changed, and we can send you that record on request. It is a change record, not a CMS report: the service produces no CMS-formatted documents and no PBJ files. To watch the AI check its rules as it builds a schedule, try the [scheduling simulator](/simulator). For the wider category, see our [nurse scheduling software](/nurse-scheduling-software) overview and the [critical access hospital scheduling](/critical-access-hospital-scheduling) guide.
+[SimpleScheduleAI](/how-it-works) uses [AI nurse scheduling](/ai-nurse-scheduling) to build each schedule. Hard rules, such as a charge-qualified nurse on every shift and minimum rest between shifts, are checked before a schedule can be published. Every change after that, including each callout replacement, is logged with what changed and when, and we can send you that record on request. It is a change record, not a CMS report: the service produces no CMS-formatted documents and no PBJ files. To watch the AI check its rules as it builds a schedule, try the [scheduling simulator](/simulator). For the wider category, see our [nurse scheduling software](/nurse-scheduling-software) overview and the [critical access hospital scheduling](/critical-access-hospital-scheduling) guide.
 
 For a CAH that has had a CMS finding related to staffing documentation, a change record kept as the cycle runs closes most of the gap between the posted schedule and the final one.
 
@@ -266,7 +266,7 @@ CMS requires that a registered nurse provide and supervise nursing care under §
 
 **Does SimpleScheduleAI track nurse credentials for CMS?**
 
-No. SimpleScheduleAI does not track credentials or license expiry dates. Keep those in your HR or credentialing system, and check them before a nurse is scheduled into a unit that needs them. What the service keeps is the schedule-change record: every change, with who made it, when, and what changed.
+No. SimpleScheduleAI does not track credentials or license expiry dates. Keep those in your HR or credentialing system, and check them before a nurse is scheduled into a unit that needs them. What the service keeps is the schedule-change record: every change, with what changed and when.
 
 ## Sources
 

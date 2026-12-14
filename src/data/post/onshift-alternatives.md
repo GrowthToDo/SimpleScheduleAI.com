@@ -158,7 +158,7 @@ The six strongest OnShift alternatives for a Critical Access Hospital are Simple
 
 SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-software), delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Critical Access Hospitals in Texas, and it is new, without public G2 or Capterra reviews yet. The nurse manager does no configuration work: the scheduling team sets it up from an Excel roster, configures the rules with you at onboarding, and checks each draft.
 
-When a nurse calls out, the manager gets a ranked shortlist. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible, and if nobody qualifies the shortlist says so. Every schedule change is logged with who made it and when.
+When a nurse calls out, the manager gets a ranked shortlist. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible, and if nobody qualifies the shortlist says so. Every schedule change is logged with what changed and when.
 
 SimpleScheduleAI runs on a different operating model from OnShift, a self-serve platform the manager configures and runs. SimpleScheduleAI moves the schedule building to the scheduling team and leaves the nurse manager with review and approval decisions. See [how it works](/how-it-works) for the full workflow, and the [AI nurse scheduling](/ai-nurse-scheduling) approach behind the drafts. Watch the AI build a schedule and run its rule checks in the [interactive simulator](/simulator).
 
@@ -169,7 +169,7 @@ SimpleScheduleAI runs on a different operating model from OnShift, a self-serve 
 - Callout shortlist in under two minutes, ranked so nurses who stay under 40 hours come first, with each nurse's competency level shown against the nurse who called out
 - Charge coverage, ICU and ER competency, and minimum rest are among the 13 safety rules every draft must pass before it reaches the nurse manager
 - Each nurse's running hours are tracked against the 40-hour weekly FLSA overtime threshold while the draft is built
-- Every schedule change is logged with who made it and when, and the record is available on request
+- Every schedule change is logged with what changed and when, and the record is available on request
 - No software to install: onboarding takes 3 to 5 business days, and the first schedule lands inside two weeks
 
 **Key limitations:**
@@ -454,7 +454,7 @@ The core difference is target environment and operating model. OnShift is a self
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Record of schedule changes</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
-        <td class="py-3 text-primary">Every change logged with who made it and when</td>
+        <td class="py-3 text-primary">Every change logged with what changed and when</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Overtime ranking in callout</td>

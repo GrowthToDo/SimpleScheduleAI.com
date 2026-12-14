@@ -147,7 +147,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Ho
 
 That moves the question rather than settling it. Once a PDF is in the manager's hands, it goes on a wall or into a text thread like any other schedule, and every row in the table above applies again. This removes one place the schedule can sit. It does not remove the other five, and no vendor's product page should claim otherwise.
 
-What is genuinely useful here is narrower. Every schedule change is logged with a timestamp and the log exports, so "who changed this and when" has an answer. That is the [audit trail a surveyor asks about](/blog/nurse-schedule-audit-trail), and it is a change record rather than a view record. Ask us question six above and that is the honest answer you will get.
+What is genuinely useful here is narrower. Every schedule change is logged with a timestamp and what changed, and the log exports, so "what changed and when" has an answer. The log records a role, such as nurse manager, rather than the named person who made each change. That is the [audit trail a surveyor asks about](/blog/nurse-schedule-audit-trail), and it is a change record rather than a view record. Ask us question six above and that is the honest answer you will get.
 
 One honest limitation, and it bears directly on this article: because nurses have no app, they see the schedule the old way, on a wall or in a message from their manager. That is the same paper trail described above. If you want nurses viewing and swapping shifts themselves, this is the wrong tool and you want a self-serve platform such as the ones reviewed in our [nurse scheduling app comparison](/blog/best-nurse-scheduling-app). It is also not built for hospitals outside Texas or rosters above 40 nurses.
 

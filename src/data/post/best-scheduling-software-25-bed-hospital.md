@@ -187,7 +187,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service designed from the star
 
 - Three-option draft delivery (Balanced, Fairness Optimized, Cost Optimized) so the manager can choose based on the week's priorities rather than building from scratch
 - Ranked replacement list: when a nurse calls out, the manager gets a shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out
-- Every schedule change is logged with who made it, when, and what changed, and we can send you that record on request
+- Every schedule change is logged with what changed and when, and we can send you that record on request
 - Each nurse's hours are tracked against the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) by default
 - Excel-based roster upload, with onboarding in 3 to 5 business days and the first schedule inside two weeks
 
@@ -473,7 +473,7 @@ The service model is the structural difference. Rather than configuring software
 
 When a nurse calls out, the manager gets a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. The shortlist does not remove a nurse whose level is too low, so the final check stays with the person making the call. You can watch the AI build a compliant schedule and rank a callout shortlist live in the [interactive simulator](/simulator).
 
-Every schedule change is logged with who made it, when, and what changed, and we can send you that record on request. The service does not produce CMS reports or PBJ files.
+Every schedule change is logged with what changed and when, and we can send you that record on request. The service does not produce CMS reports or PBJ files.
 
 For Texas CAHs, the 40-hour weekly FLSA overtime threshold is applied by default. Texas adds no state overtime layer on top of the federal rule. The service does not support the optional FLSA 8-and-80 method, so a hospital that uses it should say so before onboarding.
 

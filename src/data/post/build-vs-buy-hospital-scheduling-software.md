@@ -121,7 +121,7 @@ The reason is what we saw in [more than 30 conversations with nurse managers](/b
 
 So the AI builds each schedule, our scheduling team checks it, and your nurse manager approves it. The hospital's nurses never log in to anything, which usually prompts a fair question: what happens when two nurses want to swap a shift?
 
-The answer is that it happens the way it already happens at your hospital. A nurse texts or catches the manager, and the swap gets recorded on the manager's side, where it is checked against the coverage rules and lands in the change log with who approved it and when. We did not replace the text message. We replaced the part where the text message never makes it onto the schedule.
+The answer is that it happens the way it already happens at your hospital. A nurse texts or catches the manager, and the swap gets recorded on the manager's side, where it is checked against the coverage rules and lands in the change log with what changed and when. We did not replace the text message. We replaced the part where the text message never makes it onto the schedule.
 
 The trade costs us something real. A service does not scale the way software does, and it means turning away hospitals outside our size and state. It also changes the question you are actually deciding, which is not build versus buy but **build, buy, or hand it over**. Those are three different commitments, not two.
 

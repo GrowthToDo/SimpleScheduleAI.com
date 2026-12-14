@@ -1316,6 +1316,49 @@ function check(file) {
     });
   });
 
+  // 9a-iii. CHANGE-LOG OVERCLAIMS (added 2026-12-14, founder ruling).
+  //
+  //     Origin: about a dozen live pieces said our change log records "who made
+  //     it" and that any AI draft "can be rebuilt later exactly as it was first
+  //     produced". The code says otherwise: performedBy is a role label
+  //     ("nurse_manager"), never the signed-in person, and runs log their seed but
+  //     not their inputs, so old drafts cannot be rebuilt. The founder chose to
+  //     soften the copy (facts dossier, Product truths, "CHANGE LOG: NO WHO").
+  //
+  //     These claims are written in the passive ("every change is logged with who
+  //     made it"), so 9a's SSAI-subject test never sees them. In this corpus that
+  //     passive phrasing is only ever used about our own log; educational lines
+  //     say "should log ... (who made it ...)" or "keeps no note of who made it"
+  //     and do not match. Negated sentences and questions are exempt. A competitor
+  //     sentence in this shape is better rewritten anyway ("X's report shows who
+  //     changed each shift").
+  const CHANGE_LOG_OVERCLAIMS = [
+    [
+      'change log records the person (it records a role label)',
+      /\b(logged|recorded|logs|records|change log|event record)\b[^.]{0,80}?\bwith (a timestamp and )?(who made it|who made the change|who changed it|the person who (made|changed) it|the identity of who|who approved it)\b/i,
+    ],
+    ['identity of who made a change', /\bidentity of who (made|changed)\b/i],
+    [
+      'old AI drafts rebuilt exactly (only the latest draft is kept)',
+      /\b(rebuilt|reproduced|regenerated|recreated)\b[^.]{0,40}?\bexactly as (it was )?(first )?(produced|generated|built)\b|\bexactly as it was first produced\b/i,
+    ],
+  ];
+  body.forEach((line, i) => {
+    if (inBlockquote(line)) return;
+    line.split(/(?<=[.!?])\s+/).forEach((sentence) => {
+      if (NEGATED.test(sentence) || /\?/.test(sentence)) return;
+      for (const [label, re] of CHANGE_LOG_OVERCLAIMS) {
+        if (re.test(sentence)) {
+          fail(
+            `Change-log overclaim: ${label} (facts dossier, Product truths, CHANGE LOG: NO "WHO", NO REBUILD)`,
+            bodyOffset + i + 1,
+            sentence.trim().slice(0, 120)
+          );
+        }
+      }
+    });
+  });
+
   // 9a-ii. Back-referenced product claims (WARN).
   //
   //     The absence table above catches blunt attribution ("we track credential

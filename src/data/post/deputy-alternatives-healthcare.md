@@ -170,7 +170,7 @@ The hospital installs nothing. The nurse manager sends the roster in Excel. The 
 - Charge coverage, ICU and ER competency, and minimum rest are among the 13 safety rules every draft must pass before it reaches the nurse manager.
 - Callouts get a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible.
 - Each nurse's running hours are tracked against the 40-hour weekly FLSA overtime threshold while the draft is built.
-- Every schedule change is logged with who made it and when, and the record is available on request.
+- Every schedule change is logged with what changed and when, and the record is available on request.
 - No software to install or configure. Onboarding takes 3 to 5 business days, and the first schedule lands inside two weeks.
 
 **Key limitations:**
@@ -383,7 +383,7 @@ SimpleScheduleAI is purpose-built for clinical nurse scheduling, and Deputy is a
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Record of schedule changes</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Shift audit report on the Analytics+ add-on</td>
-        <td class="py-3 text-primary">Every change logged with who made it and when</td>
+        <td class="py-3 text-primary">Every change logged with what changed and when</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Setup</td>

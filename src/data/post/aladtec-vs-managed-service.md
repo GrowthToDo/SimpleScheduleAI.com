@@ -253,7 +253,7 @@ Under [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/su
 
 CMS CAH documentation templates are not documented as a built-in Aladtec feature. Schedules can be exported, but creating the specific documentation format CMS surveyors expect requires additional configuration or a parallel documentation system. Most CAHs using Aladtec maintain CMS documentation separately, either in a binder system or a spreadsheet parallel to the scheduling system. Verify current documentation capabilities with Aladtec before evaluating for survey readiness.
 
-SimpleScheduleAI logs every schedule change, including each callout replacement, with who made it, when, and what changed, and we can send you that record on request. Each published schedule also comes to you as an Excel file. SimpleScheduleAI does not produce CMS-formatted documents.
+SimpleScheduleAI logs every schedule change, including each callout replacement, with what changed and when, and we can send you that record on request. Each published schedule also comes to you as an Excel file. SimpleScheduleAI does not produce CMS-formatted documents.
 
 For a CAH that has had a CMS survey or that operates under a corrective action plan related to staffing documentation, this difference is significant.
 

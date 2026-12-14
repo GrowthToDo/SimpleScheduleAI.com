@@ -137,15 +137,17 @@ Failing all three is common and it is fixable by hand, using the dated copy and 
 
 SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas hospitals of 25 beds or fewer. The AI builds each schedule, our scheduling team checks it, and your nurse manager approves it.
 
-The change log is kept for you rather than by you. Every schedule change is recorded as it happens, with the person who made it and the time.
+The change log is kept for you rather than by you. Every schedule change is recorded as it happens, with what changed and when, including what the shift was before and after.
 
 You can ask for any slice of it: one nurse, one type of change, one date range. It comes back as a spreadsheet file. Email it, print it, put it in a binder. The record is yours, not something that only exists inside our system.
 
 Callouts get the same treatment, including each escalation step attempted and its result, not just who ended up working. If a drop in patient numbers leaves a shift with more nurses than it needs, the entry says so in those words, so the record shows why somebody was taken off rather than just showing that they were.
 
-Two details exist because a question from a surveyor is not the same as a question from a nurse. Any schedule the system built can be rebuilt later exactly as it was first produced, so "what did it originally give us" has an answer. And when the software leaves a shift short while staff were available, without a rule that explains it, that entry gets flagged instead of passing quietly. The awkward cases stay in the record.
+Two details exist because a question from a surveyor is not the same as a question from a nurse. The AI's latest draft is kept next to the posted version, so "what did the AI give us before anyone edited it" has an answer. If the draft is generated again, the new draft replaces the old one. And when the software leaves a shift short while staff were available, without a rule that explains it, that entry gets flagged instead of passing quietly. The awkward cases stay in the record.
 
-**Being straight about the second question above, since we ask you to hold your own tool to it.** We do not keep a frozen picture of the schedule as published that you can call up like an old document. What we keep is the publish event and every change after it, each one recording what the shift was before and after. So the published version is reconstructed from the log rather than stored as a separate copy. For answering "what did this look like when it went out, and what happened since", that works. If what you want is a one-click restore to a previous version, no scheduling tool we know of at this price does that, and we do not either.
+**Being straight about the first two questions above, since we ask you to hold your own tool to them.** On the first, our log records a role, such as nurse manager, rather than the named person who signed in and made the change. If more than one person at your hospital changes the schedule, our log will not tell you which of them made a given change.
+
+On the second, we do not keep a frozen picture of the schedule as published that you can call up like an old document. What we keep is the publish event and every change after it, each one recording what the shift was before and after. So the published version is reconstructed from the log rather than stored as a separate copy. For answering "what did this look like when it went out, and what happened since", that works. If what you want is a one-click restore to a previous version, no scheduling tool we know of at this price does that, and we do not either.
 
 One honest limitation beyond that. This records scheduling decisions. It is not a compliance system. It does not know your state's nursing rules, it does not track when a certification expires, and it will not tell you whether you met a Condition of Participation. Our [nurse scheduling software](/nurse-scheduling-software) overview covers the rest, and [how the service runs a cycle](/how-it-works) covers what arrives each period.
 
@@ -166,7 +168,7 @@ One honest limitation beyond that. This records scheduling decisions. It is not 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">A record of every schedule change, without keeping it yourself</p>
-  <p class="text-muted text-sm mb-6">Every change recorded with who made it and when, searchable, and exportable as a spreadsheet. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
+  <p class="text-muted text-sm mb-6">Every change recorded with what changed and when, searchable, and exportable as a spreadsheet. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

@@ -150,7 +150,7 @@ With SimpleScheduleAI:
 - The AI builds draft schedules each cycle; a specialist checks the 40-hour weekly FLSA overtime threshold and credential requirements before presenting drafts
 - The nurse manager reviews the proposed schedule, approves it or requests adjustments, and it goes to staff
 - Callout coverage shortlists come pre-ranked by certification, overtime status, and availability
-- Every schedule change is logged with who made it, when, and what changed
+- Every schedule change is logged with what changed and when
 - The specialist maintains the roster as staff join, leave, or change credentials
 
 The nurse manager's role shifts from operator to approver. The manager keeps final authority over every scheduling decision, and the work before that is handled for them. For a full walkthrough of how SimpleScheduleAI delivers scheduling as a service, see [how it works](/how-it-works). Try building a schedule in the [interactive simulator](/simulator).
@@ -171,7 +171,7 @@ With TCP TimeClock+, the nurse manager reviews availability in the platform and 
 
 ## How Does Each Model Keep Staffing Records for a CMS Survey?
 
-Under [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), a registered nurse, clinical nurse specialist, or licensed practical nurse must be on duty whenever a critical access hospital has one or more inpatients. Texas adds that a registered nurse must be on duty in each building with a nursing unit where patients are present, under [26 TAC 505.41(o)(2)(D)](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41). TCP TimeClock+ maintains event logs and audit trails for time and attendance records. Whether TimeClock+ logs produce staffing documentation for CAH certification surveys is not documented as a product feature. Verify this specifically with TCP before relying on TimeClock+ for survey records. SimpleScheduleAI logs every schedule change, including each callout replacement, with who made it, when, and what changed, and we can send you that record on request. SimpleScheduleAI does not produce CMS-formatted documents.
+Under [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), a registered nurse, clinical nurse specialist, or licensed practical nurse must be on duty whenever a critical access hospital has one or more inpatients. Texas adds that a registered nurse must be on duty in each building with a nursing unit where patients are present, under [26 TAC 505.41(o)(2)(D)](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41). TCP TimeClock+ maintains event logs and audit trails for time and attendance records. Whether TimeClock+ logs produce staffing documentation for CAH certification surveys is not documented as a product feature. Verify this specifically with TCP before relying on TimeClock+ for survey records. SimpleScheduleAI logs every schedule change, including each callout replacement, with what changed and when, and we can send you that record on request. SimpleScheduleAI does not produce CMS-formatted documents.
 
 ## Where Does TCP TimeClock+ Win?
 
