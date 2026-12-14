@@ -75,7 +75,7 @@ Sorting hospital AI by the job class it touches explains why the Montefiore cuts
 
 The middle row is the honest part of this story. Nurses reacting to the Montefiore news are not imagining things. Administrative roles that consist of reading documents and producing determinations are exactly what current AI systems are built to attempt. Any nurse in a chart-facing role is right to ask what her hospital is planning.
 
-The bottom row targets a different kind of work. Scheduling AI produces a draft schedule for a human to approve. The hours it removes are the ones a nurse manager spends building the grid, not any nurse's job. Who stays accountable when software drafts the schedule is its own question, covered in [is AI nurse scheduling safe](/blog/is-ai-nurse-scheduling-safe).
+The bottom row targets a different kind of work. Scheduling AI produces a draft schedule for a human to approve. The hours it removes are the ones a nurse manager spends building the grid, not any nurse's job. Who stays accountable when software drafts the schedule is its own question, covered in [is AI nurse scheduling safe](/blog/is-ai-nurse-scheduling-safe). In October 2026, nurses at HCA raised that question about the company's own AI scheduler; [our piece on HCA's Timpani](/articles/hca-timpani-ai-nurse-scheduling-small-hospital) covers what a small hospital should ask a vendor.
 
 ## Can a Hospital Legally Replace Nurses With AI?
 

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "slug": "hca-timpani-ai-nurse-scheduling-small-hospital",
+  "collection": "article",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:02.304Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:02.582Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:04.511Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:04.537Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:04.610Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:04.610Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:04.611Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-14T14:54:04.613Z",
+      "contentHash": "bde5ac60113478c30a3f7d7beacc7a9e756f9a86b245f47806c667c109765835"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-14T14:33:53.610Z",
+      "contentHash": "a463aa43fc9cc4f1f0475e529f780df4c7232e45ffeca1b080b72c58c766a7bf"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "feature-dev:code-reviewer",
+      "setAt": "2026-12-14T14:36:22.068Z",
+      "contentHash": "21b3d6e1e1f2dad473fcde2ca6d51c89009062a48f655adf16874ed17721d930"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "general-purpose fact-check agent (3 rounds) + main-session code check of final footer lines",
+      "setAt": "2026-12-14T14:36:22.203Z",
+      "contentHash": "21b3d6e1e1f2dad473fcde2ca6d51c89009062a48f655adf16874ed17721d930"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-14T14:54:02.086Z",
+      "contentHash": "21b3d6e1e1f2dad473fcde2ca6d51c89009062a48f655adf16874ed17721d930"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "both",
+      "parts": {
+        "comprehension": 73.3,
+        "headings": 100,
+        "actionability": 57.1,
+        "attention": 90
+      },
+      "overall": 78.3,
+      "counts": {
+        "sections": 10,
+        "rereads": 5,
+        "undefinedTerms": 11,
+        "headingsAnswered": 10,
+        "mondayActions": 4,
+        "blockedActions": 3,
+        "quitPoints": 1
+      },
+      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-12-14T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "Foundry platform",
+          "Public Protection Act",
+          "administratively closed",
+          "skill mix",
+          "30-day census forecast",
+          "red days",
+          "audit snapshots",
+          "reproduced",
+          "surveyor",
+          "preference weighed against coverage, cost and fairness",
+          "AI-native"
+        ],
+        "mondayActions": [
+          "List my hard-rule requests, such as approved leave and standing childcare days",
+          "Count last year's days worked despite a nurse's request",
+          "Decide who at my hospital may change a posted schedule",
+          "Ask any vendor to show a past schedule as first built next to the posted version"
+        ],
+        "blockedActions": [
+          "Ask any vendor to show how each hard rule is entered, without saying what a good demo looks like",
+          "Ask for a schedule rebuilt as the software first produced it, without saying how a vendor would show it or what to do if they cannot",
+          "Count last year's red days from my own schedules, without saying where that data lives if swaps were done informally"
+        ],
+        "sections": [
+          {
+            "heading": "Excerpt and intro",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Is HCA's Timpani?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What Are HCA Nurses Saying About Timpani?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Did the Lawsuit Against HCA Over Timpani Allege?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Is a Requested Day Off a Rule or a Preference in an AI Scheduler?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Who Can Change a Schedule That an AI Built?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Can You Check Later Why an AI Scheduler Made a Decision?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Footer note",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-12-14T13:34:22.468Z",
+      "contentHash": "ca383eb3abc16823519316b2fa366d0f770cef79e616ee094d01e94558ed4c82"
+    }
+  }
+}

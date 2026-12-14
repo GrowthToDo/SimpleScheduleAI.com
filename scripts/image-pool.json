@@ -1064,5 +1064,11 @@
     "description": "Nursing students in scrubs working around a manikin in a hospital bed in a simulation lab, no real patient (seen 2026-12-09)",
     "family": "classroom",
     "topics": ["nursing students", "clinical training", "simulation", "preceptor", "education"]
+  },
+  {
+    "id": "1653566031587-74f7d86a2e71",
+    "description": "Woman standing to present at the head of a conference table while colleagues, some in white coats, listen with laptops open (seen 2026-12-14)",
+    "family": "team-huddle",
+    "topics": ["vendor evaluation", "staff meeting", "AI tools", "questions to ask", "decision"]
   }
 ]
