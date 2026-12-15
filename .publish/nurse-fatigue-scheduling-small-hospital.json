@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:14.515Z",
+      "checkedAt": "2026-12-15T16:36:25.579Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:14.900Z",
+      "checkedAt": "2026-12-15T16:36:25.858Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:16.645Z",
+      "checkedAt": "2026-12-15T16:36:26.692Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:16.667Z",
+      "checkedAt": "2026-12-15T16:36:26.701Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:16.733Z",
+      "checkedAt": "2026-12-15T16:36:26.764Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:16.733Z",
+      "checkedAt": "2026-12-15T16:36:26.764Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:16.734Z",
+      "checkedAt": "2026-12-15T16:36:26.765Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-15T16:36:16.735Z",
+      "checkedAt": "2026-12-15T16:36:26.765Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     }
   },
