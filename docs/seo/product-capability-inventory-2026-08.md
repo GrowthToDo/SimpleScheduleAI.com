@@ -506,6 +506,8 @@ Displayed per candidate: source, competency vs. the called-out nurse, scheduled 
 
 > Corrected 2026-10-27 per `src/app/callouts/page.tsx:869` (cah-scheduler local clone @ 270ea92): the earlier line said consecutive days were always displayed. The value is computed for every candidate (`src/lib/callout/escalation.ts`, `consecutiveDaysBeforeShift`) but the UI shows it only at 4 or more. Weekends display at 3 or more (`:865`); hours display when above zero (`:812`); rest always displays (`:892-907`). Claim wording: "flags a candidate who has already worked four or more days in a row", never "shows how many days in a row each candidate has worked".
 
+> Added 2026-12-15 (code-verified at cah-scheduler `f4eddda`, `src/lib/coverage/scoring.ts` `bestPickAdjustment`, used by both `escalation.ts:463` and `find-candidates.ts:430`): within its tier, a candidate is ranked lower, with a visible note, for less than 12 hours of rest before the shift ("Short turnaround"), more than 3 consecutive days already, a weekend past 2 this period, and extra shifts covered in the last 14 days (`countRecentPickups`: resolved callouts covered plus open shifts filled; note "rotating the ask"). Claimable: "ranks a nurse lower, and says why, if she would get less than 12 hours of rest or has covered extra shifts in the last 14 days." Not claimable: a monthly report of who covered callouts.
+
 The near-identical coverage-request ranker (`src/lib/coverage/find-candidates.ts`) walks the escalation tiers in order — `float → per_diem → overtime → agency` — and sorts with **agency always last**, then straight-time before overtime, then score. It adds `+5` for the nurse's home unit and returns the top 3.
 
 ### 4.6 What the engine does NOT consider

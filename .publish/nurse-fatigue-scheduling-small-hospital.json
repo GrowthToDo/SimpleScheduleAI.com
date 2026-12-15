@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "slug": "nurse-fatigue-scheduling-small-hospital",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:14.515Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:14.900Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:16.645Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:16.667Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:16.733Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:16.733Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:16.734Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-15T16:36:16.735Z",
+      "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-15T12:39:03.025Z",
+      "contentHash": "e43344e379f7a0f08643f159a090f2f6640e160f02551ddb394936cfbd6b0e62"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "feature-dev:code-reviewer (4 rounds, incl. founder-feedback-themes T1-T30 and cold-read fixes)",
+      "setAt": "2026-12-15T16:35:17.263Z",
+      "contentHash": "604e9797fb79eb1ae7778a666d45ba58c6e3252ca0a01cbeaac1c3e2faa60413"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "general-purpose fact-check agent (3 rounds; PubMed, NIOSH, ANA, Joint Commission PDF, Texas 258, cah-scheduler code)",
+      "setAt": "2026-12-15T16:35:17.401Z",
+      "contentHash": "604e9797fb79eb1ae7778a666d45ba58c6e3252ca0a01cbeaac1c3e2faa60413"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-15T16:36:14.273Z",
+      "contentHash": "604e9797fb79eb1ae7778a666d45ba58c6e3252ca0a01cbeaac1c3e2faa60413"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 37.5,
+        "headings": 75,
+        "actionability": 46.2,
+        "attention": 87.5
+      },
+      "overall": 56,
+      "counts": {
+        "sections": 8,
+        "rereads": 15,
+        "undefinedTerms": 15,
+        "headingsAnswered": 6,
+        "mondayActions": 6,
+        "blockedActions": 7,
+        "quitPoints": 1
+      },
+      "icp": "nurse manager, 25-bed rural hospital",
+      "publishDate": "2026-12-15T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "holdover (used from the section 2 onward, never defined)",
+          "worked schedule vs posted schedule (explained once, but 'worked' reads like jargon)",
+          "quick return (11 hours or less) vs 'at least 11 hours' (11 exactly is both)",
+          "Institute of Medicine",
+          "3x12 / 2-2-3",
+          "island shifts (only a link)",
+          "replacement shortlist",
+          "rest rule",
+          "all three checks look back into the last schedule",
+          "ineligible",
+          "per-nurse night count",
+          "'a break home' (check 1)",
+          "sleep debt",
+          "nonstandard schedules",
+          "staffing office / pay period audit"
+        ],
+        "mondayActions": [
+          "Ask payroll for last month's actual worked hours, not the posted schedule",
+          "Scan for holdovers that ended near 11 p.m. followed by a 7 a.m. start",
+          "List every callout covered last month and who covered it",
+          "Look at whether the same one or two nurses cover most callouts",
+          "Move rested, off-duty nurses above the nurse finishing a shift on the callout list",
+          "Remind charge nurses that holdovers are voluntary in Texas"
+        ],
+        "blockedActions": [
+          "Count gaps under 11 hours, 4+ shift runs and over-40 weeks for every nurse by hand: no worksheet, template or example of the payroll export to use",
+          "Pick my hospital's rest, shifts-in-a-row and weekly-hours lines: post gives two competing weekly limits (40 vs 60) and does not say which to choose",
+          "Write the lines into staffing policy: no sample wording",
+          "Decide what 'most of the callouts' means in check 5: no threshold",
+          "Fix a callout list at a hospital with only a few nurses who can cover: post says that is the problem, then tells me to reorder it",
+          "Prevent a holdover at 2 a.m.: post says the charge nurse decides and the schedule does not stop it, with no script or alternative",
+          "Use the vendor's numbers: their defaults (10 hours, 5 days, 60 hours) are looser than the lines the post just taught me to check"
+        ],
+        "sections": [
+          {
+            "heading": "What Is Nurse Fatigue, and Why Does the Schedule Matter?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Much Rest Should a Nurse Get Between Shifts?",
+            "rereadCount": 3,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Many 12-Hour Shifts in a Row Is Too Many?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Many Hours a Week Should a Nurse Work?",
+            "rereadCount": 2,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "Why Do Callouts Cause the Worst Fatigue at a Small Hospital?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Do You Check Your Nurse Schedule for Fatigue?",
+            "rereadCount": 3,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Help With Nurse Fatigue?",
+            "rereadCount": 3,
+            "answeredItsQuestion": false,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-12-15T12:40:46.865Z",
+      "contentHash": "e43344e379f7a0f08643f159a090f2f6640e160f02551ddb394936cfbd6b0e62"
+    }
+  }
+}

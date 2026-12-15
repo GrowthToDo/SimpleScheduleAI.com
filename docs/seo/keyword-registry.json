@@ -1158,6 +1158,14 @@
     "note": "Newsroom 2026-12-14. Peg: Nurse.org roundup (2026-12-11) of Wired, AI Now, NNU survey and Russell v. HCA. 'hca timpani' 720/mo, 1,300 Oct-Nov 2026 (DFS); SERP is HCA employee/app pages plus Becker's, no buyer-side analysis. Hook: 1 percent of requested days off on a 15-nurse staff = about 8 a year (illustrative). Brief docs/seo/briefs/2026-12-hca-timpani-ai-nurse-scheduling-small-hospital.md."
   },
   {
+    "slug": "nurse-fatigue-scheduling-small-hospital",
+    "type": "post",
+    "url": "/blog/nurse-fatigue-scheduling-small-hospital",
+    "primaryKeyword": "nurse fatigue",
+    "pillar": "/critical-access-hospital-scheduling",
+    "note": "Plan docs/seo/next-15-blogs-2026-11.md #8, 2026-12-15. 'nurse fatigue' 260/mo. Split: owns the fatigue audit of a worked schedule (rest, run length, weekly hours, stretch length, callout cover); burnout stays with nurse-burnout-scheduling-cah, patterns with 12-hour-hospital-shifts-scheduling. Brief docs/seo/briefs/2026-12-nurse-fatigue-scheduling-small-hospital.md."
+  },
+  {
     "slug": "clinical-ladder-nursing",
     "type": "post",
     "url": "/blog/clinical-ladder-nursing",

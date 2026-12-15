@@ -1070,5 +1070,11 @@
     "description": "Woman standing to present at the head of a conference table while colleagues, some in white coats, listen with laptops open (seen 2026-12-14)",
     "family": "team-huddle",
     "topics": ["vendor evaluation", "staff meeting", "AI tools", "questions to ask", "decision"]
+  },
+  {
+    "id": "1590611936760-eeb9bc598548",
+    "description": "Nurse in teal scrubs and a polka-dot surgical cap tying on a face mask in a hospital corridor, wall clock behind her, no patient (seen 2026-12-15)",
+    "family": "nurse-portrait",
+    "topics": ["nurse fatigue", "shift start", "work hours", "rest between shifts", "night shift"]
   }
 ]

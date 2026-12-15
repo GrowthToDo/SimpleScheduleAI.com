@@ -217,6 +217,9 @@ explains how to keep a rotation free of them.
 - Charge nurses carrying clinical shift load while also managing unit admin, effectively
   working a cognitively extended shift
 
+The published limit behind each of these patterns, and a worked check of one nurse's week, are in our
+post on [nurse fatigue and the schedule](/blog/nurse-fatigue-scheduling-small-hospital).
+
 ## How do you build a fair 12-hour shift schedule for a 25-bed Critical Access Hospital?
 
 Building a fair 12-hour shift schedule for a 25-bed CAH requires addressing coverage
@@ -293,7 +296,8 @@ the nurse manager keeps the judgment calls.
 
 The fatigue rules are hard rules in the scheduling logic. By default no draft gives a
 nurse more than 5 consecutive days, less than 10 hours of rest between shifts, or more
-than 60 hours in any 7 days. The 10-hour rest and 60-hour limits are fixed. The
+than 60 hours in any 7 days. The 60-hour limit is fixed. The 10-hour rest default can be
+raised for a hospital whose policy is longer, and our team checks each draft against it. The
 consecutive-day cap is set per nurse at onboarding, so a stricter policy, such as 3
 consecutive 12-hour shifts, can be applied before you ever see a draft. The manager keeps final say on every draft, which is the
 distinction that decides whether nurses trust the output, covered in
