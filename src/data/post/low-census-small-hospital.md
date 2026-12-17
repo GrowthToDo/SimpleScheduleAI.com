@@ -2,7 +2,7 @@
 draft: false
 publishDate: 2026-11-18T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Low Census at a Critical Access Hospital: Who Goes Home and What You Pay'
+title: 'What Does Low Census Mean? Who Goes Home and Who Gets Paid'
 excerpt: >
   When census drops, the nurse sent home this morning remembers whose turn it really was. A written
   order and a running count are what make that answer the same every time.
@@ -16,7 +16,7 @@ tags:
   - healthcare-operations
 metadata:
   canonical: 'https://simplescheduleai.com/blog/low-census-small-hospital'
-  description: 'What low census means at a Critical Access Hospital, how low staffing can go, who goes home first, how to rotate it fairly with a running count, and what federal pay rules say about it.'
+  description: 'Low census means fewer patients than the shift was staffed for. Who goes home first, whether a nurse sent home gets paid, and how to rotate it fairly.'
 ---
 
 ## Key Takeaways
