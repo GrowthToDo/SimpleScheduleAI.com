@@ -101,8 +101,10 @@ test('founderQuestions: blocks until ANSWERED or WAIVED, and a post edit does no
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', h);
   setRecorded(m, 'founderApproval', 'YES', 'founder', h);
   assert.equal(manifestStatus(m, h).green, false); // founderQuestions missing
-  setRecorded(m, 'founderQuestions', 'MAYBE', 'founder', h);
-  assert.equal(manifestStatus(m, h).green, false); // not an accepted value
+  assert.throws(() => setRecorded(m, 'founderQuestions', 'MAYBE', 'founder', h), /Accepted: ANSWERED, WAIVED/);
+  // A bad value already in an old manifest (written before set-time checks) still fails status.
+  m.recorded.founderQuestions = { value: 'MAYBE', setBy: 'founder', setAt: 'x', contentHash: h };
+  assert.equal(manifestStatus(m, h).green, false);
   // Recorded before drafting, against an earlier text: still fresh later.
   setRecorded(m, 'founderQuestions', 'WAIVED', 'founder', 'hash-of-the-stub');
   const row = manifestStatus(m, h).rows.find((r) => r.field === 'founderQuestions');
@@ -110,4 +112,13 @@ test('founderQuestions: blocks until ANSWERED or WAIVED, and a post edit does no
   assert.equal(manifestStatus(m, h).green, true);
   setRecorded(m, 'founderQuestions', 'ANSWERED', 'founder', 'hash-of-the-stub');
   assert.equal(manifestStatus(m, h).green, true);
+});
+
+test('setRecorded refuses a value the field does not accept', () => {
+  const m = loadManifest('p', fs.mkdtempSync(path.join(os.tmpdir(), 'mf-')));
+  assert.throws(() => setRecorded(m, 'indexNow', 'SUBMITTED', 'x', 'h'), /Accepted: DONE/);
+  assert.throws(() => setRecorded(m, 'imageEyeball', 'PASS', 'x', 'h'), /Accepted: OK/);
+  assert.equal(m.recorded.indexNow, undefined);
+  setRecorded(m, 'indexNow', 'DONE', 'x', 'h');
+  assert.equal(m.recorded.indexNow.value, 'DONE');
 });

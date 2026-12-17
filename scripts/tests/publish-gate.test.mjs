@@ -41,7 +41,7 @@ function gate(root, args) {
     });
     return { code: 0, out };
   } catch (e) {
-    return { code: e.status, out: String(e.stdout) };
+    return { code: e.status, out: String(e.stdout) + String(e.stderr ?? '') };
   }
 }
 
@@ -149,4 +149,29 @@ test('founder-questions row: TODO blocks the gate; WAIVED shows PASS and survive
   fs.appendFileSync(path.join(root, 'src', 'data', 'post', 'subject.md'), '\nEdited.\n');
   r = gate(root, ['subject', '--status']);
   assert.match(r.out, /\[PASS \] founderQuestions\n/);
+});
+
+test('--set with a value the row does not accept exits 2 and writes nothing', () => {
+  const root = makeRepo();
+  gate(root, ['subject']);
+  const before = fs.readFileSync(path.join(root, '.publish', 'subject.json'), 'utf8');
+  const r = gate(root, ['subject', '--set', 'indexnow=SUBMITTED']);
+  assert.equal(r.code, 2);
+  assert.match(r.out, /does not accept "SUBMITTED"\. Accepted: DONE/);
+  assert.equal(fs.readFileSync(path.join(root, '.publish', 'subject.json'), 'utf8'), before);
+});
+
+test('ALL GREEN names the non-blocking rows still open', () => {
+  const root = makeRepo();
+  gate(root, ['subject']);
+  gate(root, ['subject', '--set', 'founder-questions=ANSWERED']);
+  gate(root, ['subject', '--set', 'proofread=READY']);
+  gate(root, ['subject', '--set', 'factcheck=NOT_REQUIRED']);
+  let r = gate(root, ['subject', '--set', 'founder-approval=YES']);
+  assert.match(r.out, /ALL GREEN/);
+  assert.match(r.out, /Still open \(does not block the commit\): imageEyeball, indexNow, gscSitemap/);
+  gate(root, ['subject', '--set', 'image-eyeball=OK']);
+  gate(root, ['subject', '--set', 'indexnow=DONE']);
+  r = gate(root, ['subject', '--set', 'gsc-sitemap=DONE']);
+  assert.doesNotMatch(r.out, /Still open/);
 });

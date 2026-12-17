@@ -33,7 +33,10 @@ export const BLOCKING_RECORDED = ['founderQuestions', 'proofread', 'factCheck', 
 // check-blog's [ADD: ...] / [NEED SOURCE: ...] marker rule (part of checkBlog).
 const NOT_TIED_TO_TEXT = ['founderQuestions'];
 
-const ACCEPTED = {
+// Exported so publish-gate can refuse a bad value at --set time (2026-12-17:
+// indexNow=SUBMITTED was written, shown as FAIL, and the run still printed
+// ALL GREEN because the row is not commit-blocking).
+export const ACCEPTED = {
   founderQuestions: ['ANSWERED', 'WAIVED'],
   proofread: ['READY'],
   factCheck: ['PASS', 'NOT_REQUIRED'],
@@ -64,6 +67,8 @@ export function setMechanical(manifest, field, status, contentHash) {
 
 export function setRecorded(manifest, field, value, by, contentHash) {
   if (!RECORDED_FIELDS.includes(field)) throw new Error(`Unknown recorded field: ${field}`);
+  if (!ACCEPTED[field].includes(value))
+    throw new Error(`${field} does not accept "${value}". Accepted: ${ACCEPTED[field].join(', ')}`);
   manifest.recorded[field] = { value, setBy: by || 'unknown', setAt: new Date().toISOString(), contentHash };
 }
 
@@ -102,15 +107,16 @@ export function manifestStatus(manifest, hashes) {
     const e = manifest.mechanical[f];
     const fresh = !!e && e.contentHash === mechanicalHash;
     const pass = !!e && e.status === 'PASS' && fresh;
-    rows.push({ field: f, kind: 'mechanical', status: e ? e.status : 'MISSING', fresh });
+    rows.push({ field: f, kind: 'mechanical', status: e ? e.status : 'MISSING', fresh, ok: pass, blocking: true });
     if (!pass) green = false;
   }
   for (const f of RECORDED_FIELDS) {
     const e = manifest.recorded[f];
     const fresh = !!e && (NOT_TIED_TO_TEXT.includes(f) || e.contentHash === verdictHash);
     const ok = !!e && ACCEPTED[f].includes(e.value) && fresh;
-    rows.push({ field: f, kind: 'recorded', status: e ? e.value : 'MISSING', fresh });
-    if (BLOCKING_RECORDED.includes(f) && !ok) green = false;
+    const blocking = BLOCKING_RECORDED.includes(f);
+    rows.push({ field: f, kind: 'recorded', status: e ? e.value : 'MISSING', fresh, ok, blocking });
+    if (blocking && !ok) green = false;
   }
   return { green, rows };
 }

@@ -12,6 +12,7 @@ import {
   setRecorded,
   manifestStatus,
   RECORDED_FIELDS,
+  ACCEPTED,
 } from './lib/manifest.mjs';
 
 const FIELD_ALIASES = {
@@ -203,17 +204,20 @@ export function printStatus(manifest, hashes) {
   console.log(`\nPublish manifest: ${manifest.slug} (${manifest.collection})`);
   for (const r of rows) {
     const freshness = r.status === 'MISSING' ? '' : r.fresh ? '' : '  <- STALE (post edited since)';
-    const mark =
-      r.status === 'PASS' || ['ANSWERED', 'WAIVED', 'READY', 'NOT_REQUIRED', 'OK', 'YES', 'DONE'].includes(r.status)
-        ? r.fresh
-          ? 'PASS '
-          : 'STALE'
-        : r.status === 'MISSING'
-          ? 'TODO '
-          : 'FAIL ';
+    // Mark from manifestStatus's own verdict (r.ok), so the display can never
+    // call a row PASS that the gate counts as failing (e.g. imageEyeball=PASS,
+    // whose only accepted value is OK).
+    const accepted =
+      r.ok ||
+      (!r.fresh &&
+        r.status !== 'MISSING' &&
+        (r.kind === 'mechanical' ? r.status === 'PASS' : ACCEPTED[r.field].includes(r.status)));
+    const mark = r.ok ? 'PASS ' : r.status === 'MISSING' ? 'TODO ' : accepted ? 'STALE' : 'FAIL ';
     console.log(`  [${mark}] ${r.field}${freshness}`);
   }
   console.log(green ? '\nALL GREEN — publishable.' : '\nNOT publishable — clear the non-green rows above.');
+  const open = rows.filter((r) => !r.blocking && !r.ok).map((r) => r.field);
+  if (green && open.length) console.log(`Still open (does not block the commit): ${open.join(', ')}`);
   return green;
 }
 
@@ -250,6 +254,10 @@ async function main() {
     const field = FIELD_ALIASES[rawField.toLowerCase()];
     if (!field || !RECORDED_FIELDS.includes(field)) {
       console.error(`Unknown field: ${rawField}`);
+      process.exit(2);
+    }
+    if (!ACCEPTED[field].includes(value)) {
+      console.error(`${field} does not accept "${value}". Accepted: ${ACCEPTED[field].join(', ')}`);
       process.exit(2);
     }
     const manifest = loadManifest(slug, root, collection);
