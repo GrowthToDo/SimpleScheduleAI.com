@@ -1031,7 +1031,14 @@ export function proposeTop5({
   for (const c of brokenCards.slice(0, BROKEN_MAX)) add(c, WHY.broken);
 
   // 2. The plan's next unwritten post.
-  const donePost = (plan?.posts ?? []).find((p) => doneThisWeek(`plan-post-${p.n}`));
+  // A post whose plan row was ticked with "Done <date>" this week also keeps the slot, even before
+  // the desk's own Done is clicked. Without this, ticking the plan file moved the slot to the next
+  // post, and a Done click on the old card failed with "The desk does not know that item"
+  // (2026-12-17, plan post 8).
+  const tickedThisWeek = (p) => p.done && p.doneDate && p.doneDate >= weekStart && p.doneDate <= today;
+  const donePost =
+    (plan?.posts ?? []).find((p) => doneThisWeek(`plan-post-${p.n}`)) ??
+    (plan?.posts ?? []).find((p) => tickedThisWeek(p) && keep(`plan-post-${p.n}`));
   const post = donePost ?? (plan?.posts ?? []).find((p) => !p.done);
   if (post && keep(`plan-post-${post.n}`)) add(postCard(post), WHY.post);
   // 2b. The Newsroom pieces picked for this week: their own kind, after the new post and before the page

@@ -1067,3 +1067,20 @@ test('a worse verdict on an article points at /articles, and one change on one p
   assert.equal(comp.title, 'rival.example now shows a price on its /pricing page');
   assert.equal(/\b1 (pages|changes)\b/.test(JSON.stringify(list)), false);
 });
+
+test('a plan post ticked "Done <date>" this week keeps the post slot, so its Done click still finds it', () => {
+  // TODAY (2026-11-10) is a Tuesday: the row went live that Monday and the desk's own Done was never recorded.
+  const monday = '2026-11-09';
+  const posts = [
+    { n: 1, done: true, title: 'Done post', keyword: 'done kw', doneDate: monday },
+    { n: 2, done: false, title: 'Next post', keyword: 'next kw' },
+  ];
+  const ids = top({ plan: { ...plan, posts, improve: [] } }).map((c) => c.id);
+  assert.ok(ids.includes('plan-post-1'));
+  assert.ok(!ids.includes('plan-post-2'));
+  // Ticked in an earlier week: the slot moves on to the next unwritten post.
+  const old = posts.map((p) => (p.n === 1 ? { ...p, doneDate: '2026-01-05' } : p));
+  const ids2 = top({ plan: { ...plan, posts: old, improve: [] } }).map((c) => c.id);
+  assert.ok(ids2.includes('plan-post-2'));
+  assert.ok(!ids2.includes('plan-post-1'));
+});

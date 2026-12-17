@@ -720,3 +720,10 @@ test('pullLocal reads robots.txt for the AI crawlers, and keeps the last answer 
   assert.equal(failed.data.robots.checkedAt, r.checkedAt);
   assert.match(failed.data.robots.error, /offline/);
 });
+
+test('parsePlan keeps the last "Done <date>" of a post row as doneDate', () => {
+  const md = `| 8   | [x]  | Fatigue | nurse fatigue | 260/mo | Decide the split. Done 2026-12-15 |\n| 9   | [ ]  | Flex | flexible scheduling | 170/mo | No page |\n`;
+  const { posts } = parsePlan(md, 'f');
+  assert.equal(posts[0].doneDate, '2026-12-15');
+  assert.equal('doneDate' in posts[1], false);
+});

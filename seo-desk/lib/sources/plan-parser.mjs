@@ -66,11 +66,22 @@ function parsePostRow(cells) {
   if (!/^\d+$/.test(cells[0] ?? '')) return null;
   const box = boxOf(cells[1] ?? '');
   if (!box) return null;
+  // "Done YYYY-MM-DD" in a later cell is the day the post went live. The week keeps a post
+  // ticked this week in its slot (week.mjs), so a Done click on a page loaded before the tick
+  // still finds its card. Added only when present, so rows without it keep their shape.
+  const dones = [
+    ...cells
+      .slice(4)
+      .join(' ')
+      .matchAll(new RegExp(`\\bDone\\s+${DATE_RE}`, 'gi')),
+  ];
+  const doneDate = dones.length ? dones[dones.length - 1][1] : null;
   return {
     n: Number(cells[0]),
     done: box[1].toLowerCase() === 'x',
     title: plain(cells[2] ?? ''),
     keyword: plain(cells[3] ?? ''),
+    ...(doneDate ? { doneDate } : {}),
   };
 }
 
