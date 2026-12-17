@@ -5,52 +5,57 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-08-17T07:54:11.646Z",
-      "contentHash": "c28a7282eb38c15ced2e69ae4e09ce994bf34c9394b2b456c1ce93564ce102c0"
+      "checkedAt": "2026-12-17T07:28:37.943Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-08-17T07:54:14.672Z",
-      "contentHash": "c28a7282eb38c15ced2e69ae4e09ce994bf34c9394b2b456c1ce93564ce102c0"
+      "checkedAt": "2026-12-17T07:28:38.216Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-08-17T07:54:16.807Z",
-      "contentHash": "c28a7282eb38c15ced2e69ae4e09ce994bf34c9394b2b456c1ce93564ce102c0"
+      "checkedAt": "2026-12-17T07:28:39.077Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-08-17T07:54:16.868Z",
-      "contentHash": "c28a7282eb38c15ced2e69ae4e09ce994bf34c9394b2b456c1ce93564ce102c0"
+      "checkedAt": "2026-12-17T07:28:39.104Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-08-17T07:54:17.238Z",
-      "contentHash": "c28a7282eb38c15ced2e69ae4e09ce994bf34c9394b2b456c1ce93564ce102c0"
+      "checkedAt": "2026-12-17T07:28:39.169Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-08-17T07:54:17.239Z",
-      "contentHash": "c28a7282eb38c15ced2e69ae4e09ce994bf34c9394b2b456c1ce93564ce102c0"
+      "checkedAt": "2026-12-17T07:28:39.169Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-08-17T07:54:17.243Z",
-      "contentHash": "c28a7282eb38c15ced2e69ae4e09ce994bf34c9394b2b456c1ce93564ce102c0"
+      "checkedAt": "2026-12-17T07:28:39.170Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-17T07:28:39.173Z",
+      "contentHash": "00ed199edb599f0a33ffba2bddfa5a0ff941320229988409dc0cdf1ce23a8fa9"
     }
   },
   "recorded": {
     "proofread": {
       "value": "READY",
-      "setBy": "binary-contrast-sweep",
-      "setAt": "2026-08-10T10:56:50.174Z",
-      "contentHash": "03647a23d93904e1bd8b5de7baf70716b6e2468873d76e20e7d8307631d1805a"
+      "setBy": "feature-dev:code-reviewer (2 rounds, incl. founder-feedback-themes pass; its final one-line fix applied verbatim)",
+      "setAt": "2026-12-17T07:28:39.330Z",
+      "contentHash": "60e40e3a929bb4b912796db68fafb48465f0e61ec86f40e3176d5b8a3a3c04d0"
     },
     "factCheck": {
       "value": "PASS",
-      "setBy": "no-fact-changes",
-      "setAt": "2026-08-10T10:56:52.140Z",
-      "contentHash": "03647a23d93904e1bd8b5de7baf70716b6e2468873d76e20e7d8307631d1805a"
+      "setBy": "general-purpose fact-check agent (2 rounds; eCFR, Cornell LII 26 TAC 505.41, texas.public.law 257, oregon.public.law 441.765/441.766, PubMed)",
+      "setAt": "2026-12-17T07:28:39.462Z",
+      "contentHash": "60e40e3a929bb4b912796db68fafb48465f0e61ec86f40e3176d5b8a3a3c04d0"
     },
     "imageEyeball": {
       "value": "OK",
@@ -61,8 +66,8 @@
     "founderApproval": {
       "value": "YES",
       "setBy": "founder",
-      "setAt": "2026-08-10T10:56:54.741Z",
-      "contentHash": "03647a23d93904e1bd8b5de7baf70716b6e2468873d76e20e7d8307631d1805a"
+      "setAt": "2026-12-17T07:29:33.390Z",
+      "contentHash": "60e40e3a929bb4b912796db68fafb48465f0e61ec86f40e3176d5b8a3a3c04d0"
     },
     "indexNow": {
       "value": "DONE",

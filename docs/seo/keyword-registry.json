@@ -297,7 +297,8 @@
     "type": "post",
     "url": "/blog/nurse-staffing-ratios-critical-access-hospital",
     "primaryKeyword": "nurse-to-patient ratios critical access hospital",
-    "pillar": "/critical-access-hospital-scheduling"
+    "pillar": "/critical-access-hospital-scheduling",
+    "note": "Decay fix 2026-12-17 (plan 2026-11 improve list, founder go 2026-11-17): state table removed and the state-law part pointed at nurse-to-patient-ratios-by-state; now owns who must be on duty at a CAH (485.631(a)(5) vs Texas 505.41(o)(2)(D), the LVN-only night) and the Texas 257 plan rules with no CAH exemption."
   },
   {
     "slug": "nursegrid-alternatives",
@@ -531,7 +532,7 @@
     "url": "/blog/nurse-to-patient-ratios-by-state",
     "primaryKeyword": "nurse to patient ratios by state",
     "pillar": "/nurse-scheduling-software",
-    "note": "State-by-state legal map (only CA/OR/MA have ratio laws); differentiated from the CAH-internal ratios post."
+    "note": "State-by-state legal map (four ratio states: CA and OR across many units, MA and NY ICU only; corrected 2026-12-17); owns the state ratio-law searches since the 2026-11-25 refresh. Differentiated from nurse-staffing-ratios-critical-access-hospital, which owns who must be on duty at a CAH plus the Texas plan rules."
   },
   {
     "slug": "8-hour-vs-12-hour-nursing-shifts",
