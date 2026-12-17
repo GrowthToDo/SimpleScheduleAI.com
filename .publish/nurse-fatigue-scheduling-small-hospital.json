@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:30.078Z",
+      "checkedAt": "2026-12-17T07:05:14.540Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:30.503Z",
+      "checkedAt": "2026-12-17T07:05:14.937Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:56.690Z",
+      "checkedAt": "2026-12-17T07:05:15.676Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:56.744Z",
+      "checkedAt": "2026-12-17T07:05:15.695Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:56.930Z",
+      "checkedAt": "2026-12-17T07:05:15.775Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:56.930Z",
+      "checkedAt": "2026-12-17T07:05:15.775Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:56.932Z",
+      "checkedAt": "2026-12-17T07:05:15.776Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-17T07:04:56.935Z",
+      "checkedAt": "2026-12-17T07:05:15.780Z",
       "contentHash": "e8fd5f5264765178cbf80c0402d8df2d9f0b423fe9d1beb842b57ae6f261fda6"
     }
   },
@@ -76,15 +76,15 @@
       "contentHash": "604e9797fb79eb1ae7778a666d45ba58c6e3252ca0a01cbeaac1c3e2faa60413"
     },
     "indexNow": {
-      "value": "SUBMITTED",
-      "setBy": "npm run indexnow (162 URLs, HTTP 200, 2026-12-17)",
-      "setAt": "2026-12-17T07:04:29.687Z",
+      "value": "DONE",
+      "setBy": "IndexNow 162 URLs HTTP 200, 2026-12-17",
+      "setAt": "2026-12-17T07:05:14.152Z",
       "contentHash": "604e9797fb79eb1ae7778a666d45ba58c6e3252ca0a01cbeaac1c3e2faa60413"
     },
     "gscSitemap": {
-      "value": "SUBMITTED",
-      "setBy": "GSC MCP submit_sitemap sitemap-index.xml 2026-12-17",
-      "setAt": "2026-12-17T07:04:29.828Z",
+      "value": "DONE",
+      "setBy": "GSC sitemap-index resubmitted 2026-12-17 07:04",
+      "setAt": "2026-12-17T07:05:14.295Z",
       "contentHash": "604e9797fb79eb1ae7778a666d45ba58c6e3252ca0a01cbeaac1c3e2faa60413"
     }
   },
