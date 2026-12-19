@@ -5,9 +5,8 @@
 //   NAV                      the sidebar's links in order: the five questions, then Settings
 //   NAV_ENTRIES              every page entry, flat, Settings last
 //   entryFor(route)          one page entry, the question pages and Settings included, or undefined
-//   countText(value)         the number as shown; null (source never pulled) is a dash
-//   countTone(entry, value)  'warn', 'danger' or '' (a tint only when the count is above zero)
-//   countTitle(entry, value) the hover text for a count
+//   countText, countTone, countTitle, countView, linkTitle, countSlot ...  the count helpers, which
+//                            live in views/counts.js and are re-exported here
 //   ASK_ENTRY                the Ask page (the fifth question has no tabs, so it is not in NAV_ENTRIES)
 //   askBlock(h, onAsk)       the Ask link and the compact ask field
 //   buildNav(h, counts, {onAsk})  the <nav> contents (browser only)
@@ -15,6 +14,22 @@
 // The pure parts are tested in tests/shell.test.mjs.
 
 import { QUESTIONS, QUESTION_ENTRIES } from './questions.js';
+import { countSlot, countView, linkTitle, badgeClass } from './counts.js';
+
+// The count helpers live in views/counts.js (a leaf module, so questions.js can use them without a
+// cycle); they are re-exported here for the pages and tests that import them from nav.js.
+export {
+  countText,
+  countTone,
+  countTitle,
+  auditDoubt,
+  countView,
+  linkTitle,
+  countSlot,
+  NOT_AVAILABLE,
+  DASH,
+  TICK,
+} from './counts.js';
 
 const SETTINGS_ENTRY = {
   route: 'settings',
@@ -39,94 +54,6 @@ export const ASK_ENTRY = {
 // A page title (and a count's wording) comes from here: every tab page keeps its own label and sentence.
 export const entryFor = (route) =>
   NAV_ENTRIES.find((e) => e.route === route) ?? (route === ASK_ENTRY.route ? ASK_ENTRY : undefined);
-
-// What each count needs before it can be counted, for the hover text of a dash.
-const NEEDS = {
-  keywordMap: 'Search Console',
-  cannibalization: 'Search Console',
-  runnerUp: 'Search Console',
-  secondaryKeywords: 'Search Console',
-  contentGaps: 'Search Console',
-  decay: 'Search Console',
-  internalLinks: 'the repo files',
-  auditToFix: 'a technical audit',
-  opportunities: 'any search source',
-  worries: 'any search source',
-  newsroom: 'the news feed source',
-};
-
-export const DASH = '-';
-
-const isNum = (v) => v !== null && v !== undefined && Number.isFinite(Number(v));
-
-export function countText(value) {
-  return isNum(value) ? Number(value).toLocaleString('en-US') : DASH;
-}
-
-export function countTone(entry, value) {
-  if (!entry?.tone || !isNum(value) || Number(value) <= 0) return '';
-  return entry.tone;
-}
-
-// The tick the Technical audit entry shows when nothing critical or high is open.
-export const TICK = '\u2713';
-
-export function countTitle(entry, value, counts = null) {
-  if (!entry?.count) return '';
-  if (entry.count === 'auditScore') {
-    return isNum(value) ? `Audit score: ${value} out of 100` : 'No technical audit has run yet.';
-  }
-  if (entry.count === 'auditToFix') {
-    if (!isNum(value)) return 'No technical audit has run yet.';
-    const doubt = auditDoubt(counts);
-    if (doubt && Number(value) === 0) return `Nothing critical or high was found, but ${doubt}`;
-    const open = isNum(counts?.auditOpen) ? Number(counts.auditOpen) : null;
-    const rest = open === null ? 0 : open - Number(value);
-    const lower =
-      rest > 0 ? ` ${countText(rest)} lower priority ${rest === 1 ? 'issue is' : 'issues are'} on the page.` : '';
-    return Number(value) > 0
-      ? `${countText(value)} critical or high ${Number(value) === 1 ? 'issue' : 'issues'} to fix.${lower}`
-      : `Nothing critical or high to fix.${lower}`;
-  }
-  if (!isNum(value)) return `Not counted yet: ${NEEDS[entry.count] ?? 'its source'} has not been pulled on this Mac.`;
-  const [one, many] = entry.unit ?? ['item', 'items'];
-  return `${countText(value)} ${Number(value) === 1 ? one : many}`;
-}
-
-// Why the latest audit cannot vouch for "nothing to fix": it stopped early, or it is old. Null when
-// it can. Reads auditStoppedEarly and auditOld from /api/nav when the reply carries them.
-export function auditDoubt(counts) {
-  if (counts?.auditStoppedEarly === true) return 'the last audit stopped early, so some pages were not read.';
-  if (counts?.auditOld === true) return 'the last audit is more than two weeks old. Run it again.';
-  return null;
-}
-
-// What a count slot shows, from the whole counts object of GET /api/nav:
-//   counts not loaded yet (null)       nothing at all
-//   the key is not in the reply        a dash, "Not available yet."
-//   the value is null (never pulled)   a dash, which source has not been pulled
-//   a number                           the number, and what it counts
-// `label` is the same sentence for screen readers (the visible number is hidden from them).
-export const NOT_AVAILABLE = 'Not available yet.';
-
-export function countView(entry, counts) {
-  const none = { text: '', title: '', tone: '', label: '' };
-  if (!entry?.count || !counts) return none;
-  if (!Object.hasOwn(counts, entry.count)) return { text: DASH, title: NOT_AVAILABLE, tone: '', label: NOT_AVAILABLE };
-  const value = counts[entry.count];
-  const title = countTitle(entry, value, counts);
-  // The audit shows "2 to fix", or a tick when nothing critical or high is open and the audit is
-  // recent and whole; otherwise a dash, with the reason in the title.
-  const text =
-    entry.count === 'auditToFix' && isNum(value)
-      ? Number(value) > 0
-        ? `${countText(value)} to fix`
-        : auditDoubt(counts)
-          ? DASH
-          : TICK
-      : countText(value);
-  return { text, title, tone: countTone(entry, value), label: title };
-}
 
 // ------------------------------------------------------------------ the DOM part
 
@@ -168,7 +95,12 @@ export function buildNav(h, counts = null, { onAsk } = {}) {
   const link = (e, route, key) =>
     h(
       'a',
-      { class: 'nav-link', href: `#/${route}`, dataset: { route: key }, title: e.explain },
+      {
+        class: 'nav-link',
+        href: `#/${route}`,
+        dataset: { route: key, explain: e.explain },
+        title: e.count ? linkTitle(e, counts) : e.explain,
+      },
       h('span', { class: 'nav-text' }, e.label),
       e.count ? countSlot(h, e, counts) : null
     );
@@ -191,20 +123,6 @@ export function buildNav(h, counts = null, { onAsk } = {}) {
   ];
 }
 
-// The count beside a link (also on the question tab strip): the visible number (hidden from screen
-// readers) and the same fact in words, visually hidden, so it is part of the link's name.
-export function countSlot(h, entry, counts) {
-  const v = countView(entry, counts);
-  return h(
-    'span',
-    { class: 'nav-count-slot', dataset: { count: entry.count, for: entry.key ?? entry.route } },
-    h('span', { class: badgeClass(v), 'aria-hidden': 'true', title: v.title || null, hidden: !v.text }, v.text),
-    h('span', { class: 'sr-only' }, v.label ? `, ${v.label}` : '')
-  );
-}
-
-const badgeClass = (v) => `nav-count${v.tone ? ` is-${v.tone}` : ''}`;
-
 // Updates the counts in a nav already on the page, without rebuilding the links.
 export function updateCounts(navEl, counts) {
   for (const slot of navEl.querySelectorAll('.nav-count-slot')) {
@@ -221,5 +139,8 @@ export function updateCounts(navEl, counts) {
     if (v.title) badge.title = v.title;
     else badge.removeAttribute('title');
     words.textContent = v.label ? `, ${v.label}` : '';
+    // The link that holds the slot carries the reason when no number shows.
+    const link = slot.closest('a');
+    if (link && entry) link.title = linkTitle({ ...entry, explain: link.dataset.explain ?? entry.explain }, counts);
   }
 }

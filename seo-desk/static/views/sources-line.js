@@ -1,0 +1,44 @@
+// The top bar's one sentence about whether the data is fresh, built from GET /api/sources.
+//
+//   SOURCE_NAMES                     the plain name of each data source
+//   sourcesLine(sources, names)      {text, problem}: the sentence, and whether anything needs a look
+//
+// Counted sources are every one that has been pulled and is not waiting on a sign-in or paused
+// (a source that was never pulled, or needs you to sign in again, has its own line in Settings).
+// The pure part is tested in tests/shell.test.mjs.
+
+export const SOURCE_NAMES = {
+  gsc: 'Search Console',
+  bing: 'Bing Webmaster',
+  ga4: 'Google Analytics',
+  clarity: 'Clarity',
+  local: 'Repo files',
+  index: 'Index checks',
+  news: 'News feeds',
+  dfs: 'AI citation check',
+};
+
+const days = (s) => {
+  // A stale source with no age at all is told as one day, never as "NaN days".
+  const n = Number.isFinite(Number(s.ageHours)) ? Math.max(1, Math.round(Number(s.ageHours) / 24)) : 1;
+  return `${n} ${n === 1 ? 'day' : 'days'}`;
+};
+
+export function sourcesLine(sources, names = SOURCE_NAMES) {
+  const counted = (sources ?? []).filter((s) => s.status !== 'never' && s.status !== 'needs-sign-in' && !s.paused);
+  if (!counted.length) return { text: 'No data has been pulled yet.', problem: true };
+  const name = (s) => names[s.source] ?? s.source;
+  const problems = [];
+  let upToDate = 0;
+  for (const s of counted) {
+    if (s.status === 'stale') problems.push(`${name(s)} has not refreshed for ${days(s)}`);
+    else if (s.status === 'failed') problems.push(`${name(s)} failed on its last pull`);
+    else if (s.status === 'fresh' && s.error) problems.push(`${name(s)} was pulled with a problem`);
+    else if (s.status === 'fresh') upToDate += 1;
+  }
+  if (!problems.length) return { text: `All ${counted.length} data sources are up to date.`, problem: false };
+  return {
+    text: `${upToDate} of ${counted.length} data sources are up to date. ${problems.join('; ')}.`,
+    problem: true,
+  };
+}

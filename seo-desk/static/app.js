@@ -8,6 +8,7 @@
 import { openDrawer, closeDrawer, isDrawerOpen } from './views/drawer.js';
 import { buildNav, updateCounts, entryFor } from './views/nav.js';
 import { questionFor, questionStrip } from './views/questions.js';
+import { SOURCE_NAMES, sourcesLine } from './views/sources-line.js';
 import { themeSwitch, drawFavicon } from './theme.js';
 import { handOver } from './views/ask.js';
 
@@ -91,16 +92,7 @@ export function resolveRoute(name, query = '') {
   return { name: 'week', query: '', moved: name !== '' };
 }
 
-export const SOURCE_NAMES = {
-  gsc: 'Search Console',
-  bing: 'Bing Webmaster',
-  ga4: 'Google Analytics',
-  clarity: 'Clarity',
-  local: 'Repo files',
-  index: 'Index checks',
-  news: 'News feeds',
-  dfs: 'AI citation check',
-};
+export { SOURCE_NAMES };
 
 const STATUS_WORDS = {
   fresh: 'up to date',
@@ -561,17 +553,17 @@ export function sourceDotText(s) {
   return text;
 }
 
+// The one sentence in the top bar: whether the data is fresh, in words. It links to the sources list
+// in Settings; hovering it gives each source's own line (sourceDotText).
 function showSources(sources, through) {
-  const dots = document.getElementById('dots');
-  dots.replaceChildren(
-    ...(sources ?? []).map((s) => {
-      const text = sourceDotText(s);
-      return h('button', { type: 'button', class: 'dot', 'data-status': s.status, title: text, 'aria-label': text });
-    })
-  );
+  const line = document.getElementById('sources-line');
+  const { text, problem } = sourcesLine(sources ?? [], SOURCE_NAMES);
+  line.textContent = text;
+  line.classList.toggle('is-bad', problem);
+  line.title = (sources ?? []).map(sourceDotText).join('\n');
   const gsc = (sources ?? []).find((s) => s.source === 'gsc');
   const date = through ?? gsc?.through ?? null;
-  document.getElementById('through').textContent = date ? `Data through ${fmt.date(date)}` : 'No data pulled yet';
+  document.getElementById('through').textContent = date ? `Data through ${fmt.date(date)}` : '';
   measureTopline();
 }
 

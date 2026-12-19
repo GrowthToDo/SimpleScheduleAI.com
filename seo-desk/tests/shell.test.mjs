@@ -4,11 +4,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 
 const app = await import('../static/app.js');
 const nav = await import('../static/views/nav.js');
 const dataTabs = await import('../static/views/data-tabs.js');
 const questions = await import('../static/views/questions.js');
+const counts = await import('../static/views/counts.js');
+const sourcesLine = await import('../static/views/sources-line.js');
 const theme = await import('../static/theme.js');
 
 // A stand-in for h, so the strip can be built and read under node.
@@ -245,6 +248,7 @@ test('Newsroom is a tab of the first question, counting fresh stories', () => {
   assert.equal(nav.countTitle(e, 3), '3 suggested stories');
   assert.equal(nav.countTitle(e, null), 'Not counted yet: the news feed source has not been pulled on this Mac.');
   assert.equal(app.SOURCE_NAMES.news, 'News feeds');
+  assert.equal(sourcesLine.SOURCE_NAMES, app.SOURCE_NAMES);
 });
 
 test('every count key from /api/nav has a question or a tab item', () => {
@@ -345,24 +349,100 @@ test('a count the server could not make yet shows as a dash, a number with comma
   assert.equal(nav.countText(1234), '1,234');
 });
 
-test('a count slot: nothing before /api/nav answers, a dash with a reason after', () => {
+test('a count slot: nothing before /api/nav answers, no badge and a reason after, never a bare dash', () => {
   const e = nav.entryFor('secondary-keywords');
-  // Not loaded yet: the slot is empty, not a dash.
+  // Not loaded yet: the slot is empty.
   assert.deepEqual(nav.countView(e, null), { text: '', title: '', tone: '', label: '' });
-  // The server does not send the key at all.
+  // The server does not send the key at all: no badge, the reason in the title.
   assert.deepEqual(nav.countView(e, { runnerUp: 4 }), {
-    text: '-',
+    text: '',
     title: 'Not available yet.',
     tone: '',
     label: 'Not available yet.',
   });
-  // The key is there but its source was never pulled.
+  // The key is there but its source was never pulled: no badge either.
   const never = nav.countView(nav.entryFor('decay'), { decay: null });
-  assert.equal(never.text, '-');
+  assert.equal(never.text, '');
+  assert.match(never.title, /Search Console has not been pulled/);
   assert.match(never.label, /Search Console has not been pulled/);
   // A number: the words for screen readers say what it counts.
   const some = nav.countView(nav.entryFor('decay'), { decay: 16 });
   assert.deepEqual(some, { text: '16', title: '16 pages', tone: 'warn', label: '16 pages' });
+});
+
+test('countView never returns a bare dash for any entry or any counts', () => {
+  for (const e of nav.NAV_ENTRIES.filter((x) => x.count)) {
+    for (const c of [null, {}, { [e.count]: null }, { [e.count]: 0 }, { [e.count]: 3, auditOld: true }]) {
+      assert.notEqual(nav.countView(e, c).text, '-', `${e.route} ${JSON.stringify(c)}`);
+    }
+  }
+});
+
+test('the count helpers live in counts.js, and nav.js re-exports them unchanged', () => {
+  for (const k of [
+    'countText',
+    'countTone',
+    'countTitle',
+    'auditDoubt',
+    'countView',
+    'linkTitle',
+    'countSlot',
+    'NOT_AVAILABLE',
+    'DASH',
+    'TICK',
+  ]) {
+    assert.equal(typeof nav[k], typeof counts[k], k);
+    assert.equal(nav[k], counts[k], k);
+  }
+});
+
+test('questions.js loads on its own, without nav.js first', () => {
+  const url = new URL('../static/views/questions.js', import.meta.url).href;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(url)})`], {
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('linkTitle: the sentence, then the reason when no number shows', () => {
+  const decay = nav.entryFor('decay');
+  assert.equal(nav.linkTitle(decay, null), decay.explain);
+  assert.equal(nav.linkTitle(decay, { decay: 16 }), decay.explain);
+  assert.equal(
+    nav.linkTitle(decay, { decay: null }),
+    `${decay.explain} Not counted yet: Search Console has not been pulled on this Mac.`
+  );
+  assert.equal(
+    nav.linkTitle(nav.entryFor('secondary-keywords'), {}),
+    `${nav.entryFor('secondary-keywords').explain} Not available yet.`
+  );
+  // The audit with nothing to fix but an old audit: no badge, so the reason joins the sentence.
+  const audit = nav.entryFor('audit');
+  const old = nav.countView(audit, { auditToFix: 0, auditOld: true });
+  assert.equal(old.text, '');
+  assert.match(old.title, /more than two weeks old/);
+  assert.equal(nav.linkTitle(audit, { auditToFix: 0, auditOld: true }), `${audit.explain} ${old.title}`);
+  // A tick shows, so the sentence stands alone.
+  assert.equal(nav.linkTitle(audit, { auditToFix: 0 }), audit.explain);
+  // An entry with no count has only its sentence.
+  assert.equal(nav.linkTitle(nav.entryFor('month'), { worries: 1 }), nav.entryFor('month').explain);
+});
+
+test('the sidebar links and the strip tabs carry linkTitle as their title', () => {
+  const loaded = { worries: null, auditToFix: 0, auditOld: true };
+  const side = find({ kids: nav.buildNav(fake, loaded) }, (n) => n.tag === 'a');
+  const doLink = side.find((a) => a.attrs.href === '#/week');
+  assert.equal(doLink.attrs.title, nav.linkTitle(nav.NAV[0], loaded));
+  assert.match(doLink.attrs.title, /any search source/);
+  const strip = questions.questionStrip(fake, 'audit', loaded);
+  const tab = find(strip, (n) => n.tag === 'a' && n.attrs.href === '#/audit')[0];
+  assert.match(tab.attrs.title, /more than two weeks old/);
+  // Before the counts load the tab says only its sentence.
+  const bare = find(
+    questions.questionStrip(fake, 'audit', null),
+    (n) => n.tag === 'a' && n.attrs.href === '#/audit'
+  )[0];
+  assert.equal(bare.attrs.title, nav.entryFor('audit').explain);
 });
 
 test('the Technical audit entry shows the open critical and high issues, a tick when none, never the score', () => {
@@ -376,7 +456,7 @@ test('the Technical audit entry shows the open critical and high issues, a tick 
   assert.equal(none.text, nav.TICK);
   assert.equal(none.tone, '');
   assert.equal(none.label, 'Nothing critical or high to fix. 4 lower priority issues are on the page.');
-  assert.equal(nav.countView(audit, { auditToFix: null }).text, '-');
+  assert.equal(nav.countView(audit, { auditToFix: null }).text, '');
   for (const v of [two, none]) assert.doesNotMatch(v.text + v.label, /93|71|score/i);
 });
 
@@ -492,6 +572,100 @@ test('K6: a source pulled with a problem is not "up to date" in the top bar', ()
   assert.match(text, /: pulled, with a problem\. The index run stopped early\.$/);
   assert.ok(!/up to date/.test(text));
   assert.match(app.sourceDotText({ source: 'gsc', status: 'fresh' }), /: up to date\.$/);
+  // The sentence in the bar says the same: a fresh pull with an error is a problem, not up to date.
+  const line = sourcesLine.sourcesLine(
+    [
+      { source: 'gsc', status: 'fresh', error: null },
+      { source: 'index', status: 'fresh', error: 'The index run stopped early.' },
+    ],
+    sourcesLine.SOURCE_NAMES
+  );
+  assert.equal(line.text, '1 of 2 data sources are up to date. Index checks was pulled with a problem.');
+  assert.equal(line.problem, true);
+});
+
+const EIGHT = Object.keys(sourcesLine.SOURCE_NAMES).map((source) => ({
+  source,
+  status: 'fresh',
+  error: null,
+  ageHours: 3,
+}));
+const withSource = (list, source, patch) => list.map((s) => (s.source === source ? { ...s, ...patch } : s));
+
+test('the top bar sentence: all fresh', () => {
+  assert.deepEqual(sourcesLine.sourcesLine(EIGHT, sourcesLine.SOURCE_NAMES), {
+    text: 'All 8 data sources are up to date.',
+    problem: false,
+  });
+});
+
+test('the top bar sentence: a stale source names how many days, never less than one', () => {
+  const two = sourcesLine.sourcesLine(
+    withSource(EIGHT, 'index', { status: 'stale', ageHours: 50 }),
+    sourcesLine.SOURCE_NAMES
+  );
+  assert.deepEqual(two, {
+    text: '7 of 8 data sources are up to date. Index checks has not refreshed for 2 days.',
+    problem: true,
+  });
+  const one = sourcesLine.sourcesLine(
+    withSource(EIGHT, 'index', { status: 'stale', ageHours: 20 }),
+    sourcesLine.SOURCE_NAMES
+  );
+  assert.match(one.text, /Index checks has not refreshed for 1 day\.$/);
+  const none = sourcesLine.sourcesLine(
+    withSource(EIGHT, 'index', { status: 'stale', ageHours: null }),
+    sourcesLine.SOURCE_NAMES
+  );
+  assert.match(none.text, /Index checks has not refreshed for 1 day\.$/);
+  const tiny = sourcesLine.sourcesLine(
+    withSource(EIGHT, 'index', { status: 'stale', ageHours: 1 }),
+    sourcesLine.SOURCE_NAMES
+  );
+  assert.match(tiny.text, /for 1 day\.$/);
+});
+
+test('the top bar sentence: problems are listed in source order, joined with a semicolon', () => {
+  let list = withSource(EIGHT, 'gsc', { status: 'failed' });
+  list = withSource(list, 'ga4', { status: 'stale', ageHours: 100 });
+  list = withSource(list, 'local', { error: 'x' });
+  assert.equal(
+    sourcesLine.sourcesLine(list, sourcesLine.SOURCE_NAMES).text,
+    '5 of 8 data sources are up to date. Search Console failed on its last pull; Google Analytics has not refreshed for 4 days; Repo files was pulled with a problem.'
+  );
+});
+
+test('the top bar sentence: never pulled, needs sign-in and paused sources are not counted', () => {
+  const seven = withSource(EIGHT, 'dfs', { status: 'never', ageHours: null });
+  assert.equal(sourcesLine.sourcesLine(seven, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
+  const signIn = withSource(EIGHT, 'bing', { status: 'needs-sign-in' });
+  assert.equal(sourcesLine.sourcesLine(signIn, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
+  const paused = withSource(EIGHT, 'news', { paused: true });
+  assert.equal(sourcesLine.sourcesLine(paused, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
+});
+
+test('the top bar sentence: nothing pulled yet', () => {
+  assert.deepEqual(sourcesLine.sourcesLine([], sourcesLine.SOURCE_NAMES), {
+    text: 'No data has been pulled yet.',
+    problem: true,
+  });
+  const allNever = EIGHT.map((s) => ({ ...s, status: 'never' }));
+  assert.equal(sourcesLine.sourcesLine(allNever, sourcesLine.SOURCE_NAMES).problem, true);
+});
+
+test('the top bar sentence has no dash of any kind', () => {
+  const list = withSource(withSource(EIGHT, 'gsc', { status: 'failed' }), 'index', { status: 'stale', ageHours: 70 });
+  assert.doesNotMatch(sourcesLine.sourcesLine(list, sourcesLine.SOURCE_NAMES).text, /[-\u2013\u2014]/);
+});
+
+test('the top bar links the sentence to the sources list in Settings', async () => {
+  const html = await readFile(new URL('../static/index.html', import.meta.url), 'utf8');
+  assert.match(html, /id="sources-line"/);
+  assert.match(html, /href="#\/settings\?show=sources"/);
+  assert.doesNotMatch(html, /id="dots"/);
+  const settings = await readFile(new URL('../static/views/settings.js', import.meta.url), 'utf8');
+  assert.match(settings, /id: 'data-sources'/);
+  assert.match(settings, /get\?\.\('show'\) === 'sources'/);
 });
 
 // ------------------------------------------------------------------ the Data tabs
@@ -612,8 +786,10 @@ test("the strip draws with counts not loaded, and shows each tab's count once th
   for (const slot of slots) assert.equal(textOf(slot), '');
   const loaded = questions.questionStrip(fake, 'decay', { decay: 16, opportunities: 40 });
   assert.match(textOf(find(loaded, (n) => n.attrs?.dataset?.count === 'decay')[0]), /16/);
-  // A key the server does not send is a dash, not an error.
-  assert.match(textOf(find(loaded, (n) => n.attrs?.dataset?.count === 'runnerUp')[0]), /-/);
+  // A key the server does not send shows no badge (never a dash), only the reason for screen readers.
+  const missing = find(loaded, (n) => n.attrs?.dataset?.count === 'runnerUp')[0];
+  assert.match(textOf(missing), /Not available yet/);
+  assert.equal(find(missing, (n) => n.attrs?.class === 'nav-count')[0].kids.join(''), '');
 });
 
 test('tabFor names the tab a route sits on', () => {

@@ -447,10 +447,10 @@ test('L3: the sidebar shows no tick for a stopped or old audit', async () => {
   const entry = { count: 'auditToFix' };
   assert.equal(nav.countView(entry, { auditToFix: 0, auditOpen: 3 }).text, nav.TICK);
   const stopped = nav.countView(entry, { auditToFix: 0, auditOpen: 3, auditStoppedEarly: true });
-  assert.equal(stopped.text, nav.DASH);
+  assert.equal(stopped.text, '');
   assert.match(stopped.title, /stopped early/);
   const old = nav.countView(entry, { auditToFix: 0, auditOpen: 3, auditOld: true });
-  assert.equal(old.text, nav.DASH);
+  assert.equal(old.text, '');
   assert.match(old.title, /more than two weeks old/);
   assert.equal(nav.countView(entry, { auditToFix: 2, auditStoppedEarly: true }).text, '2 to fix');
   fs.rmSync(DATA, { recursive: true, force: true });

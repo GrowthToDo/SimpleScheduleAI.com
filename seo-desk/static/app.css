@@ -350,7 +350,7 @@ textarea {
   min-width: 0;
 }
 
-/* The bar at the top of the content: the standing line, the source dots, Refresh now. It stays
+/* The bar at the top of the content: the standing line, the sources sentence, Refresh now. It stays
    in view while the page scrolls, so the standing line is always on screen. */
 .topline {
   position: sticky;
@@ -386,47 +386,24 @@ textarea {
   color: var(--muted);
 }
 
-.dots {
-  display: flex;
-  gap: 2px;
-  align-items: center;
+/* The one sentence about whether the data is fresh. It is a link to the sources list in Settings. */
+.sources-line {
+  color: var(--muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.dot {
-  width: 20px;
-  height: 22px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  cursor: help;
-  border: 0;
-  background: none;
-  padding: 0;
+.sources-line:hover {
+  text-decoration: underline;
 }
 
-.dot::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--grey-dot);
+.sources-line.is-bad {
+  color: var(--bad);
 }
 
-.dot[data-status='fresh']::before {
-  background: var(--accent);
-}
-
-.dot[data-status='stale']::before {
-  background: var(--warn);
-}
-
-.dot[data-status='failed']::before {
-  background: var(--bad);
-}
-
-.dot[data-status='needs-sign-in']::before,
-.dot[data-status='never']::before {
-  background: var(--grey-dot);
+/* The sources list is reached from the top bar; leave room for the sticky bar above it. */
+#data-sources {
+  scroll-margin-top: calc(var(--topline-h, 0px) + 12px);
 }
 
 /* ------------------------------------------------------------------ page */
@@ -2005,7 +1982,7 @@ details.past summary {
 }
 
 @media (max-width: 560px) {
-  /* "Data through" stays; it wraps under the dots and Refresh now. */
+  /* "Data through" stays; it wraps under the sentence and Refresh now. */
   .topline .status {
     row-gap: 0;
   }
@@ -2015,10 +1992,6 @@ details.past summary {
     flex-basis: 100%;
     text-align: right;
     font-size: 12px;
-  }
-
-  .dot {
-    width: 13px;
   }
 
   .topline .topline-brand {

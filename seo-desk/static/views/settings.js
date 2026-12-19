@@ -1,7 +1,7 @@
 // Settings: how the desk ranks work, which pages are money pages, the few numbers you can
 // change, how each source is doing, and one button to download everything.
 
-import { SOURCE_NAMES } from '../app.js';
+import { SOURCE_NAMES } from './sources-line.js';
 import { toggle } from './audit.js';
 
 const CSS = `
@@ -163,6 +163,15 @@ export async function render(el, ctx) {
     const key = refocus;
     refocus = null;
     setTimeout(() => document.querySelector(`.st-slider input[data-key="${key}"]`)?.focus({ preventScroll: true }), 0);
+  }
+
+  // The top bar's sentence links here with ?show=sources: bring the sources list into view once the
+  // shell has put the page on screen, then drop the parameter so a later save does not jump again.
+  if (ctx.params?.get?.('show') === 'sources') {
+    setTimeout(() => {
+      document.getElementById('data-sources')?.scrollIntoView({ block: 'start' });
+      if (typeof history !== 'undefined') history.replaceState(null, '', '#/settings');
+    }, 0);
   }
 }
 
@@ -600,7 +609,7 @@ function sourcesSection(data, ctx) {
   const { h, fmt } = ctx;
   return h(
     'section',
-    { class: 'section' },
+    { class: 'section', id: 'data-sources' },
     h(
       'div',
       { class: 'section-head' },

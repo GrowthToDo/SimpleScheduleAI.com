@@ -15,12 +15,11 @@
 // `counts` is the reply of GET /api/nav, or null before it arrives (the strip then shows no number).
 // The pure parts are tested in tests/shell.test.mjs.
 //
-// This module and nav.js import each other: nav.js builds the sidebar from QUESTIONS, and the strip
-// draws its counts with nav.js's countSlot. Load nav.js first (the shell does); questions.js alone
-// would read nav.js's NAV before it exists.
+// The strip draws its counts with counts.js, a leaf module, so this module imports nothing from
+// nav.js (nav.js builds the sidebar from QUESTIONS) and can be loaded on its own.
 
 import { DATA_TABS } from './data-tabs.js';
-import { countSlot } from './nav.js';
+import { countSlot, linkTitle } from './counts.js';
 
 // A tab holding one page, named after it (the Improve and Did my changes tabs).
 const single = (item, tab = item.route) => ({ tab, label: item.label, items: [item] });
@@ -188,7 +187,8 @@ export function questionStrip(h, route, counts = null) {
           class: 'tab',
           href: `#/${t.items[0].route}`,
           'aria-current': t === current ? 'page' : null,
-          title: t.items[0].explain,
+          dataset: { explain: t.items[0].explain },
+          title: linkTitle({ ...counted, explain: t.items[0].explain }, counts),
         },
         t.label,
         counted ? countSlot(h, counted, counts) : null
