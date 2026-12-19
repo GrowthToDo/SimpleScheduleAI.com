@@ -604,7 +604,12 @@ test('style: two columns, an own scrolling list, a sticky detail, the selected r
   assert.match(css, /\.list-detail\s*\{[^}]*grid-template-columns:\s*minmax\(260px,\s*2fr\)\s*3fr/);
   assert.match(css, /\.ld-list\s*\{[^}]*overflow:\s*auto/);
   assert.match(css, /\.ld-detail\s*\{[^}]*position:\s*sticky/);
-  assert.match(css, /\.ld-row\[aria-selected='true'\]\s*\{[^}]*inset 2px 0 0 var\(--accent\)/);
+  assert.match(
+    css,
+    /\.ld-row\[aria-selected='true'\],\s*\.ld-row\[aria-current='true'\]\s*\{[^}]*inset 2px 0 0 var\(--accent\)/
+  );
+  // Narrow windows mark the picked row with aria-current, so the mark and the forced-colors outline key on it too.
+  assert.match(css, /\.ld-row\[aria-current='true'\]\s*\{\s*outline: 2px solid Highlight/);
   assert.match(css, /@media \(max-width: 899px\)\s*\{[^@]*\.ld-side/);
 });
 

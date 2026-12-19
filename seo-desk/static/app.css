@@ -1344,7 +1344,8 @@ textarea.input {
 }
 
 /* The picked row: a wash and an accent edge on its left. */
-.ld-row[aria-selected='true'] {
+.ld-row[aria-selected='true'],
+.ld-row[aria-current='true'] {
   background: var(--accent-wash);
   box-shadow: inset 2px 0 0 var(--accent);
 }
@@ -1419,7 +1420,8 @@ textarea.input {
 }
 
 @media (forced-colors: active) {
-  .ld-row[aria-selected='true'] {
+  .ld-row[aria-selected='true'],
+  .ld-row[aria-current='true'] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
