@@ -7,6 +7,7 @@
 
 import { openDrawer, closeDrawer, isDrawerOpen } from './views/drawer.js';
 import { buildNav, updateCounts, entryFor } from './views/nav.js';
+import { dataTabFor, dataStrip } from './views/data-tabs.js';
 import { themeSwitch, drawFavicon } from './theme.js';
 import { handOver } from './views/ask.js';
 
@@ -35,6 +36,7 @@ export const ROUTES = {
   audit: 'health',
   ai: 'ai',
   visitors: 'visitors',
+  spend: 'spend',
   results: 'results',
   closed: 'closed',
   keywords: 'keywords',
@@ -44,8 +46,9 @@ export const ROUTES = {
   'print/week': 'print-week',
 };
 
-// Addresses from before the sidebar, kept working.
-export const OLD_ROUTES = { search: 'performance', health: 'audit' };
+// Addresses from before the sidebar, kept working. `data` is the sidebar's one Data entry: it opens
+// the first Data tab (views/data-tabs.js).
+export const OLD_ROUTES = { search: 'performance', health: 'audit', data: 'performance' };
 
 // The old Search page's Searches and Target keywords lists and its filters now live under
 // Queries, so an old link that names one of them lands there with its parameters. Its Pages list
@@ -517,6 +520,9 @@ async function loadCounts() {
     navCounts = data?.counts ?? null;
     const navEl = document.getElementById('nav');
     if (navEl) updateCounts(navEl, navCounts);
+    // The Data tab strip is drawn inside the page, so it takes the new counts here too.
+    const strip = document.querySelector('#view .data-strip');
+    if (strip) updateCounts(strip, navCounts);
     document.dispatchEvent(new CustomEvent('countschange', { detail: navCounts }));
   } catch {
     // The counts stay as they were; the page itself shows any error.
@@ -685,8 +691,10 @@ function makeCtx(name, params) {
 }
 
 function markCurrent(name) {
+  // Every Data page lights the one Data entry in the sidebar.
+  const entry = dataTabFor(name) ? 'data' : name;
   for (const a of document.querySelectorAll('#nav a')) {
-    if (a.dataset.route === name) a.setAttribute('aria-current', 'page');
+    if (a.dataset.route === entry) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   // Keep the current entry in view inside the sidebar (the sidebar scrolls on its own).
@@ -714,7 +722,9 @@ async function render({ keepScroll = false } = {}) {
     await mod.render(box, makeCtx(name, params));
     if (token !== renderToken) return;
     clearTimeout(slow);
-    view.replaceChildren(...box.childNodes);
+    // A Data page gets the tab strip above its own nodes; the view module is not told.
+    const strip = dataTabFor(name) ? dataStrip(h, name, getCounts()) : null;
+    view.replaceChildren(...(strip ? [strip] : []), ...box.childNodes);
     if (keepScroll) window.scrollTo(0, y);
     else window.scrollTo(0, 0);
     // A page outside the sidebar names itself (PRINT_TITLE on the print view); the desk alone otherwise.

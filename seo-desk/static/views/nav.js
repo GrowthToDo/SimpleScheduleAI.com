@@ -1,9 +1,9 @@
-// The sidebar: five groups of pages, each entry with its route, its label (the standard SEO term),
+// The sidebar: four groups of pages, each entry with its route, its label (the standard SEO term),
 // one plain sentence saying what it means, and the count it shows from GET /api/nav.
 //
 //   NAV                      the groups and entries, in sidebar order
 //   NAV_ENTRIES              every entry, flat
-//   entryFor(route)          one entry, or undefined
+//   entryFor(route)          one entry (the Data tab pages too), or undefined
 //   countText(value)         the number as shown; null (source never pulled) is a dash
 //   countTone(entry, value)  'warn', 'danger' or '' (a tint only when the count is above zero)
 //   countTitle(entry, value) the hover text for a count
@@ -12,6 +12,8 @@
 //   buildNav(h, counts, {onAsk})  the <nav> contents (browser only)
 //
 // The pure parts are tested in tests/shell.test.mjs.
+
+import { DATA_ENTRIES } from './data-tabs.js';
 
 export const NAV = [
   {
@@ -40,11 +42,14 @@ export const NAV = [
     ],
   },
   {
-    group: 'Search',
+    group: 'Data',
     items: [
-      { route: 'performance', label: 'Performance', explain: 'Clicks, impressions and click rate from Google.' },
-      { route: 'queries', label: 'Queries', explain: 'Every search Google showed the site for.' },
-      { route: 'pages', label: 'Pages', explain: 'Every page on the site and how search treats it.' },
+      {
+        route: 'data',
+        label: 'Data',
+        explain:
+          'Every number the desk measures in one place: search, keywords, competitors, site health, AI, visitors and spend.',
+      },
     ],
   },
   {
@@ -111,23 +116,6 @@ export const NAV = [
     ],
   },
   {
-    group: 'Health and AI',
-    items: [
-      {
-        route: 'audit',
-        label: 'Technical audit',
-        explain: 'Problems on the pages themselves that can keep them out of search.',
-        // The open critical and high issues ("2 to fix"), or a tick when there are none. The score
-        // stays on the page: it is not a to-do count.
-        count: 'auditToFix',
-        tone: 'danger',
-        unit: ['issue to fix', 'issues to fix'],
-      },
-      { route: 'ai', label: 'AI visibility', explain: 'Whether AI assistants name the site when asked.' },
-      { route: 'visitors', label: 'Visitors', explain: 'Who came to the site and what they did.' },
-    ],
-  },
-  {
     group: 'Workspace',
     items: [
       { route: 'results', label: 'Did it work?', explain: 'The verdict on each page change, 28 days on.' },
@@ -136,8 +124,6 @@ export const NAV = [
         label: 'Closed',
         explain: 'Everything marked Done, Ignored or put away, so nothing is done twice.',
       },
-      { route: 'keywords', label: 'Keywords', explain: 'The keywords you target and the page meant to win each.' },
-      { route: 'competitors', label: 'Competitors', explain: 'What competing sites changed.' },
       { route: 'settings', label: 'Settings', explain: 'Data sources, schedules and the desk itself.' },
     ],
   },
@@ -152,8 +138,12 @@ export const ASK_ENTRY = {
   explain: "Ask a question about your search data. Claude is given the desk's numbers and changes nothing.",
 };
 
+// The Data tab pages are not sidebar entries, but they keep their own label and sentence here, so a
+// page title (and a count's wording) stays right.
 export const entryFor = (route) =>
-  NAV_ENTRIES.find((e) => e.route === route) ?? (route === ASK_ENTRY.route ? ASK_ENTRY : undefined);
+  NAV_ENTRIES.find((e) => e.route === route) ??
+  DATA_ENTRIES.find((e) => e.route === route) ??
+  (route === ASK_ENTRY.route ? ASK_ENTRY : undefined);
 
 // What each count needs before it can be counted, for the hover text of a dash.
 const NEEDS = {
@@ -323,9 +313,9 @@ function buildGroups(h, counts) {
   });
 }
 
-// The count beside a link: the visible number (hidden from screen readers) and the same fact in
-// words, visually hidden, so it is part of the link's name.
-function countSlot(h, entry, counts) {
+// The count beside a link (also on the Data tab strip): the visible number (hidden from screen
+// readers) and the same fact in words, visually hidden, so it is part of the link's name.
+export function countSlot(h, entry, counts) {
   const v = countView(entry, counts);
   return h(
     'span',
@@ -366,7 +356,7 @@ export function insightLinks(h, current, counts = null) {
 // Updates the counts in a nav already on the page, without rebuilding the links.
 export function updateCounts(navEl, counts) {
   for (const slot of navEl.querySelectorAll('.nav-count-slot')) {
-    const entry = NAV_ENTRIES.find((e) => e.count === slot.dataset.count);
+    const entry = [...NAV_ENTRIES, ...DATA_ENTRIES].find((e) => e.count === slot.dataset.count);
     const v = countView(entry, counts);
     const [badge, words] = slot.children;
     badge.textContent = v.text;

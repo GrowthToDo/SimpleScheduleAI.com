@@ -849,7 +849,8 @@ button.tile:hover {
 }
 
 .tab[aria-selected='true'],
-.tab[aria-pressed='true'] {
+.tab[aria-pressed='true'],
+.tab[aria-current='page'] {
   color: var(--ink);
   font-weight: 600;
   border-bottom-color: var(--accent-text);
@@ -865,6 +866,38 @@ button.tile:hover {
 .tab[aria-selected='true'] .count,
 .tab[aria-pressed='true'] .count {
   color: var(--accent-text);
+}
+
+/* The Data tab strip above every measuring page (views/data-tabs.js): one row of tabs that scrolls
+   sideways when it is wider than the screen, and under it the pages of the current tab. */
+.data-strip {
+  margin-bottom: 18px;
+}
+
+.data-strip .tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 12px;
+}
+
+.data-tabs .tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.data-subtabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 0;
+}
+
+.data-subtabs .insight-link {
+  flex: none;
+  padding: 5px 12px;
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------------ toolbar and inputs */
