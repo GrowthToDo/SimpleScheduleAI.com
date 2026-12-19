@@ -1700,6 +1700,68 @@ test('spend: a failed citation run is still logged, since it may have spent', as
   });
 });
 
+// The default guard path: no injected spendGuard, only an injectable way to open DataForSEO.
+async function withOpenerServer(open, run) {
+  const sp = fakeSpawn();
+  const jobs = createJobs({ spawn: sp.spawn, repoRoot: '/fake/repo', afterJob: () => {} });
+  const srv = createServer({
+    routes: makeRoutes({ jobs, openSpendClient: open }),
+    autoRefresh: false,
+    staticDir: root,
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const p = srv.address().port;
+  const postTo = (url, body = {}) => call('POST', url, body, { 'content-type': 'application/json' }, p);
+  try {
+    await run({ sp, postTo });
+  } finally {
+    await new Promise((r) => srv.close(r));
+  }
+}
+
+const userData = ({ lifetime = 20, day = 0 } = {}) => {
+  const money = structuredClone(
+    JSON.parse(fs.readFileSync(new URL('./fixtures/dfs-user-data.json', import.meta.url), 'utf8')).tasks[0].result[0]
+      .money
+  );
+  money.total = 100;
+  money.balance = 100 - lifetime;
+  money.statistics.day.total = day;
+  money.statistics.day.value = '2026-11-10';
+  return { tasks: [{ result: [{ money }] }] };
+};
+
+test('spend: when DataForSEO cannot be opened the citation job still starts, on the desk log', async () => {
+  useFull();
+  const open = async () => {
+    throw new Error('no .mcp.json');
+  };
+  const { makeSpendGuard } = await import('../lib/api.mjs');
+  const result = await makeSpendGuard({ open })({ spend: { quoted: 0.62 } });
+  assert.equal(result.source, 'desk');
+  assert.match(result.line, /could not be read/);
+  await withOpenerServer(open, async ({ sp, postTo }) => {
+    const r = await postTo('/api/jobs/citations', { confirm: true });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.json, { started: true, key: 'citations' });
+    assert.equal(sp.calls.length, 1);
+    sp.children[0].emit('close', 0);
+  });
+});
+
+test('spend: an opened DataForSEO client past the limit refuses the citation job and is closed', async () => {
+  useFull();
+  let closed = 0;
+  const open = async () => ({ call: async () => userData({ lifetime: 50, day: 12 }), close: () => closed++ });
+  await withOpenerServer(open, async ({ sp, postTo }) => {
+    const r = await postTo('/api/jobs/citations', { confirm: true });
+    assert.equal(r.status, 409);
+    assert.match(r.json.error, /monthly limit/);
+    assert.equal(sp.calls.length, 0, 'no script was started');
+  });
+  assert.equal(closed, 1);
+});
+
 test('spend: a log write failure never breaks the job record', async () => {
   useFull();
   const sp = fakeSpawn();

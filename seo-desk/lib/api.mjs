@@ -34,18 +34,38 @@ import { fileURLToPath } from 'node:url';
 const TILE_KEYS = ['impressions', 'clicks', 'targetPosition', 'searches', 'bing', 'indexed'];
 
 // The money guard for a paid job: reads this month's DataForSEO spend and refuses (409) when the
-// job would pass the limit.
-async function defaultSpendGuard(def) {
-  const { today } = buildModel();
-  const client = await openServer(SERVER_KEYS.dfs);
-  try {
-    return await guard({ quoted: def.spend.quoted, client, month: today.slice(0, 7), today });
-  } finally {
-    client.close?.();
-  }
+// job would pass the limit. When DataForSEO cannot be opened (no config, will not start, stalls)
+// the guard still runs, on the desk's own log, and says so in its line.
+const OPEN_TIMEOUT_MS = 20000;
+const openSpendClientDefault = () => openServer(SERVER_KEYS.dfs, { timeoutMs: OPEN_TIMEOUT_MS });
+const unreachable = {
+  call: async () => {
+    throw new Error('DataForSEO could not be opened.');
+  },
+};
+
+export function makeSpendGuard({ open = openSpendClientDefault } = {}) {
+  return async function spendGuard(def) {
+    const { today } = buildModel();
+    let opened = null;
+    try {
+      opened = await open();
+    } catch {
+      opened = null;
+    }
+    try {
+      return await guard({ quoted: def.spend.quoted, client: opened ?? unreachable, month: today.slice(0, 7), today });
+    } finally {
+      opened?.close?.();
+    }
+  };
 }
 
-export function makeRoutes({ jobs = createJobs(), spendGuard = defaultSpendGuard } = {}) {
+export function makeRoutes({
+  jobs = createJobs(),
+  openSpendClient,
+  spendGuard = makeSpendGuard({ open: openSpendClient }),
+} = {}) {
   return [
     get('/api/week', () => weekView(buildModel())),
     get('/api/opportunities', (ctx) => {
