@@ -249,7 +249,7 @@ export function listDetail(
 
   let offset = 0;
   list.append(
-    live.map((g, gi) => {
+    ...live.map((g, gi) => {
       const start = offset;
       offset += g.items.length;
       const head = g.title

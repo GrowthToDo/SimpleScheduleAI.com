@@ -26,7 +26,9 @@ function fakeH(tag, attrs = {}, ...children) {
       el.attrs[k] = String(v);
     },
     append(...xs) {
-      for (const x of flatten(xs)) {
+      // A browser turns an array into the text "[object HTMLDivElement],..." instead of drawing it.
+      if (xs.some(Array.isArray)) throw new TypeError('append was given an array: spread it');
+      for (const x of xs.filter((c) => c !== null && c !== undefined && c !== false)) {
         const at = x.parent ? x.parent.children.indexOf(x) : -1;
         if (at >= 0) x.parent.children.splice(at, 1);
         if (typeof x === 'object') x.parent = el;
@@ -34,6 +36,7 @@ function fakeH(tag, attrs = {}, ...children) {
       }
     },
     replaceChildren(...xs) {
+      if (xs.some(Array.isArray)) throw new TypeError('replaceChildren was given an array: spread it');
       el.children = [];
       el.append(...xs);
     },
