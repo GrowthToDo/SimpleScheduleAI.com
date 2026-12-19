@@ -1,5 +1,5 @@
 // SEO Desk page shell: hash routing, the sidebar (views/nav.js) with its live counts, the bar at
-// the top of the content (source dots, data date, Refresh now, the standing line), the theme
+// the top of the content (the sources line, data date, Refresh now, the standing line), the theme
 // switch (theme.js), one fetch helper, toasts, confirm and prompt boxes, keyboard shortcuts, and
 // the context object every view receives. Each page is one module in views/ that exports
 //   async function render(el, ctx)
@@ -7,16 +7,16 @@
 
 import { openDrawer, closeDrawer, isDrawerOpen } from './views/drawer.js';
 import { buildNav, updateCounts, entryFor } from './views/nav.js';
-import { questionFor, questionStrip } from './views/questions.js';
+import { questionFor, questionStrip, helpLine } from './views/questions.js';
 import { SOURCE_NAMES, sourcesLine } from './views/sources-line.js';
 import { themeSwitch, drawFavicon } from './theme.js';
 import { handOver } from './views/ask.js';
 
 export const DESK_VERSION = 'Version 3.0';
 
-// Route name -> view module in views/ (without .js). The sidebar order lives in views/nav.js.
+// Route name -> view module in views/ (without .js). The questions and their tabs live in views/questions.js.
 export const ROUTES = {
-  // Above the groups in the sidebar: a question answered by Claude from the desk's data.
+  // The fifth question in the sidebar: a question answered by Claude from the desk's data.
   ask: 'ask',
   week: 'week',
   // One calendar month on one printable page (#/month?m=2026-10).
@@ -766,6 +766,9 @@ async function render({ keepScroll = false } = {}) {
     await mod.render(box, makeCtx(name, params));
     if (token !== renderToken) return;
     clearTimeout(slow);
+    // One plain line under the page's heading: what the page is for and what to press first. A page
+    // with no help (the print view) or no heading when it is drawn gets none.
+    box.querySelector('h1')?.after(...[helpLine(h, name)].filter(Boolean));
     // A page under a question gets that question's tab strip above its own nodes (the Ask page has no
     // tabs); the view module is not told.
     const question = questionFor(name);

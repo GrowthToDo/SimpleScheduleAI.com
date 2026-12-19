@@ -2,13 +2,17 @@
 // under exactly one question (Settings and the print view aside); the routes and view modules did
 // not change, only where they are reached and what they are called.
 //
-//   QUESTIONS          the five questions in order: {key, label, explain, count?, tone?, unit?, tabs}
+//   QUESTIONS          the five questions in order: {key, label, explain, help?, count?, tone?, unit?, tabs}
 //                      each tab is {tab, label, items}; each item is
-//                      {route, label, explain, also?, count?, tone?, unit?}
-//                      (`also` is the search word the plain name replaces)
+//                      {route, label, explain, help, also?, count?, tone?, unit?}
+//                      (`also` is the search word the plain name replaces; `help` is the sentence
+//                      that opens the page: "Use this page to ...", then what to press first)
 //   QUESTION_ENTRIES   every item of every question, flat
+//   SETTINGS_ENTRY     Settings, which sits under no question, with its own help
 //   questionFor(route) the question a route belongs to, or undefined (Settings, the print view)
 //   tabFor(route)      the tab a route belongs to, or undefined
+//   helpFor(route)     the help sentence of a page, or undefined (the print view has none)
+//   helpLine(h, route) the line drawn under a page's heading: the help, then "Also called <also>."
 //   questionStrip(h, route, counts)  the tab row above a page, and a row of sub-tabs when the current
 //                      tab holds several pages
 //
@@ -24,10 +28,19 @@ import { countSlot, linkTitle } from './counts.js';
 // A tab holding one page, named after it (the Improve and Did my changes tabs).
 const single = (item, tab = item.route) => ({ tab, label: item.label, items: [item] });
 
+// Settings sits under no question (the sidebar lists it below the five), so it is an entry of its own.
+export const SETTINGS_ENTRY = {
+  route: 'settings',
+  label: 'Settings',
+  explain: 'Data sources, schedules and the desk itself.',
+  help: 'Use this page to choose what the desk puts first, and to see where its data comes from. Press one of the ranking settings to change the order of the ideas.',
+};
+
 const WEEK = {
   route: 'week',
   label: 'This week',
   explain: 'The few things worth doing this week, and what may be going wrong.',
+  help: 'Use this page to see the few things worth doing this week, most important first. Press the first button on the top one, usually Copy brief for Claude, and paste it into Claude Code.',
   count: 'worries',
   tone: 'danger',
   unit: ['worry', 'worries'],
@@ -37,6 +50,7 @@ const NEWSROOM = {
   route: 'newsroom',
   label: 'Newsroom',
   explain: 'Up to five news stories suggested for this week, checked against what you have written.',
+  help: 'Use this page to pick a news story to write about this week. Press Copy brief for Claude on a suggested story and paste it into Claude Code.',
   count: 'newsroom',
   unit: ['suggested story', 'suggested stories'],
 };
@@ -45,6 +59,7 @@ const MONTH = {
   route: 'month',
   label: 'Monthly report',
   explain: 'One calendar month on one page, against the month before, to save as a PDF.',
+  help: 'Use this page to read one calendar month on one page, against the month before. Press Save as PDF to keep a copy.',
 };
 
 export const QUESTIONS = [
@@ -77,6 +92,7 @@ export const QUESTIONS = [
         route: 'opportunities',
         label: 'All ideas, ranked',
         explain: 'Every open opportunity of every kind, in one list.',
+        help: 'Use this page to see every idea for making a page do better, best first. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
         count: 'opportunities',
         unit: ['open opportunity', 'open opportunities'],
       }),
@@ -85,6 +101,7 @@ export const QUESTIONS = [
         label: 'Pages losing views',
         also: 'Decay',
         explain: 'Pages that are being shown less than before.',
+        help: 'Use this page to find pages that are being shown less than before. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
         count: 'decay',
         tone: 'warn',
         unit: ['page', 'pages'],
@@ -94,6 +111,7 @@ export const QUESTIONS = [
         label: 'Almost on page one',
         also: 'Runner-up keywords',
         explain: 'Searches where you sit just off page one.',
+        help: 'Use this page to find searches where the site sits just off page one of Google. Press Details on the top one to see what to change.',
         count: 'runnerUp',
         unit: ['search', 'searches'],
       }),
@@ -102,6 +120,7 @@ export const QUESTIONS = [
         label: 'Two pages, one search',
         also: 'Cannibalization',
         explain: 'Two of your pages are competing for the same search.',
+        help: 'Use this page to find searches where two of your pages compete with each other. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
         count: 'cannibalization',
         tone: 'warn',
         unit: ['search', 'searches'],
@@ -111,6 +130,7 @@ export const QUESTIONS = [
         label: 'Searches with no page',
         also: 'Content gaps',
         explain: 'Searches you already appear for that no page is written for.',
+        help: 'Use this page to find searches you already appear for that no page is written for. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
         count: 'contentGaps',
         unit: ['gap', 'gaps'],
       }),
@@ -119,6 +139,7 @@ export const QUESTIONS = [
         label: 'Extra searches a page could win',
         also: 'Secondary keywords',
         explain: 'Searches a page already appears for but does not target.',
+        help: 'Use this page to find searches a page already shows up for but does not aim at. Press Adopt as secondary to note one against its page.',
         count: 'secondaryKeywords',
         unit: ['search', 'searches'],
       }),
@@ -127,6 +148,7 @@ export const QUESTIONS = [
         label: 'Pages that need links',
         also: 'Internal links',
         explain: 'Pages that would gain from more links, with how many pages link to each now.',
+        help: 'Use this page to find pages that would gain from more links. Press Copy brief for Claude on a suggestion and paste it into Claude Code, then press Done once the link is live.',
         count: 'internalLinks',
         unit: ['link to add', 'links to add'],
       }),
@@ -135,6 +157,7 @@ export const QUESTIONS = [
         label: 'Every search and its page',
         also: 'Keyword map',
         explain: 'Every keyword you target or already show for, and the page it maps to.',
+        help: 'Use this page to see every search you target or already show for, and the page each belongs to. Press a filter button, such as Unmapped, to see only some of them.',
         count: 'keywordMap',
         unit: ['keyword', 'keywords'],
       }),
@@ -145,11 +168,17 @@ export const QUESTIONS = [
     label: 'Did my changes work?',
     explain: 'Whether each page change helped, judged 28 days on, and everything you have finished.',
     tabs: [
-      single({ route: 'results', label: 'Verdicts', explain: 'The verdict on each page change, 28 days on.' }),
+      single({
+        route: 'results',
+        label: 'Verdicts',
+        explain: 'The verdict on each page change, 28 days on.',
+        help: 'Use this page to see whether each page change helped, judged 28 days after you made it. Press Judge now to check the changes that are due.',
+      }),
       single({
         route: 'closed',
         label: 'Done and put away',
         explain: 'Everything marked Done, Ignored or put away, so nothing is done twice.',
+        help: 'Use this page to look up everything you have finished or put away, so nothing is done twice. Press Reopen on an item you want back.',
       }),
     ],
   },
@@ -157,6 +186,7 @@ export const QUESTIONS = [
     key: 'ask',
     label: 'Ask a question',
     explain: "Ask a question about your search data. Claude is given the desk's numbers and changes nothing.",
+    help: "Use this page to ask a question about your search data. Type it in the box and press Ask; Claude reads the desk's numbers and changes nothing.",
     // The Ask page has no tabs; the sidebar keeps the ask field under its link.
     tabs: [],
   },
@@ -169,6 +199,28 @@ export const questionFor = (route) =>
   QUESTIONS.find((q) => q.key === 'ask' && q.key === route);
 
 export const tabFor = (route) => QUESTIONS.flatMap((q) => q.tabs).find((t) => t.items.some((i) => i.route === route));
+
+// The entry that holds a page's help: a tab page, Settings, or the Ask question (which has no tab pages).
+const helpEntry = (route) =>
+  QUESTION_ENTRIES.find((e) => e.route === route) ??
+  (route === SETTINGS_ENTRY.route ? SETTINGS_ENTRY : undefined) ??
+  QUESTIONS.find((q) => q.key === 'ask' && q.key === route);
+
+export const helpFor = (route) => helpEntry(route)?.help;
+
+// The line under a page's heading: what the page is for and what to press first, then, when the
+// page has a plainer name for a search word, "Also called <word>." A page with no help (the print
+// view) gets nothing.
+export function helpLine(h, route) {
+  const entry = helpEntry(route);
+  if (!entry?.help) return null;
+  return h(
+    'p',
+    { class: 'help-line' },
+    entry.help,
+    entry.also ? h('span', { class: 'help-also' }, `Also called ${entry.also}.`) : null
+  );
+}
 
 // The strip above a page: one link per tab of its question (each opens the tab's first page), the
 // current tab marked; under it, when the tab holds several pages, one link per page with the

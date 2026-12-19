@@ -247,14 +247,6 @@ textarea {
   border-top: 1px solid var(--line);
 }
 
-.nav-label {
-  padding: 0 10px 6px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--faint);
-}
-
 .nav-list {
   list-style: none;
   margin: 0;
@@ -441,6 +433,21 @@ textarea {
 
 .section {
   margin-top: 44px;
+}
+
+/* The line under every page's heading (views/questions.js helpLine): what the page is for and what to
+   press first. Plain muted body text, no box. */
+.help-line {
+  margin-top: 8px;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.help-line .help-also {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.86em;
+  color: var(--muted);
 }
 
 .section-head {
@@ -3784,6 +3791,7 @@ a.tile.lk-tile:hover {
 
   .mr-tools,
   .rd-panel,
+  .help-line,
   .banner,
   .chart-tools {
     display: none !important;

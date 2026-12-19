@@ -13,7 +13,7 @@
 //
 // The pure parts are tested in tests/shell.test.mjs.
 
-import { QUESTIONS, QUESTION_ENTRIES } from './questions.js';
+import { QUESTIONS, QUESTION_ENTRIES, SETTINGS_ENTRY } from './questions.js';
 import { countSlot, countView, linkTitle, badgeClass } from './counts.js';
 
 // The count helpers live in views/counts.js (a leaf module, so questions.js can use them without a
@@ -31,12 +31,6 @@ export {
   TICK,
 } from './counts.js';
 
-const SETTINGS_ENTRY = {
-  route: 'settings',
-  label: 'Settings',
-  explain: 'Data sources, schedules and the desk itself.',
-};
-
 // A question's link goes to its first tab's first page; the Ask page is its own address.
 const firstRoute = (q) => q.tabs[0]?.items[0]?.route ?? q.key;
 
@@ -44,12 +38,10 @@ export const NAV = [...QUESTIONS, SETTINGS_ENTRY];
 
 export const NAV_ENTRIES = [...QUESTION_ENTRIES, SETTINGS_ENTRY];
 
-// The Ask page is the fifth question; it has no tab pages, so its entry stands alone for titles.
-export const ASK_ENTRY = {
-  route: 'ask',
-  label: 'Ask a question',
-  explain: "Ask a question about your search data. Claude is given the desk's numbers and changes nothing.",
-};
+// The Ask page is the fifth question; it has no tab pages, so its entry stands alone for titles. Its
+// words are the question's own, so they cannot drift from the sidebar.
+const ASK_QUESTION = QUESTIONS.find((q) => q.key === 'ask');
+export const ASK_ENTRY = { route: ASK_QUESTION.key, label: ASK_QUESTION.label, explain: ASK_QUESTION.explain };
 
 // A page title (and a count's wording) comes from here: every tab page keeps its own label and sentence.
 export const entryFor = (route) =>

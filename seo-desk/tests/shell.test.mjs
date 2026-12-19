@@ -56,11 +56,11 @@ const DATA_ROUTES = ['performance', 'queries', 'pages', 'keywords', 'competitors
 
 // Routes with no question of their own: the week's plan as a page to print.
 const OFF_SIDEBAR = ['print/week'];
-// The Ask page is the fifth question (views/questions.js), with no tabs.
-const ABOVE_GROUPS = ['ask'];
+// The Ask page is the fifth question (views/questions.js), with no tab pages of its own.
+const QUESTION_WITH_NO_TABS = ['ask'];
 
 test('the route table holds every page, and nothing else', () => {
-  assert.deepEqual(Object.keys(app.ROUTES).sort(), [...EVERY_ROUTE, ...OFF_SIDEBAR, ...ABOVE_GROUPS].sort());
+  assert.deepEqual(Object.keys(app.ROUTES).sort(), [...EVERY_ROUTE, ...OFF_SIDEBAR, ...QUESTION_WITH_NO_TABS].sort());
   assert.equal(nav.entryFor('ask').label, 'Ask a question');
 });
 
@@ -710,14 +710,15 @@ test('the top bar links the sentence to the sources list in Settings', async () 
 test('every old data page is a Data tab item and keeps its view', async () => {
   const files = new Set(await readdir(new URL('../static/views/', import.meta.url)));
   for (const r of DATA_ROUTES) {
-    assert.ok(dataTabs.dataTabFor(r), `${r} is not on a Data tab`);
+    assert.equal(questions.questionFor(r)?.key, 'site', `${r} is not on a tab of the site question`);
+    assert.ok(questions.tabFor(r), `${r} is not on a Data tab`);
     assert.ok(files.has(`${app.ROUTES[r]}.js`), `${r} has no view module`);
   }
   assert.equal(app.ROUTES.performance, 'overview');
   assert.equal(app.ROUTES.audit, 'health');
   assert.equal(app.ROUTES.spend, 'spend');
-  assert.equal(dataTabs.dataTabFor('week'), undefined);
-  assert.equal(dataTabs.dataTabFor('decay'), undefined);
+  assert.notEqual(questions.questionFor('week')?.key, 'site');
+  assert.notEqual(questions.questionFor('decay')?.key, 'site');
   assert.deepEqual(dataTabs.DATA_ENTRIES.map((e) => e.route).sort(), [...DATA_ROUTES].sort());
 });
 
@@ -740,7 +741,9 @@ test('the Data tabs come in the order of the design', () => {
   assert.equal(audit.count, 'auditToFix');
   assert.equal(audit.tone, 'danger');
   assert.deepEqual(audit.unit, ['issue to fix', 'issues to fix']);
-  assert.equal(dataTabs.dataTabFor('queries'), dataTabs.dataTabFor('performance'));
+  assert.equal(questions.tabFor('queries'), questions.tabFor('performance'));
+  // Only the question strip finds a page's tab: the old helper in data-tabs.js was never used.
+  assert.equal(dataTabs.dataTabFor, undefined);
 });
 
 test('the site question stands for every measuring page', () => {
@@ -855,4 +858,94 @@ test('the Site health tab shows its count, and nothing before the counts load', 
   assert.match(textOf(slot(two)[0]), /2 to fix/);
   // Only the Site health tab carries a count.
   assert.equal(find(two, (n) => n.attrs?.dataset?.count).length, 1);
+});
+
+// ------------------------------------------------------------------ the line that opens every page
+
+const HELP_ROUTES = [...questions.QUESTION_ENTRIES.map((e) => e.route), 'settings', 'ask'];
+
+test('every question page, Settings and Ask has a help sentence in the desk voice', () => {
+  for (const route of HELP_ROUTES) {
+    const help = questions.helpFor(route);
+    assert.ok(help, `${route} has no help`);
+    assert.match(help, /^Use this page to /, route);
+    assert.ok(help.length < 220, `${route} help is ${help.length} characters`);
+    assert.doesNotMatch(help, /[-\u2013\u2014]/, `${route} help has a dash`);
+  }
+  // Every page the sidebar leads to is covered, and the hidden ones are not invented.
+  for (const route of Object.keys(app.ROUTES)) {
+    assert.equal(Boolean(questions.helpFor(route)), route !== 'print/week', route);
+  }
+  assert.equal(questions.helpFor('week')?.length > 0, true);
+});
+
+test('the two sentences the founder approved are used word for word', () => {
+  assert.equal(
+    questions.helpFor('decay'),
+    'Use this page to find pages that are being shown less than before. Start with the top one: press Copy brief for Claude and paste it into Claude Code.'
+  );
+  assert.equal(
+    questions.helpFor('spend'),
+    'Use this page to see what the paid checks cost this month. Change the limit here if you need more room.'
+  );
+});
+
+test('helpLine draws the sentence, then the search word the plain name replaces', () => {
+  const decay = questions.helpLine(fake, 'decay');
+  assert.equal(decay.tag, 'p');
+  assert.match(decay.attrs.class, /\bhelp-line\b/);
+  const text = textOf(decay);
+  assert.ok(text.startsWith(questions.helpFor('decay')));
+  assert.match(text, /Also called Decay\.$/);
+  assert.equal(find(decay, (n) => /help-also/.test(n.attrs?.class ?? '')).length, 1);
+});
+
+test('helpLine has no also line for a page that has no other name', () => {
+  for (const route of ['week', 'settings', 'ask']) {
+    const line = questions.helpLine(fake, route);
+    assert.equal(textOf(line), questions.helpFor(route), route);
+    assert.equal(find(line, (n) => /help-also/.test(n.attrs?.class ?? '')).length, 0, route);
+  }
+});
+
+test('helpLine says Also called for every item that carries an also word', () => {
+  const withAlso = questions.QUESTION_ENTRIES.filter((e) => e.also);
+  assert.ok(withAlso.length >= 7);
+  for (const e of withAlso)
+    assert.match(textOf(questions.helpLine(fake, e.route)), new RegExp(`Also called ${e.also}\\.$`));
+});
+
+test('helpLine gives nothing for a page that is not in the sidebar', () => {
+  assert.equal(questions.helpLine(fake, 'print/week'), null);
+  assert.equal(questions.helpLine(fake, 'nowhere'), null);
+});
+
+test('the shell puts the help line right after the first heading, and prints without it', async () => {
+  const shell = await readFile(new URL('../static/app.js', import.meta.url), 'utf8');
+  assert.match(shell, /import \{[^}]*helpLine[^}]*\} from '\.\/views\/questions\.js'/);
+  assert.match(shell, /querySelector\('h1'\)\?\.after\(/);
+  const css = await readFile(new URL('../static/app.css', import.meta.url), 'utf8');
+  assert.match(css, /\.help-line\s*\{[^}]*max-width:\s*70ch/);
+  assert.match(css, /\.help-also\s*\{/);
+  // The monthly report prints its own heading, so its help line must not print.
+  assert.match(css, /@media print[\s\S]*\.help-line/);
+});
+
+test('the Ask page names itself from its question, and ASK_ENTRY is that question', async () => {
+  const ask = questions.QUESTIONS.find((q) => q.key === 'ask');
+  assert.deepEqual(nav.ASK_ENTRY, { route: 'ask', label: ask.label, explain: ask.explain });
+  const view = await readFile(new URL('../static/views/ask.js', import.meta.url), 'utf8');
+  assert.match(view, /h\('h1', \{ class: 'page-title' \}, entryFor\('ask'\)\.label\)/);
+});
+
+test('the notes in the code describe the sidebar as it is now', async () => {
+  const readme = await readFile(new URL('../static/README-views.md', import.meta.url), 'utf8');
+  for (const gone of ['insightLinks', 'dataStrip', 'source dots', 'Workspace:', 'Insights:'])
+    assert.doesNotMatch(readme, new RegExp(gone), gone);
+  for (const here of ['questions.js', 'counts.js', 'sources-line.js', 'show-more.js', 'help-line'])
+    assert.match(readme, new RegExp(here), here);
+  const shell = await readFile(new URL('../static/app.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(shell.slice(0, 600), /source dots/);
+  const css = await readFile(new URL('../static/app.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.nav-label\b/);
 });

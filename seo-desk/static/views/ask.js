@@ -14,6 +14,8 @@
 // (handOver, takeHandedQuestion). A question in the address (#/ask?q=..., from a link anywhere) only
 // fills the field; he still presses Enter. startAction decides which.
 
+import { entryFor } from './nav.js';
+
 export const PLACEHOLDER = 'Ask about your search data';
 export const THINKING = "Claude is reading the desk's data. Answers take a few seconds to a minute.";
 export const SENT_LINE =
@@ -303,7 +305,7 @@ export async function render(el, ctx) {
       h(
         'div',
         {},
-        h('h1', { class: 'page-title' }, 'Ask'),
+        h('h1', { class: 'page-title' }, entryFor('ask').label),
         h(
           'p',
           { class: 'page-sub' },
