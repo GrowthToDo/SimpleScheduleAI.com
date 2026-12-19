@@ -445,13 +445,13 @@ after(async () => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-function call(method, url, body, headers = {}) {
+function call(method, url, body, headers = {}, toPort = port) {
   return new Promise((resolve, reject) => {
     const payload = body === undefined ? null : typeof body === 'string' ? body : JSON.stringify(body);
     const req = http.request(
       {
         host: '127.0.0.1',
-        port,
+        port: toPort,
         method,
         path: url,
         headers: { ...(payload ? { 'content-length': Buffer.byteLength(payload) } : {}), ...headers },
@@ -1594,6 +1594,141 @@ test('jobs: a spawn that cannot start fails the job instead of crashing', async 
   jobs.start('judge-preview');
   assert.equal(jobs.runningKey(), null);
   assert.equal(jobs.list().find((j) => j.key === 'judge-preview').last.ok, false);
+});
+
+// The paid jobs go through the money guard first and write what they spent afterwards.
+async function withSpendServer({ guardFn }, run) {
+  const sp = fakeSpawn();
+  const jobs = createJobs({ spawn: sp.spawn, repoRoot: '/fake/repo', afterJob: () => {} });
+  const guardCalls = [];
+  const spendGuard = async (def) => {
+    guardCalls.push(def.key);
+    return guardFn ? guardFn(def) : { line: 'This month so far: $0.00 of your $10.00 limit.' };
+  };
+  const srv = createServer({ routes: makeRoutes({ jobs, spendGuard }), autoRefresh: false, staticDir: root });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const p = srv.address().port;
+  const postTo = (url, body = {}) => call('POST', url, body, { 'content-type': 'application/json' }, p);
+  try {
+    await run({ sp, jobs, guardCalls, postTo });
+  } finally {
+    await new Promise((r) => srv.close(r));
+  }
+}
+
+test('spend: the citation job is refused past the monthly limit', async () => {
+  useFull();
+  await withSpendServer(
+    {
+      guardFn: () => {
+        throw Object.assign(new Error('This would pass your $10.00 monthly limit for DataForSEO.'), { status: 409 });
+      },
+    },
+    async ({ sp, jobs, guardCalls, postTo }) => {
+      const r = await postTo('/api/jobs/citations', { confirm: true });
+      assert.equal(r.status, 409);
+      assert.match(r.json.error, /monthly limit/);
+      assert.deepEqual(guardCalls, ['citations']);
+      assert.equal(sp.calls.length, 0, 'no script was started');
+      assert.equal(jobs.runningKey(), null);
+    }
+  );
+});
+
+test('spend: the guard is not asked before the confirm step', async () => {
+  useFull();
+  await withSpendServer({}, async ({ guardCalls, postTo }) => {
+    assert.equal((await postTo('/api/jobs/citations', {})).status, 400);
+    assert.deepEqual(guardCalls, []);
+  });
+});
+
+test('spend: a finished citation job writes what it spent', async () => {
+  useFull();
+  await withSpendServer({}, async ({ sp, jobs, postTo }) => {
+    const started = await postTo('/api/jobs/citations', { confirm: true });
+    assert.deepEqual(started.json, { started: true, key: 'citations' });
+    sp.children[0].stdout.emit('data', 'checking\nTotal spend this run: $0.613\n');
+    sp.children[0].emit('close', 0);
+    await new Promise((r) => setImmediate(r));
+    assert.equal(jobs.runningKey(), null);
+    const { loadSpend } = await import('../lib/spend.mjs');
+    const e = loadSpend().log.at(-1);
+    assert.deepEqual(
+      { ...e, at: 'x' },
+      { what: 'AI citation check', page: 'ai', quoted: 0.62, actual: 0.613, at: 'x' }
+    );
+  });
+});
+
+test('spend: a total printed on the last line with no newline still counts', async () => {
+  useFull();
+  await withSpendServer({}, async ({ sp, postTo }) => {
+    await postTo('/api/jobs/citations', { confirm: true });
+    sp.children[0].stdout.emit('data', 'Total spend this run: $0.5');
+    sp.children[0].emit('close', 0);
+    await new Promise((r) => setImmediate(r));
+    const { loadSpend } = await import('../lib/spend.mjs');
+    assert.equal(loadSpend().log.at(-1).actual, 0.5);
+  });
+});
+
+test('spend: a citation job that prints no total records the quoted price', async () => {
+  useFull();
+  await withSpendServer({}, async ({ sp, postTo }) => {
+    await postTo('/api/jobs/citations', { confirm: true });
+    sp.children[0].stdout.emit('data', 'done\n');
+    sp.children[0].emit('close', 0);
+    await new Promise((r) => setImmediate(r));
+    const { loadSpend } = await import('../lib/spend.mjs');
+    const e = loadSpend().log.at(-1);
+    assert.equal(e.actual, null);
+    assert.equal(e.quoted, 0.62);
+  });
+});
+
+test('spend: a failed citation run is still logged, since it may have spent', async () => {
+  useFull();
+  await withSpendServer({}, async ({ sp, jobs, postTo }) => {
+    await postTo('/api/jobs/citations', { confirm: true });
+    sp.children[0].stdout.emit('data', 'Total spend this run: $0.2\n');
+    sp.children[0].emit('close', 1);
+    await new Promise((r) => setImmediate(r));
+    const { loadSpend } = await import('../lib/spend.mjs');
+    assert.equal(loadSpend().log.at(-1).actual, 0.2);
+    assert.equal(jobs.list().find((j) => j.key === 'citations').last.ok, false);
+  });
+});
+
+test('spend: a log write failure never breaks the job record', async () => {
+  useFull();
+  const sp = fakeSpawn();
+  const jobs = createJobs({
+    spawn: sp.spawn,
+    repoRoot: '/fake/repo',
+    afterJob: () => {},
+    recordSpend: () => {
+      throw new Error('disk full');
+    },
+  });
+  jobs.start('citations');
+  sp.children[0].emit('close', 0);
+  assert.equal(jobs.runningKey(), null);
+  assert.equal(jobs.list().find((j) => j.key === 'citations').last.ok, true);
+});
+
+test('spend: a job without a spend field never asks the guard or logs', async () => {
+  useFull();
+  await withSpendServer({}, async ({ sp, guardCalls, postTo }) => {
+    const r = await postTo('/api/jobs/competitors', { confirm: true });
+    assert.equal(r.status, 200);
+    sp.children[0].emit('close', 0);
+    sp.children[1].emit('close', 0);
+    await new Promise((r2) => setImmediate(r2));
+    assert.deepEqual(guardCalls, []);
+    const { loadSpend } = await import('../lib/spend.mjs');
+    assert.deepEqual(loadSpend().log, []);
+  });
 });
 
 // ---------------------------------------------------------------- CSV

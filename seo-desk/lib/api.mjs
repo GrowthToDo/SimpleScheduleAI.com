@@ -24,6 +24,8 @@ import {
   backup,
 } from './api/actions.mjs';
 import { createJobs, confirmText } from './jobs.mjs';
+import { guard } from './spend.mjs';
+import { openServer, SERVER_KEYS } from './mcp-client.mjs';
 import { bad, get, post, q, bodyOf, sendText } from './api/kit.mjs';
 import { navCounts } from './api/ext/overview.mjs';
 import fs from 'node:fs';
@@ -31,7 +33,19 @@ import { fileURLToPath } from 'node:url';
 
 const TILE_KEYS = ['impressions', 'clicks', 'targetPosition', 'searches', 'bing', 'indexed'];
 
-export function makeRoutes({ jobs = createJobs() } = {}) {
+// The money guard for a paid job: reads this month's DataForSEO spend and refuses (409) when the
+// job would pass the limit.
+async function defaultSpendGuard(def) {
+  const { today } = buildModel();
+  const client = await openServer(SERVER_KEYS.dfs);
+  try {
+    return await guard({ quoted: def.spend.quoted, client, month: today.slice(0, 7), today });
+  } finally {
+    client.close?.();
+  }
+}
+
+export function makeRoutes({ jobs = createJobs(), spendGuard = defaultSpendGuard } = {}) {
   return [
     get('/api/week', () => weekView(buildModel())),
     get('/api/opportunities', (ctx) => {
@@ -117,6 +131,7 @@ export function makeRoutes({ jobs = createJobs() } = {}) {
         throw Object.assign(new Error(e), { status: ctx.params.key === 'edit-note' ? 400 : 404 });
       }
       if (body?.confirm !== true) throw bad(confirmText(def));
+      if (def.spend) await spendGuard(def);
       return jobs.start(def.key);
     }),
 

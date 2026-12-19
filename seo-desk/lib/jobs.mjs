@@ -14,6 +14,7 @@ import { refreshAll } from './refresh.mjs';
 import { plain, plainError } from './text.mjs';
 import { runAuditJob, registerAuditStarter } from './audit/run.mjs';
 import { pagePathOf } from './sources/index.mjs';
+import { record, parseScriptSpend } from './spend.mjs';
 
 export const JOB_TIMEOUT_MS = 15 * 60 * 1000;
 export const TAIL_LINES = 80;
@@ -46,6 +47,8 @@ export const JOBS = [
     commands: [['node', 'scripts/llm-citation-check.mjs']],
     writes: ['docs/seo/aeo-trend.jsonl'],
     cost: 'about $0.62',
+    // Counted against the monthly DataForSEO limit: checked before it starts, logged when it ends.
+    spend: { what: 'AI citation check', page: 'ai', quoted: 0.62 },
   },
   {
     key: 'competitors',
@@ -185,6 +188,7 @@ export function createJobs({
   now = () => Date.now(),
   indexAll = runIndexAll,
   auditRun = runAuditJob,
+  recordSpend = record,
 } = {}) {
   let current = null;
   const lastOf = () => readJson(STATE_FILE, {})?.last ?? {};
@@ -275,6 +279,14 @@ export function createJobs({
         ...(def.keepOutput ? { output: job.output } : {}),
         ...extra,
       };
+      // A paid script is logged whether it finished or not (a failed run may still have spent).
+      if (def.spend && !def.inProcess) {
+        try {
+          recordSpend({ ...def.spend, actual: parseScriptSpend(job.lines) });
+        } catch {
+          // A failed log write never breaks the job record below.
+        }
+      }
       try {
         const state = readJson(STATE_FILE, {}) || {};
         writeJson(STATE_FILE, { ...state, last: { ...(state.last ?? {}), [key]: record } });
