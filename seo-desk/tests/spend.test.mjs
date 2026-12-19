@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-desk-spend-'));
 process.env.SEO_DESK_DATA = root;
+process.env.SEO_DESK_TODAY = '2026-12-19';
 const spendPath = path.join(root, 'state/spend.json');
 
 const { dollars, loadSpend, setLimit, deskMonthSpend, accountMonthSpend, guard, spendLine, record, parseScriptSpend } =
@@ -225,4 +226,139 @@ test('nothing stored or returned carries the login', async () => {
   const r = await guard({ quoted: 0.002, client: fake(reply()), month: '2026-12' });
   record({ what: 'x', page: 'newsroom', quoted: 0.002 });
   assert.doesNotMatch(JSON.stringify(r) + fs.readFileSync(spendPath, 'utf8'), /secret@example\.com|login/);
+});
+
+// ---- The Spend API (lib/api/ext/spend.mjs) ----
+
+const { makeSpendRoutes, routes: spendRoutes } = await import('../lib/api/ext/spend.mjs');
+const handlerOf = (rs, method, p) => rs.find((r) => r.method === method && r.path === p).handler;
+const openWith =
+  (r, calls = { n: 0, closed: 0 }) =>
+  async () => ({
+    call: async () => {
+      calls.n += 1;
+      return typeof r === 'function' ? r() : r;
+    },
+    close: () => {
+      calls.closed += 1;
+    },
+  });
+
+test('the spend routes are exported for the desk to load', () => {
+  assert.ok(Array.isArray(spendRoutes));
+  assert.ok(handlerOf(spendRoutes, 'GET', '/api/spend'));
+  assert.ok(handlerOf(spendRoutes, 'POST', '/api/spend/limit'));
+});
+
+test('GET /api/spend gives the account total, the desk total, the line and the log newest first', async () => {
+  record({ what: 'first', page: '/a', quoted: 0.1, actual: 0.1, at: '2026-12-02T10:00:00.000Z' });
+  record({ what: 'second', page: '/b', quoted: 0.25, actual: null, at: '2026-12-03T10:00:00.000Z' });
+  record({ what: 'old', page: '/c', quoted: 5, actual: 5, at: '2026-11-03T10:00:00.000Z' });
+  const rs = makeSpendRoutes({ open: openWith(reply({ lifetime: 20, day: 0, dayValue: '2026-12-01' })) });
+  const first = await handlerOf(rs, 'GET', '/api/spend')({});
+  assert.equal(first.month, '2026-12');
+  assert.equal(first.monthName, 'December 2026');
+  assert.equal(first.limit, 10);
+  assert.equal(first.account, 0);
+  assert.ok(Math.abs(first.desk - 0.35) < 1e-9);
+  assert.match(first.line, /This month so far: \$0\.35 of your \$10\.00 limit\./);
+  assert.deepEqual(
+    first.log.map((e) => e.what),
+    ['old', 'second', 'first']
+  );
+  assert.deepEqual(Object.keys(first.log[0]).sort(), ['actual', 'at', 'page', 'quoted', 'what']);
+  assert.ok(first.sources && 'through' in first, 'carries the envelope');
+  assert.doesNotMatch(JSON.stringify(first), /login|secret@example\.com/);
+});
+
+test('GET /api/spend uses the larger of the account and the desk log, and counts from the first read', async () => {
+  const rs = makeSpendRoutes({ open: openWith(reply({ lifetime: 20, day: 0, dayValue: '2026-12-01' })) });
+  await handlerOf(rs, 'GET', '/api/spend')({});
+  const later = makeSpendRoutes({ open: openWith(reply({ lifetime: 23.5, day: 3.5, dayValue: '2026-12-19' })) });
+  const r = await handlerOf(later, 'GET', '/api/spend')({});
+  assert.equal(r.account, 3.5);
+  assert.match(r.line, /\$3\.50 of your \$10\.00 limit/);
+});
+
+test('GET /api/spend with a failing open falls back to the desk log', async () => {
+  record({ what: 'x', page: '/a', quoted: 0.4, actual: 0.4, at: '2026-12-02T10:00:00.000Z' });
+  const rs = makeSpendRoutes({
+    open: async () => {
+      throw new Error('no dfs');
+    },
+  });
+  const r = await handlerOf(rs, 'GET', '/api/spend')({});
+  assert.equal(r.account, null);
+  assert.equal(r.desk, 0.4);
+  assert.match(r.line, /\$0\.40 of your \$10\.00 limit\./);
+  assert.match(r.line, /could not be read, so this counts only the checks run from the desk/);
+});
+
+test('GET /api/spend with an unreadable reply also falls back, and closes the client', async () => {
+  const calls = { n: 0, closed: 0 };
+  const rs = makeSpendRoutes({ open: openWith({ tasks: [] }, calls) });
+  const r = await handlerOf(rs, 'GET', '/api/spend')({});
+  assert.equal(r.account, null);
+  assert.equal(calls.closed, 1);
+});
+
+test('the account total is cached for 5 minutes, per month', async () => {
+  const calls = { n: 0, closed: 0 };
+  let t = 1_000_000;
+  const rs = makeSpendRoutes({ open: openWith(reply({ lifetime: 20, day: 0 }), calls), now: () => t });
+  const get = handlerOf(rs, 'GET', '/api/spend');
+  await get({});
+  await get({});
+  assert.equal(calls.n, 1);
+  t += 4 * 60 * 1000;
+  await get({});
+  assert.equal(calls.n, 1);
+  t += 2 * 60 * 1000;
+  await get({});
+  assert.equal(calls.n, 2);
+});
+
+test('a failed read is not cached', async () => {
+  let fail = true;
+  const rs = makeSpendRoutes({
+    open: async () => {
+      if (fail) throw new Error('down');
+      return { call: async () => reply({ lifetime: 20 }), close() {} };
+    },
+  });
+  const get = handlerOf(rs, 'GET', '/api/spend');
+  assert.equal((await get({})).account, null);
+  fail = false;
+  assert.equal((await get({})).account, 0);
+});
+
+test('POST /api/spend/limit saves the limit and says so', async () => {
+  const rs = makeSpendRoutes({ open: openWith(reply()) });
+  const out = await handlerOf(rs, 'POST', '/api/spend/limit')({ body: async () => ({ limit: '12.50' }) });
+  assert.deepEqual(out, { limit: 12.5, message: 'Saved. The limit is now $12.50 a month.' });
+  assert.equal(loadSpend().limit, 12.5);
+  const page = await handlerOf(rs, 'GET', '/api/spend')({});
+  assert.equal(page.limit, 12.5);
+});
+
+test('POST /api/spend/limit refuses junk with the plain 400 sentence', async () => {
+  const rs = makeSpendRoutes({ open: openWith(reply()) });
+  const post = handlerOf(rs, 'POST', '/api/spend/limit');
+  await assert.rejects(
+    () => post({ body: async () => ({ limit: 'ten' }) }),
+    (e) => e.status === 400 && /from 1 to 1000/.test(e.message)
+  );
+  await assert.rejects(
+    () => post({ body: async () => [] }),
+    (e) => e.status === 400
+  );
+  assert.equal(loadSpend().limit, 10);
+});
+
+test('the log is capped at the newest 200 entries', async () => {
+  for (let i = 0; i < 230; i++) record({ what: `n${i}`, page: 'p', quoted: 0, at: '2026-12-01T00:00:00.000Z' });
+  const rs = makeSpendRoutes({ open: openWith(reply()) });
+  const r = await handlerOf(rs, 'GET', '/api/spend')({});
+  assert.equal(r.log.length, 200);
+  assert.equal(r.log[0].what, 'n229');
 });

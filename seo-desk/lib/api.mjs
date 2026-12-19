@@ -36,8 +36,8 @@ const TILE_KEYS = ['impressions', 'clicks', 'targetPosition', 'searches', 'bing'
 // The money guard for a paid job: reads this month's DataForSEO spend and refuses (409) when the
 // job would pass the limit. When DataForSEO cannot be opened (no config, will not start, stalls)
 // the guard still runs, on the desk's own log, and says so in its line.
-const OPEN_TIMEOUT_MS = 20000;
-const openSpendClientDefault = () => openServer(SERVER_KEYS.dfs, { timeoutMs: OPEN_TIMEOUT_MS });
+export const OPEN_TIMEOUT_MS = 20000;
+export const openSpendClientDefault = () => openServer(SERVER_KEYS.dfs, { timeoutMs: OPEN_TIMEOUT_MS });
 const unreachable = {
   call: async () => {
     throw new Error('DataForSEO could not be opened.');
