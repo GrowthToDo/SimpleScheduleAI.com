@@ -13,6 +13,7 @@
 //   tabFor(route)      the tab a route belongs to, or undefined
 //   helpFor(route)     the help sentence of a page, or undefined (the print view has none)
 //   helpLine(h, route) the line drawn under a page's heading: the help, then "Also called <also>."
+//   placeHelp(box, line) puts it after the first h1 (before the element marked data-help-before)
 //   questionStrip(h, route, counts)  the tab row above a page, and a row of sub-tabs when the current
 //                      tab holds several pages
 //
@@ -59,7 +60,7 @@ const MONTH = {
   route: 'month',
   label: 'Monthly report',
   explain: 'One calendar month on one page, against the month before, to save as a PDF.',
-  help: 'Use this page to read one calendar month on one page, against the month before. Press Save as PDF to keep a copy.',
+  help: 'Use this page to read one calendar month on one page, against the month before. Press Save as PDF to keep a copy once the month has numbers.',
 };
 
 export const QUESTIONS = [
@@ -92,7 +93,7 @@ export const QUESTIONS = [
         route: 'opportunities',
         label: 'All ideas, ranked',
         explain: 'Every open opportunity of every kind, in one list.',
-        help: 'Use this page to see every idea for making a page do better, best first. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
+        help: 'Use this page to see every idea for making a page do better, best first. Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.',
         count: 'opportunities',
         unit: ['open opportunity', 'open opportunities'],
       }),
@@ -101,7 +102,7 @@ export const QUESTIONS = [
         label: 'Pages losing views',
         also: 'Decay',
         explain: 'Pages that are being shown less than before.',
-        help: 'Use this page to find pages that are being shown less than before. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
+        help: 'Use this page to find pages that are being shown less than before. Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.',
         count: 'decay',
         tone: 'warn',
         unit: ['page', 'pages'],
@@ -120,7 +121,7 @@ export const QUESTIONS = [
         label: 'Two pages, one search',
         also: 'Cannibalization',
         explain: 'Two of your pages are competing for the same search.',
-        help: 'Use this page to find searches where two of your pages compete with each other. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
+        help: 'Use this page to find searches where two of your pages compete with each other. Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.',
         count: 'cannibalization',
         tone: 'warn',
         unit: ['search', 'searches'],
@@ -130,7 +131,7 @@ export const QUESTIONS = [
         label: 'Searches with no page',
         also: 'Content gaps',
         explain: 'Searches you already appear for that no page is written for.',
-        help: 'Use this page to find searches you already appear for that no page is written for. Start with the top one: press Copy brief for Claude and paste it into Claude Code.',
+        help: 'Use this page to find searches you already appear for that no page is written for. Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.',
         count: 'contentGaps',
         unit: ['gap', 'gaps'],
       }),
@@ -204,7 +205,7 @@ export const tabFor = (route) => QUESTIONS.flatMap((q) => q.tabs).find((t) => t.
 const helpEntry = (route) =>
   QUESTION_ENTRIES.find((e) => e.route === route) ??
   (route === SETTINGS_ENTRY.route ? SETTINGS_ENTRY : undefined) ??
-  QUESTIONS.find((q) => q.key === 'ask' && q.key === route);
+  (route === 'ask' ? QUESTIONS.find((q) => q.key === 'ask') : undefined);
 
 export const helpFor = (route) => helpEntry(route)?.help;
 
@@ -220,6 +221,17 @@ export function helpLine(h, route) {
     entry.help,
     entry.also ? h('span', { class: 'help-also' }, `Also called ${entry.also}.`) : null
   );
+}
+
+// Puts a help line under a drawn page's first heading. A heading inside an element marked
+// `data-help-before` (the monthly report's printed sheet) puts the line above that element instead.
+// No heading or no line: nothing happens. `box` is the detached box the view drew into.
+export function placeHelp(box, line) {
+  const h1 = box.querySelector('h1');
+  if (!h1 || !line) return;
+  const marked = h1.closest('[data-help-before]');
+  if (marked) marked.before(line);
+  else h1.after(line);
 }
 
 // The strip above a page: one link per tab of its question (each opens the tab's first page), the

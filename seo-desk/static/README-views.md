@@ -58,7 +58,7 @@ did not change; only where they sit and what they are called.
 Every page opens with one plain line under its heading: `helpLine(h, route)` in `views/questions.js`
 draws the item's `help` ("Use this page to ... ", then what to press first) as `<p class="help-line">`,
 and, when the item has `also`, a small second line "Also called Decay.". The shell inserts it right
-after the first `h1` the view drew (`render` in `app.js`), so a view does not draw it and a view with no
+after the first `h1` the view drew (`placeHelp`, called by `render` in `app.js`; an `h1` inside an element marked `data-help-before`, as the monthly report's sheet is, puts it above that element), so a view does not draw it and a view with no
 `h1` gets none. The print view has no item and gets no line; the monthly report does not print it.
 Write a new page's `help` the same way: start with "Use this page to", name the button as the page
 labels it, no dashes, under 220 characters.

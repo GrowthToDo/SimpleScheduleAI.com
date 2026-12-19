@@ -7,7 +7,7 @@
 
 import { openDrawer, closeDrawer, isDrawerOpen } from './views/drawer.js';
 import { buildNav, updateCounts, entryFor } from './views/nav.js';
-import { questionFor, questionStrip, helpLine } from './views/questions.js';
+import { questionFor, questionStrip, helpLine, placeHelp } from './views/questions.js';
 import { SOURCE_NAMES, sourcesLine } from './views/sources-line.js';
 import { themeSwitch, drawFavicon } from './theme.js';
 import { handOver } from './views/ask.js';
@@ -767,8 +767,9 @@ async function render({ keepScroll = false } = {}) {
     if (token !== renderToken) return;
     clearTimeout(slow);
     // One plain line under the page's heading: what the page is for and what to press first. A page
-    // with no help (the print view) or no heading when it is drawn gets none.
-    box.querySelector('h1')?.after(...[helpLine(h, name)].filter(Boolean));
+    // with no help (the print view) or no heading when it is drawn gets none. The monthly report's
+    // sheet is marked, so its line goes above the sheet.
+    placeHelp(box, helpLine(h, name));
     // A page under a question gets that question's tab strip above its own nodes (the Ask page has no
     // tabs); the view module is not told.
     const question = questionFor(name);

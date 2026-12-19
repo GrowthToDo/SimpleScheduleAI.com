@@ -879,15 +879,54 @@ test('every question page, Settings and Ask has a help sentence in the desk voic
   assert.equal(questions.helpFor('week')?.length > 0, true);
 });
 
-test('the two sentences the founder approved are used word for word', () => {
+test('the help names a button only where the page always has it', () => {
+  // The top card can lead with Leave it or Done, so these say "its first button, usually ...".
+  const lead =
+    'Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.';
   assert.equal(
     questions.helpFor('decay'),
-    'Use this page to find pages that are being shown less than before. Start with the top one: press Copy brief for Claude and paste it into Claude Code.'
+    `Use this page to find pages that are being shown less than before. ${lead}`
   );
+  for (const route of ['opportunities', 'decay', 'cannibalization', 'content-gaps']) {
+    assert.ok(questions.helpFor(route).endsWith(lead), route);
+  }
+  // Visitors has links, sortable tables and an Open recordings in Clarity button, so it never says there is nothing to press.
+  assert.doesNotMatch(questions.helpFor('visitors'), /nothing to press/i);
+  assert.equal(
+    questions.helpFor('visitors'),
+    'Use this page to see who came to the site and what they did. Start with where the visits came from.'
+  );
+  // Save as PDF only shows when the month has numbers.
+  assert.match(questions.helpFor('month'), /once the month has numbers\.$/);
+});
+
+test('the sentence the founder approved for Spend is used word for word', () => {
   assert.equal(
     questions.helpFor('spend'),
     'Use this page to see what the paid checks cost this month. Change the limit here if you need more room.'
   );
+});
+
+test('placeHelp puts the line after the first heading, or before the element marked data-help-before', () => {
+  const log = [];
+  const el = (name, extra = {}) => ({ name, ...extra });
+  const line = el('line');
+  // A heading with no marked ancestor: the line goes right after it.
+  const h1 = el('h1', { after: (n) => log.push(['after', n.name]), closest: () => null });
+  questions.placeHelp({ querySelector: (q) => (q === 'h1' ? h1 : null) }, line);
+  assert.deepEqual(log.splice(0), [['after', 'line']]);
+  // A heading inside the marked element: the line goes before that element.
+  const sheet = el('sheet', { before: (n) => log.push(['before', n.name]) });
+  const inner = el('h1', {
+    after: () => log.push(['wrong']),
+    closest: (sel) => (sel === '[data-help-before]' ? sheet : null),
+  });
+  questions.placeHelp({ querySelector: () => inner }, line);
+  assert.deepEqual(log.splice(0), [['before', 'line']]);
+  // No heading, or no line: nothing happens.
+  questions.placeHelp({ querySelector: () => null }, line);
+  questions.placeHelp({ querySelector: () => h1 }, null);
+  assert.deepEqual(log, []);
 });
 
 test('helpLine draws the sentence, then the search word the plain name replaces', () => {
@@ -923,7 +962,10 @@ test('helpLine gives nothing for a page that is not in the sidebar', () => {
 test('the shell puts the help line right after the first heading, and prints without it', async () => {
   const shell = await readFile(new URL('../static/app.js', import.meta.url), 'utf8');
   assert.match(shell, /import \{[^}]*helpLine[^}]*\} from '\.\/views\/questions\.js'/);
-  assert.match(shell, /querySelector\('h1'\)\?\.after\(/);
+  assert.match(shell, /placeHelp\(box, helpLine\(h, name\)\)/);
+  // The monthly report's printed sheet is marked, so the line goes above it and never prints inside it.
+  const month = await readFile(new URL('../static/views/month.js', import.meta.url), 'utf8');
+  assert.match(month, /'data-help-before': true/);
   const css = await readFile(new URL('../static/app.css', import.meta.url), 'utf8');
   assert.match(css, /\.help-line\s*\{[^}]*max-width:\s*70ch/);
   assert.match(css, /\.help-also\s*\{/);

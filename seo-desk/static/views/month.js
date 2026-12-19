@@ -408,7 +408,7 @@ export async function render(el, ctx) {
     rd ? researchPanel(ctx, rd) : null,
     h(
       'article',
-      { class: 'mr-sheet' },
+      { class: 'mr-sheet', 'data-help-before': true },
       h(
         'header',
         { class: 'mr-head' },

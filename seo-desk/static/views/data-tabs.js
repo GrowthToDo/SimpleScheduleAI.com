@@ -96,7 +96,7 @@ export const DATA_TABS = [
         route: 'visitors',
         label: 'Visitors',
         explain: 'Who came to the site and what they did.',
-        help: 'Use this page to see who came to the site and what they did. There is nothing to press here; start with where the visits came from.',
+        help: 'Use this page to see who came to the site and what they did. Start with where the visits came from.',
       },
     ],
   },
