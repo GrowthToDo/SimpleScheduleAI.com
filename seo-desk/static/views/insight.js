@@ -1078,6 +1078,7 @@ function decayTables(ctx, data) {
       columns,
       searchKeys: [key],
       searchSlot,
+      pageSize: 10,
       // On a snapshot whose search totals are a day short, the searches lists wait for the next refresh.
       emptyText:
         view === 'queries' && data.queriesNote

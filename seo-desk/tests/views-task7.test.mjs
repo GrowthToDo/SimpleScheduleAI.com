@@ -190,3 +190,76 @@ test('the second page edit confirm uses the rule in plain words', async () => {
   );
   assert.match(secondEditText({ dateText: '9 November' }, 'Log this one anyway?'), /Log this one anyway\?$/);
 });
+
+// ---------------------------------------------------------------- two long pages start short
+
+// A tiny stand-in for the browser, enough to draw linksPanel and count what it puts on screen.
+const flat = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
+function fakeH(tag, attrs = {}, ...children) {
+  const el = {
+    tag,
+    attrs: attrs ?? {},
+    children: flat(children),
+    listeners: {},
+    addEventListener(type, fn) {
+      (el.listeners[type] ??= []).push(fn);
+    },
+    append(...xs) {
+      el.children.push(...flat(xs));
+    },
+    replaceChildren(...xs) {
+      el.children = flat(xs);
+    },
+  };
+  return el;
+}
+const nodes = (el, out = []) => {
+  if (el && typeof el === 'object') {
+    out.push(el);
+    for (const c of el.children ?? []) nodes(c, out);
+  }
+  return out;
+};
+const textIn = (el) =>
+  typeof el === 'string' || typeof el === 'number' ? String(el) : (el.children ?? []).map(textIn).join('');
+
+test('linksPanel: more than 3 pages draw 3 suggestion lists, then Show 5 more and Show all N pages', () => {
+  const page = (n) => ({
+    page: `/blog/invented-${n}`,
+    keyword: `rota ${n}`,
+    suggestions: [{ from: `/blog/from-${n}`, to: `/blog/invented-${n}`, anchor: `rota ${n}`, status: 'open' }],
+  });
+  const ctx = {
+    h: fakeH,
+    fmt: { plural: (n, one, many) => `${n} ${n === 1 ? one : many}` },
+    api: {},
+    toast() {},
+    reload() {},
+  };
+  const pages = Array.from({ length: 9 }, (_, i) => page(i + 1));
+  const root = links.linksPanel(ctx, { pages });
+  const lists = () => nodes(root).filter((e) => e.tag === 'ul' && e.attrs?.class === 'p2-suggs lk-list');
+  const buttons = () => nodes(root).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e)));
+  assert.equal(lists().length, 3);
+  assert.deepEqual(buttons().map(textIn), ['Show 5 more', 'Show all 9 pages']);
+  // The first three are the first three pages, in order.
+  assert.deepEqual(
+    lists().map((u) => nodes(u).find((e) => e.attrs?.class === 'lk-anchor').children[0]),
+    ['rota 1', 'rota 2', 'rota 3']
+  );
+  buttons()[0].attrs.onclick();
+  assert.equal(lists().length, 8);
+  // Three pages or fewer draw no Show more.
+  const few = links.linksPanel(ctx, { pages: pages.slice(0, 3) });
+  assert.equal(nodes(few).filter((e) => e.tag === 'ul' && e.attrs?.class === 'p2-suggs lk-list').length, 3);
+  assert.equal(nodes(few).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e))).length, 0);
+});
+
+test('decay table: the every-page-and-search table shows 10 rows before Show more', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../static/views/insight.js', import.meta.url), 'utf8');
+  const at = src.indexOf("label: `${view === 'pages' ? 'Pages' : 'Searches'} ${dir === 'decaying'");
+  assert.ok(at > 0, 'the decay dataTable call is found');
+  const call = src.slice(at, src.indexOf('});', at));
+  assert.match(call, /pageSize: 10,/);
+});

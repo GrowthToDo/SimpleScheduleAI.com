@@ -10,6 +10,8 @@
 // This module imports nothing from the browser at load time, so its pure parts run in node tests.
 // Every page path, anchor and sentence is data and goes in as text.
 
+import { showFirst } from './show-more.js';
+
 export const suggestionText = (s) => `Link from ${s.from} to ${s.to} using the words '${s.anchor}'`;
 
 // The warning when the page the link goes on is being measured (frozen by a deliberate edit), or
@@ -258,7 +260,13 @@ export function linksPanel(ctx, data) {
       ),
       h('a', { class: 'btn', href: '/api/export/link-suggestions.csv', download: '' }, 'Download CSV')
     ),
-    withSuggestions.map((p) => suggestionList(ctx, p, { onChange: () => ctx.reload(), showReasons: true })),
+    // The first three pages, then Show 5 more: all of them at once ran past six screens.
+    showFirst(h, withSuggestions, {
+      first: 3,
+      step: 5,
+      noun: ['page', 'pages'],
+      render: (p) => suggestionList(ctx, p, { onChange: () => ctx.reload(), showReasons: true }),
+    }),
     without.length
       ? h(
           'details',
