@@ -635,11 +635,25 @@ test('the top bar sentence: problems are listed in source order, joined with a s
   );
 });
 
-test('the top bar sentence: never pulled and needs-sign-in sources are not counted', () => {
+test('the top bar sentence: a never-pulled source is not counted', () => {
   const seven = withSource(EIGHT, 'dfs', { status: 'never', ageHours: null });
   assert.equal(sourcesLine.sourcesLine(seven, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
-  const signIn = withSource(EIGHT, 'bing', { status: 'needs-sign-in' });
-  assert.equal(sourcesLine.sourcesLine(signIn, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
+});
+
+test('the top bar sentence: a source that needs signing in again is counted and is a problem', () => {
+  const signIn = withSource(EIGHT, 'gsc', { status: 'needs-sign-in' });
+  assert.deepEqual(sourcesLine.sourcesLine(signIn, sourcesLine.SOURCE_NAMES), {
+    text: '7 of 8 data sources are up to date. Search Console needs you to sign in again.',
+    problem: true,
+  });
+});
+
+test('the top bar sentence: an unknown status is a problem, not silently dropped', () => {
+  const odd = withSource(EIGHT, 'news', { status: 'mystery' });
+  assert.deepEqual(sourcesLine.sourcesLine(odd, sourcesLine.SOURCE_NAMES), {
+    text: '7 of 8 data sources are up to date. News feeds is in an unknown state.',
+    problem: true,
+  });
 });
 
 test('the top bar sentence: a paused desk still counts its sources and says so first', () => {
@@ -681,7 +695,9 @@ test('the top bar sentence has no dash of any kind', () => {
 
 test('the top bar links the sentence to the sources list in Settings', async () => {
   const html = await readFile(new URL('../static/index.html', import.meta.url), 'utf8');
-  assert.match(html, /id="sources-line"/);
+  assert.match(html, /id="sources-line"[^>]*\shidden/);
+  const shell = await readFile(new URL('../static/app.js', import.meta.url), 'utf8');
+  assert.match(shell, /line\.hidden = !text/);
   assert.match(html, /href="#\/settings\?show=sources"/);
   assert.doesNotMatch(html, /id="dots"/);
   const settings = await readFile(new URL('../static/views/settings.js', import.meta.url), 'utf8');

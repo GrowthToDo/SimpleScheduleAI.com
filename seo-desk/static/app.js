@@ -559,6 +559,7 @@ function showSources(sources, through) {
   const line = document.getElementById('sources-line');
   const { text, problem } = sourcesLine(sources ?? [], SOURCE_NAMES);
   line.textContent = text;
+  line.hidden = !text;
   line.classList.toggle('is-bad', problem);
   line.title = (sources ?? []).map(sourceDotText).join('\n');
   const gsc = (sources ?? []).find((s) => s.source === 'gsc');

@@ -3,8 +3,8 @@
 //   SOURCE_NAMES                     the plain name of each data source
 //   sourcesLine(sources, names)      {text, problem}: the sentence, and whether anything needs a look
 //
-// Counted sources are every one that has been pulled and is not waiting on a sign-in (a source that
-// was never pulled, or needs you to sign in again, has its own line in Settings). A paused desk
+// Counted sources are every one except those never pulled (their line in Settings says so). A
+// source that needs you to sign in again is counted, and is a problem. A paused desk
 // still counts its sources; the line just starts with "Updates are paused."
 // (`paused` is the desk-wide switch, set on every row, not a per-source state).
 // The pure part is tested in tests/shell.test.mjs.
@@ -29,7 +29,7 @@ const days = (s) => {
 export function sourcesLine(sources, names = SOURCE_NAMES) {
   const list = sources ?? [];
   const paused = list.some((s) => s.paused) ? 'Updates are paused. ' : '';
-  const counted = list.filter((s) => s.status !== 'never' && s.status !== 'needs-sign-in');
+  const counted = list.filter((s) => s.status !== 'never');
   if (!counted.length) return { text: `${paused}No data has been pulled yet.`, problem: true };
   const name = (s) => names[s.source] ?? s.source;
   const problems = [];
@@ -38,7 +38,9 @@ export function sourcesLine(sources, names = SOURCE_NAMES) {
     if (s.status === 'stale') problems.push(`${name(s)} has not refreshed for ${days(s)}`);
     else if (s.status === 'failed') problems.push(`${name(s)} failed on its last pull`);
     else if (s.status === 'fresh' && s.error) problems.push(`${name(s)} was pulled with a problem`);
+    else if (s.status === 'needs-sign-in') problems.push(`${name(s)} needs you to sign in again`);
     else if (s.status === 'fresh') upToDate += 1;
+    else problems.push(`${name(s)} is in an unknown state`);
   }
   if (!problems.length) {
     const fine =
