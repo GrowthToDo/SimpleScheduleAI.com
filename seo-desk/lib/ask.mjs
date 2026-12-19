@@ -351,7 +351,7 @@ export const SECTIONS = [
       const ai = aiView(m);
       return {
         ...pick(aiVisibilityView(m), ['byKind', 'byAssistant', 'lastCheck', 'note']),
-        ...pick(ai, ['moneyCitations', 'atLeastNote', 'keywordCheck']),
+        ...pick(ai, ['moneyCitations', 'atLeastNote', 'keywordCheck', 'bingCopilot']),
         answersText: ai.latestCheck?.answersText ?? null,
         visitsFromAi: ai.visitsFromAi
           ? pick(ai.visitsFromAi, ['range', 'total', 'prevRange', 'prevTotal', 'change', 'bySource'])

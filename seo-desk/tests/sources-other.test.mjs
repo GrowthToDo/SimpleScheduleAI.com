@@ -274,8 +274,9 @@ test('pullClarity asks six questions once, survives a failed one, stores history
   const asked = [];
   const session = {
     call: async (tool, args) => {
+      // The citation tools are covered in bing-copilot.test.mjs; here they simply fail, which never fails the pull.
+      if (tool !== 'query-analytics-dashboard') throw new McpError('Too many requests');
       asked.push(args.query);
-      assert.equal(tool, 'query-analytics-dashboard');
       const key = QUESTIONS.find(([, q]) => q === args.query)[0];
       if (key === 'dead') throw new McpError('Too many requests');
       return a[key];

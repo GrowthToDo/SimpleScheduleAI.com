@@ -33,6 +33,7 @@ import { EDIT_RULE_TEXT } from '../lifecycle.mjs';
 import { parseHygiene } from './site-check.mjs';
 import { AI_CRAWLERS } from '../robots.mjs';
 import { MIN_CHECKS } from '../ai-visibility.mjs';
+import { bingCopilotOf } from '../sources/clarity.mjs';
 import { SHARE_MIN_VIEWS } from '../explore.mjs';
 
 // A share of visits (of a total, or of a page's own visits) only from SHARE_MIN_VIEWS visits, the
@@ -175,6 +176,9 @@ export function aiView(model) {
     // The money keywords that cite us, as the one gated "N of M" this page shows: the pair only from
     // MIN_CHECKS keyword checks, else null, with the sentence to show either way.
     moneyCitations: moneyCitationsOf([...keywords.values()], keywordCheck),
+    // Copilot and Bing AI answers that cited us, from Clarity's citation report: null before the first
+    // read, {error} when it could not be read, else the numbers (see bingCopilotOf).
+    bingCopilot: bingCopilotOf(model.data.clarity),
     visitsFromAi: {
       range: rangeOf(w.cur),
       prevRange: rangeOf(w.prev),

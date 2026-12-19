@@ -7,7 +7,8 @@
 
 import { lineChart } from '../chart.js';
 import { dataTable } from './table.js';
-import { filterChips } from './panel.js';
+import { filterChips, panelHead } from './panel.js';
+import { showFirst } from './show-more.js';
 import { jobBlock, tile, daysText } from './jobs.js';
 import { withSpendLine } from './spend.js';
 
@@ -16,6 +17,13 @@ const CSS = `
 .ai-import { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
 .ai-import input[type='file'] { max-width: 100%; font-size: 14px; }
 .ai-snapshots { margin-top: 16px; }
+.bc-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin-top: 14px; }
+.bc-cols h3 { font-size: 14px; font-weight: 650; margin: 0 0 6px; }
+.bc-rows { list-style: none; margin: 0; padding: 0; }
+.bc-rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.bc-text { min-width: 0; overflow-wrap: anywhere; }
+.bc-count { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .bc-cols { grid-template-columns: minmax(0, 1fr); } }
 `;
 
 const cleanDomain = (d) => String(d).replace(/^www\./, '');
@@ -133,6 +141,7 @@ export async function render(el, ctx) {
     splitSection(split, ctx),
     trendSection(data, ctx),
     keywordSection(data, ctx),
+    bingCopilotSection(data.bingCopilot, ctx),
     visitsSection(data, ctx),
     importSection(data, ctx)
   );
@@ -363,6 +372,85 @@ function keywordSection(data, ctx) {
       )
     ),
     box
+  );
+}
+
+// ------------------------------------------------------------------ Bing and Copilot (Clarity)
+
+// One plain sentence. A citation is one time an answer linked one of our pages, and one answer can cite
+// a page more than once, so this says "cited our pages N times", never a number of answers.
+export function bingSentence(b) {
+  const times = `${b.citations.toLocaleString('en-US')} ${b.citations === 1 ? 'time' : 'times'}`;
+  const share = typeof b.share === 'number' ? `, ${Math.round(b.share)}% of all the sources those answers cited` : '';
+  const when = b.dateText ? ` to ${b.dateText}` : '';
+  return `In the 28 days${when}, their answers cited our pages ${times}${share}.`;
+}
+
+// Citations from Microsoft Clarity for Copilot and Bing's AI answers (GET /api/ai `bingCopilot`): null
+// before the first read, {error} when it could not be read, else the numbers. No buttons but Show more.
+export function bingCopilotSection(b, ctx) {
+  const { h } = ctx;
+  const line = (text) => h('p', { class: 'muted small', style: { margin: '0 0 8px' } }, text);
+  const head = (extra = {}) => panelHead(h, { title: 'Bing and Copilot', ...extra });
+  if (!b) {
+    return h(
+      'section',
+      { class: 'section' },
+      head(),
+      line('No Bing or Copilot citations read yet. They arrive with the next refresh.')
+    );
+  }
+  if (b.error) return h('section', { class: 'section' }, head(), line(b.error));
+
+  const list = (title, rows, noun, rowOf) =>
+    h(
+      'div',
+      {},
+      h('h3', {}, title),
+      h(
+        'div',
+        { class: 'bc-list' },
+        rows.length
+          ? showFirst(h, rows, {
+              first: 5,
+              noun,
+              tag: 'ul',
+              listClass: 'bc-rows',
+              render: (r) =>
+                h(
+                  'li',
+                  {},
+                  rowOf(r),
+                  h(
+                    'span',
+                    { class: 'bc-count' },
+                    `${r.citations.toLocaleString('en-US')} ${r.citations === 1 ? 'citation' : 'citations'}`
+                  )
+                ),
+            })
+          : line('None in this period.')
+      )
+    );
+
+  return h(
+    'section',
+    { class: 'section' },
+    head({ count: b.citations, updated: b.updated }),
+    line(
+      "From Microsoft Clarity: Copilot and Bing's AI answers, and partners that use Bing. It does not cover ChatGPT, Gemini or Perplexity."
+    ),
+    b.note ? line(`${b.note} These numbers are from the last read that worked.`) : null,
+    h('p', { style: { margin: '0' } }, bingSentence(b)),
+    h(
+      'div',
+      { class: 'bc-cols' },
+      list('Questions that cited us', b.queries, ['question', 'questions'], (r) =>
+        h('span', { class: 'bc-text' }, r.query)
+      ),
+      list('Pages they cited', b.pages, ['page', 'pages'], (r) =>
+        h('a', { class: 'page-path bc-text', href: `#/pages?page=${encodeURIComponent(r.page)}` }, r.page)
+      )
+    )
   );
 }
 
