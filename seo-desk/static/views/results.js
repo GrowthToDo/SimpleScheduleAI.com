@@ -8,6 +8,7 @@ import { jobBlock } from './jobs.js';
 import { markerLabel, markerText } from './markers.js';
 import { confirmSecondEdit } from './card.js';
 import { fold, showFirst } from './show-more.js';
+import { movesBlock } from './moves.js';
 import { filterChips } from './panel.js';
 
 // Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
@@ -197,6 +198,8 @@ export async function render(el, ctx) {
         )
       )
     ),
+    // The target searches that rose and fell, from the Search data the timeline already pulled.
+    movesBlock(h, fmt, chartData, { level: 'h2' }),
     // Every section below the tiles is a fold: a title with a count. Verdicts is open, and Due for a
     // verdict is open when something can be judged now.
     verdictSection(verdicts, ctx, lessons),

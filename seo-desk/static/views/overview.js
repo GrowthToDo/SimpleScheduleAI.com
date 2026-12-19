@@ -2,7 +2,8 @@
 // impressions, the whole-site click rate, the like-for-like target keyword position), one chart
 // of clicks and impressions on two scales with the page edits and Google updates on it, the top
 // queries and top pages side by side, then countries and devices. Each list links to its full
-// page. There is no site-wide average position here, and no click rate on a search row: Google
+// page. Right after the numbers, a short panel of the target searches that rose and fell (views/moves.js).
+// There is no site-wide average position here, and no click rate on a search row: Google
 // hides clicks on rare searches.
 //
 // Pure parts, tested in tests/shell.test.mjs:
@@ -14,6 +15,7 @@ import { twoLineChart } from '../chart.js';
 import { filterBar, readFilters, apiQuery } from './filters.js';
 import { markerText } from './markers.js';
 import { panelHead } from './panel.js';
+import { movesBlock } from './moves.js';
 import { countryName } from './countries.js';
 
 export const RANGES = [
@@ -83,7 +85,12 @@ export async function render(el, ctx) {
   // The date bar Queries and Pages use, dates only; the choice lives in the address.
   const state = readFilters(params, { today });
   const dates = { ...state, q: '', pagefilter: '', country: '', device: '' };
-  const data = await api.get(`/api/overview?${apiQuery(dates)}`);
+  // The target searches' moves come from the Search reply (the same rows on any range); a failure only
+  // costs that panel.
+  const [data, searchData] = await Promise.all([
+    api.get(`/api/overview?${apiQuery(dates)}`),
+    api.get('/api/search?range=28').catch(() => null),
+  ]);
   ctx.envelope(data);
   const days = data.days;
   // The server says when it holds less history than the range asks for (data.short): data.range is
@@ -167,6 +174,7 @@ export async function render(el, ctx) {
       tiles,
       position?.note ? h('p', { class: 'tiles-note' }, position.note) : null
     ),
+    movesBlock(h, fmt, searchData, { level: 'h2' }),
     h(
       'section',
       { class: 'section panel' },

@@ -218,6 +218,13 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   opens into the card, `oppById` (Map) so week cards show their score, `extraActions`,
   `rowActions`, `rowButton` (a row also shows the card's first visible button that is not Done or Ignore, then Details), `selectable`, `onChange`. Item ids go in URLs through `encodeURIComponent`. Done on a
   live page change asks first, because it freezes the page for 28 days.
+- `views/moves.js` (Biggest moves; pure, `h` is passed in). `biggestMoves(rows, {max = 5})` takes the `targetsView`
+  rows and returns `{up, down, enough, comparable, total}`: a comparable row has a place in both periods, `up` rose
+  by a place or more (biggest first), `down` fell by a place or more, `enough` is three or more comparable rows.
+  `movesPanel(h, moves, {since, level})` draws "Rose" and "Fell" side by side (stacked under 700 px), one line a
+  row; with too few comparable rows it is one muted line. `movesBlock(h, fmt, searchReply, {level})` is what the
+  pages call: Performance (its own `/api/search?range=28` fetch, after the numbers) and Did it work? (the
+  `/api/search` data it already pulls, after the numbers). No buttons, no links, no new data.
 - `views/panel.js` (the calm-screen habits; pure, `h` is passed in). `panelHead(h, {title, count, actions = [],
 updated, level = 'h2'})` draws `div.panel-head`: the title heading (`section-title`, none when there is no
   title), `span.panel-count` (only when `count` is a number), `span.panel-updated` ("Updated 16 Dec, 2:29 pm",
