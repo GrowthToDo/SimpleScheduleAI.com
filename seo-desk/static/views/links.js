@@ -159,11 +159,15 @@ function suggestionRow(ctx, s, keyword, onChange, reasons = []) {
 export function suggestionList(ctx, page, { onChange, showReasons = false }) {
   const { h } = ctx;
   if (!page?.suggestions?.length) return null;
-  return h(
-    'ul',
-    { class: 'p2-suggs lk-list' },
-    page.suggestions.map((s) => suggestionRow(ctx, s, page.keyword, onChange, showReasons ? page.reasons : []))
-  );
+  // The first three links, then Show 5 more: each row is tall, so a page with many ran past the screen.
+  return showFirst(h, page.suggestions, {
+    first: 3,
+    step: 5,
+    noun: ['link', 'links'],
+    tag: 'ul',
+    listClass: 'p2-suggs lk-list',
+    render: (s) => suggestionRow(ctx, s, page.keyword, onChange, showReasons ? page.reasons : []),
+  });
 }
 
 // The search the words come from and how many were dismissed, under a page's heading.

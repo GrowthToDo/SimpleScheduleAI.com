@@ -263,3 +263,37 @@ test('decay table: the every-page-and-search table shows 10 rows before Show mor
   const call = src.slice(at, src.indexOf('});', at));
   assert.match(call, /pageSize: 10,/);
 });
+
+test('suggestionList: a page with more than 3 links draws 3 rows, then Show 5 more and Show all N links', () => {
+  const sugg = (n) => ({ from: `/blog/from-${n}`, to: '/blog/invented', anchor: `rota ${n}`, status: 'open' });
+  const ctx = {
+    h: fakeH,
+    fmt: { plural: (n, one, many) => `${n} ${n === 1 ? one : many}` },
+    api: {},
+    toast() {},
+    reload() {},
+  };
+  const page = {
+    page: '/blog/invented',
+    keyword: 'rota',
+    suggestions: Array.from({ length: 8 }, (_, i) => sugg(i + 1)),
+  };
+  const root = links.suggestionList(ctx, page, { onChange() {} });
+  const rows = () => nodes(root).filter((e) => e.tag === 'li');
+  const buttons = () => nodes(root).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e)));
+  assert.equal(rows().length, 3);
+  assert.deepEqual(buttons().map(textIn), ['Show 5 more', 'Show all 8 links']);
+  assert.deepEqual(
+    rows().map((li) => nodes(li).find((e) => e.attrs?.class === 'lk-anchor').children[0]),
+    ['rota 1', 'rota 2', 'rota 3'],
+    'the first three, in server order'
+  );
+  buttons()[0].attrs.onclick();
+  assert.equal(rows().length, 8);
+  assert.equal(buttons().length, 0);
+  // A page with 3 links or fewer draws them all and no button; no links draws nothing.
+  const few = links.suggestionList(ctx, { ...page, suggestions: page.suggestions.slice(0, 3) }, { onChange() {} });
+  assert.equal(nodes(few).filter((e) => e.tag === 'li').length, 3);
+  assert.equal(nodes(few).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e))).length, 0);
+  assert.equal(links.suggestionList(ctx, { suggestions: [] }, { onChange() {} }), null);
+});
