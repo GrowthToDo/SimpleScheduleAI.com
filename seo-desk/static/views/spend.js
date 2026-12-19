@@ -127,11 +127,7 @@ export async function render(el, ctx) {
         'div',
         {},
         h('h1', { class: 'page-title' }, 'Spend'),
-        h(
-          'p',
-          { class: 'page-sub' },
-          "What the desk's paid checks have cost this month, against the limit you set. Every paid button asks you first."
-        )
+        h('p', { class: 'page-sub' }, 'Every paid button asks you first.')
       )
     ),
     h(

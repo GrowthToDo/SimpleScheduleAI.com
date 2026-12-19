@@ -126,7 +126,7 @@ export async function render(el, ctx) {
         h(
           'p',
           { class: 'page-sub' },
-          'Every search Google showed the site for. Clicks, impressions and the chart are on ',
+          'Clicks, impressions and the chart are on ',
           h('a', { href: '#/performance' }, 'Performance'),
           '; every page is on ',
           h('a', { href: '#/pages' }, 'Pages'),

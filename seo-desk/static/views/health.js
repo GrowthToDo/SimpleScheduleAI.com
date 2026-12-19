@@ -119,13 +119,7 @@ export async function render(el, ctx) {
     h(
       'div',
       { class: 'page-head' },
-      h(
-        'div',
-        {},
-        h('h1', { class: 'page-title' }, 'Technical audit'),
-        h('p', { class: 'page-sub' }, 'Problems on the pages themselves that can keep them out of search.'),
-        h('p', { class: 'page-sub', style: { marginTop: '2px' } }, headline)
-      ),
+      h('div', {}, h('h1', { class: 'page-title' }, 'Technical audit'), h('p', { class: 'page-sub' }, headline)),
       h('div', { class: 'row' }, indexAll.button, keywordCheck.button, siteCheck.button)
     ),
     siteCheck.panel,

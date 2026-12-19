@@ -308,12 +308,7 @@ export async function render(el, ctx) {
         'div',
         {},
         h('h1', { class: 'page-title' }, 'Keywords'),
-        h(
-          'p',
-          { class: 'page-sub' },
-          'The searches you want to win and the page meant to win each one. ',
-          targeted.range ? `Numbers cover ${fmt.range(targeted.range)}.` : ''
-        )
+        targeted.range ? h('p', { class: 'page-sub' }, `Numbers cover ${fmt.range(targeted.range)}.`) : null
       ),
       h(
         'div',
@@ -530,6 +525,7 @@ function targetedPanel(box, data, { ctx, live, today }) {
   const table = dataTable(tableBox, {
     label: 'Target keywords',
     title: 'Target keywords',
+    titleLevel: 'h2',
     rows: data.rows,
     rowKey: (r) => r.keyword,
     searchKeys: ['keyword', 'page', 'rankingPage', 'intentGroup'],
@@ -696,6 +692,7 @@ function selectableList(box, ctx, { rows, note, label, emptyText, csvName, bulk,
   const table = dataTable(tableBox, {
     label,
     title: label,
+    titleLevel: 'h2',
     rows,
     rowKey: (r) => r.keyword,
     searchKeys: ['keyword', 'rankingPage'],

@@ -2950,11 +2950,6 @@ details.past summary {
 
 /* ------------------------------------------------------------ audit */
 
-.p2-audit-head {
-  flex-wrap: wrap;
-  gap: 10px 16px;
-}
-
 .p2-audit-empty {
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius);

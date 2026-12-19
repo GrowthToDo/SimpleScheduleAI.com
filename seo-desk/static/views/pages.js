@@ -362,12 +362,9 @@ export async function render(el, ctx) {
         'div',
         {},
         h('h1', { class: 'page-title' }, 'Pages'),
-        h(
-          'p',
-          { class: 'page-sub' },
-          'Every live page, the search it is meant to win, and how Google treats it. Click a page to see every search it shows for. ',
-          data.range ? `Numbers cover ${fmt.range(data.range)}, against the 28 days before.` : ''
-        )
+        data.range
+          ? h('p', { class: 'page-sub' }, `Numbers cover ${fmt.range(data.range)}, against the 28 days before.`)
+          : null
       )
     ),
     data.empty

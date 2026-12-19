@@ -7,6 +7,7 @@
 
 import { renderCard, cardKeyButton } from './card.js';
 import { fold, showFirst } from './show-more.js';
+import { panelHead } from './panel.js';
 
 // Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
 // the page does not fold them shut again.
@@ -476,19 +477,20 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
   return h(
     'section',
     { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, `This week's priorities (${week.top5.length})`),
-      h(
-        'span',
-        { class: 'section-note' },
-        locked
-          ? "Locked. Unlock the plan to change this week's priorities."
-          : 'Drag the handle or use the arrows to reorder. ',
-        reset
-      )
-    ),
+    panelHead(h, {
+      title: "This week's priorities",
+      count: week.top5.length,
+      actions: [
+        h(
+          'span',
+          { class: 'section-note' },
+          locked
+            ? "Locked. Unlock the plan to change this week's priorities."
+            : 'Drag the handle or use the arrows to reorder. ',
+          reset
+        ),
+      ],
+    }),
     // Once one of this week's two page changes is used, one line says which, instead of a card.
     week.editStatus ? h('p', { class: 'section-note', style: { margin: '0 0 10px' } }, week.editStatus) : null,
     ...(week.statusLines ?? []).map((line) => h('p', { class: 'section-note', style: { margin: '0 0 10px' } }, line)),

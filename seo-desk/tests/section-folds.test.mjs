@@ -389,7 +389,14 @@ test('This week: priorities stay a plain section; worries open with their first 
     'Waiting (1)',
     'Past weeks (1)',
   ]);
-  assert.match(textOf(el), /This week's priorities \(0\)/);
+  // The title and its count are two things: the heading, and a muted count beside it.
+  const priorities = walk(el).find((e) => e.tag === 'h2' && textOf(e) === "This week's priorities");
+  assert.ok(priorities, 'the priorities heading has no count in its words');
+  assert.equal(
+    walk(el).filter((e) => e.attrs?.class === 'panel-count' && textOf(e) === '0').length,
+    1,
+    'the count is a panel-count'
+  );
   assert.equal(
     folds(el).some((d) => summaryOf(d).startsWith("This week's priorities")),
     false,

@@ -20,7 +20,10 @@
 //   label       what the table lists, for screen readers
 //   title       the list's name for its header line ("Target keywords 94"): the title and the row count
 //               on the left, the search box and Download CSV on the right (views/panel.js). Without a
-//               title the header line holds only the right side.
+//               title the header line holds only the right side. `titleLevel` is its heading tag
+//               (default 'h3'; pass 'h2' when no h2 sits above the table).
+//   searchSlot  an element of the page's own header line: the search box and Download CSV are drawn
+//               there, and the table draws no header line of its own.
 //
 // Also returned: visibleRows() (searched, filtered and sorted, all of them, not only those shown),
 // step(row, delta) (moves to the row `delta` places away in that order, focuses it, marks it as
@@ -76,6 +79,8 @@ export function dataTable(el, options = {}) {
     pageSize = 50,
     label = 'Table',
     title = null,
+    titleLevel = 'h3',
+    searchSlot = null,
   } = options;
   const state = {
     rows: options.rows ?? [],
@@ -150,9 +155,12 @@ export function dataTable(el, options = {}) {
     : csvHref
       ? h('a', { class: 'btn btn-small', href: csvHref, download: '' }, 'Download CSV')
       : null;
+  // A page that already has a header line for this list gives the box (`searchSlot`) where the search
+  // and Download CSV go, so the list has one header line, not two.
+  if (searchSlot) searchSlot.replaceChildren(...[search, csv].filter(Boolean));
   const headLine =
-    title || search || csv
-      ? panelHead(h, { title, count: title ? state.rows.length : undefined, actions: [search, csv], level: 'h3' })
+    !searchSlot && (title || search || csv)
+      ? panelHead(h, { title, count: title ? state.rows.length : undefined, actions: [search, csv], level: titleLevel })
       : null;
   const countEl = headLine?.querySelector('.panel-count') ?? null;
   const drawHead = () => {
@@ -279,8 +287,7 @@ export function dataTable(el, options = {}) {
               },
               `Show ${Math.min(pageSize, more)} more`
             )
-          : null,
-        null
+          : null
       )
     );
   };

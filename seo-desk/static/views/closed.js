@@ -119,11 +119,7 @@ export async function render(el, ctx) {
         'div',
         {},
         h('h1', { class: 'page-title' }, 'Closed'),
-        h(
-          'p',
-          { class: 'page-sub' },
-          'Everything you marked Done, Ignored or put away for now, newest first. Look here before starting something, so nothing is done twice. A page change shows its result once it can be judged.'
-        )
+        h('p', { class: 'page-sub' }, 'Newest first. A page change shows its result once it can be judged.')
       )
     ),
     h('div', { class: 'section' }, chips, h('div', { style: { marginTop: '12px' } }, list))

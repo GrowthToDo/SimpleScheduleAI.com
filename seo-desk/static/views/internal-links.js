@@ -47,11 +47,7 @@ export async function render(el, ctx) {
   };
   ctx.mount(
     el,
-    h(
-      'div',
-      { class: 'page-head' },
-      h('div', {}, h('h1', { class: 'page-title' }, entry.label), h('p', { class: 'page-sub' }, entry.explain))
-    ),
+    h('div', { class: 'page-head' }, h('div', {}, h('h1', { class: 'page-title' }, entry.label))),
     // The first number is the sidebar's: the suggestions still to do, as the server counts them.
     h(
       'div',

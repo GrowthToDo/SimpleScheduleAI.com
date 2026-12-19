@@ -13,6 +13,7 @@ import { fmt } from '../app.js';
 import { twoLineChart } from '../chart.js';
 import { filterBar, readFilters, apiQuery } from './filters.js';
 import { markerText } from './markers.js';
+import { panelHead } from './panel.js';
 import { countryName } from './countries.js';
 
 export const RANGES = [
@@ -234,12 +235,7 @@ function topList(ctx, { title, href, seeAll, note, rows, name, nameLabel, empty 
   return h(
     'section',
     { class: 'section panel' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, title),
-      h('a', { class: 'btn btn-small btn-quiet', href }, seeAll)
-    ),
+    panelHead(h, { title, actions: [h('a', { class: 'btn btn-small btn-quiet', href }, seeAll)] }),
     h('p', { class: 'section-note' }, note),
     rows.length
       ? h(

@@ -96,7 +96,6 @@ function head(ctx, route, data, nav, { note = null, tiles = [], tools = null } =
         'div',
         {},
         h('h1', { class: 'page-title' }, entry.label),
-        h('p', { class: 'page-sub' }, data.explain ?? entry.explain),
         note ? h('p', { class: 'page-sub ins-note' }, note) : null
       ),
       tools
@@ -587,6 +586,7 @@ function runnerUpPage(el, ctx, data, nav) {
   dataTable(box, {
     label: 'Runner-up keywords',
     title: 'Searches just off page one',
+    titleLevel: 'h2',
     rows,
     rowKey: (r) => r.id,
     searchKeys: ['query', 'page'],
@@ -805,7 +805,7 @@ function secondaryPage(el, ctx, data, nav) {
 // page may not be edited now): All, Free to edit, Pages to leave alone, each with its count. draw(list)
 // returns the list's node. The server already puts the held items last.
 function freeFilter(ctx, items, draw) {
-  const { h, fmt } = ctx;
+  const { h } = ctx;
   const views = [
     { key: 'all', label: 'All', test: () => true },
     { key: 'free', label: 'Free to edit', test: (it) => !it.held },
@@ -980,6 +980,8 @@ function decayTables(ctx, data) {
   let dir = DECAY_DIRS.some((d) => d.key === params.get('dir')) ? params.get('dir') : 'decaying';
   const tabs = h('div', { class: 'ins-tabs' });
   const box = h('div', {});
+  // The table's search box sits in the panel's one header line, beside the two switches.
+  const searchSlot = h('div', { class: 'row' });
   const draw = () => {
     // Two views of the same data, each a small segmented control in the panel's header line.
     const group = (list, current, set, label) =>
@@ -1044,6 +1046,7 @@ function decayTables(ctx, data) {
       rows: data[view]?.[dir] ?? [],
       columns,
       searchKeys: [key],
+      searchSlot,
       // On a snapshot whose search totals are a day short, the searches lists wait for the next refresh.
       emptyText:
         view === 'queries' && data.queriesNote
@@ -1056,10 +1059,10 @@ function decayTables(ctx, data) {
   draw();
   return h(
     'section',
-    { class: 'section panel' },
+    { class: 'section' },
     panelHead(h, {
       title: 'Every page and search, last 28 days against the 28 before',
-      actions: [tabs],
+      actions: [tabs, searchSlot],
     }),
     data.note ? h('p', { class: 'section-note', style: { marginBottom: '12px' } }, data.note) : null,
     box

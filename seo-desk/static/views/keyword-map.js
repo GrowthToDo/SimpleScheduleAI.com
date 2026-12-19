@@ -53,7 +53,7 @@ const FLAG_LABEL = { 'runner-up': 'Runner-up', cannibalized: 'Cannibalized', 'wr
 
 export async function render(el, ctx) {
   const { api, h, fmt, params } = ctx;
-  const [data, nav] = await Promise.all([api.get('/api/keyword-map/table'), api.get('/api/nav').catch(() => null)]);
+  const data = await api.get('/api/keyword-map/table');
   ctx.envelope(data);
   const entry = entryFor('keyword-map');
   const rows = data.rows ?? [];
@@ -244,7 +244,6 @@ export async function render(el, ctx) {
         'div',
         {},
         h('h1', { class: 'page-title' }, entry.label),
-        h('p', { class: 'page-sub' }, entry.explain),
         h(
           'p',
           { class: 'page-sub ins-note' },
@@ -270,6 +269,7 @@ export async function render(el, ctx) {
   const table = dataTable(tableBox, {
     label: 'Keyword map',
     title: 'Every search and its page',
+    titleLevel: 'h2',
     rows: filterRows(rows, filter),
     columns,
     rowKey: (r) => r.keyword,

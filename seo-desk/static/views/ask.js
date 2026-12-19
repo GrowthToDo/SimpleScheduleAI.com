@@ -306,11 +306,7 @@ export async function render(el, ctx) {
         'div',
         {},
         h('h1', { class: 'page-title' }, entryFor('ask').label),
-        h(
-          'p',
-          { class: 'page-sub' },
-          'Ask a question about your search data and read the answer here. Claude cannot change anything, and it uses the Claude sign-in on this Mac.'
-        )
+        h('p', { class: 'page-sub' }, 'It uses the Claude sign-in on this Mac.')
       )
     ),
     data.available

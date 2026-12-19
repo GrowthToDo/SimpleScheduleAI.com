@@ -105,11 +105,7 @@ export function researchPanel(ctx, d) {
     h(
       'div',
       { class: 'row', style: { marginTop: '8px' } },
-      h(
-        'button',
-        { type: 'button', class: 'btn btn-primary', disabled: !d.prompt, onclick: copyPrompt },
-        'Copy prompt for Claude'
-      ),
+      h('button', { type: 'button', class: 'btn', disabled: !d.prompt, onclick: copyPrompt }, 'Copy prompt for Claude'),
       h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => saveNotes() }, 'Save notes')
     ),
     past.length

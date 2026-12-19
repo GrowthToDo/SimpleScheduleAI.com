@@ -165,6 +165,10 @@ async function renderList(el, ctx) {
   sort.value = state.sort;
   const csv = h('a', { class: 'btn', href: `/api/export/opportunities.csv?${query}`, download: '' }, 'Download CSV');
 
+  // The header line counts what the list shows now (held items hidden, search applied), not the whole set.
+  const ideasHead = panelHead(h, { title: 'Ideas', count: data.items.length, actions: [search, sort, csv] });
+  const ideasCount = ideasHead.querySelector('.panel-count');
+
   const listBox = h('div', {});
   const bulkBar = h('div', { class: 'toolbar', style: { marginBottom: '8px' } });
 
@@ -267,6 +271,7 @@ async function renderList(el, ctx) {
   const drawList = () => {
     const rows = visible();
     shownRows = rows;
+    ideasCount.textContent = rows.length.toLocaleString('en-US');
     drawnRows = [];
     for (const id of [...state.selected]) if (!rows.some((o) => o.id === id)) state.selected.delete(id);
     drawBulk();
@@ -413,7 +418,6 @@ async function renderList(el, ctx) {
         'div',
         {},
         h('h1', { class: 'page-title' }, entryFor('opportunities').label),
-        h('p', { class: 'page-sub' }, 'Every open opportunity of every kind, in one list, ranked by score.'),
         data.range ? h('p', { class: 'page-sub ins-note' }, `Numbers cover ${fmt.range(data.range)}.`) : null,
         // The click rates every extra clicks estimate rests on, in the server's words.
         data.clickRates?.text ? h('p', { class: 'page-sub ins-note' }, data.clickRates.text) : null
@@ -451,7 +455,7 @@ async function renderList(el, ctx) {
   ctx.mount(
     el,
     h('div', { class: 'toolbar' }, statusChips),
-    panelHead(h, { title: 'Ideas', count: data.items.length, actions: [search, sort, csv] }),
+    ideasHead,
     type === 'competing-pages'
       ? h(
           'p',
