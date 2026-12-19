@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "result": [
+        {
+          "money": {
+            "total": 50,
+            "balance": 40,
+            "statistics": {
+              "day": {
+                "total": 0.5,
+                "value": "2026-12-19"
+              },
+              "minute": {
+                "total": 0.1,
+                "value": "2026-12-19 16:28"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
