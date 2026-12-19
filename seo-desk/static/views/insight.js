@@ -1,7 +1,7 @@
 // The insight pages, one module: Cannibalization, Runner-up keywords, Secondary keywords, Content
-// gaps and Decay. Each page has the row of insight quick links, the standard term as its title
-// with the one plain sentence under it, a row of counters (the first is the count the sidebar
-// shows), then its cards or its table.
+// gaps and Decay. The tab strip above each page is the shell's (views/questions.js); the page itself
+// has the standard term as its title with the one plain sentence under it, a row of counters (the
+// first is the count the sidebar shows), then its cards or its table.
 //
 //   renderInsight(el, ctx, route)   route: 'cannibalization' | 'runner-up' | 'secondary-keywords'
 //                                   | 'content-gaps' | 'decay'
@@ -577,7 +577,7 @@ function runnerUpPage(el, ctx, data, nav) {
   const onTwo = pageTwoCount(rows);
   const push = (row) =>
     ctx.openDrawer(renderCard(row.opp, ctx, { onChange: reloadFrom(ctx) }), {
-      title: data.term ?? 'Runner-up keywords',
+      title: data.term ?? entryFor('runner-up').label,
     });
   const box = h('div', {});
   ctx.mount(
@@ -805,7 +805,7 @@ function secondaryPage(el, ctx, data, nav) {
     ctx.h(
       'section',
       { class: 'section ins-first' },
-      freeFilter(ctx, items, (list) =>
+      freeFilter(ctx, items, (list, filter) =>
         itemDetail(ctx, [{ title: null, items: list }], {
           rowOf: (it) =>
             rowLine(h, {
@@ -817,7 +817,7 @@ function secondaryPage(el, ctx, data, nav) {
           detailOf: (it) => secondaryCard(ctx, it, data),
           noun: ['search', 'searches'],
           emptyText: 'No page is shown often for a search it does not target.',
-          memoryKey: 'secondary-keywords',
+          memoryKey: `secondary-keywords:${filter}`,
           label: 'Extra searches a page could win',
         })
       )
@@ -827,7 +827,7 @@ function secondaryPage(el, ctx, data, nav) {
 }
 
 // The "Free to edit" filter Pages has, for a list of items that carry `held` (from the server: the
-// page may not be edited now): All, Free to edit, Pages to leave alone, each with its count. draw(list)
+// page may not be edited now): All, Free to edit, Pages to leave alone, each with its count. draw(list, filterKey)
 // returns the list's node. The server already puts the held items last.
 function freeFilter(ctx, items, draw) {
   const { h } = ctx;
@@ -854,7 +854,7 @@ function freeFilter(ctx, items, draw) {
         },
       })
     );
-    box.replaceChildren(draw(items.filter(f.test)));
+    box.replaceChildren(draw(items.filter(f.test), current));
   };
   redraw();
   return h('div', {}, items.length ? h('div', { class: 'toolbar' }, chips) : null, box);
@@ -955,8 +955,7 @@ function gapsPage(el, ctx, data, nav) {
         memoryKey: 'content-gaps',
         label: 'Searches with no page',
         noun: ['gap', 'gaps'],
-        emptyText:
-          'No gap right now. A search one of your pages already shows for, or targets, is that page’s job: it is on All opportunities as Strengthen a page.',
+        emptyText: `No gap right now. A search one of your pages already shows for, or targets, is that page’s job: it is listed on the ${entryFor('opportunities').label} page as Strengthen a page.`,
       })
     )
   );

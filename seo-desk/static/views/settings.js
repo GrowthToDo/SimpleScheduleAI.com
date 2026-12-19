@@ -3,6 +3,7 @@
 
 import { SOURCE_NAMES } from './sources-line.js';
 import { toggle } from './audit.js';
+import { entryFor } from './nav.js';
 
 const CSS = `
 .st-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
@@ -504,7 +505,7 @@ function switchesSection(data, ctx) {
       row(
         'showGoogleUpdates',
         'Show Google updates',
-        'Marks Google’s ranking updates on the charts and in the timeline of the Did it work page. Verdicts still say when an update fell inside their dates, whether this is on or off.',
+        `Marks Google’s ranking updates on the charts and in the timeline of the ${entryFor('results').label} page. Verdicts still say when an update fell inside their dates, whether this is on or off.`,
         ['Google updates are shown on the charts.', 'Google updates are hidden from the charts.']
       ),
       row(

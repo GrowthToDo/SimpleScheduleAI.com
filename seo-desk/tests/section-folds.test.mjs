@@ -9,6 +9,7 @@ const { fold } = await import('../static/views/show-more.js');
 // The page modules reach app.js, which starts the shell when a document exists: import them first.
 const weekView = await import('../static/views/week.js');
 const resultsView = await import('../static/views/results.js');
+const { entryFor } = await import('../static/views/nav.js');
 
 // ---------------------------------------------------------------- a tiny stand-in for the browser
 
@@ -318,6 +319,10 @@ test('This week: reordering lives under More, Move up and Move down, only where 
       'the drag handle stays'
     );
   }
+  // The note over the list says where reordering is now (no arrows are left to use).
+  const note = textOf(el);
+  assert.match(note, /Drag the handle, or use Move up and Move down under More, to reorder\./);
+  assert.doesNotMatch(note, /arrows/);
   const labelsOf = (li) => {
     menus.length = 0;
     press(walk(li).find((e) => e.tag === 'button' && /^More/.test(textOf(e))));
@@ -587,6 +592,40 @@ test('Did it work?: a verdict filter still applies to the whole list, then shows
   press(better);
   assert.equal(walk(v).filter((e) => isRow(e)).length, 10);
   assert.ok(walk(v).some((e) => e.tag === 'button' && textOf(e) === 'Show all 20 verdicts'));
+});
+
+test('Did it work?: the page heading is the name the tab shows', async () => {
+  const el = await drawResults(resultsData());
+  const h1 = walk(el).find((e) => e.tag === 'h1');
+  assert.equal(textOf(h1), entryFor('results').label);
+});
+
+test('Did it work?: the Verdicts header counts page results, the same set the filter chips count', async () => {
+  const judged = Array.from({ length: 4 }, (_, i) => verdict(i + 1));
+  const waiting = [
+    { ...verdict(5), verdict: 'too-early', verdictText: 'Too early' },
+    { ...verdict(6), verdict: 'too-early', verdictText: 'Too early' },
+  ];
+  const el = await drawResults(resultsData({ verdicts: [...judged, ...waiting] }));
+  assert.equal(summaryOf(byTitle(el, 'Verdicts')), 'Verdicts (4)', 'the two waiting rows are not page results');
+  const v = byTitle(el, 'Verdicts');
+  const all = walk(v).find((e) => e.tag === 'button' && /^All/.test(textOf(e)));
+  assert.match(textOf(all), /All\s*4/, 'the All chip says the same number');
+});
+
+test('Did it work?: the empty lessons line says where Add a lesson is', async () => {
+  const el = await drawResults(resultsData(), { lessons: { counts: {}, items: [] } });
+  const learned = byTitle(el, 'What we have learned');
+  toggle(learned, true);
+  const text = textOf(learned);
+  assert.match(
+    text,
+    /No lesson yet\. Press Add a lesson here, or open Details on a verdict above and press Add a lesson there/
+  );
+  assert.ok(
+    walk(learned).some((e) => e.tag === 'button' && textOf(e) === 'Add a lesson'),
+    'the button the line points to is there'
+  );
 });
 
 test('Did it work?: opening a closed fold draws its body, and a redraw keeps it open', async () => {

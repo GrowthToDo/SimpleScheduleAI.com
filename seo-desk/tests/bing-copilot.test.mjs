@@ -183,11 +183,35 @@ test('pullClarity with no old citations and a failure stores an error and no cit
   withTempData(async () => {
     const snap = await pullClarity({
       today: '2026-12-20',
-      session: fakeSession({ 'get-citation-overview': new McpError('domain not verified for AI Visibility') }),
+      session: fakeSession({
+        'get-citation-overview': new McpError(
+          'Tool returned an error: AI Visibility data is not available for this project because its domain has not been verified.'
+        ),
+      }),
     });
     assert.equal(snap.ok, true);
     assert.equal(snap.data.citations, undefined);
-    assert.match(snap.data.citationsError, /verif/i);
+    assert.match(snap.data.citationsError, /not verified/i);
+  }));
+
+test('pullClarity: the real 403 for an unverified domain is never read as a sign-in problem, even when it also says token', () =>
+  withTempData(async () => {
+    const message =
+      'Tool returned an error: AI Visibility data is not available for this project because its domain has not been verified.';
+    const e = new McpError(message, { kind: 'needs-sign-in' });
+    const snap = await pullClarity({ today: '2026-12-20', session: fakeSession({ 'get-citation-overview': e }) });
+    assert.equal(snap.ok, true, 'the pull goes on');
+    assert.match(snap.data.citationsError, /domain is not verified/);
+  }));
+
+test('pullClarity: a sign-in error that only says verify is still a sign-in error', () =>
+  withTempData(async () => {
+    const e = new McpError('401 Unauthorized: please verify your sign-in and try again');
+    assert.equal(e.kind, 'needs-sign-in');
+    await assert.rejects(
+      () => pullClarity({ today: '2026-12-20', session: fakeSession({ 'get-citation-overview': e }) }),
+      /Unauthorized/
+    );
   }));
 
 test('pullClarity treats an unreadable citations answer as a failure', () =>

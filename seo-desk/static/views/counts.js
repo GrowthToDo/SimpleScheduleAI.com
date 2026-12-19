@@ -6,7 +6,7 @@
 //   countTone(entry, value)  'warn', 'danger' or '' (a tint only when the count is above zero)
 //   countTitle(entry, value) the hover text for a count
 //   auditDoubt(counts)       why the audit cannot vouch for "nothing to fix", or null
-//   countView(entry, counts) what a slot shows: {text, title, tone, label}
+//   countView(entry, counts) what a slot shows: {text, title, tone, label} (`entry.noTick`: no tick at zero)
 //   linkTitle(entry, counts) a link's hover text: its sentence, then the reason when no number shows
 //   countSlot(h, entry, counts)  the slot element (browser only)
 //
@@ -89,12 +89,14 @@ export function countView(entry, counts) {
   const value = counts[entry.count];
   const title = countTitle(entry, value, counts);
   // The audit shows "2 to fix", or a tick when nothing critical or high is open and the audit is
-  // recent and whole; otherwise no badge, with the reason in the title.
+  // recent and whole; otherwise no badge, with the reason in the title. An entry marked `noTick` (the
+  // question "How is the site doing?", which is about more than the audit) shows no tick at zero; the
+  // Site health tab keeps it.
   const text =
     entry.count === 'auditToFix' && isNum(value)
       ? Number(value) > 0
         ? `${countText(value)} to fix`
-        : auditDoubt(counts)
+        : auditDoubt(counts) || entry.noTick
           ? ''
           : TICK
       : isNum(value)

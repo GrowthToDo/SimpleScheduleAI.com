@@ -124,6 +124,16 @@ test('pickSelection: the wanted key, else the remembered one, else the item that
   assert.equal(pickSelection([], {}), -1);
 });
 
+test('pickSelection: byPlace false (a search narrowed the list) opens the first item when the pick is gone', () => {
+  const keys = ['a', 'c', 'd'];
+  assert.equal(pickSelection(keys, { remembered: { key: 'b', index: 2 }, byPlace: false }), 0);
+  assert.equal(
+    pickSelection(keys, { remembered: { key: 'd', index: 0 }, byPlace: false }),
+    2,
+    'a pick still there stays'
+  );
+});
+
 // ---------------------------------------------------------------- the list
 
 test('listDetail: two groups show their titles with counts, and every row is an option with its own id', () => {
@@ -354,6 +364,16 @@ test('memory: each page keeps its own', () => {
   fire(options(a)[2], 'click');
   const b = make([{ title: null, items: people(3) }], { memoryKey: 'content-gaps' });
   assert.equal(textOf(selectedOf(b)[0]), 'Page 1');
+});
+
+test('memory: keepPlace false opens the first item when the pick is gone, instead of the one now in its place', () => {
+  const first = make([{ title: null, items: people(4) }], { memoryKey: 'decay' });
+  fire(options(first)[2], 'click');
+  const after = make([{ title: null, items: people(4).filter((p) => p.id !== 'p3') }], {
+    memoryKey: 'decay',
+    keepPlace: false,
+  });
+  assert.equal(textOf(selectedOf(after)[0]), 'Page 1');
 });
 
 test('memory: nothing is remembered without a memoryKey', () => {
@@ -893,6 +913,76 @@ test('Extra searches a page could win: Free to edit chips stay, Adopt as seconda
   const labels = labelsIn(detailOf(el));
   assert.ok(labels.includes('Adopt as secondary'), 'the featured extra stays on view');
   assert.ok(labels.some((l) => l.startsWith('More')));
+});
+
+test('Extra searches a page could win: the pick under one filter does not carry into another', async () => {
+  forgetSelection();
+  const item = (n, held) => ({
+    id: `sec-${n}`,
+    page: `/blog/p${n}`,
+    query: `extra search ${n}`,
+    impressions: 50 * n,
+    targetKeyword: 'target',
+    evidence: 'Shown a lot',
+    recommendation: 'Hypothesis: work it in',
+    test: 'Wait',
+    brief: 'Task',
+    state: { status: 'new' },
+    eligibility: null,
+    held,
+    adopted: false,
+    upside: null,
+    priority: 'low',
+  });
+  const data = { count: 4, items: [item(1, false), item(2, true), item(3, false), item(4, true)], finished: [] };
+  const { ctx } = pageCtx({ '/api/insights/secondary-keywords': data, '/api/nav': {} });
+  const el = pageH('div');
+  await renderInsight(el, ctx, 'secondary-keywords');
+  fire(options(el)[1], 'click');
+  assert.match(textOf(detailOf(el)), /^2 of 4/);
+  const chip = (word) => walk(el).find((e) => e.tag === 'button' && textOf(e).startsWith(word));
+  fire(chip('Free to edit'), 'click');
+  assert.deepEqual(
+    options(el).map((r) => textOf(r)),
+    ['extra search 150 views', 'extra search 3150 views']
+  );
+  assert.equal(selectedOf(el).length, 1);
+  assert.match(textOf(selectedOf(el)[0]), /extra search 1/, 'the new filter opens on its first item');
+  // Back to All: the pick made there is remembered for All.
+  fire(chip('All'), 'click');
+  assert.match(textOf(selectedOf(el)[0]), /extra search 2/);
+});
+
+test('All ideas: the pick under one status or search does not leak into another', async () => {
+  forgetSelection();
+  const items = [opp(1, { typeLabel: 'Decay' }), opp(2, { typeLabel: 'Keep' }), opp(3, { typeLabel: 'Keep' })];
+  const data = {
+    counts: { byType: { slipping: 3 }, byStatus: { open: 3, done: 0 } },
+    types: [{ type: 'slipping', label: 'Decay', explain: 'x', unit: ['page', 'pages'] }],
+    items,
+    range: null,
+    held: null,
+    warnings: [],
+  };
+  const draw = async (params) => {
+    const { ctx } = pageCtx(
+      { '/api/opportunities': data, '/api/link-suggestions': { open: 0, pages: [] } },
+      { params }
+    );
+    const el = pageH('div');
+    await renderOpportunities(el, ctx);
+    return el;
+  };
+  // Highest score first: page 3, page 2, page 1. Pick the last (page 1) under status=open.
+  const open = await draw('type=slipping&status=open');
+  fire(options(open)[2], 'click');
+  assert.match(textOf(detailOf(open)), /Page 1 lost views/);
+  // The same page drawn again (a Done elsewhere) keeps the pick.
+  assert.match(textOf(detailOf(await draw('type=slipping&status=open'))), /Page 1 lost views/);
+  // Another status is another list: it opens on its first idea.
+  assert.match(textOf(detailOf(await draw('type=slipping&status=all'))), /Page 3 lost views/);
+  // A search that hides the pick opens the first idea, not whatever now sits at the old place.
+  assert.match(textOf(detailOf(await draw('type=slipping&status=open&q=keep'))), /Page 3 lost views/);
 });
 
 test('Searches with no page: the row is the gap, the detail keeps its searches and Dismiss', async () => {

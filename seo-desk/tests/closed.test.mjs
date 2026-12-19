@@ -141,3 +141,14 @@ test('the page words: status and result lines read plainly', async () => {
   ])
     assert.ok(!/[–—]/.test(t), 'no dashes');
 });
+
+test('the Closed page names itself and the results page from the current page names', async () => {
+  const { resultText } = await import('../static/views/closed.js');
+  const { entryFor } = await import('../static/views/nav.js');
+  const fmt = { date: (d) => d };
+  assert.equal(resultText({ state: 'ready' }, fmt), `Ready to judge on the ${entryFor('results').label} page.`);
+  assert.doesNotMatch(resultText({ state: 'ready' }, fmt), /Did it work/);
+  const { readFile } = await import('node:fs/promises');
+  const source = await readFile(new URL('../static/views/closed.js', import.meta.url), 'utf8');
+  assert.match(source, /h1', \{ class: 'page-title' \}, entryFor\('closed'\)\.label/, 'the h1 is the sidebar name');
+});

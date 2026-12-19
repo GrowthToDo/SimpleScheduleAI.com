@@ -266,7 +266,9 @@ export async function readCitations(session, yesterday, old = null) {
     };
   } catch (e) {
     const message = String(e?.message ?? '');
-    const unverified = /verif/i.test(message);
+    // The 403 for an unverified domain says "its domain has not been verified"; a sign-in error that merely
+    // contains the word "verify" must still count as a sign-in error.
+    const unverified = /not (been )?verified|domain.{0,40}verif/i.test(message);
     if (e instanceof McpError && e.kind === 'needs-sign-in' && !unverified) throw e;
     return {
       ...(old ? { citations: old } : {}),

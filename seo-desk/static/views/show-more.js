@@ -1,6 +1,6 @@
 // One way for every long list to start short: the first few items, then "Show 10 more" and
 // "Show all 25 items". Pressing either draws more in place, without a reload, and keeps what is
-// already drawn (an open row stays open).
+// already drawn (an open row stays open). When what is left fits in one step, only "Show all" is drawn.
 //
 //   showFirst(h, items, { first = 10, step = 10, render, noun = ['item', 'items'], tag, listClass, slotClass, onShow })
 //
@@ -41,20 +41,28 @@ export function showFirst(
       slot.replaceChildren();
     } else {
       const more = Math.min(step, left);
+      const showAll = h(
+        'button',
+        {
+          type: 'button',
+          class: 'btn btn-small btn-quiet',
+          onclick: () => press(total),
+        },
+        `Show all ${total} ${total === 1 ? noun[0] : noun[1]}`
+      );
+      // When what is left fits in one step, "Show 5 more" and "Show all" would do the same thing: one button.
       slot.replaceChildren(
         h(
           'div',
-          { style: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' } },
-          h(
-            'button',
-            { type: 'button', class: 'btn btn-small', onclick: () => press(drawn + more) },
-            `Show ${more} more`
-          ),
-          h(
-            'button',
-            { type: 'button', class: 'btn btn-small btn-quiet', onclick: () => press(total) },
-            `Show all ${total} ${total === 1 ? noun[0] : noun[1]}`
-          )
+          { class: 'show-more-row' },
+          left > step
+            ? h(
+                'button',
+                { type: 'button', class: 'btn btn-small', onclick: () => press(drawn + more) },
+                `Show ${more} more`
+              )
+            : null,
+          showAll
         )
       );
     }

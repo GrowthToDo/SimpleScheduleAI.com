@@ -8,6 +8,7 @@
 import { renderCard, cardKeyButton } from './card.js';
 import { fold, showFirst } from './show-more.js';
 import { panelHead } from './panel.js';
+import { entryFor } from './nav.js';
 
 // Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
 // the page does not fold them shut again.
@@ -486,7 +487,7 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
           { class: 'section-note' },
           locked
             ? "Locked. Unlock the plan to change this week's priorities."
-            : 'Drag the handle or use the arrows to reorder. ',
+            : 'Drag the handle, or use Move up and Move down under More, to reorder. ',
           reset
         ),
       ],
@@ -522,7 +523,7 @@ function biggest(week, ctx, { locked, swapIn }) {
           { class: 'section-note' },
           "The next ten by score that are not in this week's priorities, the ones you can work on now first. Live page changes say when they can be edited."
         ),
-        h('a', { href: '#/opportunities', class: 'btn btn-quiet btn-small' }, 'See all opportunities')
+        h('a', { href: '#/opportunities', class: 'btn btn-quiet btn-small' }, `Open ${entryFor('opportunities').label}`)
       ),
       week.opportunities.length
         ? h(

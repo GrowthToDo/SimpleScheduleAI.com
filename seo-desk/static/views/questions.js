@@ -2,7 +2,7 @@
 // under exactly one question (Settings and the print view aside); the routes and view modules did
 // not change, only where they are reached and what they are called.
 //
-//   QUESTIONS          the five questions in order: {key, label, explain, help?, count?, tone?, unit?, tabs}
+//   QUESTIONS          the five questions in order: {key, label, explain, help?, count?, noTick?, tone?, unit?, tabs}
 //                      each tab is {tab, label, items}; each item is
 //                      {route, label, explain, help, also?, count?, tone?, unit?}
 //                      (`also` is the search word the plain name replaces; `help` is the sentence
@@ -78,6 +78,8 @@ export const QUESTIONS = [
     label: 'How is the site doing?',
     explain: 'Every number the desk measures: search, keywords, competitors, site health, AI, visitors and spend.',
     count: 'auditToFix',
+    // The question is about the whole site, so a tick here would say more than the audit knows.
+    noTick: true,
     tone: 'danger',
     unit: ['issue to fix', 'issues to fix'],
     tabs: DATA_TABS,
@@ -102,7 +104,7 @@ export const QUESTIONS = [
         label: 'Pages losing views',
         also: 'Decay',
         explain: 'Pages that are being shown less than before.',
-        help: 'Use this page to find pages that are being shown less than before. Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.',
+        help: 'Use this page to find pages that are being shown less than before. Start with the top one: press Copy brief for Claude, paste the brief into Claude Code, and press Done only once the change is live.',
         count: 'decay',
         tone: 'warn',
         unit: ['page', 'pages'],
@@ -121,7 +123,7 @@ export const QUESTIONS = [
         label: 'Two pages, one search',
         also: 'Cannibalization',
         explain: 'Two of your pages are competing for the same search.',
-        help: 'Use this page to find searches where two of your pages compete with each other. Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.',
+        help: 'Use this page to find searches where two of your pages compete with each other. Start with the top one: press Copy brief for Claude, paste the brief into Claude Code, and press Done only once the change is live.',
         count: 'cannibalization',
         tone: 'warn',
         unit: ['search', 'searches'],
@@ -131,7 +133,7 @@ export const QUESTIONS = [
         label: 'Searches with no page',
         also: 'Content gaps',
         explain: 'Searches you already appear for that no page is written for.',
-        help: 'Use this page to find searches you already appear for that no page is written for. Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.',
+        help: 'Use this page to find searches you already appear for that no page is written for. Start with the top one: press Copy brief for Claude, paste the brief into Claude Code, and press Done only once the change is live.',
         count: 'contentGaps',
         unit: ['gap', 'gaps'],
       }),

@@ -10,6 +10,7 @@ import { confirmSecondEdit } from './card.js';
 import { fold, showFirst } from './show-more.js';
 import { movesBlock } from './moves.js';
 import { filterChips } from './panel.js';
+import { entryFor } from './nav.js';
 
 // Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
 // the page does not fold them shut again.
@@ -254,7 +255,7 @@ function head(data, ctx, judge) {
     h(
       'div',
       {},
-      h('h1', { class: 'page-title' }, 'Did it work?'),
+      h('h1', { class: 'page-title' }, entryFor('results').label),
       h(
         'p',
         { class: 'page-sub' },
@@ -657,7 +658,7 @@ function verdictSection(verdicts, ctx, lessons) {
   };
   return sectionFold(ctx, {
     title: 'Verdicts',
-    count: verdicts.length,
+    count: results.length,
     open: true,
     body: () => {
       draw();
@@ -848,7 +849,7 @@ function lessonsSection(lessons, verdicts, ctx) {
         : h(
             'p',
             { class: 'empty' },
-            'No lesson yet. Press Add a lesson on a verdict above to write down what it taught you.'
+            'No lesson yet. Press Add a lesson here, or open Details on a verdict above and press Add a lesson there, to write down what it taught you.'
           ),
     ],
   });
@@ -1291,7 +1292,7 @@ function annotationsSection(data, ctx) {
 function timelineSection(data, chartData, ctx) {
   const { h, fmt } = ctx;
   const chartBox = h('div', {});
-  // Drawn when the fold first opens, so the chart measures a box that is on screen.
+  // Drawn when the fold first opens; lineChart waits until its box has a width, so it is never measured unseen.
   const drawChart = () => {
     if (!chartData) return;
     lineChart(chartBox, {

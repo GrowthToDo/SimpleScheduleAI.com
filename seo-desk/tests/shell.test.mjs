@@ -73,6 +73,44 @@ test('every route has a view module on disk that exports render', async () => {
   }
 });
 
+test('no view names a page by an old name the sidebar no longer uses', async () => {
+  // Text the founder reads must use the names the tabs show (questions.js), not the names of the old
+  // sidebar. Server-sent labels and code comments are not covered here.
+  const OLD_NAMES = [
+    /on the Did it work page|Did it work page/,
+    /Ready to judge on Did it work/,
+    /on All opportunities|See all opportunities/,
+    /on the Cannibalization page/,
+    /The Keyword map page/,
+  ];
+  const files = (await readdir(new URL('../static/views/', import.meta.url))).filter((f) => f.endsWith('.js'));
+  for (const f of files) {
+    const raw = await readFile(new URL(`../static/views/${f}`, import.meta.url), 'utf8');
+    const text = raw
+      .split('\n')
+      .filter((line) => !/^\s*\/\//.test(line))
+      .join('\n');
+    for (const re of OLD_NAMES) assert.doesNotMatch(text, re, `${f} still uses an old page name: ${re}`);
+  }
+  // The headings of the pages that used to say "Closed" and "Did it work?" come from the entry.
+  assert.equal(nav.entryFor('closed').label, 'Done and put away');
+  assert.equal(nav.entryFor('results').label, 'Verdicts');
+});
+
+test('one breakpoint: the sidebar panel, the list pages and the stylesheet all call under 900 narrow', async () => {
+  const app = await readFile(new URL('../static/app.js', import.meta.url), 'utf8');
+  const list = await readFile(new URL('../static/views/list-detail.js', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../static/app.css', import.meta.url), 'utf8');
+  const query = /const NARROW = '(\(max-width: \d+px\))'/;
+  assert.equal(app.match(query)?.[1], '(max-width: 899px)');
+  assert.equal(list.match(query)?.[1], '(max-width: 899px)');
+  assert.doesNotMatch(app, /matchMedia\('/, 'app.js asks the one constant, not a second literal');
+  // The sidebar becomes a panel in the same media query.
+  const at = css.indexOf('.side-open .side {');
+  const before = css.lastIndexOf('@media', at);
+  assert.match(css.slice(before, before + 40), /max-width: 899px/);
+});
+
 test('the existing pages keep their modules', () => {
   assert.equal(app.ROUTES.performance, 'overview');
   assert.equal(app.ROUTES.queries, 'search');
@@ -347,6 +385,19 @@ test('short addresses land on the first tab', () => {
   assert.equal(Object.hasOwn(app.ROUTES, 'do'), false);
   assert.equal(Object.hasOwn(app.ROUTES, 'improve'), false);
   assert.equal(Object.hasOwn(app.ROUTES, 'site'), false);
+  // The fourth question too, and every question key opens the first page of its first tab.
+  assert.deepEqual(app.resolveRoute('changes'), { name: 'results', query: '', moved: true });
+  assert.equal(Object.hasOwn(app.ROUTES, 'changes'), false);
+  for (const q of questions.QUESTIONS.filter((x) => x.tabs.length)) {
+    assert.equal(app.resolveRoute(q.key).name, q.tabs[0].items[0].route, q.key);
+  }
+});
+
+test('the top bar tells the sources line when a refresh is running', async () => {
+  const src = await readFile(new URL('../static/app.js', import.meta.url), 'utf8');
+  assert.match(src, /sourcesLine\(sources \?\? \[\], SOURCE_NAMES, \{ refreshing \}\)/);
+  assert.match(src, /refreshing = Boolean\(p\.running\)/);
+  assert.match(src, /refreshing = false;\n\s+await loadSources\(\)/, 'the end of a refresh clears it');
 });
 
 test('#/data lands on Performance', () => {
@@ -481,6 +532,22 @@ test('the sidebar links and the strip tabs carry linkTitle as their title', () =
     (n) => n.tag === 'a' && n.attrs.href === '#/audit'
   )[0];
   assert.equal(bare.attrs.title, nav.entryFor('audit').explain);
+});
+
+test('the site question shows no tick at zero; the Site health tab keeps its tick', () => {
+  const site = nav.NAV.find((e) => e.key === 'site');
+  const audit = nav.entryFor('audit');
+  const zero = { auditToFix: 0, auditOpen: 0, auditScore: 95 };
+  assert.equal(nav.countView(site, zero).text, '', 'no tick on the question link');
+  assert.equal(nav.countView(audit, zero).text, nav.TICK, 'the tick stays on the Site health tab');
+  // The count still shows when there is something to fix, and the reason for no badge is in the title.
+  assert.equal(nav.countView(site, { auditToFix: 3, auditOpen: 3 }).text, '3 to fix');
+  assert.match(nav.linkTitle(site, zero), /Nothing critical or high to fix/);
+  // The built sidebar draws an empty (hidden) badge for the site question and a tick on the tab strip.
+  const side = find({ kids: nav.buildNav(fake, zero) }, (n) => n.attrs?.dataset?.for === 'site')[0];
+  assert.equal(textOf(side.kids[0]), '');
+  const strip = find(questions.questionStrip(fake, 'audit', zero), (n) => n.attrs?.dataset?.count === 'auditToFix')[0];
+  assert.equal(textOf(strip.kids[0]), nav.TICK);
 });
 
 test('the Technical audit entry shows the open critical and high issues, a tick when none, never the score', () => {
@@ -637,30 +704,64 @@ test('the top bar sentence: all fresh', () => {
   });
 });
 
-test('the top bar sentence: a stale source names how many days, never less than one', () => {
-  const two = sourcesLine.sourcesLine(
-    withSource(EIGHT, 'index', { status: 'stale', ageHours: 50 }),
-    sourcesLine.SOURCE_NAMES
-  );
-  assert.deepEqual(two, {
+test('the top bar sentence: a stale source names its age in days, or hours under a day, never "1 day" for today', () => {
+  const stale = (patch) =>
+    sourcesLine.sourcesLine(withSource(EIGHT, 'index', { status: 'stale', ...patch }), sourcesLine.SOURCE_NAMES);
+  assert.deepEqual(stale({ ageHours: 50 }), {
     text: '7 of 8 data sources are up to date. Index checks has not refreshed for 2 days.',
     problem: true,
   });
-  const one = sourcesLine.sourcesLine(
-    withSource(EIGHT, 'index', { status: 'stale', ageHours: 20 }),
+  assert.match(stale({ ageHours: 20 }).text, /Index checks has not refreshed for 20 hours\.$/);
+  assert.match(stale({ ageHours: 1 }).text, /for 1 hour\.$/);
+  assert.match(stale({ ageHours: 0.2 }).text, /for 1 hour\.$/);
+  assert.match(stale({ ageHours: 24 }).text, /for 1 day\.$/);
+  const none = stale({ ageHours: null }).text;
+  assert.match(none, /Index checks has not refreshed for a while\.$/);
+  assert.doesNotMatch(none, /NaN|1 day/);
+});
+
+test('the top bar sentence: the AI citation check is never a refresh problem, only a note', () => {
+  const old = sourcesLine.sourcesLine(
+    withSource(EIGHT, 'dfs', { status: 'stale', ageHours: 72 }),
     sourcesLine.SOURCE_NAMES
   );
-  assert.match(one.text, /Index checks has not refreshed for 1 day\.$/);
-  const none = sourcesLine.sourcesLine(
-    withSource(EIGHT, 'index', { status: 'stale', ageHours: null }),
+  assert.deepEqual(old, {
+    text: 'All 8 data sources are up to date. AI citation check was last run 3 days ago. It runs only when you press Run citation check.',
+    problem: false,
+  });
+  assert.doesNotMatch(old.text, /refresh/i);
+  // Under a day it says hours, not "1 day".
+  const hours = sourcesLine.sourcesLine(
+    withSource(EIGHT, 'dfs', { status: 'stale', ageHours: 5 }),
     sourcesLine.SOURCE_NAMES
   );
-  assert.match(none.text, /Index checks has not refreshed for 1 day\.$/);
-  const tiny = sourcesLine.sourcesLine(
-    withSource(EIGHT, 'index', { status: 'stale', ageHours: 1 }),
+  assert.match(hours.text, /AI citation check was last run 5 hours ago\./);
+  // Beside a real problem, the real problem still sets `problem` and the note follows it.
+  const both = sourcesLine.sourcesLine(
+    withSource(withSource(EIGHT, 'dfs', { status: 'stale', ageHours: 72 }), 'index', { status: 'failed' }),
     sourcesLine.SOURCE_NAMES
   );
-  assert.match(tiny.text, /for 1 day\.$/);
+  assert.equal(both.problem, true);
+  assert.match(both.text, /Index checks failed on its last pull\. AI citation check was last run 3 days ago\./);
+  // A failed run of the check is still a problem.
+  assert.equal(
+    sourcesLine.sourcesLine(withSource(EIGHT, 'dfs', { status: 'failed' }), sourcesLine.SOURCE_NAMES).problem,
+    true
+  );
+});
+
+test('the top bar sentence: while a refresh runs it says the data is updating, and is not a problem', () => {
+  const stale = withSource(EIGHT, 'index', { status: 'stale', ageHours: 50 });
+  assert.deepEqual(sourcesLine.sourcesLine(stale, sourcesLine.SOURCE_NAMES, { refreshing: true }), {
+    text: 'Updating the data now.',
+    problem: false,
+  });
+  assert.equal(
+    sourcesLine.sourcesLine([], sourcesLine.SOURCE_NAMES, { refreshing: true }).text,
+    'Updating the data now.'
+  );
+  // Not refreshing: the same list is told as before.
+  assert.match(sourcesLine.sourcesLine(stale, sourcesLine.SOURCE_NAMES, { refreshing: false }).text, /2 days/);
 });
 
 test('the top bar sentence: problems are listed in source order, joined with a semicolon', () => {
@@ -918,15 +1019,21 @@ test('every question page, Settings and Ask has a help sentence in the desk voic
 });
 
 test('the help names a button only where the page always has it', () => {
-  // The top card can lead with Leave it or Done, so these say "its first button, usually ...".
-  const lead =
+  // Week and All ideas can lead with a started or watched card, so they say "first button, usually".
+  const usually =
     'Start with the top one: press its first button, usually Copy brief for Claude, and paste the brief into Claude Code.';
+  // Decay, Two pages one search and Searches with no page offer no Start, so the first button there
+  // is Done and Copy brief for Claude is the second (cardButtonPlan with `only`): the help names it.
+  const named =
+    'Start with the top one: press Copy brief for Claude, paste the brief into Claude Code, and press Done only once the change is live.';
+  assert.ok(questions.helpFor('opportunities').endsWith(usually), 'opportunities');
   assert.equal(
     questions.helpFor('decay'),
-    `Use this page to find pages that are being shown less than before. ${lead}`
+    `Use this page to find pages that are being shown less than before. ${named}`
   );
-  for (const route of ['opportunities', 'decay', 'cannibalization', 'content-gaps']) {
-    assert.ok(questions.helpFor(route).endsWith(lead), route);
+  for (const route of ['decay', 'cannibalization', 'content-gaps']) {
+    assert.ok(questions.helpFor(route).endsWith(named), route);
+    assert.doesNotMatch(questions.helpFor(route), /first button/, route);
   }
   // Visitors has links, sortable tables and an Open recordings in Clarity button, so it never says there is nothing to press.
   assert.doesNotMatch(questions.helpFor('visitors'), /nothing to press/i);

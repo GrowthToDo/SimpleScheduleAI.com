@@ -1,6 +1,6 @@
-// All opportunities: the full list behind the week page. One tab per type (the standard terms)
+// All ideas, ranked: the full list behind the week page. One tab per type (the standard terms)
 // with its count, status views, text search, sort, bulk Done and Ignore, and CSV. The old
-// "competing" full view (#/opportunities?view=competing) now lives on the Cannibalization page.
+// "competing" full view (#/opportunities?view=competing) now lives on Two pages, one search.
 
 import { renderCard } from './card.js';
 import { listDetail, rowLine, scoreNote } from './list-detail.js';
@@ -45,7 +45,7 @@ export const SORTS = [
 ];
 
 export async function render(el, ctx) {
-  // The old full view of searches split between pages is the Cannibalization page now.
+  // The old full view of searches split between pages is the Two pages, one search page now.
   if (ctx.params.get('view') === 'competing') {
     location.replace('#/cannibalization');
     return;
@@ -302,7 +302,10 @@ async function renderList(el, ctx) {
         groups: [{ title: null, items: rows }],
         keyOf: (o) => o.id,
         label: 'Ideas',
-        memoryKey: 'opportunities',
+        // The pick is kept per filter, so another type, status or the held toggle opens on its own first idea;
+        // while a search is typed the place of a vanished pick means nothing, so the first idea opens.
+        memoryKey: `opportunities:${type}:${status}:${state.free}`,
+        keepPlace: !state.q.trim(),
         noun: ['idea', 'ideas'],
         onShow: (items) => {
           drawnRows = items;
@@ -401,7 +404,13 @@ async function renderList(el, ctx) {
         `${selected.label}: ${selected.explain}`,
         status === 'open' && selected.countNote ? ` ${selected.countNote}` : '',
         selected.route ? ' ' : '',
-        selected.route ? h('a', { href: `#/${selected.route}` }, `Open the ${selected.label} page`) : null,
+        selected.route
+          ? h(
+              'a',
+              { href: `#/${selected.route}` },
+              `Open the page called ${entryFor(selected.route)?.label ?? selected.label}`
+            )
+          : null,
         selected.route ? '.' : ''
       )
     : onLinks
@@ -467,7 +476,11 @@ async function renderList(el, ctx) {
           'p',
           { class: 'banner banner-accent', style: { marginBottom: '12px' } },
           'Each search here is split between our pages. ',
-          h('a', { href: '#/cannibalization' }, 'See every split with each page’s share on the Cannibalization page'),
+          h(
+            'a',
+            { href: '#/cannibalization' },
+            `See every split, with each page’s share, under ${entryFor('cannibalization').label}`
+          ),
           '.'
         )
       : null,

@@ -91,10 +91,25 @@ test('showFirst: Show more draws the next step in place and keeps what is drawn'
   click(buttons(root)[0]);
   assert.equal(rows(root).length, 20);
   assert.deepEqual(rows(root).slice(0, 10), firstRows, 'the first ten are the same elements, not redrawn');
-  assert.deepEqual(buttons(root).map(textOf), ['Show 5 more', 'Show all 25 items'], 'the last step names what is left');
+  assert.deepEqual(buttons(root).map(textOf), ['Show all 25 items'], 'what is left fits one step: a single button');
   click(buttons(root)[0]);
   assert.equal(rows(root).length, 25);
   assert.equal(buttons(root).length, 0, 'every item is on view, so no buttons');
+});
+
+test('showFirst: when what is left is no more than the step, only Show all is drawn', () => {
+  // 15 items, first 10, step 10: 5 left. "Show 5 more" would do what Show all does.
+  assert.deepEqual(buttons(showFirst(fakeH, items(15), { render })).map(textOf), ['Show all 15 items']);
+  // Exactly one step left: still one button.
+  assert.deepEqual(buttons(showFirst(fakeH, items(20), { render })).map(textOf), ['Show all 20 items']);
+  // One more than a step left: both.
+  assert.deepEqual(buttons(showFirst(fakeH, items(21), { render })).map(textOf), ['Show 10 more', 'Show all 21 items']);
+  // A single item left says "item".
+  assert.deepEqual(buttons(showFirst(fakeH, items(11), { render })).map(textOf), ['Show all 11 items']);
+  const root = showFirst(fakeH, items(15), { render });
+  click(buttons(root)[0]);
+  assert.equal(rows(root).length, 15);
+  assert.equal(buttons(root).length, 0);
 });
 
 test('showFirst: Show all draws every item at once', () => {
@@ -133,7 +148,7 @@ test('showFirst: onShow hears how many are on view, at the start and after each 
   const heard = [];
   const root = showFirst(fakeH, items(25), { render, onShow: (n) => heard.push(n) });
   click(buttons(root)[0]);
-  click(buttons(root)[1]);
+  click(buttons(root)[0]);
   assert.deepEqual(heard, [10, 20, 25]);
 });
 
@@ -309,4 +324,12 @@ test('pages: the words are the same everywhere, with the right noun', () => {
     assert.doesNotMatch(src(f), /[–—]/, `${f} has no em or en dash`);
     assert.doesNotMatch(src(f), /#[0-9a-fA-F]{3,8}\b|rgba?\(/, `${f} has no colour literal`);
   }
+});
+
+test('the button row is a class in app.css, not an inline style', () => {
+  assert.doesNotMatch(src('show-more.js'), /style:/);
+  const css = fs.readFileSync(new URL('../static/app.css', import.meta.url), 'utf8');
+  assert.match(css, /\.show-more-row\s*\{[^}]*flex-wrap: wrap/);
+  const root = showFirst(fakeH, items(25), { render });
+  assert.ok(walk(root).some((e) => e.attrs?.class === 'show-more-row'));
 });

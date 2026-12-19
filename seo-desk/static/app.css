@@ -522,8 +522,9 @@ textarea {
   margin-bottom: 14px;
 }
 
+/* The same size as a .section-head title, so every section heading on the desk reads alike. */
 .panel-head .section-title {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .panel-count,
@@ -2334,7 +2335,8 @@ details.past summary {
   }
 }
 
-@media (max-width: 900px) {
+/* Under 900 pixels is narrow: the same width as NARROW in app.js and list-detail.js. */
+@media (max-width: 899px) {
   :root {
     --gutter: 24px;
   }
@@ -3001,6 +3003,14 @@ details.past summary {
 .fold-meta .chip {
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* The Show more and Show all buttons under a long list (views/show-more.js). */
+.show-more-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .fold-body {

@@ -342,6 +342,19 @@ function drawn(n, options = {}, extra = {}) {
 }
 const label = (el) => textOf(el).replace(' ▾', '');
 
+test('draw: the copy toast tells the next two steps truthfully: paste, then Done once the change is live', async () => {
+  const { controls, calls } = drawn(card());
+  await controls[0].attrs.onclick({ currentTarget: controls[0] });
+  assert.deepEqual(calls.copied, ['Task for the site']);
+  assert.deepEqual(calls.toasts, [
+    'Brief copied. Paste it into Claude Code to start the work. Press Done here once the change is live.',
+  ]);
+  // Copy brief for Claude is the first button, Done the second; Mark as started is not on view.
+  assert.equal(label(controls[1]), 'Done');
+  assert.doesNotMatch(calls.toasts[0], /Mark as started/);
+  noDash(calls.toasts);
+});
+
 test('draw: a new card shows Copy brief and Done, then More', () => {
   const { controls, root } = drawn(card());
   assert.deepEqual(controls.map(label), ['Copy brief for Claude', 'Done', 'More']);

@@ -40,7 +40,7 @@ maps each route to its module in `views/` (without `.js`):
 | `print/week`         | `print-week` (the week's plan to print or save as a PDF; This week links to it)                           | not in the sidebar                                         |
 
 Old addresses keep working (`OLD_ROUTES`, `resolveRoute`): `#/health` goes to `#/audit`, `#/data` and
-`#/site` to `#/performance`, `#/do` to `#/week`, `#/improve` to `#/opportunities`, `#/search` to
+`#/site` to `#/performance`, `#/do` to `#/week`, `#/improve` to `#/opportunities`, `#/changes` to `#/results`, `#/search` to
 `#/performance`, a `#/search` link that names one of its lists or filters (`tab`, `q`, `pagefilter`,
 `country`, `device`, dates) goes to `#/queries`, and `tab=pages` (on `#/search` or `#/queries`) goes to
 `#/pages`, because the Pages list lives only there. Parameters are kept. The address is rewritten in
@@ -68,21 +68,25 @@ page, with a small grey line icon before its words (`NAV_ICONS`: hand-written 16
 in `currentColor`, `aria-hidden`; parsed with `DOMParser`, never from data) and its count on the right;
 the current page is a filled rounded row (`--raised`), with no side bar; the Ask link carries the compact ask field (`askBlock`); a divider; then Settings.
 Counts come from `GET /api/nav`. `views/counts.js` is the leaf module that turns a count into what is
-shown (`countView(entry, counts)`, `countSlot`, `linkTitle`), so the sidebar and the tab strip share it:
+shown (`countView(entry, counts)`, `countSlot`, `linkTitle`), so the sidebar and the tab strip share it (an
+entry marked `noTick`, the question "How is the site doing?", shows no tick at zero; the Site health tab keeps it):
 before the reply the slot is empty; a key the reply does not carry shows `-` and "Not available yet.";
 a null count shows `-` and names the source that has not been pulled; the same words are in the link's
 name for screen readers (visually hidden), with the visible number hidden from them. The shell recounts
 after every successful POST, PUT or DELETE through `ctx.api` and after a refresh finishes, so a view
-never has to. Under 900 px the sidebar is a modal panel opened by the menu button ("Open the menu" /
+never has to. Under 900 px (`(max-width: 899px)`, the one query app.js, list-detail.js and the stylesheet share) the sidebar is a modal panel opened by the menu button ("Open the menu" /
 "Close the menu") and closed by Esc, a tap outside it, or picking a page; while it is open the page
 behind it is inert, and focus returns to the menu button when it closes. The panel carries its own
 Close the menu button (`#side-close`), because the menu button sits in the inert area behind it. The
 tab strip scrolls sideways when it is wider than the screen. The sticky top bar's height is measured
 into `--topline-h`; anything else that sticks should sit at `top: calc(var(--topline-h) + 4px)`.
 
-The top bar holds one sources line (`views/sources-line.js`, `sourcesLine(sources, names)`): a single
+The top bar holds one sources line (`views/sources-line.js`, `sourcesLine(sources, names, {refreshing})`): a single
 sentence about whether the data is fresh, linking to Settings, built from `GET /api/sources`; then the
-"Data through" date and Refresh now. Long lists start short with `showFirst` (`views/show-more.js`),
+"Data through" date and Refresh now. While a refresh runs the line says "Updating the data now." (the shell
+passes `refreshing`). A stale source is told in hours under a day and in days after that; the AI citation check
+(`dfs`) is never a refresh problem, because it runs only when you press Run citation check: it gets a plain
+note after the sentence and does not set `problem`. Long lists start short with `showFirst` (`views/show-more.js`),
 and a whole section folds behind its title with `fold` (same module); see Shared components below.
 
 The Ask page is the fifth question and has no tab pages: `ASK_ENTRY` in `views/nav.js` is made from its
@@ -242,7 +246,7 @@ onPick})` is the one filter row: `div.chips role=group`, buttons `chip chip-btn`
   the heading's words, with the count in `span.fold-count` (muted).
 - `views/show-more.js`: `showFirst(h, items, {first, step, render, noun, tag, listClass, onShow})` is the one way a
   long list starts short: the first `first` items, then `Show <k> more` and `Show all <N> <noun>`, drawn in
-  place with no reload (what is drawn stays). `foldCount(first, total)` is the pure part. The cluster conflicts on
+  place with no reload (what is drawn stays); when what is left is no more than `step`, only `Show all` is drawn. `foldCount(first, total)` is the pure part. The cluster conflicts on
   Two pages, one search (row cards, five at first), the Improve lists through `listDetail` (ten at first in each
   group); Pages (Site health), Visitors, Keywords folds and Newsroom use it too. `dataTable` keeps its own `pageSize`.
 - `views/list-detail.js`: `listDetail(h, {groups: [{title, items}], rowOf, detailOf, keyOf, selected, label, memoryKey,
@@ -258,8 +262,10 @@ first, step, noun, onShow})` draws the Improve lists (All ideas, Pages losing vi
   score or count (`scoreNote`) and, on All ideas, the bulk-select box; it carries no buttons. Up and Down move the
   pick, Home and End go to the first and last row on view, Enter or Space on a row moves focus into the detail;
   a click on a row selects it (not a box or link inside it). Each group keeps `showFirst` (10, step 10) inside the
-  list column. The pick is kept per page in a module-level Map (`memoryKey`, the route name): after a Done the page
-  reloads and, when the item has left the list, the item that took its place is picked (`pickSelection`). Under
+  list column. The pick is kept in a module-level Map under `memoryKey`, the page and the filter it shows (for example
+  `opportunities:slipping:open:true`, `secondary-keywords:free`), so another filter never inherits it: after a Done the page
+  reloads and, when the item has left the list, the item that took its place is picked (`pickSelection`); with `keepPlace: false`
+  (All ideas while a search is typed) the first item is picked instead. Under
   900 px (CSS media query and a `matchMedia` check) the detail is drawn directly under the picked row and the right
   column is not drawn. `rowOf`, `detailOf` and `keyOf` are the page's; the helper never reads an item. The two
   columns are `minmax(260px, 2fr) 3fr`; the list scrolls on its own and the detail is sticky. After a draw the picked row is scrolled into the list's

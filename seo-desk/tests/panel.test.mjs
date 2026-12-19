@@ -213,12 +213,15 @@ test('the number strip is slim: 22px numbers, 15px words, one row down to a phon
   );
   assert.match(ruleOf('.tile-change'), /flex:\s*1 1 8em/);
   // The four-tile strip only becomes two columns on a phone, never at 1100 or 900 px.
-  for (const width of [1100, 900]) {
-    const at = css.indexOf(`@media (max-width: ${width}px) {`);
-    assert.notEqual(at, -1);
-    const block = css.slice(at, css.indexOf('\n}\n', at));
-    assert.doesNotMatch(block, /\.tiles-four\s*\{[^}]*repeat\(2/, `no two-column strip at ${width}px`);
-    assert.doesNotMatch(block, /\.tile-value\s*\{/, `no bigger numbers at ${width}px`);
+  // (900 and 899 are the same breakpoint written two ways: under 900 is narrow, and the sidebar rule uses 899.)
+  for (const width of [1100, 900, 899]) {
+    const starts = [...css.matchAll(new RegExp(`@media \\(max-width: ${width}px\\) \\{`, 'g'))].map((m) => m.index);
+    assert.notEqual(starts.length, 0);
+    for (const at of starts) {
+      const block = css.slice(at, css.indexOf('\n}\n', at));
+      assert.doesNotMatch(block, /\.tiles-four\s*\{[^}]*repeat\(2/, `no two-column strip at ${width}px`);
+      assert.doesNotMatch(block, /\.tile-value\s*\{/, `no bigger numbers at ${width}px`);
+    }
   }
   assert.match(css, /@media \(max-width: 640px\) \{\s*\.tiles,\s*\.tiles-four \{\s*grid-template-columns: repeat\(2/);
 });
@@ -228,4 +231,9 @@ test('the header line, count, updated date and segmented control are styled with
   assert.match(css, /\.panel-count,\s*\.fold-count \{[^}]*color:\s*var\(--muted\)/);
   assert.match(ruleOf(".segmented-btn[aria-pressed='true']"), /background:\s*var\(--raised\)/);
   assert.match(ruleOf('.segmented'), /border-radius:\s*var\(--radius-sm\)/);
+});
+
+test('every section heading is 18px: a .section-head title and a list header title read alike', () => {
+  assert.match(ruleOf('.section-title'), /font-size:\s*18px/);
+  assert.match(ruleOf('.panel-head .section-title'), /font-size:\s*18px/);
 });

@@ -1,4 +1,4 @@
-// "Biggest moves since the last period": a short panel of the target searches that rose and fell in
+// "Biggest moves, last 28 days against the 28 before": a short panel of the target searches that rose and fell in
 // Google, from the rows `targetsView` already serves (keyword, position, prevPosition, change). It sits
 // on Performance and on Did it work?. No new data, no buttons, no links.
 //
@@ -51,8 +51,8 @@ export function sinceText(prevRange, rangeText) {
   return text ? `Compared with ${text}.` : null;
 }
 
-// 3 -> '3', 1.5 -> '1.5' (the data holds one decimal; a whole number needs no ".0").
-const placesText = (n) => String(Number(Math.abs(n).toFixed(1)));
+// One decimal for every change, like the places beside it: 6 -> '6.0', 1.5 -> '1.5'.
+const placesText = (n) => Math.abs(n).toFixed(1);
 const place = (v) => Number(v).toFixed(1);
 
 function moveRow(h, r, kind) {
@@ -63,7 +63,7 @@ function moveRow(h, r, kind) {
     h('span', { class: 'moves-keyword', title: r.keyword }, r.keyword),
     // The arrow is drawn by the stylesheet; the words beside it carry the meaning.
     h('span', { class: `moves-mark ${kind === 'up' ? 'is-up' : 'is-down'}`, 'aria-hidden': 'true' }, n),
-    h('span', { class: 'moves-words' }, `${kind === 'up' ? 'up' : 'down'} ${n} ${n === '1' ? 'place' : 'places'}`),
+    h('span', { class: 'moves-words' }, `${kind === 'up' ? 'up' : 'down'} ${n} ${n === '1.0' ? 'place' : 'places'}`),
     h('span', { class: 'moves-places' }, `${place(r.prevPosition)} to ${place(r.position)}`)
   );
 }
@@ -99,7 +99,7 @@ export function movesPanel(h, moves, { since, level = 'h2' } = {}) {
   return h(
     'section',
     { class: 'section panel moves-section' },
-    panelHead(h, { title: 'Biggest moves since the last period', level }),
+    panelHead(h, { title: 'Biggest moves, last 28 days against the 28 before', level }),
     since ? h('p', { class: 'moves-since section-note' }, since) : null,
     h(
       'div',

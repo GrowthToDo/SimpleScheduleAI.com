@@ -1,7 +1,7 @@
 // Internal links: pages that would gain from more links (runner-up searches or too few links in),
 // each with how many pages link to it now and the sentences already on the site that could carry
-// the link. The list itself is views/links.js (also used on All
-// opportunities); this page gives it its own place in the sidebar, under the insight links row.
+// the link. The list itself is views/links.js (also used on All ideas, ranked); this page gives it
+// its own tab under What could I improve?.
 
 import { entryFor, countText } from './nav.js';
 import { linksPanel } from './links.js';

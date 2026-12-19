@@ -3,6 +3,7 @@
 // item back to the lists through POST /api/item/<id>.
 
 import { filterChips } from './panel.js';
+import { entryFor } from './nav.js';
 
 const FILTERS = [
   { key: 'all', label: 'All' },
@@ -25,7 +26,7 @@ export function resultText(result, fmt) {
   if (result.state === 'unreadable')
     return `Cannot be read: other edits landed in the same weeks (judged on ${fmt.date(result.judgedOn)}).`;
   if (result.state === 'wait') return `Can be judged from ${fmt.date(result.from)}.`;
-  return 'Ready to judge on Did it work.';
+  return `Ready to judge on the ${entryFor('results').label} page.`;
 }
 
 export async function render(el, ctx) {
@@ -118,7 +119,7 @@ export async function render(el, ctx) {
       h(
         'div',
         {},
-        h('h1', { class: 'page-title' }, 'Closed'),
+        h('h1', { class: 'page-title' }, entryFor('closed').label),
         h('p', { class: 'page-sub' }, 'Newest first. A page change shows its result once it can be judged.')
       )
     ),

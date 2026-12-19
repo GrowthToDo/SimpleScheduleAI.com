@@ -1,7 +1,7 @@
 // A list on the left, the item you picked open on the right, as on OpenSEO's Site Audit screen. The
 // Improve pages use it, so an item is read in full without pressing Details on every row.
 //
-//   listDetail(h, { groups, rowOf, detailOf, keyOf, selected, label, memoryKey, first, step, noun, onShow })
+//   listDetail(h, { groups, rowOf, detailOf, keyOf, selected, label, memoryKey, keepPlace, first, step, noun, onShow })
 //       -> div.list-detail
 //
 //   groups     [{ title, items }]: the list's groups, each with its title and a count. A group with no title
@@ -11,23 +11,30 @@
 //   keyOf(item)     the item's key (its id).
 //   selected        the key to start on. Unset, the page's remembered pick, else the first item.
 //   label           the listbox's name for screen readers.
-//   memoryKey       the page (its route). The pick is remembered per page, so a redraw after a button keeps it;
-//                   when the item is gone (it was marked Done) the item that slid into its place is picked.
+//   memoryKey       the page and the filter it is showing (for example `opportunities:slipping:open:true`). The
+//                   pick is remembered per page and filter, so another filter never inherits it, and a redraw after
+//                   a button keeps it; when the item is gone (it was marked Done) the item that slid into its
+//                   place is picked.
+//   keepPlace       false while a search narrows the list: an item that is gone is then replaced by the first
+//                   item, not by whatever now sits at its old place (default true).
 //   first, step     how many rows each group starts with, and how many Show more adds (10 and 10).
 //   noun            [one, many] for "Show all 25 ideas".
 //   onShow(items)   called with every item on view, at the start and after each Show more.
 //
-// The list is a listbox: each row is an option with aria-selected and a roving tabindex, and the listbox
-// carries aria-activedescendant. Up and Down move the pick, Home and End go to the first and last row on
-// view, Enter or Space on a row moves focus into the detail. The detail box is a live region.
+// Each group's rows are a listbox (named by the group title, or the page `label`): each row is an option
+// with aria-selected, an id and a roving tabindex, so the picked row is the one in the tab order. Under 900
+// pixels the roles go and the picked row says aria-current. Up and Down move the pick, Home and End go to
+// the first and last row on view, Enter or Space on a row moves focus into the detail. The detail box is a
+// live region.
 //
-// Under 900 pixels (the same width as the CSS) the detail is drawn directly under the picked row and the
+// Under 900 pixels (the same width as the CSS, and as the sidebar panel in app.js) the detail is drawn directly under the picked row and the
 // right column is not drawn at all.
 //
 // Pure under node: `h` is passed in and the browser is only touched through `matchMedia`, when it exists.
 
 import { showFirst } from './show-more.js';
 
+// Under 900 is narrow: the same query as app.js and the CSS use for the sidebar panel and this list.
 const NARROW = '(max-width: 899px)';
 
 // The pick of each page, kept for the length of the session: { key, index } where index is where the item
@@ -40,7 +47,7 @@ export function forgetSelection(memoryKey) {
 
 // Which row to start on, as an index into `keys`: the key asked for, else the remembered one, else the
 // item now at the remembered place (the next one after a Done), else the first. -1 for an empty list.
-export function pickSelection(keys, { wanted = null, remembered = null } = {}) {
+export function pickSelection(keys, { wanted = null, remembered = null, byPlace = true } = {}) {
   if (!keys.length) return -1;
   if (wanted !== null && wanted !== undefined) {
     const at = keys.indexOf(String(wanted));
@@ -49,7 +56,8 @@ export function pickSelection(keys, { wanted = null, remembered = null } = {}) {
   if (remembered) {
     const at = keys.indexOf(String(remembered.key));
     if (at >= 0) return at;
-    if (Number.isFinite(remembered.index)) return Math.min(Math.max(0, remembered.index), keys.length - 1);
+    // A list a search has narrowed is a different list: the place the old pick held means nothing in it.
+    if (byPlace && Number.isFinite(remembered.index)) return Math.min(Math.max(0, remembered.index), keys.length - 1);
   }
   return 0;
 }
@@ -121,6 +129,7 @@ export function listDetail(
     selected = null,
     label = 'Items',
     memoryKey = null,
+    keepPlace = true,
     first = 10,
     step = 10,
     noun = ['item', 'items'],
@@ -149,7 +158,7 @@ export function listDetail(
     entries[
       pickSelection(
         entries.map((e) => e.key),
-        { wanted: selected, remembered: memoryKey ? memory.get(memoryKey) : null }
+        { wanted: selected, remembered: memoryKey ? memory.get(memoryKey) : null, byPlace: keepPlace }
       )
     ];
   // Only a pick the person made is remembered: a list drawn again by a search that hides the pick must not

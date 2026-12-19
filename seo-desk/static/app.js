@@ -47,8 +47,8 @@ export const ROUTES = {
   'print/week': 'print-week',
 };
 
-// Addresses from before the sidebar, kept working. `do`, `improve` and `site` are the sidebar's
-// question names (views/questions.js): each opens the first tab of its question. `data` was the one
+// Addresses from before the sidebar, kept working. `do`, `improve`, `site` and `changes` are the sidebar's
+// question names (views/questions.js; Ask is a route of its own): each opens the first tab of its question. `data` was the one
 // Data entry of the last sidebar and still opens Performance.
 export const OLD_ROUTES = {
   search: 'performance',
@@ -57,6 +57,7 @@ export const OLD_ROUTES = {
   do: 'week',
   improve: 'opportunities',
   site: 'performance',
+  changes: 'results',
 };
 
 // The old Search page's Searches and Target keywords lists and its filters now live under
@@ -581,7 +582,7 @@ function scheduleCounts() {
 
 // ------------------------------------------------------------------ top bar
 
-// The words on one source dot. A pull that finished with a problem is not "up to date": it says so,
+// The words one source gets in the top bar's hover text. A pull that finished with a problem is not "up to date": it says so,
 // as Settings does, and the problem follows.
 export function sourceDotText(s) {
   const name = SOURCE_NAMES[s.source] ?? s.source;
@@ -598,9 +599,16 @@ export function sourceDotText(s) {
 
 // The one sentence in the top bar: whether the data is fresh, in words. It links to the sources list
 // in Settings; hovering it gives each source's own line (sourceDotText).
+let lastSources = [];
+let lastThrough = null;
+// True while a refresh is running: the line then says the data is being updated now.
+let refreshing = false;
+
 function showSources(sources, through) {
+  lastSources = sources ?? [];
+  lastThrough = through ?? null;
   const line = document.getElementById('sources-line');
-  const { text, problem } = sourcesLine(sources ?? [], SOURCE_NAMES);
+  const { text, problem } = sourcesLine(sources ?? [], SOURCE_NAMES, { refreshing });
   line.textContent = text;
   line.hidden = !text;
   line.classList.toggle('is-bad', problem);
@@ -644,16 +652,25 @@ async function watchRefresh() {
   } catch {
     button.disabled = false;
     button.textContent = 'Refresh now';
+    if (refreshing) {
+      refreshing = false;
+      showSources(lastSources, lastThrough);
+    }
     return;
   }
   button.textContent = refreshLabel(p);
   button.disabled = Boolean(p.running);
+  if (refreshing !== Boolean(p.running)) {
+    refreshing = Boolean(p.running);
+    showSources(lastSources, lastThrough);
+  }
   if (p.running) {
     refreshTimer = setTimeout(async () => {
       const was = await api.get('/api/refresh').catch(() => null);
       if (was && !was.running) {
         button.textContent = 'Refresh now';
         button.disabled = false;
+        refreshing = false;
         await loadSources();
         loadCounts();
         const failed = Object.entries(was.completed ?? {}).filter(([, v]) => v === 'failed' || v === 'needs-sign-in');
@@ -807,11 +824,12 @@ export function reload() {
 
 // ------------------------------------------------------------------ the sidebar on a small screen
 
-// Under 900 px the sidebar is a panel over the page (a modal dialog while open), opened by the
+// Under 900 px (the same width the list pages use for their one-column layout) the sidebar is a panel over the page (a modal dialog while open), opened by the
 // menu button and closed by its own Close the menu button, Esc, a tap outside it, or picking a
 // page. While it is open everything behind it is inert (the menu button too, which the panel
 // covers), so Tab stays inside the panel; on close, focus goes back to the menu button.
-const narrow = () => window.matchMedia('(max-width: 900px)').matches;
+const NARROW = '(max-width: 899px)';
+const narrow = () => window.matchMedia(NARROW).matches;
 
 function isSideOpen() {
   return document.body.classList.contains('side-open');
@@ -922,7 +940,7 @@ function buildShell() {
     document.getElementById('view').focus();
   });
   trackTopline();
-  window.matchMedia('(max-width: 900px)').addEventListener('change', (m) => {
+  window.matchMedia(NARROW).addEventListener('change', (m) => {
     if (!m.matches) closeSide({ focusButton: false });
   });
 }

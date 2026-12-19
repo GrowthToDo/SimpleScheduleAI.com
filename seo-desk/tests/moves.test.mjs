@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-// Task 10: "Biggest moves since the last period". A short panel of the target searches that rose and
+// Task 10: "Biggest moves, last 28 days against the 28 before". A short panel of the target searches that rose and
 // fell, drawn from the rows targetsView already serves. Every keyword and number is invented.
 
 const { biggestMoves, movesPanel, sinceText } = await import('../static/views/moves.js');
@@ -110,7 +110,7 @@ test('movesPanel: a section with the shared header, no buttons, no links', () =>
   const head = byClass(panel, 'panel-head')[0];
   assert.ok(head, 'uses panelHead');
   assert.equal(head.children[0].tag, 'h2');
-  assert.equal(textOf(head.children[0]), 'Biggest moves since the last period');
+  assert.equal(textOf(head.children[0]), 'Biggest moves, last 28 days against the 28 before');
   assert.equal(textOf(byClass(panel, 'moves-since')[0]), 'Compared with 22 October to 18 November.');
   assert.deepEqual(
     walk(panel).filter((e) => ['button', 'a'].includes(e.tag)),
@@ -144,24 +144,24 @@ test('movesPanel: a row is the keyword, a marker with the places, the words and 
   const first = rose[0];
   assert.equal(textOf(byClass(first, 'moves-keyword')[0]), 'nurse float pool');
   const mark = byClass(first, 'moves-mark')[0];
-  assert.equal(textOf(mark), '11');
+  assert.equal(textOf(mark), '11.0');
   assert.match(mark.attrs.class, /is-up/);
   assert.equal(mark.attrs['aria-hidden'], 'true');
-  assert.equal(textOf(byClass(first, 'moves-words')[0]), 'up 11 places');
+  assert.equal(textOf(byClass(first, 'moves-words')[0]), 'up 11.0 places');
   assert.equal(textOf(byClass(first, 'moves-places')[0]), '20.0 to 9.0');
   const slip = fell[0];
   assert.match(byClass(slip, 'moves-mark')[0].attrs.class, /is-down/);
-  assert.equal(textOf(byClass(slip, 'moves-words')[0]), 'down 5 places');
+  assert.equal(textOf(byClass(slip, 'moves-words')[0]), 'down 5.0 places');
   assert.equal(textOf(byClass(slip, 'moves-places')[0]), '4.0 to 9.0');
-  // a half place keeps its decimal
+  // every change has one decimal, like the places beside it
   assert.equal(textOf(byClass(fell[1], 'moves-words')[0]), 'down 1.5 places');
   assert.equal(textOf(byClass(fell[1], 'moves-places')[0]), '5.0 to 6.5');
 });
 
-test('movesPanel: one place is "1 place", singular, in both directions', () => {
+test('movesPanel: one place is "1.0 place", singular, in both directions', () => {
   const m = biggestMoves([row('a', 6, 5), row('b', 5, 6), row('c', 5, 5)]);
   const panel = movesPanel(fakeH, m);
-  assert.deepEqual(byClass(panel, 'moves-words').map(textOf), ['up 1 place', 'down 1 place']);
+  assert.deepEqual(byClass(panel, 'moves-words').map(textOf), ['up 1.0 place', 'down 1.0 place']);
 });
 
 test('movesPanel: a column with nothing in it says so in one muted line', () => {

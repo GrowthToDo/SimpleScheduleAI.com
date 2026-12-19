@@ -475,7 +475,7 @@ async function copyBrief(n, ctx) {
   const ok = await ctx.copyText(n.brief);
   ctx.toast(
     ok
-      ? 'Brief copied. Paste it into Claude Code to start the work, then press Mark as started here.'
+      ? 'Brief copied. Paste it into Claude Code to start the work. Press Done here once the change is live.'
       : 'The browser blocked copying. Click the page once, then try again.',
     ok ? 'success' : 'error'
   );

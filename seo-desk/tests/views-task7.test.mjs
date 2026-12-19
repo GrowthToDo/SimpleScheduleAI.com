@@ -264,7 +264,7 @@ test('decay table: the every-page-and-search table shows 10 rows before Show mor
   assert.match(call, /pageSize: 10,/);
 });
 
-test('suggestionList: a page with more than 3 links draws 3 rows, then Show 5 more and Show all N links', () => {
+test('suggestionList: a page with more than 3 links draws 3 rows, then Show all N links (the 5 left fit one step)', () => {
   const sugg = (n) => ({ from: `/blog/from-${n}`, to: '/blog/invented', anchor: `rota ${n}`, status: 'open' });
   const ctx = {
     h: fakeH,
@@ -282,7 +282,7 @@ test('suggestionList: a page with more than 3 links draws 3 rows, then Show 5 mo
   const rows = () => nodes(root).filter((e) => e.tag === 'li');
   const buttons = () => nodes(root).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e)));
   assert.equal(rows().length, 3);
-  assert.deepEqual(buttons().map(textIn), ['Show 5 more', 'Show all 8 links']);
+  assert.deepEqual(buttons().map(textIn), ['Show all 8 links'], 'the 5 left fit one step: a single button');
   assert.deepEqual(
     rows().map((li) => nodes(li).find((e) => e.attrs?.class === 'lk-anchor').children[0]),
     ['rota 1', 'rota 2', 'rota 3'],

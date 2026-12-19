@@ -9,6 +9,7 @@
 import { mount } from '../app.js';
 import { dataTable, downloadCsv } from './table.js';
 import { showFirst } from './show-more.js';
+import { entryFor } from './nav.js';
 import { filterChips } from './panel.js';
 import {
   openSearchDrawer,
@@ -1097,7 +1098,7 @@ function mapPanel(box, data, { ctx, days, goTab, rows, today }) {
     h(
       'p',
       { class: 'section-note', style: { marginBottom: '10px' } },
-      `Every page with the searches it shows for, busiest first, ${fmt.range(data.range)}. The same data as Topics, seen by page. The Keyword map page has every keyword in one table.`
+      `Every page with the searches it shows for, busiest first, ${fmt.range(data.range)}. The same data as Topics, seen by page. Every keyword is in one table on the page called ${entryFor('keyword-map').label}.`
     ),
     h(
       'div',
