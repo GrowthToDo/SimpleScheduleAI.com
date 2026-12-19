@@ -565,40 +565,27 @@ function worries(week, ctx, { locked, swapIn }) {
         ? showFirst(h, items, {
             first: 3,
             step: 10,
-            tag: 'ul',
-            listClass: 'side-list',
+            listClass: 'stack',
             noun: ['worry', 'worries'],
+            // A worry is one line with its one button and Details; the full card (with its recommendation and
+            // Add to this week) opens in place.
             render: (w) =>
-              h(
-                'li',
-                { class: 'worry' },
-                h('div', { style: { fontWeight: 600, overflowWrap: 'anywhere' } }, w.title),
-                h('p', { class: 'item-row-line' }, w.measured),
-                w.fix ? h('p', { class: 'item-row-line' }, h('strong', {}, 'What to do: '), w.fix) : null,
-                w.editWhen
-                  ? h('p', { class: 'item-row-line' }, h('strong', {}, 'Page edits: '), `${w.editWhen}.`)
-                  : null,
-                h(
-                  'div',
-                  { class: 'row', style: { marginTop: '8px' } },
-                  h(
-                    'button',
-                    { type: 'button', class: 'btn btn-small', onclick: details(w, 'Worry') },
-                    'Details and buttons'
-                  ),
+              renderCard(w, ctx, {
+                variant: 'row',
+                rowButton: true,
+                onChange: async () => {
+                  await ctx.reload();
+                },
+                extraActions:
                   locked || w.held
-                    ? null
-                    : h(
-                        'button',
+                    ? []
+                    : [
                         {
-                          type: 'button',
-                          class: 'btn btn-quiet btn-small',
-                          onclick: (e) => swapIn(w.id, w.title, e.currentTarget, recentOf(w.eligibility)),
+                          label: 'Add to this week',
+                          onClick: (e) => swapIn(w.id, w.title, e.currentTarget, recentOf(w.eligibility)),
                         },
-                        'Add to this week'
-                      )
-                )
-              ),
+                      ],
+              }),
           })
         : h(
             'p',

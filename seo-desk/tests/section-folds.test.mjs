@@ -42,7 +42,10 @@ function fakeH(tag, attrs = {}, ...children) {
   if (attrs?.id) registry.set(attrs.id, el);
   return el;
 }
+globalThis.Node = class FakeNode {};
 globalThis.document = {
+  createElement: (tag) => fakeH(tag, {}),
+  createTextNode: (t) => t,
   addEventListener() {},
   getElementById: (id) => registry.get(id) ?? null,
   contains: () => true,
@@ -63,6 +66,7 @@ const toggle = (d, open) => {
   d.open = open;
   for (const fn of d.listeners.toggle ?? []) fn({ target: d });
 };
+const isRow = (e) => /(^| )verdict-row( |$)/.test(e.attrs?.class ?? '');
 const press = (el) => {
   for (const fn of [el.attrs.onclick, ...(el.listeners.click ?? [])].filter(Boolean)) fn({ currentTarget: el });
 };
@@ -148,6 +152,22 @@ test('fold: the toggle a browser fires for a fold drawn open does not pin it ope
   assert.equal(next.attrs.open, false, 'the default decides again when the data changes');
 });
 
+test('fold: a fold the founder closed reopens by itself when its count rises past the count it had', () => {
+  const remember = new Map();
+  const make = (count, open = true) => fold(fakeH, { title: 'Worries', count, open, remember, body: () => null });
+  const first = make(3);
+  toggle(first, false);
+  assert.equal(make(3).attrs.open, false, 'same count: stays closed');
+  assert.equal(make(2).attrs.open, false, 'fewer: stays closed');
+  const grown = make(4);
+  assert.equal(grown.attrs.open, true, 'more than when it was closed: opens again');
+  toggle(grown, false);
+  assert.equal(make(4).attrs.open, false, 'closed again at 4: stays closed at 4');
+  assert.equal(make(5).attrs.open, true);
+  const unknown = fold(fakeH, { title: 'Worries', open: true, remember, body: () => null });
+  assert.equal(unknown.attrs.open, false, "no count to compare: the founder's choice stands");
+});
+
 test('fold: no dash in the summary and no colour literal needed', () => {
   const d = fold(fakeH, { title: 'Past weeks', count: 4, body: () => null });
   assert.equal(/[–—]/.test(summaryOf(d)), false);
@@ -160,7 +180,7 @@ const fmt = {
   plural: (n, a, b) => `${n} ${n === 1 ? a : b}`,
   date: (d) => String(d),
   dateShort: (d) => String(d),
-  change: (n) => String(n),
+  change: (n) => (Number(n) > 0 ? `+${n}` : String(n)),
   range: () => '',
   position: (n) => String(n),
   isoPlus: () => '2026-12-19',
@@ -199,7 +219,13 @@ const card = (n) => ({
   action: 'a',
   page: `/blog/p${n}`,
 });
-const worry = (n) => ({ id: `w-${n}`, title: `Worry ${n}`, measured: 'down 40 clicks', fix: 'Look at it' });
+const worry = (n) => ({
+  id: `w-${n}`,
+  kind: 'drop',
+  title: `Worry ${n}`,
+  measured: 'down 40 clicks',
+  fix: 'Look at it',
+});
 
 const weekData = (extra = {}) => ({
   weekLabel: 'Week of 14 December',
@@ -255,8 +281,20 @@ test('This week: priorities stay a plain section; worries open with their first 
   const w = byTitle(el, 'Worries');
   assert.equal(w.attrs.open, true, 'worries are open when there are some');
   assert.equal(w.attrs.id, 'week-worries');
-  const worryRows = walk(w).filter((e) => e.tag === 'li' && e.attrs.class === 'worry');
-  assert.equal(worryRows.length, 3, 'the first 3 show');
+  const worryRows = walk(w).filter((e) => e.attrs?.class === 'item-row');
+  assert.equal(worryRows.length, 3, 'the first 3 show, each as a row card');
+  assert.equal(
+    walk(w).some((e) => e.tag === 'li' && e.attrs.class === 'worry'),
+    false,
+    'no full worry block any more'
+  );
+  for (const r of worryRows) {
+    const labels = walk(r)
+      .filter((e) => e.tag === 'button')
+      .map(textOf);
+    assert.ok(labels.includes('Details'), 'every row has Details');
+    assert.ok(labels.length <= 2, `a row shows its one button and Details, not the whole card: ${labels}`);
+  }
   assert.ok(
     walk(w).some((e) => e.tag === 'button' && textOf(e) === 'Show all 5 worries'),
     'and Show all names the rest'
@@ -308,9 +346,10 @@ const verdict = (n) => ({
   verdictText: n % 2 ? 'Better' : 'Worse',
   batch: false,
   pages: [],
-  before: null,
-  after: null,
-  control: null,
+  before: { impressions: 100, clicks: 10, position: 8 },
+  after: { impressions: 172, clicks: 40, position: 7 },
+  impChange: 72.6,
+  control: { impPct: 0.05 },
   nearUpdates: [],
 });
 const row = (n, extra = {}) => ({
@@ -382,7 +421,12 @@ test('Did it work?: verdicts open with the newest 10; due is closed when nothing
   ]);
   const v = byTitle(el, 'Verdicts');
   assert.equal(v.attrs.open, true);
-  assert.equal(walk(v).filter((e) => e.tag === 'article').length, 10, 'the newest 10');
+  assert.equal(walk(v).filter((e) => isRow(e)).length, 10, 'the newest 10, one line each');
+  assert.equal(
+    walk(v).some((e) => e.tag === 'article'),
+    false,
+    'no full card until Details'
+  );
   assert.ok(walk(v).some((e) => e.tag === 'button' && textOf(e) === 'Show all 39 verdicts'));
   assert.equal(byTitle(el, 'Due for a verdict').attrs.open, false);
   for (const t of ['Waiting for a verdict', 'Pages to leave alone', 'Your notes', 'What we have learned', 'Timeline']) {
@@ -417,7 +461,7 @@ test('Did it work?: a verdict filter still applies to the whole list, then shows
   const v = byTitle(el, 'Verdicts');
   const better = walk(v).find((e) => e.tag === 'button' && /^Better/.test(textOf(e)));
   press(better);
-  assert.equal(walk(v).filter((e) => e.tag === 'article').length, 10);
+  assert.equal(walk(v).filter((e) => isRow(e)).length, 10);
   assert.ok(walk(v).some((e) => e.tag === 'button' && textOf(e) === 'Show all 20 verdicts'));
 });
 
@@ -430,4 +474,83 @@ test('Did it work?: opening a closed fold draws its body, and a redraw keeps it 
   const second = await drawResults(data());
   assert.equal(byTitle(second, 'Your notes').attrs.open, true, 'still open after the page redraws');
   assert.equal(byTitle(second, 'Timeline').attrs.open, false);
+});
+
+test('Did it work?: a verdict is one line with five parts, and no table until Details is pressed', async () => {
+  const el = await drawResults(resultsData({ verdicts: [verdict(1)] }));
+  const v = byTitle(el, 'Verdicts');
+  const rowEl = walk(v).find((e) => isRow(e));
+  const line = textOf(rowEl);
+  assert.match(line, /Better/, 'the verdict word');
+  assert.match(line, /\/blog\/post-1/, 'the page path');
+  assert.match(line, /2026-11-02/, 'the change date');
+  assert.match(line, /\+72\.6/, 'the views change');
+  assert.match(line, /\+30/, 'the clicks change');
+  assert.equal(
+    walk(rowEl).some((e) => e.tag === 'table'),
+    false,
+    'no table yet'
+  );
+  const details = walk(rowEl).find((e) => e.tag === 'button' && textOf(e) === 'Details');
+  assert.ok(details, 'a Details button');
+  press(details);
+  const open = walk(v).find((e) => isRow(e));
+  assert.equal(
+    walk(open).some((e) => e.tag === 'table'),
+    true,
+    'the before and after table'
+  );
+  assert.match(textOf(open), /typical page/, 'the typical page line');
+  assert.match(textOf(open), /See this page/);
+  const less = walk(open).find((e) => e.tag === 'button' && textOf(e) === 'Show less');
+  assert.ok(less);
+  press(less); // leave the shared state as it was found
+});
+
+test('Did it work?: a verdict that was opened stays open after the page is drawn again', async () => {
+  const data = () => resultsData({ verdicts: [verdict(1), verdict(2)] });
+  const first = await drawResults(data());
+  const rows = walk(byTitle(first, 'Verdicts')).filter((e) => isRow(e));
+  press(walk(rows[1]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  const second = await drawResults(data());
+  const again = walk(byTitle(second, 'Verdicts')).filter((e) => isRow(e));
+  assert.equal(
+    walk(again[0]).some((e) => e.tag === 'table'),
+    false,
+    'the other one is still a line'
+  );
+  assert.equal(
+    walk(again[1]).some((e) => e.tag === 'table'),
+    true,
+    'the opened one is open'
+  );
+  // Show less puts it back to a line and forgets it.
+  press(walk(again[1]).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+  const third = await drawResults(data());
+  const last = walk(byTitle(third, 'Verdicts')).filter((e) => isRow(e));
+  assert.equal(
+    walk(last[1]).some((e) => e.tag === 'table'),
+    false
+  );
+});
+
+test('Did it work?: a due change is one line too, and opens into the full change on Details', async () => {
+  const el = await drawResults(
+    resultsData({
+      due: [row(1, { judgeFrom: '2026-12-10' }), row(2, { judgeFrom: '2026-12-10' })],
+      dueReady: { readable: 2, unreadable: 0, judgeText: 'Two can be judged today.' },
+    })
+  );
+  const d = byTitle(el, 'Due for a verdict');
+  const lines = walk(d).filter((e) => isRow(e));
+  assert.equal(lines.length, 2);
+  assert.match(textOf(lines[0]), /\/blog\/q1/);
+  assert.match(textOf(lines[0]), /Can be read now/);
+  assert.equal(
+    walk(lines[0]).some((e) => e.tag === 'li'),
+    false,
+    'the full change is not drawn yet'
+  );
+  press(walk(lines[0]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  assert.match(textOf(lines[0]), /edit 1/, 'the subject shows when it is opened');
 });

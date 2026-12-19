@@ -16,6 +16,49 @@ const openFolds = new Map();
 // A section of this page folded behind its title and count.
 const sectionFold = (ctx, opts) => fold(ctx.h, { remember: openFolds, ...opts });
 
+// Rows the founder opened (verdicts, due changes) stay open when the page redraws after a button press.
+const expandedRows = new Set();
+
+// One line that opens into the full item. `line` is the list of parts shown in the line, `full()` draws
+// the item as it always was, `side` are actions kept visible beside Details. Details swaps the line for
+// the full item (and Show less swaps it back), and the key remembers which rows are open.
+function lineRow(ctx, key, { line, full, side = [] }) {
+  const { h } = ctx;
+  const row = h('div', { class: 'verdict-row' });
+  const showLine = () => {
+    row.className = 'verdict-row';
+    const details = h(
+      'button',
+      { type: 'button', class: 'btn btn-small', 'aria-expanded': 'false', onclick: () => open() },
+      'Details'
+    );
+    row.replaceChildren(...line.filter(Boolean), h('span', { class: 'verdict-row-side' }, ...side, details));
+    return details;
+  };
+  const open = ({ focus = true } = {}) => {
+    expandedRows.add(key);
+    row.className = 'verdict-row is-open';
+    const less = h(
+      'button',
+      {
+        type: 'button',
+        class: 'btn btn-quiet btn-small',
+        onclick: () => {
+          expandedRows.delete(key);
+          showLine().focus?.();
+        },
+      },
+      'Show less'
+    );
+    const body = h('div', {}, full(), h('div', { style: { marginTop: '6px' } }, less));
+    row.replaceChildren(body);
+    if (focus) body.querySelector?.('button')?.focus?.();
+  };
+  showLine();
+  if (expandedRows.has(key)) open({ focus: false });
+  return row;
+}
+
 // The quiet line (and the buttons beside it) at the top of a fold's body.
 const bodyHead = (h, note, ...actions) =>
   h(
@@ -510,6 +553,47 @@ export function verdictCard(v, ctx, { showPage = true } = {}) {
   );
 }
 
+// One verdict as a single line: the verdict word, the page, the change date, then the change in times shown
+// and in clicks. Details opens the full card exactly as it always was.
+function verdictLine(v, ctx, lessons) {
+  const { h, fmt } = ctx;
+  const b = v.before;
+  const a = v.after;
+  const word = v.overlapping
+    ? h('span', { class: 'chip chip-warn' }, 'Cannot be read')
+    : h('span', { class: `chip ${VERDICT_CHIP[v.verdict] ?? ''}`.trim() }, v.verdictText);
+  const parts = [
+    word,
+    h(
+      'span',
+      { class: 'verdict-row-page' },
+      v.batch ? `${fmt.plural(v.pages.length, 'page', 'pages')} changed together` : (v.page ?? '')
+    ),
+    h('span', { class: 'small muted' }, `changed ${fmt.dateShort(v.changeDate)}`),
+    b && a && v.impChange !== null && v.impChange !== undefined
+      ? h('span', { class: 'small' }, `Views ${fmt.change(v.impChange)}`)
+      : null,
+    b && a ? h('span', { class: 'small' }, `Clicks ${fmt.change(a.clicks - b.clicks, 'count')}`) : null,
+  ];
+  return lineRow(ctx, `verdict:${v.id}`, {
+    line: parts,
+    full: () => {
+      const card = verdictCard(v, ctx);
+      // A lesson can start from any judged verdict the desk keeps (not the money page reads).
+      if (lessons && !v.money && v.judgedOn) {
+        card.append(
+          h(
+            'div',
+            { class: 'card-actions' },
+            h('button', { type: 'button', class: 'btn btn-small', onclick: () => addLesson(ctx, v) }, 'Add a lesson')
+          )
+        );
+      }
+      return card;
+    },
+  });
+}
+
 // The tabs count page results (one row per page judged, as the Verdicts so far tile's "From N page
 // results" counts them), so they add up to that number. A change too early to judge is not a page result:
 // it has its own Waiting count beside the tabs.
@@ -564,24 +648,7 @@ function verdictSection(verdicts, ctx, lessons) {
         step: 10,
         listClass: 'stack',
         noun: ['verdict', 'verdicts'],
-        render: (v) => {
-          const card = verdictCard(v, ctx);
-          // A lesson can start from any judged verdict the desk keeps (not the money page reads).
-          if (lessons && !v.money && v.judgedOn) {
-            card.append(
-              h(
-                'div',
-                { class: 'card-actions' },
-                h(
-                  'button',
-                  { type: 'button', class: 'btn btn-small', onclick: () => addLesson(ctx, v) },
-                  'Add a lesson'
-                )
-              )
-            );
-          }
-          return card;
-        },
+        render: (v) => verdictLine(v, ctx, lessons),
       })
     );
   };
@@ -835,13 +902,26 @@ function dueSection(groups, ctx, dueReady) {
       dueReady?.judgeText ? bodyHead(h, `Press Judge now. ${dueReady.judgeText}`) : null,
       groups.length
         ? h(
-            'ul',
-            { class: 'side-list' },
+            'div',
+            { class: 'stack' },
             // A change the Search Console data does not cover yet says what date it waits for; one another edit
             // overlaps says it cannot be read.
-            groups.map((g) =>
-              changeRow(g, ctx, { dateText: g.waitingText ?? (g.overlapping ? 'Cannot be read' : 'Can be read now') })
-            )
+            groups.map((g) => {
+              const dateText = g.waitingText ?? (g.overlapping ? 'Cannot be read' : 'Can be read now');
+              return lineRow(ctx, `due:${g.changeDate}|${g.subject}`, {
+                line: [
+                  ctx.h('span', { class: 'chip' }, dateText),
+                  ctx.h(
+                    'span',
+                    { class: 'verdict-row-page' },
+                    g.pages.length === 1 ? g.pages[0] : ctx.fmt.plural(g.pages.length, 'page', 'pages')
+                  ),
+                  ctx.h('span', { class: 'small muted' }, `changed ${ctx.fmt.dateShort(g.changeDate)}`),
+                  g.deliberate ? ctx.h('span', { class: 'chip chip-accent' }, 'Deliberate edit') : null,
+                ],
+                full: () => ctx.h('ul', { class: 'side-list' }, changeRow(g, ctx, { dateText })),
+              });
+            })
           )
         : h('p', { class: 'empty' }, 'No change has finished its 28 day wait yet.'),
     ],

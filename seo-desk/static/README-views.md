@@ -205,11 +205,14 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   `fold(h, {title, count, open, body, id, remember})` folds a whole section behind its title: a
   `<details class="fold fold-section">` whose summary holds the section's own h2 and reads `Title (count)` (count 0
   shows `(0)`; no count, none shown). `body()` is called once, the first time it opens, so a closed fold costs
-  nothing. `remember` is a Map (title to open or closed) a page keeps at module level, so a fold the founder
-  opened stays open when a button redraws the page. `el.openFold()` opens it and draws the body at once, for a link
+  nothing. `remember` is a Map (title to `{open, count}`) a page keeps at module level, so a fold the founder
+  opened stays open when a button redraws the page, and one the founder closed opens again by itself when its
+  count rises above the count it had when closed. `el.openFold()` opens it and draws the body at once, for a link
   that scrolls inside it (the Worries tile on This week). This week and Did it work? use it: the priorities and
   the tiles stay on show, Worries (when it has items), Verdicts and a ready Due for a verdict open, the rest are
-  closed folds.
+  closed folds. Verdicts and Due for a verdict items draw as one line (`.verdict-row`: the word, the page, the
+  change date, views and clicks change) with Details; Worries draw as row cards (`variant: 'row', rowButton`). Which
+  rows are open is kept across a redraw.
 - `views/drawer.js`: `openDrawer`, `closeDrawer`, and `evidenceView(opp)` (score parts and evidence
   rows).
 - `views/table.js`: `dataTable(el, {columns, rows, onRowClick, onKeyNav, rowKey, searchKeys, filters,

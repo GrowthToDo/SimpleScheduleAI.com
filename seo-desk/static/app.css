@@ -2615,6 +2615,34 @@ details.past summary {
   content: '\25BE';
 }
 
+/* A verdict or a due change as one line: the word, the page, the date and the two changes, then Details. */
+.verdict-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.verdict-row-page {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.verdict-row-side {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.verdict-row.is-open {
+  display: block;
+  padding: 12px 0;
+}
+
 .fold-section > .fold-body > :first-child {
   margin-top: 4px;
 }

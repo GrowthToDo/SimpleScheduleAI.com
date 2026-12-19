@@ -82,14 +82,19 @@ export function showFirst(
 //   count      a number: 0 shows "(0)". Left out (or null), no count is shown.
 //   body()     draws the inside (an element, a list of them, or null); called once
 //   id         the id of the details element, for a link that scrolls to it
-//   remember   a Map from title to open or closed. The page keeps one, so a fold the founder opened
-//              (or closed) is drawn the same way after the page redraws. It beats `open`.
+//   remember   a Map from title to {open, count}. The page keeps one, so a fold the founder opened
+//              (or closed) is drawn the same way after the page redraws. It beats `open`. A fold the
+//              founder closed opens again by itself when its count rises above the count it had when
+//              it was closed (something new arrived).
 //
 // The element carries `openFold()`: it opens the fold and draws the body at once, for a link that
 // scrolls to something inside a closed fold.
 export function fold(h, { title, count, open = false, body, id, remember } = {}) {
-  const startOpen = remember?.has(title) ? Boolean(remember.get(title)) : Boolean(open);
   const hasCount = count !== null && count !== undefined && count !== '' && Number.isFinite(Number(count));
+  const kept = remember?.get(title);
+  const startOpen = kept
+    ? Boolean(kept.open) || (hasCount && Number.isFinite(kept.count) && Number(count) > kept.count)
+    : Boolean(open);
   const inside = h('div', { class: 'fold-body' });
   let built = false;
   const build = () => {
@@ -110,14 +115,14 @@ export function fold(h, { title, count, open = false, body, id, remember } = {})
   el.addEventListener('toggle', () => {
     if (Boolean(el.open) !== known) {
       known = Boolean(el.open);
-      remember?.set(title, known);
+      remember?.set(title, { open: known, count: hasCount ? Number(count) : null });
     }
     if (el.open) build();
   });
   el.openFold = () => {
     el.open = true;
     known = true;
-    remember?.set(title, true);
+    remember?.set(title, { open: true, count: hasCount ? Number(count) : null });
     build();
   };
   if (startOpen) build();
