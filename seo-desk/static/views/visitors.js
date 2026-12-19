@@ -6,6 +6,7 @@
 import { lineChart } from '../chart.js';
 import { dataTable } from './table.js';
 import { tile } from './jobs.js';
+import { showFirst } from './show-more.js';
 
 const CSS = `
 .vs-signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -167,7 +168,6 @@ function channelSection(data, ctx) {
 // ------------------------------------------------------------------ source, country, device
 
 export const WAITING = 'This fills in after the next refresh.';
-const BREAKDOWN_SHOWN = 8;
 
 // How a breakdown panel reads: 'waiting' before the first pull that has it, 'none' with no
 // visits, else 'ok' with `enough` true when the server sent shares (it does from 30 visits).
@@ -177,63 +177,40 @@ export function breakdownState(b) {
   return { state: 'ok', enough: b.rows.some(hasShare) };
 }
 
-function breakdownPanel(ctx, title, hint, b) {
+function breakdownPanel(ctx, title, hint, b, noun = ['row', 'rows']) {
   const { h, fmt } = ctx;
   const { state, enough } = breakdownState(b);
-  const box = h('div', {});
-  let all = false;
-  const draw = () => {
-    if (state === 'waiting') return box.replaceChildren(h('div', { class: 'vs-none' }, WAITING));
-    if (state === 'none')
-      return box.replaceChildren(h('div', { class: 'vs-none' }, 'No visits were recorded in this period.'));
-    const rows = all ? b.rows : b.rows.slice(0, BREAKDOWN_SHOWN);
-    box.replaceChildren();
-    ctx.mount(
-      box,
+  const row = (r) =>
+    h(
+      'li',
+      {},
       h(
-        'ul',
-        { class: 'share-list' },
-        rows.map((r) =>
-          h(
-            'li',
-            {},
-            h(
-              'div',
-              { class: 'share-head' },
-              h('span', { class: 'page-path' }, r.label ?? r.name),
-              h(
-                'span',
-                { class: 'num muted' },
-                h('strong', { style: { color: 'var(--ink)' } }, fmt.plural(r.sessions, 'visit', 'visits')),
-                `  ${hasShare(r) ? `${fmt.share(r.share)}, ` : ''}${changeText(fmt, r, r.prevSessions, r.sessions)}`
-              )
-            ),
-            hasShare(r)
-              ? h('div', { class: 'bar' }, h('span', { style: { width: `${Math.round(r.share * 100)}%` } }))
-              : null
-          )
+        'div',
+        { class: 'share-head' },
+        h('span', { class: 'page-path' }, r.label ?? r.name),
+        h(
+          'span',
+          { class: 'num muted' },
+          h('strong', { style: { color: 'var(--ink)' } }, fmt.plural(r.sessions, 'visit', 'visits')),
+          `  ${hasShare(r) ? `${fmt.share(r.share)}, ` : ''}${changeText(fmt, r, r.prevSessions, r.sessions)}`
         )
       ),
-      enough ? null : h('p', { class: 'small muted' }, `Too few visits for shares (${fmt.NOT_ENOUGH}).`),
-      b.rows.length > BREAKDOWN_SHOWN
-        ? h(
-            'button',
-            {
-              type: 'button',
-              class: 'btn btn-small btn-quiet',
-              style: { marginTop: '6px' },
-              onclick: () => {
-                all = !all;
-                draw();
-              },
-            },
-            all ? 'Show fewer' : `Show all ${b.rows.length}`
-          )
-        : null
+      hasShare(r) ? h('div', { class: 'bar' }, h('span', { style: { width: `${Math.round(r.share * 100)}%` } })) : null
     );
-  };
-  draw();
-  return h('div', {}, h('h3', {}, title), h('p', { class: 'vs-hint' }, hint), box);
+  const body =
+    state === 'waiting'
+      ? h('div', { class: 'vs-none' }, WAITING)
+      : state === 'none'
+        ? h('div', { class: 'vs-none' }, 'No visits were recorded in this period.')
+        : h(
+            'div',
+            {},
+            // Eight at first, then Show 10 more and Show all N rows. There is no Show fewer: the rows
+            // are the same ones, only fewer on view.
+            showFirst(h, b.rows, { first: 8, step: 10, noun, tag: 'ul', listClass: 'share-list', render: row }),
+            enough ? null : h('p', { class: 'small muted' }, `Too few visits for shares (${fmt.NOT_ENOUGH}).`)
+          );
+  return h('div', {}, h('h3', {}, title), h('p', { class: 'vs-hint' }, hint), body);
 }
 
 function breakdownSection(data, ctx) {
@@ -258,10 +235,11 @@ function breakdownSection(data, ctx) {
         ctx,
         'Where visits came from, by source',
         'The site or service that sent each visit.',
-        data.sourceMedium
+        data.sourceMedium,
+        ['source', 'sources']
       ),
-      breakdownPanel(ctx, 'Countries', 'Where visitors were when they came.', data.countries),
-      breakdownPanel(ctx, 'Devices', 'Phone, computer or tablet.', data.devices)
+      breakdownPanel(ctx, 'Countries', 'Where visitors were when they came.', data.countries, ['country', 'countries']),
+      breakdownPanel(ctx, 'Devices', 'Phone, computer or tablet.', data.devices, ['device', 'devices'])
     )
   );
 }

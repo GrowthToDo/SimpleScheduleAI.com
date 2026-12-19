@@ -195,8 +195,13 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   its confirm. `menu(anchor, items)` takes `{label, onSelect}` or `{label, href}` items;
   `confirmBox({..., select})` draws a pick above its buttons. Options: `variant: 'row'` for a compact line that
   opens into the card, `oppById` (Map) so week cards show their score, `extraActions`,
-  `rowActions`, `selectable`, `onChange`. Item ids go in URLs through `encodeURIComponent`. Done on a
+  `rowActions`, `rowButton` (a row also shows the card's first visible button, then Details), `selectable`, `onChange`. Item ids go in URLs through `encodeURIComponent`. Done on a
   live page change asks first, because it freezes the page for 28 days.
+- `views/show-more.js`: `showFirst(h, items, {first, step, render, noun, tag, listClass, onShow})` is the one way a
+  long list starts short: the first `first` items, then `Show <k> more` and `Show all <N> <noun>`, drawn in
+  place with no reload (what is drawn stays). `foldCount(first, total)` is the pure part. The Insights pages
+  and All ideas, ranked list row cards (`rowButton`), five at first; Pages (Site health), Visitors, Keywords
+  folds and Newsroom use it too. `dataTable` keeps its own `pageSize`.
 - `views/drawer.js`: `openDrawer`, `closeDrawer`, and `evidenceView(opp)` (score parts and evidence
   rows).
 - `views/table.js`: `dataTable(el, {columns, rows, onRowClick, onKeyNav, rowKey, searchKeys, filters,

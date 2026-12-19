@@ -3,6 +3,7 @@
 // "competing" full view (#/opportunities?view=competing) now lives on the Cannibalization page.
 
 import { renderCard } from './card.js';
+import { showFirst } from './show-more.js';
 import { entryFor } from './nav.js';
 import { linksPanel, openCount } from './links.js';
 
@@ -41,8 +42,6 @@ export const SORTS = [
     fn: (a, b) => String(b.item?.since ?? '').localeCompare(String(a.item?.since ?? '')),
   },
 ];
-
-const PAGE_SIZE = 30;
 
 export async function render(el, ctx) {
   // The old full view of searches split between pages is the Cannibalization page now.
@@ -149,7 +148,6 @@ async function renderList(el, ctx) {
   const state = {
     q: params.get('q') ?? '',
     sort: params.get('sort') ?? 'score',
-    shown: PAGE_SIZE,
     selected: new Set(),
     // Free to edit is on unless the address says to show held items too: an item on a page that may
     // not be edited now (data.items[].held, from the server) is hidden, and the line says how many.
@@ -208,7 +206,6 @@ async function renderList(el, ctx) {
     }
     const toggle = (on) => () => {
       state.free = on;
-      state.shown = PAGE_SIZE;
       ctx.setParams({ held: on ? null : 'show' });
       drawFree();
       drawList();
@@ -294,18 +291,25 @@ async function renderList(el, ctx) {
       );
       return;
     }
-    const slice = rows.slice(0, state.shown);
-    drawnRows = slice;
+    drawnRows = [];
     drawBulk();
     listBox.replaceChildren();
+    // Row cards, five at first: each idea is one line with its first button and Details. "Select all
+    // shown" covers the rows on screen, so it follows how many are drawn.
     ctx.mount(
       listBox,
-      h(
-        'div',
-        {},
-        slice.map((o) =>
+      showFirst(h, rows, {
+        first: 5,
+        step: 10,
+        noun: ['idea', 'ideas'],
+        onShow: (count) => {
+          drawnRows = rows.slice(0, count);
+          drawBulk();
+        },
+        render: (o) =>
           renderCard(o, ctx, {
             variant: 'row',
+            rowButton: true,
             selectable: ['done', 'ignored'].includes(o.status)
               ? null
               : {
@@ -316,28 +320,8 @@ async function renderList(el, ctx) {
                     drawBulk();
                   },
                 },
-          })
-        )
-      ),
-      rows.length > slice.length
-        ? h(
-            'div',
-            { class: 'table-foot' },
-            `Showing ${slice.length} of ${rows.length}.`,
-            h(
-              'button',
-              {
-                type: 'button',
-                class: 'btn btn-small',
-                onclick: () => {
-                  state.shown += PAGE_SIZE;
-                  drawList();
-                },
-              },
-              `Show ${Math.min(PAGE_SIZE, rows.length - slice.length)} more`
-            )
-          )
-        : null
+          }),
+      })
     );
   };
 
@@ -394,7 +378,6 @@ async function renderList(el, ctx) {
 
   search.addEventListener('input', () => {
     state.q = search.value;
-    state.shown = PAGE_SIZE;
     ctx.setParams({ q: state.q });
     drawList();
   });

@@ -35,6 +35,7 @@
 import { renderAnswer } from './ask.js';
 import { withSpendLine } from './spend.js';
 import { moreButton } from './card.js';
+import { showFirst } from './show-more.js';
 
 export const TAB_KEYS = ['fresh', 'covered', 'held', 'dropped', 'picked'];
 
@@ -596,26 +597,19 @@ export async function render(el, ctx) {
     )
   );
 
-  // The tab's cards, best first, 10 at a time.
+  // The tab's cards, best first, ten at a time (the shared Show 10 more / Show all N stories).
   const inTab = (data.cards ?? []).filter((c) => c.tab === tab);
-  const list = h('div', { class: 'nr-cards' }, inTab.slice(0, CARDS_SHOWN).map(card));
-  let drawn = Math.min(CARDS_SHOWN, inTab.length);
-  const more = h('button', { type: 'button', class: 'btn' });
-  const moreText = () => {
-    const left = inTab.length - drawn;
-    more.textContent = `Show ${Math.min(CARDS_SHOWN, left)} more (${left} not shown yet)`;
-    more.hidden = left <= 0;
-  };
-  more.addEventListener('click', () => {
-    list.append(...inTab.slice(drawn, drawn + CARDS_SHOWN).map(card));
-    drawn = Math.min(drawn + CARDS_SHOWN, inTab.length);
-    moreText();
+  const list = showFirst(h, inTab, {
+    first: CARDS_SHOWN,
+    step: 10,
+    noun: ['story', 'stories'],
+    listClass: 'nr-cards',
+    render: (c) => card(c),
   });
-  moreText();
   const panel = h(
     'div',
     { role: 'tabpanel', 'aria-label': (data.tabs ?? []).find((t) => t.key === tab)?.label ?? 'Fresh' },
-    inTab.length ? [list, h('div', { class: 'nr-more' }, more)] : h('p', { class: 'empty' }, EMPTY[tab])
+    inTab.length ? list : h('p', { class: 'empty' }, EMPTY[tab])
   );
 
   // On a narrow screen the tab row scrolls sideways: bring the chosen tab into it once the page is shown.
@@ -642,23 +636,14 @@ export async function render(el, ctx) {
   );
 
   // Stories a hard filter stopped, folded: an existing page to update, then everything filtered out.
-  const pagedCards = (list) => {
-    const box = h('div', { class: 'nr-cards' }, list.slice(0, CARDS_SHOWN).map(card));
-    let shown = Math.min(CARDS_SHOWN, list.length);
-    const btn = h('button', { type: 'button', class: 'btn' });
-    const label = () => {
-      const left = list.length - shown;
-      btn.textContent = `Show ${Math.min(CARDS_SHOWN, left)} more (${left} not shown yet)`;
-      btn.hidden = left <= 0;
-    };
-    btn.addEventListener('click', () => {
-      box.append(...list.slice(shown, shown + CARDS_SHOWN).map(card));
-      shown = Math.min(shown + CARDS_SHOWN, list.length);
-      label();
+  const pagedCards = (list) =>
+    showFirst(h, list, {
+      first: CARDS_SHOWN,
+      step: 10,
+      noun: ['story', 'stories'],
+      listClass: 'nr-cards',
+      render: (c) => card(c),
     });
-    label();
-    return [box, h('div', { class: 'nr-more' }, btn)];
-  };
   const updates = data.updates ?? [];
   const filtered = data.filtered ?? [];
   const filterNames = h(

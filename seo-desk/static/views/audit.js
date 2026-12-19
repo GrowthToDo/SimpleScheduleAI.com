@@ -11,6 +11,7 @@
 // issue details and messages are data and go in as text.
 
 import { jobBlock } from './jobs.js';
+import { showFirst } from './show-more.js';
 
 export const SPEED_LINE = "Hints from the page's weight, not measured speed.";
 
@@ -29,7 +30,6 @@ export const SEVERITIES = [
 const SEVERITY_WORD = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
 const EFFORT_WORD = { 'quick win': 'Quick win', moderate: 'Moderate', 'larger job': 'Larger job' };
 const IMPACT_WORD = { high: 'High impact', medium: 'Medium impact', low: 'Low impact' };
-const PAGES_SHOWN = 10;
 const SITE = 'https://simplescheduleai.com';
 
 // Issues in severity groups, worst first, leaving out empty groups. Inside a group the server's
@@ -478,32 +478,15 @@ function issueCard(ctx, i, groupLabel, hasPrev, clicksRange = null) {
   // The clicks are Search Console's days, not the audit's: named when the run kept them.
   const clicksWhen = clicksRange?.text ? `, ${clicksRange.text}` : '';
   const fresh = hasPrev ? i.pages.filter((p) => p.isNew).length : 0;
-  const pagesBox = h('ul', { class: 'plain-list p2-pages' });
-  let shown = PAGES_SHOWN;
-  const more = h('div', {});
-  const drawPages = () => {
-    pagesBox.replaceChildren(...i.pages.slice(0, shown).map((p) => pageRow(ctx, p, hasPrev)));
-    const left = i.pages.length - shown;
-    more.replaceChildren();
-    ctx.mount(
-      more,
-      left > 0
-        ? h(
-            'button',
-            {
-              type: 'button',
-              class: 'btn btn-small btn-quiet',
-              onclick: () => {
-                shown = i.pages.length;
-                drawPages();
-              },
-            },
-            `Show all ${i.pages.length} pages`
-          )
-        : null
-    );
-  };
-  drawPages();
+  // Ten pages at first, then Show 10 more and Show all N pages.
+  const pagesBox = showFirst(h, i.pages, {
+    first: 10,
+    step: 10,
+    noun: ['page', 'pages'],
+    tag: 'ul',
+    listClass: 'plain-list p2-pages',
+    render: (p) => pageRow(ctx, p, hasPrev),
+  });
   return h(
     'details',
     { class: `p2-issue is-${i.severity}` },
@@ -551,8 +534,7 @@ function issueCard(ctx, i, groupLabel, hasPrev, clicksRange = null) {
         : h('p', {}, h('strong', {}, 'The fix: '), i.fix),
       editLine(ctx, i),
       h('p', { class: 'small muted', style: { marginTop: '10px' } }, 'Pages, most clicks first:'),
-      pagesBox,
-      more
+      pagesBox
     )
   );
 }

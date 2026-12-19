@@ -15,6 +15,7 @@
 import { entryFor, countText } from './nav.js';
 import { renderCard, priorityChip, postAction } from './card.js';
 import { dataTable } from './table.js';
+import { showFirst } from './show-more.js';
 
 const SITE = 'https://simplescheduleai.com';
 
@@ -158,26 +159,15 @@ function plainCard(
   );
 }
 
-// A list of cards with "Show all" past the first few.
-function cardList(ctx, cards, { first = 12, emptyText }) {
+// What a card function adds when its card is drawn as a row: one line, the card's first visible button,
+// then Details, which opens the same full card (every option the card was given stays on it).
+const asRow = (row) => (row ? { variant: 'row', rowButton: true } : {});
+
+// A list that starts with its first five items, then Show 10 more and Show all N. `render(item)` draws one.
+function itemList(ctx, items, { render, noun, emptyText, first = 5 }) {
   const { h } = ctx;
-  if (!cards.length) return h('p', { class: 'empty' }, emptyText);
-  const box = h('div', { class: 'stack' });
-  const draw = (n) => {
-    const shown = cards.slice(0, n);
-    box.replaceChildren(...shown);
-    if (cards.length > n) {
-      box.append(
-        h(
-          'button',
-          { type: 'button', class: 'btn btn-small', onclick: () => draw(cards.length) },
-          `Show all ${cards.length}`
-        )
-      );
-    }
-  };
-  draw(first);
-  return box;
+  if (!items.length) return h('p', { class: 'empty' }, emptyText);
+  return showFirst(h, items, { first, step: 10, render, noun, listClass: 'stack' });
 }
 
 const reloadFrom = (ctx) => async () => {
@@ -323,7 +313,7 @@ function choiceRow(ctx, it) {
   );
 }
 
-function cannibalCard(ctx, it, data) {
+function cannibalCard(ctx, it, data, row = false) {
   const { h, fmt } = ctx;
   const action = stripHypothesis(it.recommendation);
   const facts = [];
@@ -384,6 +374,7 @@ function cannibalCard(ctx, it, data) {
     only: ONLY,
     ignoreLabel: 'Dismiss',
     noPinNote: true,
+    ...asRow(row),
   });
 }
 
@@ -478,26 +469,28 @@ function togetherSection(ctx, list, note) {
   );
 }
 
+function conflictCard(ctx, c, data) {
+  const { h, fmt } = ctx;
+  return plainCard(h, {
+    priority: c.priority,
+    priorityTitle: data.priorityNote,
+    label: 'Cluster conflict',
+    labelTitle: 'A Search Console search no page targets yet that holds every word of a live page target keyword.',
+    title: c.keyword,
+    evidence: h(
+      'span',
+      {},
+      `"${c.keyword}" is shown ${fmt.plural(c.impressions, 'time', 'times')} at place ${fmt.position(c.position)}, and it holds every word of the target keyword of `,
+      pageLink(h, c.page),
+      ` ("${c.targetKeyword}").`
+    ),
+    recommendation: c.recommendation,
+    test: c.test,
+  });
+}
+
 function conflictSection(ctx, conflicts, data) {
   const { h, fmt } = ctx;
-  const cards = conflicts.map((c) =>
-    plainCard(h, {
-      priority: c.priority,
-      priorityTitle: data.priorityNote,
-      label: 'Cluster conflict',
-      labelTitle: 'A Search Console search no page targets yet that holds every word of a live page target keyword.',
-      title: c.keyword,
-      evidence: h(
-        'span',
-        {},
-        `"${c.keyword}" is shown ${fmt.plural(c.impressions, 'time', 'times')} at place ${fmt.position(c.position)}, and it holds every word of the target keyword of `,
-        pageLink(h, c.page),
-        ` ("${c.targetKeyword}").`
-      ),
-      recommendation: c.recommendation,
-      test: c.test,
-    })
-  );
   return h(
     'section',
     { class: 'section' },
@@ -512,7 +505,11 @@ function conflictSection(ctx, conflicts, data) {
       { class: 'section-note', style: { marginBottom: '12px' } },
       'Searches Google already shows you for that no page targets, each holding every word of a live page target keyword. A new page for one could end up competing with that page.'
     ),
-    cardList(ctx, cards, { first: 6, emptyText: 'No search sits that close to a target keyword of a live page.' })
+    itemList(ctx, conflicts, {
+      render: (c) => conflictCard(ctx, c, data),
+      noun: ['search', 'searches'],
+      emptyText: 'No search sits that close to a target keyword of a live page.',
+    })
   );
 }
 
@@ -548,11 +545,11 @@ function cannibalizationPage(el, ctx, data, nav) {
     h(
       'section',
       { class: 'section ins-first' },
-      cardList(
-        ctx,
-        items.map((it) => cannibalCard(ctx, it, data)),
-        { first: 20, emptyText: 'No search is split between two of your pages right now.' }
-      )
+      itemList(ctx, items, {
+        render: (it) => cannibalCard(ctx, it, data, true),
+        noun: ['search', 'searches'],
+        emptyText: 'No search is split between two of your pages right now.',
+      })
     ),
     leftAloneSection(ctx, data.leftAlone),
     togetherSection(ctx, data.together, data.togetherNote),
@@ -652,7 +649,7 @@ function runnerUpPage(el, ctx, data, nav) {
 
 const secondaryPath = (id) => `/api/insights/secondary-keywords/${encodeURIComponent(id)}`;
 
-function secondaryCard(ctx, it, data) {
+function secondaryCard(ctx, it, data, row = false) {
   const { h } = ctx;
   const path = secondaryPath;
   const action = stripHypothesis(it.recommendation);
@@ -697,6 +694,7 @@ function secondaryCard(ctx, it, data) {
       it.adopted || it.state?.status === 'ignored'
         ? []
         : [{ label: 'Adopt as secondary', onClick: adopt, featured: true }],
+    ...asRow(row),
   });
 }
 
@@ -795,11 +793,11 @@ function secondaryPage(el, ctx, data, nav) {
       'section',
       { class: 'section ins-first' },
       freeFilter(ctx, items, (list) =>
-        cardList(
-          ctx,
-          list.map((it) => secondaryCard(ctx, it, data)),
-          { first: 15, emptyText: 'No page is shown often for a search it does not target.' }
-        )
+        itemList(ctx, list, {
+          render: (it) => secondaryCard(ctx, it, data, true),
+          noun: ['search', 'searches'],
+          emptyText: 'No page is shown often for a search it does not target.',
+        })
       )
     ),
     finishedSection(ctx, data.finished)
@@ -849,7 +847,7 @@ function freeFilter(ctx, items, draw) {
 
 // ------------------------------------------------------------------ Content gaps
 
-function gapCard(ctx, g) {
+function gapCard(ctx, g, row = false) {
   const { h, fmt } = ctx;
   const action = stripHypothesis(g.recommendation);
   const searches = h(
@@ -909,6 +907,7 @@ function gapCard(ctx, g) {
     only: ONLY,
     ignoreLabel: 'Dismiss',
     noPinNote: true,
+    ...asRow(row),
   });
 }
 
@@ -931,15 +930,12 @@ function gapsPage(el, ctx, data, nav) {
     ctx.h(
       'section',
       { class: 'section ins-first' },
-      cardList(
-        ctx,
-        items.map((g) => gapCard(ctx, g)),
-        {
-          first: 20,
-          emptyText:
-            'No gap right now. A search one of your pages already shows for, or targets, is that page’s job: it is on All opportunities as Strengthen a page.',
-        }
-      )
+      itemList(ctx, items, {
+        render: (g) => gapCard(ctx, g, true),
+        noun: ['gap', 'gaps'],
+        emptyText:
+          'No gap right now. A search one of your pages already shows for, or targets, is that page’s job: it is on All opportunities as Strengthen a page.',
+      })
     )
   );
 }
@@ -948,7 +944,7 @@ function gapsPage(el, ctx, data, nav) {
 
 // A card whose advice is to leave the page (o.watch, from the server) shows "Watching" instead of a
 // priority, says why, and carries no eligibility chip.
-function decayCard(ctx, o, data) {
+function decayCard(ctx, o, data, row = false) {
   const { h } = ctx;
   const action = stripHypothesis(o.recommendation) || o.action;
   return renderCard({ ...o, action }, ctx, {
@@ -972,6 +968,7 @@ function decayCard(ctx, o, data) {
     only: ONLY,
     ignoreLabel: 'Dismiss',
     noPinNote: true,
+    ...asRow(row),
   });
 }
 
@@ -1128,11 +1125,11 @@ function decayPage(el, ctx, data, nav) {
     ctx.h(
       'section',
       { class: 'section ins-first' },
-      cardList(
-        ctx,
-        items.map((o) => decayCard(ctx, o, data)),
-        { first: 12, emptyText: 'No page has lost enough views to look at.' }
-      ),
+      itemList(ctx, items, {
+        render: (o) => decayCard(ctx, o, data, true),
+        noun: ['page', 'pages'],
+        emptyText: 'No page has lost enough views to look at.',
+      }),
       busyWeekGroup(ctx, data)
     ),
     decayTables(ctx, data)

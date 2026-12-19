@@ -8,6 +8,7 @@
 
 import { mount } from '../app.js';
 import { dataTable, downloadCsv } from './table.js';
+import { showFirst } from './show-more.js';
 import {
   openSearchDrawer,
   followRows,
@@ -836,47 +837,37 @@ function rangeChips(h, days, onPick) {
 }
 
 // A list of folding groups with a search box above it. groups: [{key, text (searched), summary(),
-// body()}]; a body is built the first time its group opens.
-function foldList(box, ctx, { groups, label, emptyText, pageSize = 60 }) {
+// body()}]; a body is built the first time its group opens. It starts with ten and the shared
+// Show 10 more / Show all N button (show-more.js), named for `noun`; the line under it says how many
+// of the matches are on view.
+function foldList(box, ctx, { groups, label, emptyText, noun = ['group', 'groups'] }) {
   const { h } = ctx;
-  let shown = pageSize;
   let needle = '';
   const list = h('div', { class: 'fold-list', 'aria-label': label });
   const foot = h('div', { class: 'table-foot' });
+  const fold = (g) => {
+    const body = h('div', { class: 'fold-body' });
+    const d = h('details', { class: 'fold' }, h('summary', {}, g.summary()), body);
+    d.addEventListener('toggle', () => {
+      if (d.open && !body.childNodes.length) ctx.mount(body, g.body());
+    });
+    return d;
+  };
   const draw = () => {
     const hits = groups.filter((g) => !needle || g.text.includes(needle));
     refill(
       list,
-      ...(hits.length
-        ? hits.slice(0, shown).map((g) => {
-            const body = h('div', { class: 'fold-body' });
-            const d = h('details', { class: 'fold' }, h('summary', {}, g.summary()), body);
-            d.addEventListener('toggle', () => {
-              if (d.open && !body.childNodes.length) ctx.mount(body, g.body());
-            });
-            return d;
+      hits.length
+        ? showFirst(h, hits, {
+            first: 10,
+            step: 10,
+            noun,
+            render: fold,
+            onShow: (count) => refill(foot, h('span', {}, `Showing ${count} of ${hits.length}.`)),
           })
-        : [h('p', { class: 'empty' }, groups.length ? 'Nothing matches. Clear the search.' : emptyText)])
+        : h('p', { class: 'empty' }, groups.length ? 'Nothing matches. Clear the search.' : emptyText)
     );
-    const more = hits.length - Math.min(hits.length, shown);
-    refill(
-      foot,
-      h('span', {}, hits.length ? `Showing ${Math.min(shown, hits.length)} of ${hits.length}.` : ''),
-      more > 0
-        ? h(
-            'button',
-            {
-              type: 'button',
-              class: 'btn btn-small',
-              onclick: () => {
-                shown += pageSize;
-                draw();
-              },
-            },
-            `Show ${Math.min(pageSize, more)} more`
-          )
-        : null
-    );
+    if (!hits.length) refill(foot);
   };
   const search = h('input', {
     class: 'input',
@@ -888,7 +879,6 @@ function foldList(box, ctx, { groups, label, emptyText, pageSize = 60 }) {
   });
   search.addEventListener('input', () => {
     needle = search.value.trim().toLowerCase();
-    shown = pageSize;
     draw();
   });
   draw();
@@ -993,6 +983,7 @@ function topicsPanel(box, data, { ctx, days, single, all, goTab, live }) {
   const { search, list, foot } = foldList(box, ctx, {
     groups,
     label: 'Topics',
+    noun: ['topic', 'topics'],
     emptyText: single
       ? 'No topics yet.'
       : 'No topic has two or more searches yet. Turn on single searches to see the rest.',
@@ -1103,6 +1094,7 @@ function mapPanel(box, data, { ctx, days, goTab, rows, today }) {
   const { search, list, foot } = foldList(box, ctx, {
     groups,
     label: 'Searches by page',
+    noun: ['page', 'pages'],
     emptyText: 'No page has shown for a search yet.',
   });
   ctx.mount(

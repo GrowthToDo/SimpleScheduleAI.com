@@ -10,6 +10,7 @@
 //   extraActions  [{label, onClick, primary, featured}] buttons the host page adds (Remove, Swap in);
 //                 `featured` keeps one on view beside Done instead of under More
 //   selectable    {checked, onToggle(bool)} shows a checkbox (bulk actions)
+//   rowButton     true: a row also shows the card's first visible button (cardButtonPlan), then Details
 //   onChange      called after a button changed the item; default ctx.reload()
 //
 // Options the insight pages use (views/insight.js):
@@ -614,35 +615,33 @@ function controlFor(key, n, ctx, options) {
   }
 }
 
+// One control of a card as an element: a button, a link, or the Snooze button that opens its menu.
+function buttonFor(key, n, ctx, options, { quiet = false } = {}) {
+  const { h } = ctx;
+  const c = controlFor(key, n, ctx, options);
+  const cls = `btn btn-small${c.primary && !quiet ? ' btn-primary' : ''}`;
+  if (c.href) return h('a', { class: cls, href: c.href, target: '_blank', rel: 'noopener noreferrer' }, c.label);
+  if (c.menu) {
+    const snooze = h(
+      'button',
+      { type: 'button', class: cls, 'aria-haspopup': 'menu' },
+      c.label,
+      h('span', { 'aria-hidden': 'true' }, ' ▾')
+    );
+    snooze.addEventListener('click', () => snoozeMenu(n, ctx, options, snooze));
+    return snooze;
+  }
+  return h(
+    'button',
+    { type: 'button', class: cls, onclick: guard((e) => c.run(e?.currentTarget ?? null), ctx) },
+    c.label
+  );
+}
+
 // The buttons a card shows, drawn from cardButtonPlan: the visible ones, then More when there are others.
 function actionButtons(n, ctx, options) {
-  const { h } = ctx;
   const plan = cardButtonPlan(n, options);
-  const out = [];
-  for (const key of plan.visible) {
-    const c = controlFor(key, n, ctx, options);
-    const cls = `btn btn-small${c.primary ? ' btn-primary' : ''}`;
-    if (c.href) {
-      out.push(h('a', { class: cls, href: c.href, target: '_blank', rel: 'noopener noreferrer' }, c.label));
-    } else if (c.menu) {
-      const snooze = h(
-        'button',
-        { type: 'button', class: cls, 'aria-haspopup': 'menu' },
-        c.label,
-        h('span', { 'aria-hidden': 'true' }, ' ▾')
-      );
-      snooze.addEventListener('click', () => snoozeMenu(n, ctx, options, snooze));
-      out.push(snooze);
-    } else {
-      out.push(
-        h(
-          'button',
-          { type: 'button', class: cls, onclick: guard((e) => c.run(e?.currentTarget ?? null), ctx) },
-          c.label
-        )
-      );
-    }
-  }
+  const out = plan.visible.map((key) => buttonFor(key, n, ctx, options));
   if (plan.more.length) {
     out.push(
       moreButton(ctx, (more) =>
@@ -794,6 +793,11 @@ function fullCard(n, ctx, options) {
 // Rows the person opened stay open when the page redraws after a button press.
 const expanded = new Set();
 
+function rowButtonOf(n, ctx, options) {
+  const key = cardButtonPlan(n, options).visible[0];
+  return key ? buttonFor(key, n, ctx, options, { quiet: true }) : null;
+}
+
 function rowCard(n, ctx, options) {
   const { h, fmt } = ctx;
   const row = h('div', { class: 'item-row', dataset: { id: n.id } });
@@ -860,6 +864,8 @@ function rowCard(n, ctx, options) {
       (options.rowActions ?? []).map((x) =>
         h('button', { type: 'button', class: 'btn btn-small', onclick: guard(x.onClick, ctx) }, x.label)
       ),
+      // The card's first visible button, so the one thing to do is a click away without opening it.
+      options.rowButton ? rowButtonOf(n, ctx, options) : null,
       details
     )
   );
