@@ -16,6 +16,34 @@ export function chargedText(actual) {
   return typeof actual === 'number' ? dollarsText(actual) : 'not reported';
 }
 
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+// '2026-12-19' gives '19 December' (no year, like the line under the tiles).
+export function sinceText(iso) {
+  const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(String(iso ?? ''));
+  return m ? `${Number(m[2])} ${MONTHS[Number(m[1]) - 1]}` : '';
+}
+
+// The note under the account tile.
+export function accountNote(data) {
+  if (typeof data.account !== 'number') return 'DataForSEO could not be read just now';
+  const from = data.since ? sinceText(data.since) : '';
+  return `Spent on the account in ${data.monthName}${from ? `, counted from ${from}` : ''}`;
+}
+
 export async function render(el, ctx) {
   const { h, fmt, api } = ctx;
   const data = await api.get('/api/spend');
@@ -25,13 +53,9 @@ export async function render(el, ctx) {
   const tiles = h(
     'div',
     { class: 'tiles', role: 'group', 'aria-label': `Spend in ${data.monthName}` },
-    tile(
-      h,
-      'DataForSEO account',
-      accountKnown ? dollarsText(data.account) : 'not available',
-      accountKnown ? `Spent on the account in ${data.monthName}` : 'DataForSEO could not be read just now',
-      { warn: !accountKnown }
-    ),
+    tile(h, 'DataForSEO account', accountKnown ? dollarsText(data.account) : 'not available', accountNote(data), {
+      warn: !accountKnown,
+    }),
     tile(h, 'Checks run from the desk', dollarsText(data.desk), `Logged below for ${data.monthName}`),
     tile(h, 'Monthly limit', dollarsText(data.limit), 'A paid button stops when it would pass this')
   );

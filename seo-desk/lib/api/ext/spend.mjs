@@ -1,12 +1,13 @@
 // The Spend page: what the desk's paid DataForSEO checks have cost this month against the limit the
 // founder set, and the log of every paid check.
 //
-//   GET  /api/spend         month, limit, the account total (null when unreadable), the desk's own
-//                           total, the plain line, the log newest first (at most 200)
+//   GET  /api/spend         month, limit, the account total (null when unreadable) and `since` (the
+//                           date counting began, null when unreadable or when it is the 1st), the
+//                           desk's own total, the plain line, the log newest first (at most 200)
 //   POST /api/spend/limit   {limit}: saves the monthly limit
 //
 // The account total comes from the free DataForSEO user_data call and is kept in memory for five
-// minutes (per month). A failed read is not kept. The limit is local, so saving it leaves the cache alone.
+// minutes (per month). A failed read is remembered for 60 seconds, so reloads do not each wait for it. The limit is local, so saving it leaves the cache alone.
 // When DataForSEO cannot be opened the page still reads the desk's own log, like the money guard does.
 
 import { buildModel, envelope } from '../model.mjs';
@@ -15,6 +16,7 @@ import { loadSpend, setLimit, deskMonthSpend, accountMonthSpend, spendLine, doll
 import { get, post, bodyOf } from '../kit.mjs';
 
 export const CACHE_MS = 5 * 60 * 1000;
+export const FAIL_MS = 60 * 1000;
 export const LOG_LIMIT = 200;
 
 // The same opener the money guard uses (20 second timeout). api.mjs loads this file, so it is loaded
@@ -23,9 +25,11 @@ const openDefault = async () => (await import('../../api.mjs')).openSpendClientD
 
 export function makeSpendRoutes({ open = openDefault, now = () => Date.now() } = {}) {
   let cached = null; // { month, at, value: { amount, since } }
+  let failed = null; // { month, at }
 
   async function account(month, today) {
     if (cached && cached.month === month && now() - cached.at < CACHE_MS) return cached.value;
+    if (failed && failed.month === month && now() - failed.at < FAIL_MS) return null;
     let client = null;
     let value = null;
     try {
@@ -40,7 +44,10 @@ export function makeSpendRoutes({ open = openDefault, now = () => Date.now() } =
         // closing is best effort
       }
     }
-    if (value) cached = { month, at: now(), value };
+    if (value) {
+      cached = { month, at: now(), value };
+      failed = null;
+    } else failed = { month, at: now() };
     return value;
   }
 
@@ -65,6 +72,7 @@ export function makeSpendRoutes({ open = openDefault, now = () => Date.now() } =
         monthName: monthName(month),
         limit,
         account: acct ? acct.amount : null,
+        since: acct && acct.since && acct.since.slice(8, 10) !== '01' ? acct.since : null,
         desk,
         line,
         log: [...log].reverse().slice(0, LOG_LIMIT),

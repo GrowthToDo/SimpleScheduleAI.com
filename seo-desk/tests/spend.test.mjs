@@ -318,17 +318,20 @@ test('the account total is cached for 5 minutes, per month', async () => {
   assert.equal(calls.n, 2);
 });
 
-test('a failed read is not cached', async () => {
+test('a failed read is not kept as a result: the next try after the wait reads again', async () => {
   let fail = true;
+  let t = 9_000_000;
   const rs = makeSpendRoutes({
     open: async () => {
       if (fail) throw new Error('down');
       return { call: async () => reply({ lifetime: 20 }), close() {} };
     },
+    now: () => t,
   });
   const get = handlerOf(rs, 'GET', '/api/spend');
   assert.equal((await get({})).account, null);
   fail = false;
+  t += 61 * 1000;
   assert.equal((await get({})).account, 0);
 });
 
@@ -361,4 +364,40 @@ test('the log is capped at the newest 200 entries', async () => {
   const r = await handlerOf(rs, 'GET', '/api/spend')({});
   assert.equal(r.log.length, 200);
   assert.equal(r.log[0].what, 'n229');
+});
+
+test('GET /api/spend returns since when counting began mid-month, else null', async () => {
+  const mid = makeSpendRoutes({ open: openWith(reply({ lifetime: 20, day: 0, dayValue: '2026-12-19' })) });
+  assert.equal((await handlerOf(mid, 'GET', '/api/spend')({})).since, '2026-12-19');
+  reset();
+  const first = makeSpendRoutes({ open: openWith(reply({ lifetime: 20, day: 0, dayValue: '2026-12-01' })) });
+  assert.equal((await handlerOf(first, 'GET', '/api/spend')({})).since, null);
+  const down = makeSpendRoutes({
+    open: async () => {
+      throw new Error('down');
+    },
+  });
+  assert.equal((await handlerOf(down, 'GET', '/api/spend')({})).since, null);
+});
+
+test('a failed account read is remembered for 60 seconds', async () => {
+  let opens = 0;
+  let t = 5_000_000;
+  const rs = makeSpendRoutes({
+    open: async () => {
+      opens += 1;
+      throw new Error('down');
+    },
+    now: () => t,
+  });
+  const get = handlerOf(rs, 'GET', '/api/spend');
+  await get({});
+  assert.equal(opens, 1);
+  t += 30 * 1000;
+  const again = await get({});
+  assert.equal(opens, 1);
+  assert.equal(again.account, null);
+  t += 31 * 1000;
+  await get({});
+  assert.equal(opens, 2);
 });
