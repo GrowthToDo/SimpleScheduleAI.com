@@ -8,7 +8,19 @@ import { readFile, readdir } from 'node:fs/promises';
 const app = await import('../static/app.js');
 const nav = await import('../static/views/nav.js');
 const dataTabs = await import('../static/views/data-tabs.js');
+const questions = await import('../static/views/questions.js');
 const theme = await import('../static/theme.js');
+
+// A stand-in for h, so the strip can be built and read under node.
+const fake = (tag, attrs, ...kids) => ({ tag, attrs: attrs ?? {}, kids: kids.flat(Infinity).filter((k) => k != null) });
+const find = (node, test, out = []) => {
+  if (node && typeof node === 'object') {
+    if (test(node)) out.push(node);
+    for (const k of node.kids ?? []) find(k, test, out);
+  }
+  return out;
+};
+const textOf = (node) => (typeof node === 'object' ? node.kids.map(textOf).join('') : String(node));
 
 const EVERY_ROUTE = [
   'week',
@@ -36,36 +48,17 @@ const EVERY_ROUTE = [
   'settings',
 ];
 
-// The sidebar's own entries, in order: the measuring pages sit behind the one Data entry.
-const SIDEBAR_ROUTES = [
-  'week',
-  'month',
-  'newsroom',
-  'data',
-  'keyword-map',
-  'cannibalization',
-  'runner-up',
-  'secondary-keywords',
-  'content-gaps',
-  'decay',
-  'links',
-  'opportunities',
-  'results',
-  'closed',
-  'settings',
-];
-
 // Every page a Data tab holds.
 const DATA_ROUTES = ['performance', 'queries', 'pages', 'keywords', 'competitors', 'audit', 'ai', 'visitors', 'spend'];
 
-// Routes with no sidebar entry: the week's plan as a page to print.
+// Routes with no question of their own: the week's plan as a page to print.
 const OFF_SIDEBAR = ['print/week'];
-// Routes drawn above the sidebar groups: the Ask page (nav.js ASK_ENTRY).
+// The Ask page is the fifth question (views/questions.js), with no tabs.
 const ABOVE_GROUPS = ['ask'];
 
 test('the route table holds every page, and nothing else', () => {
   assert.deepEqual(Object.keys(app.ROUTES).sort(), [...EVERY_ROUTE, ...OFF_SIDEBAR, ...ABOVE_GROUPS].sort());
-  assert.equal(nav.entryFor('ask').label, 'Ask');
+  assert.equal(nav.entryFor('ask').label, 'Ask a question');
 });
 
 test('every route has a view module on disk that exports render', async () => {
@@ -85,47 +78,167 @@ test('the existing pages keep their modules', () => {
   assert.equal(app.ROUTES.week, 'week');
 });
 
-test('the sidebar has four groups and one Data entry', () => {
+test('the sidebar is five questions and Settings', () => {
   assert.deepEqual(
-    nav.NAV.map((g) => g.group),
-    ['Plan', 'Data', 'Insights', 'Workspace']
+    nav.NAV.filter((e) => e.key).map((e) => e.key),
+    ['do', 'site', 'improve', 'changes', 'ask']
   );
   assert.deepEqual(
-    nav.NAV.find((g) => g.group === 'Data').items.map((e) => e.route),
-    ['data']
-  );
-  assert.deepEqual(
-    nav.NAV.find((g) => g.group === 'Workspace').items.map((e) => e.label),
-    ['Did it work?', 'Closed', 'Settings']
-  );
-});
-
-test('the sidebar lists every entry once, in the order of the design', () => {
-  assert.deepEqual(
-    nav.NAV_ENTRIES.map((e) => e.route),
-    SIDEBAR_ROUTES
-  );
-  assert.deepEqual(
-    nav.NAV.find((g) => g.group === 'Insights').items.map((e) => e.label),
+    nav.NAV.filter((e) => e.key).map((e) => e.label),
     [
-      'Keyword map',
-      'Cannibalization',
-      'Runner-up keywords',
-      'Secondary keywords',
-      'Content gaps',
-      'Decay',
-      'Internal links',
-      'All opportunities',
+      'What should I do this week?',
+      'How is the site doing?',
+      'What could I improve?',
+      'Did my changes work?',
+      'Ask a question',
     ]
   );
-  for (const e of nav.NAV_ENTRIES) assert.ok(e.explain && !/[\u2013\u2014]/.test(e.explain + e.label), e.route);
+  assert.equal(nav.NAV.at(-1).route, 'settings');
+  assert.equal(nav.NAV.at(-1).label, 'Settings');
+  assert.equal(nav.NAV.length, 6);
 });
 
-test('Newsroom sits in the Plan group under Monthly report, counting fresh stories', () => {
-  const plan = nav.NAV.find((g) => g.group === 'Plan').items;
+test('every route is under exactly one question, or is Settings or a print view', () => {
+  const owners = new Map();
+  for (const q of questions.QUESTIONS)
+    for (const t of q.tabs) for (const i of t.items) owners.set(i.route, [...(owners.get(i.route) ?? []), q.key]);
+  for (const [route, keys] of owners) assert.equal(keys.length, 1, `${route} is in ${keys.join(' and ')}`);
+  for (const route of Object.keys(app.ROUTES)) {
+    if (route === 'settings' || route === 'print/week') {
+      assert.equal(questions.questionFor(route), undefined, route);
+      continue;
+    }
+    assert.ok(questions.questionFor(route), `${route} is under no question`);
+  }
+  // Every question page is a real route.
+  for (const route of owners.keys()) assert.ok(Object.hasOwn(app.ROUTES, route), route);
+  assert.equal(questions.questionFor('week').key, 'do');
+  assert.equal(questions.questionFor('queries').key, 'site');
+  assert.equal(questions.questionFor('decay').key, 'improve');
+  assert.equal(questions.questionFor('closed').key, 'changes');
+  assert.equal(questions.questionFor('ask').key, 'ask');
+  assert.deepEqual(questions.QUESTIONS.find((q) => q.key === 'ask').tabs, []);
   assert.deepEqual(
-    plan.map((e) => e.label),
-    ['This week', 'Monthly report', 'Newsroom']
+    questions.QUESTION_ENTRIES.map((e) => e.route).sort(),
+    Object.keys(app.ROUTES)
+      .filter((r) => !['settings', 'print/week', 'ask'].includes(r))
+      .sort()
+  );
+});
+
+test('the questions come in the order of the design, with the tabs of each', () => {
+  const shape = (key) =>
+    questions.QUESTIONS.find((q) => q.key === key).tabs.map((t) => [t.label, t.items.map((i) => i.route)]);
+  assert.deepEqual(shape('do'), [
+    ['This week', ['week']],
+    ['Newsroom', ['newsroom']],
+    ['Monthly report', ['month']],
+  ]);
+  assert.deepEqual(
+    shape('site').map(([label]) => label),
+    ['Search', 'Keywords', 'Competitors', 'Site health', 'AI visibility', 'Visitors', 'Spend']
+  );
+  assert.deepEqual(shape('improve'), [
+    ['All ideas, ranked', ['opportunities']],
+    ['Pages losing views', ['decay']],
+    ['Almost on page one', ['runner-up']],
+    ['Two pages, one search', ['cannibalization']],
+    ['Searches with no page', ['content-gaps']],
+    ['Extra searches a page could win', ['secondary-keywords']],
+    ['Pages that need links', ['links']],
+    ['Every search and its page', ['keyword-map']],
+  ]);
+  assert.deepEqual(shape('changes'), [
+    ['Verdicts', ['results']],
+    ['Done and put away', ['closed']],
+  ]);
+  // The site question keeps the Data tabs as they were.
+  assert.equal(questions.QUESTIONS.find((q) => q.key === 'site').tabs, dataTabs.DATA_TABS);
+});
+
+test('the sidebar links each question to its first page and counts what it counted before', () => {
+  const by = (key) => nav.NAV.find((e) => e.key === key);
+  assert.equal(by('do').count, 'worries');
+  assert.equal(by('do').tone, 'danger');
+  assert.deepEqual(by('do').unit, ['worry', 'worries']);
+  assert.equal(by('site').count, 'auditToFix');
+  assert.equal(by('improve').count, 'opportunities');
+  assert.deepEqual(by('improve').unit, ['idea', 'ideas']);
+  assert.equal(by('changes').count, undefined);
+  assert.equal(by('ask').count, undefined);
+  assert.equal(
+    by('do').explain,
+    'The few things worth doing this week, the news worth writing about, and the monthly report.'
+  );
+  assert.equal(
+    by('ask').explain,
+    "Ask a question about your search data. Claude is given the desk's numbers and changes nothing."
+  );
+  const side = { kids: nav.buildNav(fake, { worries: 3, opportunities: 12 }) };
+  const links = find(side, (n) => n.tag === 'a' && n.attrs.class === 'nav-link');
+  assert.deepEqual(
+    links.map((a) => [a.attrs.dataset.route, a.attrs.href]),
+    [
+      ['do', '#/week'],
+      ['site', '#/performance'],
+      ['improve', '#/opportunities'],
+      ['changes', '#/results'],
+      ['ask', '#/ask'],
+      ['settings', '#/settings'],
+    ]
+  );
+  // A divider sits between Ask a question and Settings, and the ask field stays under Ask.
+  assert.equal(find(side, (n) => n.tag === 'hr' && n.attrs.class === 'nav-divider').length, 1);
+  assert.equal(find(side, (n) => n.tag === 'form').length, 1);
+  assert.match(textOf(links[0]), /What should I do this week\?.*3 worries/);
+  assert.match(textOf(links[2]), /12 ideas/);
+});
+
+test('the sidebar draws with counts not loaded and with counts missing', () => {
+  for (const counts of [null, {}]) {
+    const side = { kids: nav.buildNav(fake, counts) };
+    assert.equal(find(side, (n) => n.tag === 'a' && n.attrs.class === 'nav-link').length, 6);
+  }
+  const blank = { kids: nav.buildNav(fake, null) };
+  assert.equal(textOf(find(blank, (n) => n.attrs?.dataset?.count === 'worries')[0]), '');
+});
+
+test('plain names replace the SEO words', () => {
+  const want = {
+    decay: ['Pages losing views', 'Decay'],
+    'runner-up': ['Almost on page one', 'Runner-up keywords'],
+    cannibalization: ['Two pages, one search', 'Cannibalization'],
+    'content-gaps': ['Searches with no page', 'Content gaps'],
+    'secondary-keywords': ['Extra searches a page could win', 'Secondary keywords'],
+    links: ['Pages that need links', 'Internal links'],
+    'keyword-map': ['Every search and its page', 'Keyword map'],
+  };
+  for (const [route, [label, also]] of Object.entries(want)) {
+    assert.equal(nav.entryFor(route).label, label, route);
+    assert.equal(nav.entryFor(route).also, also, route);
+  }
+  assert.equal(nav.entryFor('opportunities').label, 'All ideas, ranked');
+  assert.equal(nav.entryFor('settings').label, 'Settings');
+  // The search words only appear as the "also called" name, never as the label.
+  for (const e of questions.QUESTION_ENTRIES) if (e.also) assert.notEqual(e.also, e.label);
+});
+
+test('question text has no dashes', () => {
+  const dash = /[\u2013\u2014]/;
+  for (const q of questions.QUESTIONS) {
+    assert.doesNotMatch(`${q.label} ${q.explain}`, dash, q.key);
+    for (const t of q.tabs) assert.doesNotMatch(t.label, dash);
+  }
+  for (const e of [...questions.QUESTION_ENTRIES, ...nav.NAV_ENTRIES])
+    assert.doesNotMatch(`${e.label} ${e.explain} ${e.also ?? ''}`, dash, e.route);
+  for (const e of nav.NAV_ENTRIES) assert.ok(e.explain, e.route);
+});
+
+test('Newsroom is a tab of the first question, counting fresh stories', () => {
+  const tabs = questions.QUESTIONS.find((q) => q.key === 'do').tabs;
+  assert.deepEqual(
+    tabs.map((t) => t.label),
+    ['This week', 'Newsroom', 'Monthly report']
   );
   const e = nav.entryFor('newsroom');
   assert.equal(e.count, 'newsroom');
@@ -134,7 +247,7 @@ test('Newsroom sits in the Plan group under Monthly report, counting fresh stori
   assert.equal(app.SOURCE_NAMES.news, 'News feeds');
 });
 
-test('every count key from /api/nav has a sidebar entry or a Data tab item', () => {
+test('every count key from /api/nav has a question or a tab item', () => {
   const keys = [
     'keywordMap',
     'cannibalization',
@@ -149,10 +262,9 @@ test('every count key from /api/nav has a sidebar entry or a Data tab item', () 
     'newsroom',
   ];
   assert.deepEqual(
-    [...nav.NAV_ENTRIES, ...dataTabs.DATA_ENTRIES]
-      .filter((e) => e.count)
-      .map((e) => e.count)
-      .sort(),
+    [
+      ...new Set([...questions.QUESTIONS, ...questions.QUESTION_ENTRIES].filter((e) => e.count).map((e) => e.count)),
+    ].sort(),
     [...keys].sort()
   );
 });
@@ -184,6 +296,15 @@ test('old addresses go to their new page and keep their parameters', () => {
   assert.deepEqual(app.resolveRoute('queries', 'tab=pages'), { name: 'pages', query: 'tab=pages', moved: true });
   assert.equal(app.OLD_ROUTES.search, 'performance');
   assert.equal(app.OLD_ROUTES.health, 'audit');
+});
+
+test('short addresses land on the first tab', () => {
+  assert.deepEqual(app.resolveRoute('do'), { name: 'week', query: '', moved: true });
+  assert.deepEqual(app.resolveRoute('improve'), { name: 'opportunities', query: '', moved: true });
+  assert.deepEqual(app.resolveRoute('site'), { name: 'performance', query: '', moved: true });
+  assert.equal(Object.hasOwn(app.ROUTES, 'do'), false);
+  assert.equal(Object.hasOwn(app.ROUTES, 'improve'), false);
+  assert.equal(Object.hasOwn(app.ROUTES, 'site'), false);
 });
 
 test('#/data lands on Performance', () => {
@@ -259,35 +380,9 @@ test('the Technical audit entry shows the open critical and high issues, a tick 
   for (const v of [two, none]) assert.doesNotMatch(v.text + v.label, /93|71|score/i);
 });
 
-test('the insight quick links row lists the six insights in the founder reference order', () => {
-  assert.deepEqual(nav.INSIGHT_LINKS, [
-    'decay',
-    'cannibalization',
-    'runner-up',
-    'secondary-keywords',
-    'links',
-    'content-gaps',
-  ]);
-  for (const r of nav.INSIGHT_LINKS) assert.ok(nav.entryFor(r), r);
-  // Built with a stand-in for h: the current page is marked, counts show, a missing count is a dash.
-  const h = (tag, attrs, ...kids) => ({ tag, attrs, kids: kids.flat(Infinity).filter((k) => k != null) });
-  const row = nav.insightLinks(h, 'decay', { decay: 7 });
-  const links = row.kids;
-  assert.equal(links.length, 6);
-  assert.equal(links[0].attrs['aria-current'], 'page');
-  assert.equal(links[1].attrs['aria-current'], null);
-  // Each link: label, then the count slot (visible number hidden from screen readers, then words).
-  const [badge, words] = links[0].kids[1].kids;
-  assert.equal(badge.kids[0], '7');
-  assert.equal(badge.attrs['aria-hidden'], 'true');
-  assert.equal(words.attrs.class, 'sr-only');
-  assert.equal(words.kids[0], ', 7 pages');
-  assert.equal(links[3].kids[1].kids[0].kids[0], '-');
-  assert.equal(links[3].kids[1].kids[1].kids[0], ', Not available yet.');
-  // Before the counts arrive the slot shows nothing.
-  const empty = nav.insightLinks(h, 'decay', null).kids[0].kids[1].kids;
-  assert.equal(empty[0].kids[0], '');
-  assert.equal(empty[0].attrs.hidden, true);
+test('the insight quick links row is gone: the question tabs replace it', () => {
+  assert.equal(nav.insightLinks, undefined);
+  assert.equal(nav.INSIGHT_LINKS, undefined);
 });
 
 test('warning and danger tints only above zero, only on the counts that carry one', () => {
@@ -437,12 +532,12 @@ test('the Data tabs come in the order of the design', () => {
   assert.equal(dataTabs.dataTabFor('queries'), dataTabs.dataTabFor('performance'));
 });
 
-test('the Data sidebar entry stands for every measuring page', () => {
-  const data = nav.NAV.find((g) => g.group === 'Data').items[0];
-  assert.equal(data.label, 'Data');
+test('the site question stands for every measuring page', () => {
+  const site = nav.NAV.find((e) => e.key === 'site');
+  assert.equal(site.label, 'How is the site doing?');
   assert.equal(
-    data.explain,
-    'Every number the desk measures in one place: search, keywords, competitors, site health, AI, visitors and spend.'
+    site.explain,
+    'Every number the desk measures: search, keywords, competitors, site health, AI, visitors and spend.'
   );
 });
 
@@ -451,7 +546,7 @@ test('entryFor keeps labels for Data pages', () => {
   assert.equal(nav.entryFor('performance').label, 'Performance');
   assert.equal(nav.entryFor('keywords').label, 'Keywords');
   assert.equal(nav.entryFor('spend').label, 'Spend');
-  assert.equal(nav.entryFor('data').label, 'Data');
+  assert.equal(nav.entryFor('data'), undefined);
 });
 
 test('Data tab text has no dashes', () => {
@@ -461,19 +556,8 @@ test('Data tab text has no dashes', () => {
   }
 });
 
-// A stand-in for h, so the strip can be built and read under node.
-const fake = (tag, attrs, ...kids) => ({ tag, attrs: attrs ?? {}, kids: kids.flat(Infinity).filter((k) => k != null) });
-const find = (node, test, out = []) => {
-  if (node && typeof node === 'object') {
-    if (test(node)) out.push(node);
-    for (const k of node.kids ?? []) find(k, test, out);
-  }
-  return out;
-};
-const textOf = (node) => (typeof node === 'object' ? node.kids.map(textOf).join('') : String(node));
-
 test('the strip marks the current tab and links each tab to its first page', () => {
-  const strip = dataTabs.dataStrip(fake, 'queries', null);
+  const strip = questions.questionStrip(fake, 'queries', null);
   const links = find(strip, (n) => n.tag === 'a');
   const tabs = links.filter((a) => a.attrs.class.split(' ').includes('tab'));
   assert.deepEqual(
@@ -496,8 +580,51 @@ test('the strip marks the current tab and links each tab to its first page', () 
   );
 });
 
+test("the strip marks the current question's tab and has a sub-row only for a tab with several pages", () => {
+  const tabsOf = (strip) => find(strip, (n) => n.tag === 'a').filter((a) => a.attrs.class.split(' ').includes('tab'));
+  const subsOf = (strip) => find(strip, (n) => n.attrs?.class?.includes('q-subtabs'));
+  const search = questions.questionStrip(fake, 'queries', null);
+  assert.equal(search.attrs.class, 'q-strip');
+  assert.deepEqual(
+    tabsOf(search)
+      .filter((a) => a.attrs['aria-current'] === 'page')
+      .map((a) => textOf(a)),
+    ['Search']
+  );
+  assert.equal(subsOf(search).length, 1);
+  const decay = questions.questionStrip(fake, 'decay', null);
+  assert.equal(tabsOf(decay).length, 8);
+  assert.equal(subsOf(decay).length, 0);
+  assert.deepEqual(
+    tabsOf(decay)
+      .filter((a) => a.attrs['aria-current'] === 'page')
+      .map((a) => a.attrs.href),
+    ['#/decay']
+  );
+  assert.equal(tabsOf(questions.questionStrip(fake, 'week', null)).length, 3);
+  assert.equal(tabsOf(questions.questionStrip(fake, 'results', null)).length, 2);
+});
+
+test("the strip draws with counts not loaded, and shows each tab's count once they are", () => {
+  const strip = questions.questionStrip(fake, 'decay', null);
+  const slots = find(strip, (n) => n.attrs?.dataset?.count);
+  assert.equal(slots.length, 8);
+  for (const slot of slots) assert.equal(textOf(slot), '');
+  const loaded = questions.questionStrip(fake, 'decay', { decay: 16, opportunities: 40 });
+  assert.match(textOf(find(loaded, (n) => n.attrs?.dataset?.count === 'decay')[0]), /16/);
+  // A key the server does not send is a dash, not an error.
+  assert.match(textOf(find(loaded, (n) => n.attrs?.dataset?.count === 'runnerUp')[0]), /-/);
+});
+
+test('tabFor names the tab a route sits on', () => {
+  assert.equal(questions.tabFor('queries').label, 'Search');
+  assert.equal(questions.tabFor('decay').label, 'Pages losing views');
+  assert.equal(questions.tabFor('ask'), undefined);
+  assert.equal(questions.tabFor('settings'), undefined);
+});
+
 test('a tab with one page has no second row', () => {
-  const strip = dataTabs.dataStrip(fake, 'ai', null);
+  const strip = questions.questionStrip(fake, 'ai', null);
   const links = find(strip, (n) => n.tag === 'a');
   assert.equal(links.length, 7);
   assert.deepEqual(
@@ -507,11 +634,11 @@ test('a tab with one page has no second row', () => {
 });
 
 test('the Site health tab shows its count, and nothing before the counts load', () => {
-  const none = dataTabs.dataStrip(fake, 'audit', null);
+  const none = questions.questionStrip(fake, 'audit', null);
   const slot = (strip) => find(strip, (n) => n.attrs?.dataset?.count === 'auditToFix');
   assert.equal(slot(none).length, 1);
   assert.equal(textOf(slot(none)[0]), '');
-  const two = dataTabs.dataStrip(fake, 'audit', { auditToFix: 2, auditOpen: 2 });
+  const two = questions.questionStrip(fake, 'audit', { auditToFix: 2, auditOpen: 2 });
   assert.match(textOf(slot(two)[0]), /2 to fix/);
   // Only the Site health tab carries a count.
   assert.equal(find(two, (n) => n.attrs?.dataset?.count).length, 1);

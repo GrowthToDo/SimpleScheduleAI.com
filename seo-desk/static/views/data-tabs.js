@@ -1,15 +1,12 @@
-// The Data tabs: one sidebar entry (Data) and a strip of tabs across the top of every measuring
-// page. Each tab groups pages that already exist; the routes and view modules do not change.
+// The tabs of the question "How is the site doing?": one tab per measuring area. Each tab groups
+// pages that already exist; the routes and view modules do not change. views/questions.js uses
+// DATA_TABS as that question's tabs and draws the strip (questionStrip).
 //
 //   DATA_TABS              the tabs, in order, each with its items: {route, label, explain, count?, tone?, unit?}
 //   DATA_ENTRIES           every item, flat
-//   dataTabFor(route)      the tab a route belongs to, or undefined (the route is not a Data page)
-//   dataStrip(h, route, counts)  the tab row, and a row of sub-tabs when the tab has several pages
+//   dataTabFor(route)      the tab a route belongs to, or undefined (the route is not a measuring page)
 //
-// `counts` is the reply of GET /api/nav, or null before it arrives (the strip then shows no number).
 // The pure parts are tested in tests/shell.test.mjs.
-
-import { countSlot } from './nav.js';
 
 export const DATA_TABS = [
   {
@@ -73,47 +70,3 @@ export const DATA_TABS = [
 export const DATA_ENTRIES = DATA_TABS.flatMap((t) => t.items);
 
 export const dataTabFor = (route) => DATA_TABS.find((t) => t.items.some((i) => i.route === route));
-
-// The strip above a Data page: one link per tab (each opens the tab's first page), the current tab
-// marked; under it, when the tab holds several pages, one link per page with the current one marked.
-export function dataStrip(h, route, counts = null) {
-  const current = dataTabFor(route);
-  const tabs = h(
-    'nav',
-    { class: 'tabs data-tabs', 'aria-label': 'Data' },
-    DATA_TABS.map((t) => {
-      const counted = t.items.find((i) => i.count);
-      return h(
-        'a',
-        {
-          class: 'tab',
-          href: `#/${t.items[0].route}`,
-          'aria-current': t === current ? 'page' : null,
-          title: t.items[0].explain,
-        },
-        t.label,
-        counted ? countSlot(h, counted, counts) : null
-      );
-    })
-  );
-  const subs =
-    current && current.items.length > 1
-      ? h(
-          'nav',
-          { class: 'insight-links data-subtabs', 'aria-label': `${current.label} pages` },
-          current.items.map((i) =>
-            h(
-              'a',
-              {
-                class: 'insight-link',
-                href: `#/${i.route}`,
-                'aria-current': i.route === route ? 'page' : null,
-                title: i.explain,
-              },
-              i.label
-            )
-          )
-        )
-      : null;
-  return h('div', { class: 'data-strip' }, tabs, subs);
-}

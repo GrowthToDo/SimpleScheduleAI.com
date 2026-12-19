@@ -3,7 +3,7 @@
 // the link. The list itself is views/links.js (also used on All
 // opportunities); this page gives it its own place in the sidebar, under the insight links row.
 
-import { insightLinks, entryFor, countText } from './nav.js';
+import { entryFor, countText } from './nav.js';
 import { linksPanel } from './links.js';
 
 export async function render(el, ctx) {
@@ -47,7 +47,6 @@ export async function render(el, ctx) {
   };
   ctx.mount(
     el,
-    insightLinks(h, 'links', nav?.counts ?? {}),
     h(
       'div',
       { class: 'page-head' },

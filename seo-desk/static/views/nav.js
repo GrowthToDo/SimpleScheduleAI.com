@@ -1,149 +1,44 @@
-// The sidebar: four groups of pages, each entry with its route, its label (the standard SEO term),
-// one plain sentence saying what it means, and the count it shows from GET /api/nav.
+// The sidebar: the five questions, a divider, then Settings. Each question is one link to its first
+// page, with its own count; the pages under a question open as tabs (views/questions.js). Each page
+// has a plain label, the search word it replaces (`also`), and one plain sentence saying what it is.
 //
-//   NAV                      the groups and entries, in sidebar order
-//   NAV_ENTRIES              every entry, flat
-//   entryFor(route)          one entry (the Data tab pages too), or undefined
+//   NAV                      the sidebar's links in order: the five questions, then Settings
+//   NAV_ENTRIES              every page entry, flat, Settings last
+//   entryFor(route)          one page entry, the question pages and Settings included, or undefined
 //   countText(value)         the number as shown; null (source never pulled) is a dash
 //   countTone(entry, value)  'warn', 'danger' or '' (a tint only when the count is above zero)
 //   countTitle(entry, value) the hover text for a count
-//   ASK_ENTRY                the Ask page, drawn above the groups (not in NAV_ENTRIES)
+//   ASK_ENTRY                the Ask page (the fifth question has no tabs, so it is not in NAV_ENTRIES)
 //   askBlock(h, onAsk)       the Ask link and the compact ask field
 //   buildNav(h, counts, {onAsk})  the <nav> contents (browser only)
 //
 // The pure parts are tested in tests/shell.test.mjs.
 
-import { DATA_ENTRIES } from './data-tabs.js';
+import { QUESTIONS, QUESTION_ENTRIES } from './questions.js';
 
-export const NAV = [
-  {
-    group: 'Plan',
-    items: [
-      {
-        route: 'week',
-        label: 'This week',
-        explain: 'The few things worth doing this week, and what may be going wrong.',
-        count: 'worries',
-        tone: 'danger',
-        unit: ['worry', 'worries'],
-      },
-      {
-        route: 'month',
-        label: 'Monthly report',
-        explain: 'One calendar month on one page, against the month before, to save as a PDF.',
-      },
-      {
-        route: 'newsroom',
-        label: 'Newsroom',
-        explain: 'Up to five news stories suggested for this week, checked against what you have written.',
-        count: 'newsroom',
-        unit: ['suggested story', 'suggested stories'],
-      },
-    ],
-  },
-  {
-    group: 'Data',
-    items: [
-      {
-        route: 'data',
-        label: 'Data',
-        explain:
-          'Every number the desk measures in one place: search, keywords, competitors, site health, AI, visitors and spend.',
-      },
-    ],
-  },
-  {
-    group: 'Insights',
-    items: [
-      {
-        route: 'keyword-map',
-        label: 'Keyword map',
-        explain: 'Every keyword you target or already show for, and the page it maps to.',
-        count: 'keywordMap',
-        unit: ['keyword', 'keywords'],
-      },
-      {
-        route: 'cannibalization',
-        label: 'Cannibalization',
-        explain: 'Two of your pages are competing for the same search.',
-        count: 'cannibalization',
-        tone: 'warn',
-        unit: ['search', 'searches'],
-      },
-      {
-        route: 'runner-up',
-        label: 'Runner-up keywords',
-        explain: 'Searches where you sit just off page one.',
-        count: 'runnerUp',
-        unit: ['search', 'searches'],
-      },
-      {
-        route: 'secondary-keywords',
-        label: 'Secondary keywords',
-        explain: 'Searches a page already appears for but does not target.',
-        count: 'secondaryKeywords',
-        unit: ['search', 'searches'],
-      },
-      {
-        route: 'content-gaps',
-        label: 'Content gaps',
-        explain: 'Searches you already appear for that no page is written for.',
-        count: 'contentGaps',
-        unit: ['gap', 'gaps'],
-      },
-      {
-        route: 'decay',
-        label: 'Decay',
-        explain: 'Pages that are being shown less than before.',
-        count: 'decay',
-        tone: 'warn',
-        unit: ['page', 'pages'],
-      },
-      {
-        route: 'links',
-        label: 'Internal links',
-        explain: 'Pages that would gain from more links, with how many pages link to each now.',
-        count: 'internalLinks',
-        unit: ['link to add', 'links to add'],
-      },
-      {
-        route: 'opportunities',
-        label: 'All opportunities',
-        explain: 'Every open opportunity of every kind, in one list.',
-        count: 'opportunities',
-        unit: ['open opportunity', 'open opportunities'],
-      },
-    ],
-  },
-  {
-    group: 'Workspace',
-    items: [
-      { route: 'results', label: 'Did it work?', explain: 'The verdict on each page change, 28 days on.' },
-      {
-        route: 'closed',
-        label: 'Closed',
-        explain: 'Everything marked Done, Ignored or put away, so nothing is done twice.',
-      },
-      { route: 'settings', label: 'Settings', explain: 'Data sources, schedules and the desk itself.' },
-    ],
-  },
-];
+const SETTINGS_ENTRY = {
+  route: 'settings',
+  label: 'Settings',
+  explain: 'Data sources, schedules and the desk itself.',
+};
 
-export const NAV_ENTRIES = NAV.flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })));
+// A question's link goes to its first tab's first page; the Ask page is its own address.
+const firstRoute = (q) => q.tabs[0]?.items[0]?.route ?? q.key;
 
-// The Ask page sits above the groups, with a small ask field under its link (buildNav draws both).
+export const NAV = [...QUESTIONS, SETTINGS_ENTRY];
+
+export const NAV_ENTRIES = [...QUESTION_ENTRIES, SETTINGS_ENTRY];
+
+// The Ask page is the fifth question; it has no tab pages, so its entry stands alone for titles.
 export const ASK_ENTRY = {
   route: 'ask',
-  label: 'Ask',
+  label: 'Ask a question',
   explain: "Ask a question about your search data. Claude is given the desk's numbers and changes nothing.",
 };
 
-// The Data tab pages are not sidebar entries, but they keep their own label and sentence here, so a
-// page title (and a count's wording) stays right.
+// A page title (and a count's wording) comes from here: every tab page keeps its own label and sentence.
 export const entryFor = (route) =>
-  NAV_ENTRIES.find((e) => e.route === route) ??
-  DATA_ENTRIES.find((e) => e.route === route) ??
-  (route === ASK_ENTRY.route ? ASK_ENTRY : undefined);
+  NAV_ENTRIES.find((e) => e.route === route) ?? (route === ASK_ENTRY.route ? ASK_ENTRY : undefined);
 
 // What each count needs before it can be counted, for the hover text of a dash.
 const NEEDS = {
@@ -235,8 +130,8 @@ export function countView(entry, counts) {
 
 // ------------------------------------------------------------------ the DOM part
 
-// The Ask link and the compact ask field above the groups. `onAsk(question)` is called with the
-// trimmed question when the field is sent (the shell opens #/ask with it).
+// The compact ask field under the Ask link. `onAsk(question)` is called with the trimmed question
+// when the field is sent (the shell opens #/ask with it).
 export function askBlock(h, onAsk = () => {}) {
   const field = h('input', {
     class: 'input side-ask-input',
@@ -248,78 +143,61 @@ export function askBlock(h, onAsk = () => {}) {
     'aria-label': 'Ask about your search data',
   });
   return h(
-    'div',
-    { class: 'nav-group nav-ask' },
-    h(
-      'a',
-      {
-        class: 'nav-link',
-        href: `#/${ASK_ENTRY.route}`,
-        dataset: { route: ASK_ENTRY.route },
-        title: ASK_ENTRY.explain,
+    'form',
+    {
+      class: 'side-ask',
+      role: 'search',
+      'aria-label': 'Ask a question',
+      onsubmit: (e) => {
+        e.preventDefault();
+        const q = field.value.trim();
+        if (!q) return field.focus();
+        field.value = '';
+        onAsk(q);
       },
-      h('span', { class: 'nav-text' }, ASK_ENTRY.label)
-    ),
-    h(
-      'form',
-      {
-        class: 'side-ask',
-        role: 'search',
-        'aria-label': 'Ask a question',
-        onsubmit: (e) => {
-          e.preventDefault();
-          const q = field.value.trim();
-          if (!q) return field.focus();
-          field.value = '';
-          onAsk(q);
-        },
-      },
-      field,
-      h('button', { type: 'submit', class: 'btn btn-small side-ask-go' }, 'Ask')
-    )
+    },
+    field,
+    h('button', { type: 'submit', class: 'btn btn-small side-ask-go' }, 'Ask')
   );
 }
 
-// Builds the <nav> contents: the Ask block, then one block per group, a link per entry with its
-// count. `h` is the shell's element helper, passed in so this module needs no DOM under node.
+// Builds the <nav> contents: a link per question (with its count), the ask field under the last,
+// a divider, then Settings. `h` is the shell's element helper, passed in so this module needs no DOM
+// under node.
 export function buildNav(h, counts = null, { onAsk } = {}) {
-  return [askBlock(h, onAsk), ...buildGroups(h, counts)];
-}
-
-function buildGroups(h, counts) {
-  return NAV.map((g) => {
-    const id = `nav-${g.group.toLowerCase().replace(/\W+/g, '-')}`;
-    return h(
+  const link = (e, route, key) =>
+    h(
+      'a',
+      { class: 'nav-link', href: `#/${route}`, dataset: { route: key }, title: e.explain },
+      h('span', { class: 'nav-text' }, e.label),
+      e.count ? countSlot(h, e, counts) : null
+    );
+  return [
+    h(
       'div',
       { class: 'nav-group' },
-      h('p', { class: 'nav-label', id }, g.group),
       h(
         'ul',
-        { class: 'nav-list', 'aria-labelledby': id },
-        g.items.map((e) =>
-          h(
-            'li',
-            {},
-            h(
-              'a',
-              { class: 'nav-link', href: `#/${e.route}`, dataset: { route: e.route }, title: e.explain },
-              h('span', { class: 'nav-text' }, e.label),
-              e.count ? countSlot(h, e, counts) : null
-            )
-          )
-        )
+        { class: 'nav-list', 'aria-label': 'Questions' },
+        QUESTIONS.map((q) => h('li', {}, link(q, firstRoute(q), q.key), q.key === 'ask' ? askBlock(h, onAsk) : null))
       )
-    );
-  });
+    ),
+    h('hr', { class: 'nav-divider' }),
+    h(
+      'div',
+      { class: 'nav-group' },
+      h('ul', { class: 'nav-list' }, h('li', {}, link(SETTINGS_ENTRY, SETTINGS_ENTRY.route, SETTINGS_ENTRY.route)))
+    ),
+  ];
 }
 
-// The count beside a link (also on the Data tab strip): the visible number (hidden from screen
+// The count beside a link (also on the question tab strip): the visible number (hidden from screen
 // readers) and the same fact in words, visually hidden, so it is part of the link's name.
 export function countSlot(h, entry, counts) {
   const v = countView(entry, counts);
   return h(
     'span',
-    { class: 'nav-count-slot', dataset: { count: entry.count } },
+    { class: 'nav-count-slot', dataset: { count: entry.count, for: entry.key ?? entry.route } },
     h('span', { class: badgeClass(v), 'aria-hidden': 'true', title: v.title || null, hidden: !v.text }, v.text),
     h('span', { class: 'sr-only' }, v.label ? `, ${v.label}` : '')
   );
@@ -327,36 +205,14 @@ export function countSlot(h, entry, counts) {
 
 const badgeClass = (v) => `nav-count${v.tone ? ` is-${v.tone}` : ''}`;
 
-// The row of quick links at the top of each insight page, so moving between insights is one click.
-export const INSIGHT_LINKS = ['decay', 'cannibalization', 'runner-up', 'secondary-keywords', 'links', 'content-gaps'];
-
-// The quick links row: the current insight is marked, each link shows its count from /api/nav.
-// `counts` may be null (not loaded yet): the row then shows the links without numbers.
-export function insightLinks(h, current, counts = null) {
-  return h(
-    'nav',
-    { class: 'insight-links', 'aria-label': 'Insights' },
-    INSIGHT_LINKS.map((route) => {
-      const e = entryFor(route);
-      return h(
-        'a',
-        {
-          class: 'insight-link',
-          href: `#/${route}`,
-          'aria-current': route === current ? 'page' : null,
-          title: e.explain,
-        },
-        e.label,
-        countSlot(h, e, counts)
-      );
-    })
-  );
-}
-
 // Updates the counts in a nav already on the page, without rebuilding the links.
 export function updateCounts(navEl, counts) {
   for (const slot of navEl.querySelectorAll('.nav-count-slot')) {
-    const entry = [...NAV_ENTRIES, ...DATA_ENTRIES].find((e) => e.count === slot.dataset.count);
+    // A slot belongs to one question link or one tab page (data-for); the count key alone is not
+    // enough, because a question and its first tab can share one (Improve and All ideas, ranked).
+    const entry =
+      [...QUESTIONS, ...NAV_ENTRIES].find((e) => (e.key ?? e.route) === slot.dataset.for && e.count) ??
+      [...QUESTIONS, ...NAV_ENTRIES].find((e) => e.count === slot.dataset.count);
     const v = countView(entry, counts);
     const [badge, words] = slot.children;
     badge.textContent = v.text;

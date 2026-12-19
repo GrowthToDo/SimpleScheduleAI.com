@@ -241,6 +241,12 @@ textarea {
   margin-top: 16px;
 }
 
+.nav-divider {
+  margin: 14px 10px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
 .nav-label {
   padding: 0 10px 6px;
   font-family: var(--mono);
@@ -532,7 +538,7 @@ textarea {
   gap: 8px;
 }
 
-/* The quick links at the top of each insight page (views/nav.js insightLinks). */
+/* The row of sub-tab links under a question tab (views/questions.js); it was the insight quick links. */
 .insight-links {
   display: flex;
   flex-wrap: wrap;
@@ -868,33 +874,33 @@ button.tile:hover {
   color: var(--accent-text);
 }
 
-/* The Data tab strip above every measuring page (views/data-tabs.js): one row of tabs that scrolls
+/* The tab strip above every page under a question (views/questions.js): one row of tabs that scrolls
    sideways when it is wider than the screen, and under it the pages of the current tab. */
-.data-strip {
+.q-strip {
   margin-bottom: 18px;
 }
 
-.data-strip .tabs {
+.q-strip .tabs {
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
   margin-bottom: 12px;
 }
 
-.data-tabs .tab {
+.q-tabs .tab {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-.data-subtabs {
+.q-subtabs {
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
   margin-bottom: 0;
 }
 
-.data-subtabs .insight-link {
+.q-subtabs .insight-link {
   flex: none;
   padding: 5px 12px;
   white-space: nowrap;
@@ -3852,11 +3858,7 @@ a.tile.lk-tile:hover {
 
 /* ------------------------------------------------------------------ Ask (views/ask.js, nav.js) */
 
-/* The Ask link and the small ask field above the sidebar groups. */
-.nav-ask {
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
+/* The small ask field under the Ask a question link in the sidebar. */
 
 .side-ask {
   display: flex;

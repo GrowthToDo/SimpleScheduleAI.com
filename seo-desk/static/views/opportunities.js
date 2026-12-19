@@ -3,6 +3,7 @@
 // "competing" full view (#/opportunities?view=competing) now lives on the Cannibalization page.
 
 import { renderCard } from './card.js';
+import { entryFor } from './nav.js';
 import { linksPanel, openCount } from './links.js';
 
 // Open (new, in progress or came back) is the one definition the sidebar and the insight pages use;
@@ -434,7 +435,7 @@ async function renderList(el, ctx) {
       h(
         'div',
         {},
-        h('h1', { class: 'page-title' }, 'All opportunities'),
+        h('h1', { class: 'page-title' }, entryFor('opportunities').label),
         h('p', { class: 'page-sub' }, 'Every open opportunity of every kind, in one list, ranked by score.'),
         data.range ? h('p', { class: 'page-sub ins-note' }, `Numbers cover ${fmt.range(data.range)}.`) : null,
         // The click rates every extra clicks estimate rests on, in the server's words.

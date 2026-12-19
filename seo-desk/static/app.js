@@ -7,7 +7,7 @@
 
 import { openDrawer, closeDrawer, isDrawerOpen } from './views/drawer.js';
 import { buildNav, updateCounts, entryFor } from './views/nav.js';
-import { dataTabFor, dataStrip } from './views/data-tabs.js';
+import { questionFor, questionStrip } from './views/questions.js';
 import { themeSwitch, drawFavicon } from './theme.js';
 import { handOver } from './views/ask.js';
 
@@ -46,9 +46,17 @@ export const ROUTES = {
   'print/week': 'print-week',
 };
 
-// Addresses from before the sidebar, kept working. `data` is the sidebar's one Data entry: it opens
-// the first Data tab (views/data-tabs.js).
-export const OLD_ROUTES = { search: 'performance', health: 'audit', data: 'performance' };
+// Addresses from before the sidebar, kept working. `do`, `improve` and `site` are the sidebar's
+// question names (views/questions.js): each opens the first tab of its question. `data` was the one
+// Data entry of the last sidebar and still opens Performance.
+export const OLD_ROUTES = {
+  search: 'performance',
+  health: 'audit',
+  data: 'performance',
+  do: 'week',
+  improve: 'opportunities',
+  site: 'performance',
+};
 
 // The old Search page's Searches and Target keywords lists and its filters now live under
 // Queries, so an old link that names one of them lands there with its parameters. Its Pages list
@@ -520,8 +528,8 @@ async function loadCounts() {
     navCounts = data?.counts ?? null;
     const navEl = document.getElementById('nav');
     if (navEl) updateCounts(navEl, navCounts);
-    // The Data tab strip is drawn inside the page, so it takes the new counts here too.
-    const strip = document.querySelector('#view .data-strip');
+    // The tab strip is drawn inside the page, so it takes the new counts here too.
+    const strip = document.querySelector('#view .q-strip');
     if (strip) updateCounts(strip, navCounts);
     document.dispatchEvent(new CustomEvent('countschange', { detail: navCounts }));
   } catch {
@@ -691,8 +699,8 @@ function makeCtx(name, params) {
 }
 
 function markCurrent(name) {
-  // Every Data page lights the one Data entry in the sidebar.
-  const entry = dataTabFor(name) ? 'data' : name;
+  // Every page under a question lights that question's link; Settings lights itself.
+  const entry = questionFor(name)?.key ?? name;
   for (const a of document.querySelectorAll('#nav a')) {
     if (a.dataset.route === entry) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -722,8 +730,10 @@ async function render({ keepScroll = false } = {}) {
     await mod.render(box, makeCtx(name, params));
     if (token !== renderToken) return;
     clearTimeout(slow);
-    // A Data page gets the tab strip above its own nodes; the view module is not told.
-    const strip = dataTabFor(name) ? dataStrip(h, name, getCounts()) : null;
+    // A page under a question gets that question's tab strip above its own nodes (the Ask page has no
+    // tabs); the view module is not told.
+    const question = questionFor(name);
+    const strip = question && question.tabs.length ? questionStrip(h, name, getCounts()) : null;
     view.replaceChildren(...(strip ? [strip] : []), ...box.childNodes);
     if (keepScroll) window.scrollTo(0, y);
     else window.scrollTo(0, 0);

@@ -10,7 +10,7 @@
 // The pure helpers (KM_FILTERS, filterRows, sourceTags, statusText) import nothing from the
 // browser at load time. Keywords and page paths are data and go in as text.
 
-import { insightLinks, entryFor, countText } from './nav.js';
+import { entryFor, countText } from './nav.js';
 import { dataTable } from './table.js';
 import { askTarget, adoptKeywords, ignoreKeywords, livePages } from './search-drawer.js';
 
@@ -243,7 +243,6 @@ export async function render(el, ctx) {
 
   ctx.mount(
     el,
-    insightLinks(h, 'keyword-map', nav?.counts ?? ctx.counts() ?? {}),
     h(
       'div',
       { class: 'page-head' },

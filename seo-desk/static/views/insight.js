@@ -12,7 +12,7 @@
 // hover lines with numbers in them come from the server (null means not enough data yet); this page
 // never works out a percentage, a priority or a brief, and draws no bar for a null share.
 
-import { insightLinks, entryFor, countText } from './nav.js';
+import { entryFor, countText } from './nav.js';
 import { renderCard, priorityChip, postAction } from './card.js';
 import { dataTable } from './table.js';
 
@@ -82,19 +82,18 @@ function frozenChip(h, text, page, holdText = null) {
     : null;
 }
 
-// The top of every insight page: quick links, the term, its plain sentence, a note, the counters.
+// The top of every insight page: its plain name, its plain sentence, a note, the counters.
 function head(ctx, route, data, nav, { note = null, tiles = [], tools = null } = {}) {
   const { h } = ctx;
   const entry = entryFor(route);
   return [
-    insightLinks(h, route, nav?.counts ?? ctx.counts() ?? {}),
     h(
       'div',
       { class: 'page-head' },
       h(
         'div',
         {},
-        h('h1', { class: 'page-title' }, data.term ?? entry.label),
+        h('h1', { class: 'page-title' }, entry.label),
         h('p', { class: 'page-sub' }, data.explain ?? entry.explain),
         note ? h('p', { class: 'page-sub ins-note' }, note) : null
       ),
