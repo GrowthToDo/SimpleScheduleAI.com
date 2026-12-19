@@ -352,7 +352,7 @@ from package 8c `freshness`, `freshnessWhy`, `product`, `first`, `hook`, `comple
 page draws its own cards with the card classes (not `card.js`): Copy brief for Claude is the main button on
 a story not acted on; Pick for this week and Unpick send `POST /api/newsroom/pick` and `/unpick`; Hold and
 Drop are the item actions `snooze` (a date, 7 days by default) and `ignore` (a reason, required); Published
-is `done`; Reopen is `reopen`. Refresh now sends `POST /api/refresh` with `{only: ['news']}` and waits for
+is `done`; Reopen is `reopen`. A card shows at most two of these buttons (`newsroomButtonPlan`: the main one, then Pick for this week, else the next) and the rest sit under More (`moreButton` from `card.js`); each list starts with ten stories (`CARDS_SHOWN`). Refresh now sends `POST /api/refresh` with `{only: ['news']}` and waits for
 `GET /api/refresh`. Paste a link sends `POST /api/newsroom/paste` `{url}`. Outlet links are drawn only when
 they are https (`safeHref`), with `target="_blank"` and `rel="noopener noreferrer"`. Your checks: Check the
 results page asks first with `ctx.confirmBox` (the search and `serp.cost`) and only then sends `POST

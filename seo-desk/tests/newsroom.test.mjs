@@ -604,6 +604,41 @@ test('page: Copy brief for Claude is the main button on a story not yet acted on
   assert.deepEqual(viewMod.actionsFor(c('fresh', 'new', 3)), ['brief', 'hold', 'drop']);
 });
 
+test('page: a story card shows at most two buttons, the main one first, and everything else sits under More', () => {
+  const c = (tab, status = 'new', tier = 1) => ({ tab, tier, state: { status } });
+  const cases = [
+    ['not acted on', c('fresh'), ['brief', 'pick'], ['hold', 'drop']],
+    ['already covered', c('covered'), ['brief', 'pick'], ['hold', 'drop']],
+    ['started', c('fresh', 'in-progress'), ['brief', 'pick'], ['hold', 'drop']],
+    ['tier 3, never picked', c('fresh', 'new', 3), ['brief', 'hold'], ['drop']],
+    ['picked', c('picked'), ['brief', 'published'], ['unpick']],
+    ['picked and published', c('picked', 'done'), ['reopen', 'brief'], []],
+    ['held', c('held', 'snoozed'), ['reopen', 'brief'], []],
+    ['dropped', c('dropped', 'ignored'), ['reopen', 'brief'], []],
+    ['done on a fresh story', c('fresh', 'done'), ['reopen', 'brief'], []],
+  ];
+  for (const [name, card, visible, more] of cases) {
+    const plan = viewMod.newsroomButtonPlan(card);
+    assert.deepEqual(plan.visible, visible, `${name}: visible`);
+    assert.deepEqual(plan.more, more, `${name}: More`);
+    assert.ok(plan.visible.length <= 2, `${name}: at most two visible`);
+    assert.deepEqual([...plan.visible, ...plan.more], viewMod.actionsFor(card), `${name}: nothing lost, same order`);
+  }
+  assert.equal(viewMod.newsroomButtonPlan(c('fresh')).visible[0], 'brief', 'the brief stays the main button');
+  assert.deepEqual(
+    viewMod.newsroomButtonPlan({}),
+    viewMod.newsroomButtonPlan(c('fresh')),
+    'a card with no state is new'
+  );
+});
+
+test('page: the story lists show ten stories at first', () => {
+  assert.equal(viewMod.CARDS_SHOWN, 10);
+  const src = fs.readFileSync(new URL('../static/views/newsroom.js', import.meta.url), 'utf8');
+  assert.match(src, /newsroomButtonPlan\(c\)/, 'the card draws from the plan');
+  assert.doesNotMatch(src, /\b25\b/, 'no leftover 25 in the list sizes');
+});
+
 test("page (8c): Freshness, reporting, the two person's checks, and the repetition penalty read as lines", () => {
   const base = {
     relevance: 4,

@@ -644,15 +644,8 @@ function actionButtons(n, ctx, options) {
     }
   }
   if (plan.more.length) {
-    const more = h(
-      'button',
-      { type: 'button', class: 'btn btn-small', 'aria-haspopup': 'menu' },
-      'More',
-      h('span', { 'aria-hidden': 'true' }, ' ▾')
-    );
-    more.addEventListener('click', () =>
-      ctx.menu(
-        more,
+    out.push(
+      moreButton(ctx, (more) =>
         plan.more.flatMap((key) => {
           const c = controlFor(key, n, ctx, options);
           if (c.menu) return snoozeItems(n, ctx, options);
@@ -661,9 +654,23 @@ function actionButtons(n, ctx, options) {
         })
       )
     );
-    out.push(more);
   }
   return out;
+}
+
+// The More button every card in the desk uses: it opens the menu of the other things the card can do.
+// `items` is the menu's entries ({label, onSelect} or {label, href}), or a function that builds them
+// when the button is pressed (it gets the button, the anchor a confirm or menu can sit on).
+export function moreButton(ctx, items) {
+  const { h } = ctx;
+  const more = h(
+    'button',
+    { type: 'button', class: 'btn btn-small', 'aria-haspopup': 'menu' },
+    'More',
+    h('span', { 'aria-hidden': 'true' }, ' ▾')
+  );
+  more.addEventListener('click', () => ctx.menu(more, typeof items === 'function' ? items(more) : items));
+  return more;
 }
 
 // The full Opp behind a card, for the evidence drawer. A week card carries its score but not

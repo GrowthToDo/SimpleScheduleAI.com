@@ -5,7 +5,8 @@
 // the title, the tier with its words, every outlet (an https link opening in a new tab), the draft score
 // with its two parts to check, the paid placement label, what we already have, and the buttons: Copy
 // brief for Claude (the main one), Pick for this week, Hold, Drop; Published, Unpick and Reopen where
-// they apply.
+// they apply. A card shows at most two of them (newsroomButtonPlan: the main one, then Pick for this
+// week or the next) and the rest sit under More; each tab starts with ten stories.
 //
 // The server works out every tier, score, match and count; this page only shows them. Text from the
 // feeds and from pasted pages goes in as text nodes, never as HTML.
@@ -17,6 +18,7 @@
 //   filterLines(card)        why a story was stopped by a hard filter, one line per filter
 //   filterCountsLine(list)   how many fresh stories each hard filter stopped
 //   actionsFor(card)         which buttons a card offers, main one first
+//   newsroomButtonPlan(card) those buttons split into the (at most two) shown and the ones under More
 //   feedsLine(feeds, fmt)    when the feeds were read and how many answered
 //   askedLine(latest, fmt)   when Claude was asked for this week's topic and how long it took
 //   dropLine(text)           the "Would drop:" line of Claude's answer
@@ -32,6 +34,7 @@
 
 import { renderAnswer } from './ask.js';
 import { withSpendLine } from './spend.js';
+import { moreButton } from './card.js';
 
 export const TAB_KEYS = ['fresh', 'covered', 'held', 'dropped', 'picked'];
 
@@ -99,6 +102,15 @@ export function actionsFor(card) {
   return card?.tier === 3 ? ['brief', 'hold', 'drop'] : ['brief', 'pick', 'hold', 'drop'];
 }
 
+// What a story card draws, from actionsFor: at most two buttons, the main one first and then Pick for
+// this week when the story can be picked (else the next button), and every other button under More in
+// the same order. The card draws from this, so no action is lost.
+export function newsroomButtonPlan(card) {
+  const list = actionsFor(card);
+  const visible = [list[0], list.includes('pick') ? 'pick' : list[1]].filter((k, i, a) => k && a.indexOf(k) === i);
+  return { visible, more: list.filter((k) => !visible.includes(k)) };
+}
+
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 export function feedsLine(feeds, fmt) {
@@ -147,7 +159,7 @@ const EMPTY = {
 
 // How many outlets a card lists before the rest fold away, and how many cards a tab shows at a time.
 export const OUTLETS_SHOWN = 6;
-export const CARDS_SHOWN = 25;
+export const CARDS_SHOWN = 10;
 
 const BRIEF_HINT =
   'Copy the brief and paste it into Claude Code. It checks who owns the results page and the citable hook before any writing.';
@@ -379,9 +391,9 @@ export async function render(el, ctx) {
   }
 
   function card(c) {
-    const list = actionsFor(c);
-    const main = list[0];
-    const buttons = list.map((key, i) =>
+    const plan = newsroomButtonPlan(c);
+    const main = plan.visible[0];
+    const buttons = plan.visible.map((key, i) =>
       h(
         'button',
         {
@@ -392,6 +404,14 @@ export async function render(el, ctx) {
         ACTIONS[key].label
       )
     );
+    if (plan.more.length) {
+      buttons.push(
+        moreButton(
+          ctx,
+          plan.more.map((key) => ({ label: ACTIONS[key].label, onSelect: guard(() => ACTIONS[key].run(c)) }))
+        )
+      );
+    }
     const outletLine = (o) => {
       const href = safeHref(o.url);
       const name = href ? h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, o.name) : o.name;
@@ -576,7 +596,7 @@ export async function render(el, ctx) {
     )
   );
 
-  // The tab's cards, best first, 25 at a time.
+  // The tab's cards, best first, 10 at a time.
   const inTab = (data.cards ?? []).filter((c) => c.tab === tab);
   const list = h('div', { class: 'nr-cards' }, inTab.slice(0, CARDS_SHOWN).map(card));
   let drawn = Math.min(CARDS_SHOWN, inTab.length);
