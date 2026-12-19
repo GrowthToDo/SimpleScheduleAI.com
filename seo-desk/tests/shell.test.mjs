@@ -635,13 +635,34 @@ test('the top bar sentence: problems are listed in source order, joined with a s
   );
 });
 
-test('the top bar sentence: never pulled, needs sign-in and paused sources are not counted', () => {
+test('the top bar sentence: never pulled and needs-sign-in sources are not counted', () => {
   const seven = withSource(EIGHT, 'dfs', { status: 'never', ageHours: null });
   assert.equal(sourcesLine.sourcesLine(seven, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
   const signIn = withSource(EIGHT, 'bing', { status: 'needs-sign-in' });
   assert.equal(sourcesLine.sourcesLine(signIn, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
-  const paused = withSource(EIGHT, 'news', { paused: true });
-  assert.equal(sourcesLine.sourcesLine(paused, sourcesLine.SOURCE_NAMES).text, 'All 7 data sources are up to date.');
+});
+
+test('the top bar sentence: a paused desk still counts its sources and says so first', () => {
+  const paused = (list) => list.map((s) => ({ ...s, paused: true }));
+  assert.deepEqual(sourcesLine.sourcesLine(paused(EIGHT), sourcesLine.SOURCE_NAMES), {
+    text: 'Updates are paused. All 8 data sources are up to date.',
+    problem: false,
+  });
+  const stale = paused(withSource(EIGHT, 'index', { status: 'stale', ageHours: 50 }));
+  assert.deepEqual(sourcesLine.sourcesLine(stale, sourcesLine.SOURCE_NAMES), {
+    text: 'Updates are paused. 7 of 8 data sources are up to date. Index checks has not refreshed for 2 days.',
+    problem: true,
+  });
+  assert.equal(sourcesLine.sourcesLine(paused([]), sourcesLine.SOURCE_NAMES).text, 'No data has been pulled yet.');
+});
+
+test('the top bar sentence: one counted source is singular when fine', () => {
+  const [gsc] = EIGHT;
+  assert.equal(sourcesLine.sourcesLine([gsc], sourcesLine.SOURCE_NAMES).text, 'The 1 data source is up to date.');
+  assert.equal(
+    sourcesLine.sourcesLine([{ ...gsc, status: 'failed' }], sourcesLine.SOURCE_NAMES).text,
+    '0 of 1 data sources are up to date. Search Console failed on its last pull.'
+  );
 });
 
 test('the top bar sentence: nothing pulled yet', () => {

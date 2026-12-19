@@ -3,8 +3,10 @@
 //   SOURCE_NAMES                     the plain name of each data source
 //   sourcesLine(sources, names)      {text, problem}: the sentence, and whether anything needs a look
 //
-// Counted sources are every one that has been pulled and is not waiting on a sign-in or paused
-// (a source that was never pulled, or needs you to sign in again, has its own line in Settings).
+// Counted sources are every one that has been pulled and is not waiting on a sign-in (a source that
+// was never pulled, or needs you to sign in again, has its own line in Settings). A paused desk
+// still counts its sources; the line just starts with "Updates are paused."
+// (`paused` is the desk-wide switch, set on every row, not a per-source state).
 // The pure part is tested in tests/shell.test.mjs.
 
 export const SOURCE_NAMES = {
@@ -25,8 +27,10 @@ const days = (s) => {
 };
 
 export function sourcesLine(sources, names = SOURCE_NAMES) {
-  const counted = (sources ?? []).filter((s) => s.status !== 'never' && s.status !== 'needs-sign-in' && !s.paused);
-  if (!counted.length) return { text: 'No data has been pulled yet.', problem: true };
+  const list = sources ?? [];
+  const paused = list.some((s) => s.paused) ? 'Updates are paused. ' : '';
+  const counted = list.filter((s) => s.status !== 'never' && s.status !== 'needs-sign-in');
+  if (!counted.length) return { text: `${paused}No data has been pulled yet.`, problem: true };
   const name = (s) => names[s.source] ?? s.source;
   const problems = [];
   let upToDate = 0;
@@ -36,9 +40,13 @@ export function sourcesLine(sources, names = SOURCE_NAMES) {
     else if (s.status === 'fresh' && s.error) problems.push(`${name(s)} was pulled with a problem`);
     else if (s.status === 'fresh') upToDate += 1;
   }
-  if (!problems.length) return { text: `All ${counted.length} data sources are up to date.`, problem: false };
+  if (!problems.length) {
+    const fine =
+      counted.length === 1 ? 'The 1 data source is up to date.' : `All ${counted.length} data sources are up to date.`;
+    return { text: `${paused}${fine}`, problem: false };
+  }
   return {
-    text: `${upToDate} of ${counted.length} data sources are up to date. ${problems.join('; ')}.`,
+    text: `${paused}${upToDate} of ${counted.length} data sources are up to date. ${problems.join('; ')}.`,
     problem: true,
   };
 }
