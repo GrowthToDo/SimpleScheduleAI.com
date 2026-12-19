@@ -34,8 +34,10 @@
 // and `leaveIt` ({until, untilText}: a card whose own advice is to leave its page alone) makes Leave it
 // the main button. Leave it snoozes the item until that date and records no page edit and no freeze;
 // Done stays, not as the main button, and its confirm says which of this week's page changes it uses.
-// A page edit card has a small pick beside Done, "This was a big change" or "This was a small change",
-// set to the card's own `size`; Done sends the pick as `size`, and the week counts that slot.
+// A card shows at most two buttons and More (cardButtonPlan): the buttons that matter in the card's state,
+// and under More everything else it can do (Snooze as four entries, Pin, Add note, the brief, links).
+// Done on a page edit asks "This was a big change" or "This was a small change" inside its confirm, set to
+// the card's own `size`; Done sends the pick as `size`, and the week counts that slot.
 //
 // postAction(ctx, path, body) sends one action with the weekly page change checks (post-action.js): a
 // 409 with `frozen`, `frozenPages` or `secondThisWeek` asks again, plainly, then resends with
@@ -319,26 +321,15 @@ export function doneConfirmText(
 // The size of the change a Done records: the founder's pick beside Done, else the card's own size.
 export const sizePicked = (n) => (n?.sizePick === 'small' || n?.sizePick === 'big' ? n.sizePick : (n?.size ?? 'big'));
 
-// The pick beside Done: was this a big change (a new or rewritten section) or a small one (a title, meta
-// description, heading, a single line or link)? It starts at the card's own size.
-function sizePick(n, h) {
-  const current = sizePicked(n);
-  const opt = (value, label) => h('option', { value, selected: current === value }, label);
-  return h(
-    'select',
-    {
-      class: 'select size-pick',
-      'aria-label': 'Size of this change',
-      title:
-        'A small change is a title, meta description, heading, a single line or a link. A big change is a new or rewritten section.',
-      onchange: (e) => {
-        n.sizePick = e.currentTarget.value;
-      },
-    },
-    opt('big', 'This was a big change'),
-    opt('small', 'This was a small change')
-  );
-}
+// The pick inside the Done confirm on a page edit: was this a big change (a new or rewritten section)
+// or a small one (a title, meta description, heading, a single line or link)? It starts at the card's
+// own size. A card that is not a page edit has no pick.
+export const SIZE_OPTIONS = [
+  ['big', 'This was a big change'],
+  ['small', 'This was a small change'],
+];
+export const doneSelect = (n) =>
+  n?.isPageEdit ? { label: 'Size of this change', options: SIZE_OPTIONS, value: sizePicked(n) } : null;
 
 async function doDone(n, ctx, options, anchor = null, picked = undefined) {
   const { fmt, confirmBox } = ctx;
@@ -356,16 +347,21 @@ async function doDone(n, ctx, options, anchor = null, picked = undefined) {
   const pages = picked !== undefined ? (picked ? [picked] : []) : donePagesOf(n, options);
   const asks = n.isPageEdit || options.editPages || n.editPages || n.opp?.editPages || options.donePick;
   if (asks) {
-    const ok = await confirmBox(
+    const confirmText = (size) =>
       doneConfirmText(pages, {
         frozenUntil: fmt.date(fmt.isoPlus(28)),
         verdictAbout: fmt.date(fmt.isoPlus(30)),
         isPageEdit: Boolean(n.isPageEdit),
         weekEdit: Boolean(n.leaveIt),
-        size: pages.length ? sizePicked(n) : null,
-      })
-    );
+        size: pages.length ? size : null,
+      });
+    const select = doneSelect(n);
+    // The sentence under the title says which of this week's page changes the Done uses, so it follows
+    // the pick.
+    if (select) select.bodyFor = (value) => confirmText(value).body;
+    const ok = await confirmBox({ ...confirmText(sizePicked(n)), ...(select ? { select } : {}) });
     if (!ok) return;
+    if (select) n.sizePick = select.value;
   }
   const size = pages.length || n.isPageEdit ? sizePicked(n) : null;
   await runAction(n, ctx, options, 'done', { ...(picked ? { page: picked } : {}), ...(size ? { size } : {}) });
@@ -420,32 +416,42 @@ async function doNote(n, ctx, options) {
   if (text) await runAction(n, ctx, options, 'note', { text });
 }
 
+// Snooze for w weeks, and the question that picks a date: shared by the Snooze button's menu and the
+// Snooze entries under More.
+const snoozeWeeks = (n, ctx, options, w) =>
+  guard(() => runAction(n, ctx, options, 'snooze', { until: ctx.fmt.isoPlus(w * 7) }), ctx);
+
+const snoozeDate = (n, ctx, options) =>
+  guard(async () => {
+    const { fmt, promptBox } = ctx;
+    const until = await promptBox({
+      title: 'Snooze until',
+      body: 'The item comes back to Needs attention on this date.',
+      type: 'date',
+      min: fmt.isoPlus(1),
+      value: fmt.isoPlus(14),
+      confirmLabel: 'Snooze',
+    });
+    if (until) await runAction(n, ctx, options, 'snooze', { until });
+  }, ctx);
+
 function snoozeMenu(n, ctx, options, anchor) {
-  const { fmt, menu, promptBox } = ctx;
+  const { fmt, menu } = ctx;
   const weeks = (w) => ({
     label: `${w} ${w === 1 ? 'week' : 'weeks'} (until ${fmt.dateShort(fmt.isoPlus(w * 7))})`,
-    onSelect: guard(() => runAction(n, ctx, options, 'snooze', { until: fmt.isoPlus(w * 7) }), ctx),
+    onSelect: snoozeWeeks(n, ctx, options, w),
   });
-  menu(anchor, [
-    weeks(1),
-    weeks(2),
-    weeks(4),
-    {
-      label: 'Pick a date...',
-      onSelect: guard(async () => {
-        const until = await promptBox({
-          title: 'Snooze until',
-          body: 'The item comes back to Needs attention on this date.',
-          type: 'date',
-          min: fmt.isoPlus(1),
-          value: fmt.isoPlus(14),
-          confirmLabel: 'Snooze',
-        });
-        if (until) await runAction(n, ctx, options, 'snooze', { until });
-      }, ctx),
-    },
-  ]);
+  menu(anchor, [weeks(1), weeks(2), weeks(4), { label: 'Pick a date...', onSelect: snoozeDate(n, ctx, options) }]);
 }
+
+// Under More, Snooze is four plain entries, so one click opens the menu and one picks.
+const snoozeItems = (n, ctx, options) => [
+  ...[1, 2, 4].map((w) => ({
+    label: `Snooze ${w} ${w === 1 ? 'week' : 'weeks'}`,
+    onSelect: snoozeWeeks(n, ctx, options, w),
+  })),
+  { label: 'Snooze until a date...', onSelect: snoozeDate(n, ctx, options) },
+];
 
 // The desk never changes the site, so the work on a card starts with its brief: copied here, pasted
 // into Claude Code. On a card not started yet (and not one to leave alone, held or finished) Copy
@@ -471,94 +477,187 @@ async function copyBrief(n, ctx) {
   );
 }
 
+// ------------------------------------------------------------------ the buttons a card shows
+
+const offers = (options, action) => !options.only || options.only.includes(action);
+
+// A card whose own advice is to leave the page alone: Leave it is its main button.
+const leavesIt = (n) => {
+  const s = n.state?.status ?? 'new';
+  return Boolean(n.leaveIt) && s !== 'done' && s !== 'ignored' && s !== 'snoozed';
+};
+
+// The pages to read on a competitor card come from the desk's own watch data and must be https.
+const theirPages = (n) => (n.competitor?.pages ?? []).filter((p) => /^https:\/\//.test(p.url));
+
+// Every control a card can offer, as keys, in the order the card has always drawn them: the buttons first
+// (actionButtons), then the quiet ones and the links (linkButtons).
+function cardKeys(n, options) {
+  const s = n.state?.status ?? 'new';
+  const actions = [];
+  if (n.competitor) {
+    // A competitor change is read, not worked on: Seen (it hides until something new changes) and Snooze.
+    if (s !== 'done' && s !== 'ignored') {
+      actions.push('seen');
+      if (s !== 'snoozed') actions.push('snooze');
+    }
+    if (s !== 'new') actions.push('reopen');
+  } else {
+    if (leavesIt(n)) actions.push('leave');
+    // A held item (its page may not be edited now) is never pushed: no start and no main button.
+    if (briefIsMain(n, options)) actions.push('brief');
+    if ((s === 'new' || s === 'came-back') && offers(options, 'start') && !n.held) actions.push('start');
+    if (s !== 'done' && s !== 'ignored') {
+      if (offers(options, 'done')) actions.push('done');
+      if (s !== 'snoozed' && offers(options, 'snooze')) actions.push('snooze');
+      if (offers(options, 'ignore')) actions.push('ignore');
+    }
+    if (s !== 'new' && offers(options, 'reopen')) actions.push('reopen');
+    for (const x of options.extraActions ?? []) actions.push(`extra:${x.label}`);
+  }
+  const links = [];
+  const pinned = n.state?.pinnedWeek && n.state.pinnedWeek >= thisMonday();
+  if (!n.competitor && !options.noPinNote && s !== 'ignored' && s !== 'done') links.push(pinned ? 'unpin' : 'pin');
+  if (!options.noPinNote) links.push('note');
+  // When the brief is the card's main button it is not repeated here.
+  if (n.brief && !briefIsMain(n, options)) links.push('brief-link');
+  if (n.competitor) {
+    const pages = theirPages(n);
+    pages.forEach((_, i) => links.push(pages.length === 1 ? 'open-their' : `open-their:${i}`));
+  }
+  if (n.links?.live) links.push('open-page');
+  if (n.links?.searchConsole) links.push('open-sc');
+  return { actions, links };
+}
+
+// The one list of what a card shows. `visible` is at most two keys, the buttons that matter in the
+// card's state; `more` is every other key the card offers, in the order it has always drawn them, and
+// goes under the More button. The card draws from this, so nothing it can do is missing from the page.
+export function cardButtonPlan(n, options = {}) {
+  const s = n.state?.status ?? 'new';
+  const { actions, links } = cardKeys(n, options);
+  const all = [...actions, ...links];
+  const has = (k) => all.includes(k);
+  const firstOf = (...keys) => keys.filter(has);
+  let visible;
+  if (n.competitor) visible = firstOf(s !== 'done' && s !== 'ignored' ? 'seen' : 'reopen');
+  else if (has('leave')) visible = ['leave'];
+  else if (s === 'done' || s === 'ignored') visible = firstOf('reopen');
+  else if (has('brief')) visible = firstOf('brief', 'done');
+  else if (n.held) visible = firstOf('done', 'snooze', 'ignore').slice(0, 2);
+  else if (options.only) visible = actions.slice(0, 2);
+  else if (has('done'))
+    visible = [
+      ...firstOf('done'),
+      ...(has('brief-link') ? ['brief-link'] : firstOf('start', 'snooze', 'ignore').slice(0, 1)),
+    ];
+  else visible = actions.slice(0, 2);
+  if (!visible.length) visible = all.slice(0, 2);
+  return { visible, more: all.filter((k) => !visible.includes(k)) };
+}
+
+// What one key looks like and does: label, what it runs (anchor is the button it was pressed from), a
+// link address for the ones that open a page, and `menu` for the Snooze that opens its own menu.
+function controlFor(key, n, ctx, options) {
+  const s = n.state?.status ?? 'new';
+  const pinned = n.state?.pinnedWeek && n.state.pinnedWeek >= thisMonday();
+  const doneMain =
+    !leavesIt(n) && !n.held && !briefIsMain(n, options) && (s === 'in-progress' || !offers(options, 'start'));
+  switch (key) {
+    case 'seen':
+      return { label: 'Seen', run: () => runAction(n, ctx, options, 'done'), primary: true };
+    case 'leave':
+      return { label: 'Leave it', run: () => doLeave(n, ctx, options), primary: true };
+    case 'brief':
+      return { label: 'Copy brief for Claude', run: () => copyBrief(n, ctx), primary: true };
+    case 'start':
+      return { label: 'Mark as started', run: () => runAction(n, ctx, options, 'start') };
+    case 'done':
+      return { label: 'Done', run: (anchor) => doDone(n, ctx, options, anchor), primary: doneMain };
+    case 'snooze':
+      return { label: 'Snooze', menu: true };
+    case 'ignore':
+      return {
+        label: options.ignoreLabel ?? (options.ignoreAs === 'dismiss' ? 'Dismiss' : 'Ignore'),
+        run: () => doIgnore(n, ctx, options),
+      };
+    case 'reopen':
+      return { label: 'Reopen', run: () => doReopen(n, ctx, options) };
+    case 'pin':
+    case 'unpin':
+      return {
+        label: pinned ? 'Unpin' : 'Pin to this week',
+        run: () => runAction(n, ctx, options, pinned ? 'unpin' : 'pin'),
+      };
+    case 'note':
+      return { label: 'Add note', run: () => doNote(n, ctx, options) };
+    case 'brief-link':
+      return { label: 'Copy brief for Claude', run: () => copyBrief(n, ctx) };
+    case 'open-page':
+      return { label: 'Open the page', href: n.links.live };
+    case 'open-sc':
+      return { label: 'Open in Search Console', href: n.links.searchConsole };
+    default: {
+      if (key.startsWith('open-their')) {
+        const pages = theirPages(n);
+        const p = pages[key === 'open-their' ? 0 : Number(key.split(':')[1])];
+        return { label: pages.length === 1 ? 'Open their page' : `Open ${p.label}`, href: p.url };
+      }
+      const x = (options.extraActions ?? []).find((e) => `extra:${e.label}` === key);
+      return { label: x.label, run: (anchor) => x.onClick(anchor), primary: Boolean(x.primary) };
+    }
+  }
+}
+
+// The buttons a card shows, drawn from cardButtonPlan: the visible ones, then More when there are others.
 function actionButtons(n, ctx, options) {
   const { h } = ctx;
-  const s = n.state?.status ?? 'new';
-  const btn = (label, fn, cls = '') =>
-    h('button', { type: 'button', class: `btn btn-small ${cls}`.trim(), onclick: guard(fn, ctx) }, label);
+  const plan = cardButtonPlan(n, options);
   const out = [];
-  const offer = (action) => !options.only || options.only.includes(action);
-  // A competitor change is read, not worked on: Seen (it hides until something new changes) and Snooze.
-  if (n.competitor) {
-    if (s !== 'done' && s !== 'ignored') {
-      out.push(btn('Seen', () => runAction(n, ctx, options, 'done'), 'btn-primary'));
-      if (s !== 'snoozed') {
-        const snooze = h(
-          'button',
-          { type: 'button', class: 'btn btn-small', 'aria-haspopup': 'menu' },
-          'Snooze',
-          h('span', { 'aria-hidden': 'true' }, ' ▾')
-        );
-        snooze.addEventListener('click', () => snoozeMenu(n, ctx, options, snooze));
-        out.push(snooze);
-      }
-    }
-    if (s !== 'new') out.push(btn('Reopen', () => doReopen(n, ctx, options)));
-    return out;
-  }
-  // A card whose own advice is to leave the page alone: Leave it is the main button, and no other is.
-  const leave = Boolean(n.leaveIt) && s !== 'done' && s !== 'ignored' && s !== 'snoozed';
-  if (leave) out.push(btn('Leave it', () => doLeave(n, ctx, options), 'btn-primary'));
-  // A held item (its page may not be edited now) is never pushed: no start and no main button.
-  const briefMain = briefIsMain(n, options);
-  if (briefMain) out.push(btn('Copy brief for Claude', () => copyBrief(n, ctx), 'btn-primary'));
-  if ((s === 'new' || s === 'came-back') && offer('start') && !n.held)
-    out.push(btn('Mark as started', () => runAction(n, ctx, options, 'start')));
-  if (s !== 'done' && s !== 'ignored') {
-    if (offer('done') && n.isPageEdit) out.push(sizePick(n, h));
-    if (offer('done'))
-      out.push(
-        btn(
-          'Done',
-          (e) => doDone(n, ctx, options, e?.currentTarget ?? null),
-          !leave && !n.held && !briefMain && (s === 'in-progress' || !offer('start')) ? 'btn-primary' : ''
-        )
-      );
-    if (s !== 'snoozed' && offer('snooze')) {
+  for (const key of plan.visible) {
+    const c = controlFor(key, n, ctx, options);
+    const cls = `btn btn-small${c.primary ? ' btn-primary' : ''}`;
+    if (c.href) {
+      out.push(h('a', { class: cls, href: c.href, target: '_blank', rel: 'noopener noreferrer' }, c.label));
+    } else if (c.menu) {
       const snooze = h(
         'button',
-        { type: 'button', class: 'btn btn-small', 'aria-haspopup': 'menu' },
-        'Snooze',
+        { type: 'button', class: cls, 'aria-haspopup': 'menu' },
+        c.label,
         h('span', { 'aria-hidden': 'true' }, ' ▾')
       );
       snooze.addEventListener('click', () => snoozeMenu(n, ctx, options, snooze));
       out.push(snooze);
-    }
-    if (offer('ignore'))
+    } else {
       out.push(
-        btn(options.ignoreLabel ?? (options.ignoreAs === 'dismiss' ? 'Dismiss' : 'Ignore'), () =>
-          doIgnore(n, ctx, options)
+        h(
+          'button',
+          { type: 'button', class: cls, onclick: guard((e) => c.run(e?.currentTarget ?? null), ctx) },
+          c.label
         )
       );
+    }
   }
-  if (s !== 'new' && offer('reopen')) out.push(btn('Reopen', () => doReopen(n, ctx, options)));
-  for (const x of options.extraActions ?? []) out.push(btn(x.label, x.onClick, x.primary ? 'btn-primary' : ''));
-  return out;
-}
-
-function linkButtons(n, ctx, options) {
-  const { h } = ctx;
-  const quiet = (label, fn) =>
-    h('button', { type: 'button', class: 'btn btn-quiet btn-small', onclick: guard(fn, ctx) }, label);
-  const out = [];
-  const pinned = n.state?.pinnedWeek && n.state.pinnedWeek >= thisMonday();
-  if (!n.competitor && !options.noPinNote && n.state?.status !== 'ignored' && n.state?.status !== 'done') {
-    out.push(quiet(pinned ? 'Unpin' : 'Pin to this week', () => runAction(n, ctx, options, pinned ? 'unpin' : 'pin')));
+  if (plan.more.length) {
+    const more = h(
+      'button',
+      { type: 'button', class: 'btn btn-small', 'aria-haspopup': 'menu' },
+      'More',
+      h('span', { 'aria-hidden': 'true' }, ' ▾')
+    );
+    more.addEventListener('click', () =>
+      ctx.menu(
+        more,
+        plan.more.flatMap((key) => {
+          const c = controlFor(key, n, ctx, options);
+          if (c.menu) return snoozeItems(n, ctx, options);
+          if (c.href) return [{ label: c.label, href: c.href }];
+          return [{ label: c.label, onSelect: guard(() => c.run(more), ctx) }];
+        })
+      )
+    );
+    out.push(more);
   }
-  if (!options.noPinNote) out.push(quiet('Add note', () => doNote(n, ctx, options)));
-  // When the brief is the card's main button it is not repeated here.
-  if (n.brief && !briefIsMain(n, options)) {
-    out.push(quiet('Copy brief for Claude', () => copyBrief(n, ctx)));
-  }
-  const link = (label, href) =>
-    h('a', { class: 'btn btn-quiet btn-small', href, target: '_blank', rel: 'noopener noreferrer' }, label);
-  // The pages to read come from the desk's own watch data and must be https.
-  if (n.competitor) {
-    const pages = (n.competitor.pages ?? []).filter((p) => /^https:\/\//.test(p.url));
-    for (const p of pages) out.push(link(pages.length === 1 ? 'Open their page' : `Open ${p.label}`, p.url));
-  }
-  if (n.links?.live) out.push(link('Open the page', n.links.live));
-  if (n.links?.searchConsole) out.push(link('Open in Search Console', n.links.searchConsole));
   return out;
 }
 
@@ -676,8 +775,7 @@ function fullCard(n, ctx, options) {
         )
       : null,
     h('div', { class: 'card-actions' }, actionButtons(n, ctx, options)),
-    briefIsMain(n, options) ? h('p', { class: 'muted small', style: { margin: '6px 0 0' } }, BRIEF_HINT) : null,
-    h('div', { class: 'card-links' }, linkButtons(n, ctx, options))
+    briefIsMain(n, options) ? h('p', { class: 'muted small', style: { margin: '6px 0 0' } }, BRIEF_HINT) : null
   );
 }
 

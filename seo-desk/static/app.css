@@ -912,14 +912,6 @@ button.tile:hover {
   width: auto;
 }
 
-/* The big or small pick beside Done on a page edit card: the height of a small button. */
-.select.size-pick {
-  min-height: 30px;
-  padding: 4px 8px;
-  font-size: 13px;
-  max-width: 100%;
-}
-
 textarea.input {
   min-height: 96px;
   resize: vertical;
@@ -1062,14 +1054,6 @@ textarea.input {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-}
-
-.card-links {
-  margin-top: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 4px;
-  margin-left: -8px;
 }
 
 /* Compact row form of a card: score, title, one line, expands into the full card. */
@@ -1780,7 +1764,8 @@ textarea.input {
   box-shadow: var(--shadow-float);
 }
 
-.menu button {
+.menu button,
+.menu a {
   display: block;
   width: 100%;
   text-align: left;
@@ -1792,8 +1777,15 @@ textarea.input {
   font-size: 14px;
 }
 
+.menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .menu button:hover,
-.menu button:focus-visible {
+.menu button:focus-visible,
+.menu a:hover,
+.menu a:focus-visible {
   background: var(--accent-wash);
   outline: none;
 }

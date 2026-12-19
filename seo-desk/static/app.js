@@ -324,19 +324,50 @@ function modal(build) {
 }
 
 // Resolves true when the person presses the confirm button, false otherwise.
-export function confirmBox({ title, body = '', confirmLabel = 'Go ahead', cancelLabel = 'Cancel', danger = false }) {
-  const build = (done) =>
-    h(
+// select: { label, options: [[value, text], ...], value, bodyFor? } draws a pick above the buttons. On
+// confirm it sets select.value to the chosen value before resolving true. bodyFor(value), when given,
+// is the sentence under the title for that value and is redrawn as the pick changes.
+let selectCount = 0;
+export function confirmBox({
+  title,
+  body = '',
+  confirmLabel = 'Go ahead',
+  cancelLabel = 'Cancel',
+  danger = false,
+  select = null,
+}) {
+  const build = (done) => {
+    const text = body ? h('p', { class: 'dialog-body' }, body) : null;
+    let pick = null;
+    if (select) {
+      const id = `confirm-select-${++selectCount}`;
+      pick = h(
+        'select',
+        {
+          id,
+          class: 'select',
+          onchange: (e) => {
+            if (text && select.bodyFor) text.textContent = select.bodyFor(e.currentTarget.value);
+          },
+        },
+        select.options.map(([value, label]) => h('option', { value, selected: select.value === value }, label))
+      );
+    }
+    return h(
       'form',
       {
         method: 'dialog',
         onsubmit: (e) => {
           e.preventDefault();
+          if (select && pick) select.value = pick.value;
           done(true);
         },
       },
       h('h2', {}, title),
-      body ? h('p', { class: 'dialog-body' }, body) : null,
+      text,
+      select
+        ? h('div', { class: 'dialog-field' }, h('label', { class: 'small muted', for: pick.id }, select.label), pick)
+        : null,
       h(
         'div',
         { class: 'dialog-actions' },
@@ -348,6 +379,7 @@ export function confirmBox({ title, body = '', confirmLabel = 'Go ahead', cancel
         )
       )
     );
+  };
   build.cancelValue = false;
   return modal(build);
 }
@@ -435,26 +467,26 @@ export function closeMenu() {
   openMenuAnchor = null;
 }
 
-// Shows a small menu under `anchor`. items: [{label, onSelect}]
+// Shows a small menu under `anchor`. items: [{label, onSelect}] or [{label, href}]. A link item opens
+// in a new tab, drawn as a link so the browser's own link menu works.
 export function menu(anchor, items) {
   closeMenu();
+  const pick = (it) => () => {
+    closeMenu();
+    anchor.focus();
+    it.onSelect?.();
+  };
   const el = h(
     'div',
     { class: 'menu', role: 'menu' },
     items.map((it) =>
-      h(
-        'button',
-        {
-          type: 'button',
-          role: 'menuitem',
-          onclick: () => {
-            closeMenu();
-            anchor.focus();
-            it.onSelect();
-          },
-        },
-        it.label
-      )
+      it.href
+        ? h(
+            'a',
+            { role: 'menuitem', href: it.href, target: '_blank', rel: 'noopener noreferrer', onclick: pick(it) },
+            it.label
+          )
+        : h('button', { type: 'button', role: 'menuitem', onclick: pick(it) }, it.label)
     )
   );
   document.body.append(el);
@@ -467,12 +499,12 @@ export function menu(anchor, items) {
   el.style.top = `${r.bottom + window.scrollY + 4}px`;
   openMenuEl = el;
   openMenuAnchor = anchor;
-  el.querySelector('button')?.focus();
+  el.querySelector('[role="menuitem"]')?.focus();
   el.addEventListener('keydown', (e) => {
-    const buttons = [...el.querySelectorAll('button')];
-    const i = buttons.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') buttons[(i + 1) % buttons.length].focus();
-    else if (e.key === 'ArrowUp') buttons[(i - 1 + buttons.length) % buttons.length].focus();
+    const entries = [...el.querySelectorAll('[role="menuitem"]')];
+    const i = entries.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') entries[(i + 1) % entries.length].focus();
+    else if (e.key === 'ArrowUp') entries[(i - 1 + entries.length) % entries.length].focus();
     else return;
     e.preventDefault();
   });
@@ -831,8 +863,12 @@ function onKey(e) {
   } else if (e.key === 'Escape') {
     // An open confirm or prompt box handles its own Esc; the drawer under it stays open.
     if (document.querySelector('dialog[open]')) return;
-    if (openMenuEl) closeMenu();
-    else if (isDrawerOpen()) closeDrawer();
+    if (openMenuEl) {
+      // Esc puts focus back on the button that opened the menu.
+      const opener = openMenuAnchor;
+      closeMenu();
+      opener?.focus();
+    } else if (isDrawerOpen()) closeDrawer();
     else if (isSideOpen()) closeSide();
   }
 }

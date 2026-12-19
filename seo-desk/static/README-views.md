@@ -187,9 +187,13 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   `secondThisWeek` asks once per reason, then resends with `override: true`; any other refusal (such as
   "finished, press Reopen first") is the server's sentence as a plain message. Every Done on a page edit
   goes through it. The facts read Evidence and Recommendation (with the Hypothesis label).
-- `views/card.js`: `renderCard(item, ctx, options)` draws an Opp, a week Card or a worry with every
-  button (Start, Done, Snooze, Ignore, Reopen, Pin, Add note, Copy brief for Claude, Open the page, Open
-  in Search Console) and the Why this rank drawer. Options: `variant: 'row'` for a compact line that
+- `views/card.js`: `renderCard(item, ctx, options)` draws an Opp, a week Card or a worry with at most
+  two buttons and a More menu, and the Why this rank drawer. `cardButtonPlan(n, options)` is the one list
+  (`{visible, more}`): the buttons that matter in the card's state show, and Start, Snooze (four plain
+  entries), Ignore, Reopen, Pin, Add note, Copy brief for Claude, Open the page, Open in Search Console
+  and a host page's extra actions sit under More. Done on a page edit asks the size of the change inside
+  its confirm. `menu(anchor, items)` takes `{label, onSelect}` or `{label, href}` items;
+  `confirmBox({..., select})` draws a pick above its buttons. Options: `variant: 'row'` for a compact line that
   opens into the card, `oppById` (Map) so week cards show their score, `extraActions`,
   `rowActions`, `selectable`, `onChange`. Item ids go in URLs through `encodeURIComponent`. Done on a
   live page change asks first, because it freezes the page for 28 days.
