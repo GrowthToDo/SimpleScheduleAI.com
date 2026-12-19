@@ -164,7 +164,7 @@ test('showFirst: keyboard focus lands on the next Show more, or on the first new
 // ---------------------------------------------------------------- row cards: one button, then Details
 
 // card.js is imported before the stand-in document exists, as the card tests do.
-const { renderCard, cardButtonPlan } = await import('../static/views/card.js');
+const { renderCard } = await import('../static/views/card.js');
 
 globalThis.Node = class FakeNode {
   constructor(tag) {
@@ -237,25 +237,29 @@ test('row card: with rowButton, the first visible button of the plan comes befor
   assert.equal(/btn-primary/.test(side.children[0].attrs.class), false, 'a row keeps its buttons quiet');
 });
 
-test("row card: the button is the plan's first visible one in every state", () => {
-  for (const [n, options] of [
-    [opp({ state: { status: 'in-progress' } }), {}],
-    [opp({ state: { status: 'done' } }), {}],
-    [opp({ brief: null }), {}],
-    [opp({ state: { status: 'ignored' } }), {}],
-    [opp(), { extraActions: [{ label: 'Adopt as secondary', onClick: () => {}, featured: true }] }],
+test('row card: the button is the first visible one that is not Done, and Done only when it is the only one', () => {
+  const ONLY = ['done', 'ignore', 'reopen'];
+  for (const [n, options, expected] of [
+    [opp({ state: { status: 'in-progress' } }), {}, 'Copy brief for Claude'],
+    [opp({ state: { status: 'done' } }), {}, 'Reopen'],
+    [opp({ brief: null }), {}, 'Mark as started'],
+    [opp({ state: { status: 'ignored' } }), {}, 'Reopen'],
+    [
+      opp(),
+      { extraActions: [{ label: 'Adopt as secondary', onClick: () => {}, featured: true }] },
+      'Adopt as secondary',
+    ],
+    // Decay, Cannibalization and Content gaps pass `only` without start: Done leads the card, not the row.
+    [opp(), { only: ONLY }, 'Copy brief for Claude'],
+    [opp({ brief: null }), { only: ONLY }, 'Done'],
   ]) {
-    const key = cardButtonPlan(n, options).visible[0];
     const { side } = rowOf(n, { rowButton: true, ...options });
-    const first = textOf(side.children[0]);
     assert.equal(side.children.length, 2, 'one button, then Details');
-    const expected = {
-      brief: 'Copy brief for Claude',
-      done: 'Done',
-      reopen: 'Reopen',
-      'extra:Adopt as secondary': 'Adopt as secondary',
-    }[key];
-    assert.equal(first, expected, `${n.state.status}: ${key}`);
+    assert.equal(
+      textOf(side.children[0]),
+      expected,
+      `${n.state.status}, brief ${Boolean(n.brief)}, only ${Boolean(options.only)}`
+    );
   }
 });
 

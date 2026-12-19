@@ -132,7 +132,6 @@ const CSS = `
 .nr-card .card-title, .nr-card dd { overflow-wrap: anywhere; }
 .nr-words { color: var(--muted); }
 .nr-note { margin: 8px 0 0; }
-.nr-more { margin-top: 14px; }
 .nr-all > summary { cursor: pointer; margin-bottom: 12px; }
 .nr-topic { overflow-wrap: anywhere; }
 .nr-answer { margin-top: 12px; }

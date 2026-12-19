@@ -280,6 +280,7 @@ export async function render(el, ctx) {
     rowKey: (r) => r.keyword,
     searchKeys: ['keyword', 'mappedTo', 'rankingPage'],
     csvHref: '/api/export/keyword-map.csv',
+    pageSize: 20,
     emptyText: 'No keyword yet. Add targets on the Keywords page, or pull Search Console first.',
   });
   // Warm the page list so Map to a page opens without a wait.

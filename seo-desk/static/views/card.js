@@ -10,7 +10,7 @@
 //   extraActions  [{label, onClick, primary, featured}] buttons the host page adds (Remove, Swap in);
 //                 `featured` keeps one on view beside Done instead of under More
 //   selectable    {checked, onToggle(bool)} shows a checkbox (bulk actions)
-//   rowButton     true: a row also shows the card's first visible button (cardButtonPlan), then Details
+//   rowButton     true: a row also shows the card's first visible button that is not Done or Ignore (cardButtonPlan), then Details
 //   onChange      called after a button changed the item; default ctx.reload()
 //
 // Options the insight pages use (views/insight.js):
@@ -794,7 +794,10 @@ function fullCard(n, ctx, options) {
 const expanded = new Set();
 
 function rowButtonOf(n, ctx, options) {
-  const key = cardButtonPlan(n, options).visible[0];
+  // Never Done or Ignore when another button is visible: the brief or the card's own purpose is the click
+  // to offer. With nothing else, the card's first button stands (Done).
+  const { visible } = cardButtonPlan(n, options);
+  const key = visible.find((k) => k !== 'done' && k !== 'ignore') ?? visible[0];
   return key ? buttonFor(key, n, ctx, options, { quiet: true }) : null;
 }
 
