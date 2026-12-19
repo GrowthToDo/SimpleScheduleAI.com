@@ -876,6 +876,13 @@ function rowCard(n, ctx, options) {
   return row;
 }
 
+// One of a card's own buttons by key ('reopen'), for a page that draws its own compact line for the card.
+// null when the card does not offer it in its state.
+export function cardKeyButton(item, ctx, key, options = {}) {
+  const n = normalize(item, options.oppById);
+  return cardKeys(n, options).actions.includes(key) ? buttonFor(key, n, ctx, options, { quiet: true }) : null;
+}
+
 export function renderCard(item, ctx, options = {}) {
   const n = normalize(item, options.oppById);
   return options.variant === 'row' ? rowCard(n, ctx, options) : fullCard(n, ctx, options);

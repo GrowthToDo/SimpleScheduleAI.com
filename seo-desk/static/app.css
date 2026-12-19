@@ -1180,6 +1180,30 @@ textarea.input {
   letter-spacing: -0.03em;
 }
 
+.ledger > li.is-done-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 0;
+}
+
+.is-done-line .rank {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.is-done-line .rank-num {
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.is-done-line .done-line-title {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .rank-slot {
   font-size: 11.5px;
   color: var(--faint);

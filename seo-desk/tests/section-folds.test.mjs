@@ -244,12 +244,129 @@ const weekData = (extra = {}) => ({
   ...extra,
 });
 
-async function drawWeek(data) {
+async function drawWeek(data, { posts, menus } = {}) {
   const { render } = weekView;
   const el = fakeH('div', {});
-  await render(el, makeCtx({ '/api/week': data }));
+  const ctx = makeCtx({ '/api/week': data });
+  if (posts) ctx.api.post = async (url, body) => (posts.push([url, body]), {});
+  if (menus) ctx.menu = (anchor, items) => menus.push(items);
+  await render(el, ctx);
   return el;
 }
+
+// ---------------------------------------------------------------- the priorities
+
+const priority = (n, status = 'new') => ({
+  id: `c${n}`,
+  slot: 'new-post',
+  title: `Priority ${n} title`,
+  why: `Because reason ${n}`,
+  measured: 'm',
+  action: `Recommendation ${n}`,
+  test: 't',
+  state: { status, ...(status === 'done' ? { doneAt: '2026-12-16' } : {}) },
+});
+const buttonLabels = (root) =>
+  walk(root)
+    .filter((e) => e.tag === 'button')
+    .map(textOf);
+const ledgerItems = (el) => walk(el).find((e) => e.tag === 'ol' && e.attrs.class === 'ledger').children;
+
+test('This week: a done priority is one line with no Why or Recommendation text until Details is pressed', async () => {
+  const el = await drawWeek(weekData({ top5: [priority(1), priority(2, 'done'), priority(3)] }));
+  const [open, done] = ledgerItems(el);
+  const line = textOf(done);
+  assert.match(line, /Priority 2 title/);
+  assert.match(line, /Done on 2026-12-16/);
+  assert.match(line, /2/, 'its number');
+  assert.equal(/Because reason|Recommendation 2/.test(line), false, 'no Why or Recommendation text');
+  assert.ok(buttonLabels(done).includes('Reopen'), 'Reopen stays on the line');
+  assert.ok(buttonLabels(done).includes('Details'));
+  assert.equal(buttonLabels(done).includes('More ▾') || buttonLabels(done).includes('More'), false);
+  press(walk(done).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  assert.match(textOf(done), /Because reason 2/, 'Details draws the full item');
+  assert.match(textOf(open), /Because reason 1/, 'a not-done priority is full from the start');
+  assert.equal(buttonLabels(open).includes('Details'), false);
+  // leave the shared state as it was found
+  press(walk(done).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+});
+
+test('This week: an opened done priority stays open after the page is drawn again', async () => {
+  const data = () => weekData({ top5: [priority(1, 'done'), priority(2)] });
+  const first = await drawWeek(data());
+  press(walk(ledgerItems(first)[0]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  const second = await drawWeek(data());
+  assert.match(textOf(ledgerItems(second)[0]), /Because reason 1/);
+  press(walk(ledgerItems(second)[0]).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+  const third = await drawWeek(data());
+  assert.equal(/Because reason 1/.test(textOf(ledgerItems(third)[0])), false);
+});
+
+test('This week: reordering lives under More, Move up and Move down, only where they apply', async () => {
+  const posts = [];
+  const menus = [];
+  const el = await drawWeek(weekData({ top5: [priority(1), priority(2), priority(3)] }), { posts, menus });
+  const items = ledgerItems(el);
+  for (const li of items) {
+    assert.equal(
+      walk(li).some((e) => /icon-btn/.test(e.attrs?.class ?? '')),
+      false,
+      'no arrow buttons on the item'
+    );
+    assert.ok(
+      walk(li).some((e) => e.attrs?.class === 'handle'),
+      'the drag handle stays'
+    );
+  }
+  const labelsOf = (li) => {
+    menus.length = 0;
+    press(walk(li).find((e) => e.tag === 'button' && /^More/.test(textOf(e))));
+    return menus.at(-1).map((x) => x.label);
+  };
+  const first = labelsOf(items[0]);
+  assert.ok(first.includes('Move down') && !first.includes('Move up'), `first: ${first}`);
+  const mid = labelsOf(items[1]);
+  assert.ok(mid.includes('Move up') && mid.includes('Move down'), `middle: ${mid}`);
+  const last = labelsOf(items[2]);
+  assert.ok(last.includes('Move up') && !last.includes('Move down'), `last: ${last}`);
+  // The same reorder the arrows did.
+  labelsOf(items[1]);
+  await menus
+    .at(-1)
+    .find((x) => x.label === 'Move up')
+    .onSelect();
+  assert.deepEqual(posts.at(-1), ['/api/week/top5', { ids: ['c2', 'c1', 'c3'] }]);
+  labelsOf(items[0]);
+  await menus
+    .at(-1)
+    .find((x) => x.label === 'Move down')
+    .onSelect();
+  assert.deepEqual(posts.at(-1), ['/api/week/top5', { ids: ['c2', 'c1', 'c3'] }]);
+  labelsOf(items[2]);
+  await menus
+    .at(-1)
+    .find((x) => x.label === 'Move up')
+    .onSelect();
+  assert.deepEqual(posts.at(-1), ['/api/week/top5', { ids: ['c1', 'c3', 'c2'] }]);
+});
+
+test('This week: a locked plan has no Move up or Move down and no drag handle', async () => {
+  const menus = [];
+  const el = await drawWeek(weekData({ locked: true, top5: [priority(1), priority(2)] }), { menus });
+  const li = ledgerItems(el)[0];
+  assert.equal(
+    walk(li).some((e) => e.attrs?.class === 'handle'),
+    false
+  );
+  const more = walk(li).find((e) => e.tag === 'button' && /^More/.test(textOf(e)));
+  if (more) {
+    press(more);
+    assert.equal(
+      menus.at(-1).some((x) => /^Move/.test(x.label)),
+      false
+    );
+  }
+});
 
 test('This week: priorities stay a plain section; worries open with their first 3; the rest are closed folds with counts', async () => {
   const el = await drawWeek(

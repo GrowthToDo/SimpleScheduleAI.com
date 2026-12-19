@@ -213,6 +213,8 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   closed folds. Verdicts and Due for a verdict items draw as one line (`.verdict-row`: the word, the page, the
   change date, views and clicks change) with Details; Worries draw as row cards (`variant: 'row', rowButton`). Which
   rows are open is kept across a redraw.
+  On This week a priority already marked done is one line (number, kind, title, Done on, Reopen, Details; `cardKeyButton`
+  in card.js draws the Reopen button), and Move up and Move down sit under each priority's More menu.
 - `views/drawer.js`: `openDrawer`, `closeDrawer`, and `evidenceView(opp)` (score parts and evidence
   rows).
 - `views/table.js`: `dataTable(el, {columns, rows, onRowClick, onKeyNav, rowKey, searchKeys, filters,

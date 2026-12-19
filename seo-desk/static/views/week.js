@@ -5,12 +5,15 @@
 // them when one is, the
 // biggest opportunities, the pages to leave alone this week, what is waiting, and past weeks.
 
-import { renderCard } from './card.js';
+import { renderCard, cardKeyButton } from './card.js';
 import { fold, showFirst } from './show-more.js';
 
 // Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
 // the page does not fold them shut again.
 const openFolds = new Map();
+
+// Done priorities the founder opened (by card id) stay open when the page redraws after a button press.
+const openPriorities = new Set();
 
 // "Since you last looked" compares with the previous visit. The visit is recorded once per
 // page load, after the first draw, and the first answer is kept so later redraws (after a
@@ -347,37 +350,7 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
       );
       handle.addEventListener('pointerdown', () => (li.draggable = true));
       handle.addEventListener('pointerup', () => (li.draggable = false));
-      rank.append(
-        handle,
-        h(
-          'div',
-          { class: 'row', style: { gap: '0' } },
-          h(
-            'button',
-            {
-              type: 'button',
-              class: 'icon-btn',
-              'aria-label': `Move priority ${i + 1} up`,
-              title: 'Move up',
-              disabled: i === 0,
-              onclick: () => move(i, i - 1),
-            },
-            '↑'
-          ),
-          h(
-            'button',
-            {
-              type: 'button',
-              class: 'icon-btn',
-              'aria-label': `Move priority ${i + 1} down`,
-              title: 'Move down',
-              disabled: i === week.top5.length - 1,
-              onclick: () => move(i, i + 1),
-            },
-            '↓'
-          )
-        )
-      );
+      rank.append(handle);
       li.addEventListener('dragstart', (e) => {
         dragFrom = i;
         li.classList.add('is-dragging');
@@ -427,7 +400,63 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
                 ),
             },
           ];
-    li.append(rank, renderCard(card, ctx, { extraActions: extra }));
+    // Reordering by keyboard or menu: Move up and Move down sit under the card's More, where they apply.
+    const moves = locked
+      ? []
+      : [
+          i > 0 ? { label: 'Move up', onClick: () => move(i, i - 1) } : null,
+          i < week.top5.length - 1 ? { label: 'Move down', onClick: () => move(i, i + 1) } : null,
+        ].filter(Boolean);
+    const full = () => renderCard(card, ctx, { extraActions: [...extra, ...moves] });
+    if (card.state?.status !== 'done') {
+      li.append(rank, full());
+    } else {
+      // A priority already done is one line (number, kind, title, Done on, Reopen, Details); Details opens it.
+      const showLine = () => {
+        li.className = 'is-done-line';
+        li.replaceChildren(
+          rank,
+          h('strong', { class: 'done-line-title' }, card.title),
+          h(
+            'span',
+            { class: 'chip chip-accent' },
+            `Done on ${ctx.fmt.dateShort(card.state.doneAt ?? card.state.since)}`
+          ),
+          h(
+            'span',
+            { class: 'verdict-row-side' },
+            cardKeyButton(card, ctx, 'reopen'),
+            h(
+              'button',
+              { type: 'button', class: 'btn btn-small', 'aria-expanded': 'false', onclick: () => showFull() },
+              'Details'
+            )
+          )
+        );
+      };
+      const showFull = ({ focus = true } = {}) => {
+        openPriorities.add(card.id);
+        li.className = '';
+        const less = h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn-quiet btn-small',
+            onclick: () => {
+              openPriorities.delete(card.id);
+              showLine();
+              li.querySelector?.('.verdict-row-side .btn:last-child')?.focus?.();
+            },
+          },
+          'Show less'
+        );
+        const body = h('div', {}, full(), h('div', { style: { marginTop: '6px' } }, less));
+        li.replaceChildren(rank, body);
+        if (focus) body.querySelector?.('button')?.focus?.();
+      };
+      if (openPriorities.has(card.id)) showFull({ focus: false });
+      else showLine();
+    }
     list.append(li);
   });
 
