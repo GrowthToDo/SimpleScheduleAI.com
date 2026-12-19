@@ -197,6 +197,44 @@ test('the sidebar links each question to its first page and counts what it count
   assert.match(textOf(links[2]), /12 ideas/);
 });
 
+test('every sidebar entry has a small line icon, drawn from a hand-written SVG string', () => {
+  assert.deepEqual(Object.keys(nav.NAV_ICONS).sort(), ['ask', 'changes', 'do', 'improve', 'settings', 'site']);
+  for (const [key, svg] of Object.entries(nav.NAV_ICONS)) {
+    assert.match(svg, /^<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, key);
+    assert.match(svg, /\baria-hidden="true"/, key);
+    assert.match(svg, /\bfocusable="false"/, key);
+    assert.match(svg, /\bwidth="16"/, key);
+    assert.match(svg, /\bheight="16"/, key);
+    assert.match(svg, /\bviewBox="0 0 16 16"/, key);
+    assert.match(svg, /\bstroke="currentColor"/, key);
+    assert.match(svg, /\bstroke-width="1\.5"/, key);
+    assert.match(svg, /\bfill="none"/, key);
+    assert.doesNotMatch(svg, /#[0-9a-fA-F]{3,8}\b|rgba?\(|<script|\bon\w+=|href=/, key);
+  }
+  // Every link in the sidebar, Settings included, carries one icon before its words.
+  const side = { kids: nav.buildNav(fake, { worries: 3 }) };
+  const links = find(side, (n) => n.tag === 'a' && n.attrs.class === 'nav-link');
+  assert.equal(links.length, 6);
+  for (const a of links) {
+    const icons = find(a, (n) => n.attrs?.class === 'nav-icon');
+    assert.equal(icons.length, 1, a.attrs.dataset.route);
+    assert.equal(icons[0].attrs['aria-hidden'], 'true');
+    assert.equal(icons[0].attrs.dataset.icon, a.attrs.dataset.route);
+    assert.ok(nav.NAV_ICONS[icons[0].attrs.dataset.icon], 'the icon exists');
+    assert.equal(a.kids[0], icons[0], 'the icon comes first');
+  }
+});
+
+test('the sidebar highlights the current page as a filled rounded row with no side bar', async () => {
+  const css = await readFile(new URL('../static/app.css', import.meta.url), 'utf8');
+  const rule = /\.nav-link\[aria-current='page'\]\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(rule, /background:\s*var\(--raised\)/);
+  assert.doesNotMatch(rule, /box-shadow|border-left/, 'no inset accent bar');
+  const base = /\n\.nav-link\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(base, /border-radius:\s*var\(--radius-sm\)/);
+  assert.match(css, /\.nav-link:hover\s*\{[^}]*background:\s*var\(--wash\)/);
+});
+
 test('the sidebar draws with counts not loaded and with counts missing', () => {
   for (const counts of [null, {}]) {
     const side = { kids: nav.buildNav(fake, counts) };

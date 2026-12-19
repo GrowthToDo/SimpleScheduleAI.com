@@ -12,6 +12,7 @@
 
 import { entryFor, countText } from './nav.js';
 import { dataTable } from './table.js';
+import { filterChips } from './panel.js';
 import { askTarget, adoptKeywords, ignoreKeywords, livePages } from './search-drawer.js';
 
 const has = (r, flag) => (r.flags ?? []).includes(flag);
@@ -61,7 +62,7 @@ export async function render(el, ctx) {
   let filter = KM_FILTERS.some((f) => f.key === params.get('show')) ? params.get('show') : 'all';
 
   const tiles = h('div', { class: 'tiles tiles-four km-tiles', role: 'group', 'aria-label': 'Filter by counter' });
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filter the keywords' });
+  const chips = h('div', {});
   const tableBox = h('div', {});
 
   const pick = (key) => {
@@ -90,19 +91,12 @@ export async function render(el, ctx) {
       })
     );
     chips.replaceChildren(
-      ...KM_FILTERS.map((f) =>
-        h(
-          'button',
-          {
-            type: 'button',
-            class: 'chip chip-btn',
-            'aria-pressed': String(filter === f.key),
-            onclick: () => pick(f.key),
-          },
-          `${f.label} `,
-          h('span', { class: 'count' }, countText(counters[f.counter]))
-        )
-      )
+      filterChips(h, {
+        label: 'Filter the keywords',
+        options: KM_FILTERS.map((f) => ({ key: f.key, label: f.label, count: counters[f.counter] })),
+        current: filter,
+        onPick: pick,
+      })
     );
   };
 
@@ -275,6 +269,7 @@ export async function render(el, ctx) {
   drawFilters();
   const table = dataTable(tableBox, {
     label: 'Keyword map',
+    title: 'Every search and its page',
     rows: filterRows(rows, filter),
     columns,
     rowKey: (r) => r.keyword,

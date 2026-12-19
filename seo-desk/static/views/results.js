@@ -8,6 +8,7 @@ import { jobBlock } from './jobs.js';
 import { markerLabel, markerText } from './markers.js';
 import { confirmSecondEdit } from './card.js';
 import { fold, showFirst } from './show-more.js';
+import { filterChips } from './panel.js';
 
 // Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
 // the page does not fold them shut again.
@@ -63,9 +64,9 @@ function lineRow(ctx, key, { line, full, side = [] }) {
 const bodyHead = (h, note, ...actions) =>
   h(
     'div',
-    { class: 'section-head', style: { marginBottom: '8px' } },
+    { class: 'panel-head', style: { marginBottom: '8px' } },
     note ? h('p', { class: 'section-note' }, note) : null,
-    actions.length ? h('div', { class: 'row' }, ...actions) : null
+    actions.length ? h('div', { class: 'panel-actions' }, ...actions) : null
   );
 
 // The status of a lesson in words: Trial (still being tried), Proven, Dropped.
@@ -614,32 +615,31 @@ function verdictSection(verdicts, ctx, lessons) {
   ].filter((f) => f.key === 'all' || results.some(f.test));
   let current = 'all';
   const list = h('div', {});
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show verdicts' });
-  const chip = (key, label, n) =>
-    h(
-      'button',
-      {
-        type: 'button',
-        class: 'chip chip-btn',
-        'aria-pressed': String(key === current),
-        onclick: () => {
-          current = key;
-          draw();
-        },
-      },
-      `${label} `,
-      h('span', { class: 'count' }, String(n))
-    );
+  const chips = h('div', { class: 'toolbar' });
+  const pick = (key) => {
+    current = key;
+    draw();
+  };
   const draw = () => {
     const f = FILTERS.find((x) => x.key === current);
     const shown = current === 'waiting' ? waitingRows : results.filter(f.test);
     chips.replaceChildren(
-      h('span', { class: 'small muted', style: { alignSelf: 'center' } }, 'Page results:'),
-      ...FILTERS.map((x) => chip(x.key, x.label, results.filter(x.test).length)),
+      h('span', { class: 'small muted' }, 'Page results:'),
+      filterChips(h, {
+        label: 'Show verdicts',
+        options: FILTERS.map((x) => ({ key: x.key, label: x.label, count: results.filter(x.test).length })),
+        current,
+        onPick: pick,
+      }),
+      waitingRows.length ? h('span', { class: 'small muted', style: { marginLeft: '12px' } }, 'Not judged yet:') : null,
       waitingRows.length
-        ? h('span', { class: 'small muted', style: { alignSelf: 'center', marginLeft: '12px' } }, 'Not judged yet:')
-        : '',
-      waitingRows.length ? chip('waiting', 'Waiting', waitingRows.length) : ''
+        ? filterChips(h, {
+            label: 'Verdicts not judged yet',
+            options: [{ key: 'waiting', label: 'Waiting', count: waitingRows.length }],
+            current,
+            onPick: pick,
+          })
+        : null
     );
     // The filter applies to the whole list; the newest 10 of what it keeps show first.
     list.replaceChildren(
@@ -665,7 +665,7 @@ function verdictSection(verdicts, ctx, lessons) {
           h('a', { class: 'btn btn-quiet btn-small', href: '/api/export/verdicts.csv', download: '' }, 'Download CSV')
         ),
         verdicts.length
-          ? h('div', {}, h('div', { class: 'toolbar' }, chips), list)
+          ? h('div', {}, chips, list)
           : h('p', { class: 'empty' }, 'No change has been judged yet. Verdicts appear 30 days after a change.'),
       ];
     },
@@ -1307,30 +1307,23 @@ function timelineSection(data, chartData, ctx) {
   let current = 'all';
   let shown = TIMELINE_SHOWN;
   const events = [...data.timeline].reverse();
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show events' });
+  const chips = h('div', {});
   const list = h('ul', { class: 'side-list' });
   const foot = h('div', { class: 'table-foot' });
   const draw = () => {
     const f = FILTERS.find((x) => x.key === current);
     const rows = events.filter(f.test);
     chips.replaceChildren(
-      ...FILTERS.map((x) =>
-        h(
-          'button',
-          {
-            type: 'button',
-            class: 'chip chip-btn',
-            'aria-pressed': String(x.key === current),
-            onclick: () => {
-              current = x.key;
-              shown = TIMELINE_SHOWN;
-              draw();
-            },
-          },
-          `${x.label} `,
-          h('span', { class: 'count' }, String(events.filter(x.test).length))
-        )
-      )
+      filterChips(h, {
+        label: 'Show events',
+        options: FILTERS.map((x) => ({ key: x.key, label: x.label, count: events.filter(x.test).length })),
+        current,
+        onPick: (key) => {
+          current = key;
+          shown = TIMELINE_SHOWN;
+          draw();
+        },
+      })
     );
     list.replaceChildren(
       ...rows

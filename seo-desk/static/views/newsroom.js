@@ -36,6 +36,7 @@ import { renderAnswer } from './ask.js';
 import { withSpendLine } from './spend.js';
 import { moreButton } from './card.js';
 import { showFirst } from './show-more.js';
+import { panelHead } from './panel.js';
 
 export const TAB_KEYS = ['fresh', 'covered', 'held', 'dropped', 'picked'];
 
@@ -178,6 +179,8 @@ export async function render(el, ctx) {
   const data = await api.get('/api/newsroom');
   ctx.envelope(data);
   const tab = tabOf(ctx.params);
+  // A count after a fold's title, in muted type: the heading still reads "Filtered out (3)".
+  const countAfter = (n) => h('span', { class: 'fold-count' }, ` (${n})`);
 
   const guard = (fn) => async (e) => {
     const b = e?.currentTarget;
@@ -393,12 +396,12 @@ export async function render(el, ctx) {
   function card(c) {
     const plan = newsroomButtonPlan(c);
     const main = plan.visible[0];
-    const buttons = plan.visible.map((key, i) =>
+    const buttons = plan.visible.map((key) =>
       h(
         'button',
         {
           type: 'button',
-          class: `btn btn-small${i === 0 ? ' btn-primary' : ''}`,
+          class: 'btn btn-small',
           onclick: guard(() => ACTIONS[key].run(c)),
         },
         ACTIONS[key].label
@@ -623,7 +626,7 @@ export async function render(el, ctx) {
   const suggestSection = h(
     'section',
     { class: 'section' },
-    h('h2', { class: 'section-title' }, `Suggested for this week (${suggested.length})`),
+    panelHead(h, { title: 'Suggested for this week', count: suggested.length }),
     h('p', { class: 'section-note' }, data.suggestNote),
     suggested.length
       ? h('div', { class: 'nr-cards' }, suggested.map(card))
@@ -656,7 +659,7 @@ export async function render(el, ctx) {
     h(
       'details',
       { class: 'nr-group' },
-      h('summary', { class: 'section-title' }, `Update an existing page (${updates.length})`),
+      h('summary', { class: 'section-title' }, 'Update an existing page', countAfter(updates.length)),
       h(
         'p',
         { class: 'section-note' },
@@ -671,7 +674,7 @@ export async function render(el, ctx) {
     h(
       'details',
       { class: 'nr-group', open: ctx.params?.get?.('open') === 'filtered' || null },
-      h('summary', { class: 'section-title' }, `Filtered out (${filtered.length})`),
+      h('summary', { class: 'section-title' }, 'Filtered out', countAfter(filtered.length)),
       h(
         'p',
         { class: 'section-note' },
@@ -718,7 +721,7 @@ export async function render(el, ctx) {
           'button',
           {
             type: 'button',
-            class: 'btn btn-small btn-primary',
+            class: 'btn btn-small',
             onclick: guard(async () => {
               const ok = await ctx.copyText(t.brief);
               ctx.toast(
@@ -759,7 +762,8 @@ export async function render(el, ctx) {
     h(
       'summary',
       { class: 'section-title' },
-      `All stories from the last 14 days (${data.allCount ?? (data.cards ?? []).length})`
+      'All stories from the last 14 days',
+      countAfter(data.allCount ?? (data.cards ?? []).length)
     ),
     h(
       'p',
@@ -799,7 +803,7 @@ export async function render(el, ctx) {
       ? h(
           'section',
           { class: 'section' },
-          h('h2', { class: 'section-title' }, 'Links you pasted that fit no Newsroom topic'),
+          panelHead(h, { title: 'Links you pasted that fit no Newsroom topic', count: other.length }),
           h(
             'p',
             { class: 'section-note' },

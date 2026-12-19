@@ -7,6 +7,7 @@
 
 import { lineChart } from '../chart.js';
 import { dataTable } from './table.js';
+import { filterChips } from './panel.js';
 import { jobBlock, tile, daysText } from './jobs.js';
 import { withSpendLine } from './spend.js';
 
@@ -253,24 +254,18 @@ function trendSection(data, ctx) {
     { key: 'all', label: 'All assistants' },
     ...data.platforms.map((p) => ({ key: p.platform, label: p.label })),
   ];
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show one assistant' });
+  const chips = h('div', {});
   const draw = (current) => {
     chips.replaceChildren(
-      ...choices.map((c) =>
-        h(
-          'button',
-          {
-            type: 'button',
-            class: 'chip chip-btn',
-            'aria-pressed': String(c.key === current),
-            onclick: () => {
-              chart.update({ series: seriesFor(c.key), label: labelFor(c.key) });
-              draw(c.key);
-            },
-          },
-          c.label
-        )
-      )
+      filterChips(h, {
+        label: 'Show one assistant',
+        options: choices,
+        current,
+        onPick: (key) => {
+          chart.update({ series: seriesFor(key), label: labelFor(key) });
+          draw(key);
+        },
+      })
     );
   };
   draw('all');

@@ -350,7 +350,7 @@ test('draw: a new card shows Copy brief and Done, then More', () => {
   assert.equal(more.attrs.class, 'btn btn-small');
   assert.equal(textOf(more), 'More ▾');
   assert.equal(more.children.at(-1).attrs['aria-hidden'], 'true');
-  assert.match(controls[0].attrs.class, /btn-primary/);
+  assert.doesNotMatch(controls[0].attrs.class, /btn-primary/, 'card buttons are all plain');
   assert.equal(
     walk(root).some((e) => e.tag === 'select'),
     false,
@@ -417,11 +417,26 @@ test('draw: More menu entries do what the visible buttons did', async () => {
   assert.equal(calls.prompts[0].type, 'date');
 });
 
-test('draw: an in-progress card shows Done and Copy brief, with Done as the main button', () => {
+test('draw: an in-progress card shows Done first and Copy brief second, both plain', () => {
   const { controls } = drawn(at('in-progress'));
   assert.deepEqual(controls.map(label), ['Done', 'Copy brief for Claude', 'More']);
-  assert.match(controls[0].attrs.class, /btn-primary/);
-  assert.doesNotMatch(controls[1].attrs.class, /btn-primary/);
+  for (const c of controls) assert.doesNotMatch(c.attrs.class, /btn-primary/);
+});
+
+test('draw: no button on any card carries btn-primary; the first button stays first', () => {
+  for (const f of FIXTURES) {
+    const { root, controls } = drawn(f.n, f.options ?? {});
+    assert.deepEqual(
+      controls.filter((c) => c.tag !== 'details' && !/More/.test(textOf(c))).map((c) => c.attrs.class),
+      controls.filter((c) => c.tag !== 'details' && !/More/.test(textOf(c))).map(() => 'btn btn-small'),
+      f.name
+    );
+    assert.equal(
+      walk(root).some((e) => /btn-primary/.test(e.attrs?.class ?? '')),
+      false,
+      `${f.name}: no btn-primary anywhere on the card`
+    );
+  }
 });
 
 test('draw: a card with nothing hidden has no More', () => {
@@ -552,4 +567,18 @@ test('draw: Adopt as secondary is drawn beside Done and runs; Dismiss sits under
   assert.equal(adopted, 1);
   await click(controls.at(-1));
   assert.ok(calls.menus[0].items.some((i) => i.label === 'Dismiss'));
+});
+
+test('the views that draw card and row buttons never name btn-primary: the page keeps its one blue button', async () => {
+  const { readFile } = await import('node:fs/promises');
+  for (const f of ['card.js', 'newsroom.js', 'links.js', 'insight.js', 'opportunities.js', 'results.js']) {
+    const src = await readFile(new URL(`../static/views/${f}`, import.meta.url), 'utf8');
+    const hits = src
+      .split('\n')
+      .filter((l) => /btn-primary/.test(l) && !/^\s*\/\//.test(l))
+      .map((l) => l.trim());
+    // results.js keeps the two save buttons of its own forms (they open in a drawer, not on the page).
+    const allowed = f === 'results.js' ? 2 : 0;
+    assert.equal(hits.length, allowed, `${f}: ${hits.join(' | ')}`);
+  }
 });

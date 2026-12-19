@@ -8,6 +8,7 @@
 //   countText, countTone, countTitle, countView, linkTitle, countSlot ...  the count helpers, which
 //                            live in views/counts.js and are re-exported here
 //   ASK_ENTRY                the Ask page (the fifth question has no tabs, so it is not in NAV_ENTRIES)
+//   NAV_ICONS                a small line icon for each entry (do, site, improve, changes, ask, settings)
 //   askBlock(h, onAsk)       the Ask link and the compact ask field
 //   buildNav(h, counts, {onAsk})  the <nav> contents (browser only)
 //
@@ -47,7 +48,43 @@ export const ASK_ENTRY = { route: ASK_QUESTION.key, label: ASK_QUESTION.label, e
 export const entryFor = (route) =>
   NAV_ENTRIES.find((e) => e.route === route) ?? (route === ASK_ENTRY.route ? ASK_ENTRY : undefined);
 
+// A small grey line icon beside each entry: hand-written, 16 by 16, drawn in the text colour
+// (`currentColor`), nothing downloaded. They carry no meaning of their own (the words beside them do),
+// so they are hidden from screen readers.
+const icon = (shapes) =>
+  '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" ' +
+  'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ' +
+  `aria-hidden="true" focusable="false">${shapes}</svg>`;
+
+export const NAV_ICONS = {
+  // a calendar: what to do this week
+  do: icon('<rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/>'),
+  // a small rising line chart: how the site is doing
+  site: icon('<path d="M2 2v12h12"/><path d="M5 10.5l3-3 2 2 3.5-4.5"/>'),
+  // an arrow pointing up: what could be better
+  improve: icon('<path d="M8 13.5V3M3.5 7.5L8 3l4.5 4.5"/>'),
+  // a check in a circle: did the change work
+  changes: icon('<circle cx="8" cy="8" r="6"/><path d="M5.5 8.2l1.8 1.8 3.2-3.6"/>'),
+  // a speech bubble: ask a question
+  ask: icon('<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/>'),
+  // two sliders: settings
+  settings: icon(
+    '<path d="M2 4.5h12M2 11.5h12"/><circle cx="5.5" cy="4.5" r="1.6"/><circle cx="10.5" cy="11.5" r="1.6"/>'
+  ),
+};
+
 // ------------------------------------------------------------------ the DOM part
+
+// The icon span: the SVG is parsed from the string above (never from data), so it is a real SVG
+// element. Under node there is no DOMParser; the span still carries the icon's key.
+function iconEl(h, key) {
+  const span = h('span', { class: 'nav-icon', 'aria-hidden': 'true', dataset: { icon: key } });
+  if (typeof DOMParser !== 'undefined' && NAV_ICONS[key]) {
+    const svg = new DOMParser().parseFromString(NAV_ICONS[key], 'image/svg+xml').documentElement;
+    span.append(document.importNode(svg, true));
+  }
+  return span;
+}
 
 // The compact ask field under the Ask link. `onAsk(question)` is called with the trimmed question
 // when the field is sent (the shell opens #/ask with it).
@@ -93,6 +130,7 @@ export function buildNav(h, counts = null, { onAsk } = {}) {
         dataset: { route: key, explain: e.explain },
         title: e.count ? linkTitle(e, counts) : e.explain,
       },
+      iconEl(h, key),
       h('span', { class: 'nav-text' }, e.label),
       e.count ? countSlot(h, e, counts) : null
     );

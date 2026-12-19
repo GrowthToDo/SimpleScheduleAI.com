@@ -2,6 +2,8 @@
 // done twice (founder 2026-11-26). Data: GET /api/closed (lib/api/ext/closed.mjs). Reopen sends the
 // item back to the lists through POST /api/item/<id>.
 
+import { filterChips } from './panel.js';
+
 const FILTERS = [
   { key: 'all', label: 'All' },
   { key: 'done', label: 'Done' },
@@ -47,23 +49,16 @@ export async function render(el, ctx) {
     ctx.reload();
   }
 
-  const chips = h(
-    'div',
-    { class: 'chips', role: 'group', 'aria-label': 'Status' },
-    FILTERS.filter((f) => f.key === pick || countOf(f.key) > 0).map((f) =>
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'chip chip-btn',
-          'aria-pressed': String(f.key === pick),
-          onclick: () => ctx.navigate(f.key === 'all' ? '#/closed' : `#/closed?status=${f.key}`),
-        },
-        `${f.label} `,
-        h('span', { class: 'count' }, fmt.num(countOf(f.key)))
-      )
-    )
-  );
+  const chips = filterChips(h, {
+    label: 'Status',
+    options: FILTERS.filter((f) => f.key === pick || countOf(f.key) > 0).map((f) => ({
+      key: f.key,
+      label: f.label,
+      count: countOf(f.key),
+    })),
+    current: pick,
+    onPick: (key) => ctx.navigate(key === 'all' ? '#/closed' : `#/closed?status=${key}`),
+  });
 
   const line = (label, text) => (text ? h('p', { class: 'item-row-line' }, h('strong', {}, `${label}: `), text) : null);
 

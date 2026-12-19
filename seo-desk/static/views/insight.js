@@ -16,6 +16,7 @@ import { entryFor, countText } from './nav.js';
 import { renderCard, priorityChip, postAction } from './card.js';
 import { dataTable } from './table.js';
 import { showFirst } from './show-more.js';
+import { filterChips, panelHead, segmented } from './panel.js';
 
 const SITE = 'https://simplescheduleai.com';
 
@@ -490,16 +491,11 @@ function conflictCard(ctx, c, data) {
 }
 
 function conflictSection(ctx, conflicts, data) {
-  const { h, fmt } = ctx;
+  const { h } = ctx;
   return h(
     'section',
     { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, 'Searches from Search Console close to a target keyword'),
-      h('span', { class: 'section-note' }, fmt.plural(conflicts.length, 'search', 'searches'))
-    ),
+    panelHead(h, { title: 'Searches from Search Console close to a target keyword', count: conflicts.length }),
     h(
       'p',
       { class: 'section-note', style: { marginBottom: '12px' } },
@@ -590,6 +586,7 @@ function runnerUpPage(el, ctx, data, nav) {
   );
   dataTable(box, {
     label: 'Runner-up keywords',
+    title: 'Searches just off page one',
     rows,
     rowKey: (r) => r.id,
     searchKeys: ['query', 'page'],
@@ -815,29 +812,22 @@ function freeFilter(ctx, items, draw) {
     { key: 'held', label: 'Pages to leave alone', test: (it) => Boolean(it.held) },
   ];
   let current = 'all';
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Free to edit or not' });
   const box = h('div', {});
+  const chips = h('div', {});
   const redraw = () => {
     const f = views.find((v) => v.key === current);
     chips.replaceChildren(
-      ...views
-        .filter((v) => v.key === 'all' || v.key === current || items.some(v.test))
-        .map((v) =>
-          h(
-            'button',
-            {
-              type: 'button',
-              class: 'chip chip-btn',
-              'aria-pressed': String(v.key === current),
-              onclick: () => {
-                current = v.key;
-                redraw();
-              },
-            },
-            `${v.label} `,
-            h('span', { class: 'count' }, fmt.num(items.filter(v.test).length))
-          )
-        )
+      filterChips(h, {
+        label: 'Free to edit or not',
+        options: views
+          .filter((v) => v.key === 'all' || v.key === current || items.some(v.test))
+          .map((v) => ({ key: v.key, label: v.label, count: items.filter(v.test).length })),
+        current,
+        onPick: (key) => {
+          current = key;
+          redraw();
+        },
+      })
     );
     box.replaceChildren(draw(items.filter(f.test)));
   };
@@ -991,37 +981,26 @@ function decayTables(ctx, data) {
   const tabs = h('div', { class: 'ins-tabs' });
   const box = h('div', {});
   const draw = () => {
+    // Two views of the same data, each a small segmented control in the panel's header line.
     const group = (list, current, set, label) =>
-      h(
-        'div',
-        { class: 'tabs', role: 'group', 'aria-label': label },
-        list.map((t) =>
-          h(
-            'button',
-            {
-              type: 'button',
-              class: 'tab',
-              'aria-pressed': String(t.key === current),
-              onclick: () => {
-                set(t.key);
-                ctx.setParams({ view: view === 'pages' ? null : view, dir: dir === 'decaying' ? null : dir });
-                draw();
-              },
-            },
-            t.label,
-            h(
-              'span',
-              { class: 'count' },
-              // The true number of rows (the lists stop at 50), from the server.
-              fmt.num(
-                label === 'Pages or searches'
-                  ? (data.totals?.[t.key]?.[dir] ?? data[t.key]?.[dir]?.length ?? 0)
-                  : (data.totals?.[view]?.[t.key] ?? data[view]?.[t.key]?.length ?? 0)
-              )
-            )
-          )
-        )
-      );
+      segmented(h, {
+        label,
+        current,
+        options: list.map((t) => ({
+          key: t.key,
+          label: t.label,
+          // The true number of rows (the lists stop at 50), from the server.
+          count:
+            label === 'Pages or searches'
+              ? (data.totals?.[t.key]?.[dir] ?? data[t.key]?.[dir]?.length ?? 0)
+              : (data.totals?.[view]?.[t.key] ?? data[view]?.[t.key]?.length ?? 0),
+        })),
+        onPick: (key) => {
+          set(key);
+          ctx.setParams({ view: view === 'pages' ? null : view, dir: dir === 'decaying' ? null : dir });
+          draw();
+        },
+      });
     tabs.replaceChildren(
       group(DECAY_VIEWS, view, (k) => (view = k), 'Pages or searches'),
       group(DECAY_DIRS, dir, (k) => (dir = k), 'Shown less or shown more')
@@ -1077,14 +1056,12 @@ function decayTables(ctx, data) {
   draw();
   return h(
     'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, 'Every page and search, last 28 days against the 28 before'),
-      h('span', { class: 'section-note' }, data.note ?? '')
-    ),
-    tabs,
+    { class: 'section panel' },
+    panelHead(h, {
+      title: 'Every page and search, last 28 days against the 28 before',
+      actions: [tabs],
+    }),
+    data.note ? h('p', { class: 'section-note', style: { marginBottom: '12px' } }, data.note) : null,
     box
   );
 }

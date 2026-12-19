@@ -9,6 +9,7 @@
 import { mount } from '../app.js';
 import { dataTable, downloadCsv } from './table.js';
 import { showFirst } from './show-more.js';
+import { filterChips } from './panel.js';
 import {
   openSearchDrawer,
   followRows,
@@ -528,6 +529,7 @@ function targetedPanel(box, data, { ctx, live, today }) {
   );
   const table = dataTable(tableBox, {
     label: 'Target keywords',
+    title: 'Target keywords',
     rows: data.rows,
     rowKey: (r) => r.keyword,
     searchKeys: ['keyword', 'page', 'rankingPage', 'intentGroup'],
@@ -693,6 +695,7 @@ function selectableList(box, ctx, { rows, note, label, emptyText, csvName, bulk,
   );
   const table = dataTable(tableBox, {
     label,
+    title: label,
     rows,
     rowKey: (r) => r.keyword,
     searchKeys: ['keyword', 'rankingPage'],
@@ -823,17 +826,12 @@ function ignoredPanel(box, data, { ctx, today }) {
 // ------------------------------------------------------------------ Topics and Keyword map
 
 function rangeChips(h, days, onPick) {
-  return h(
-    'div',
-    { class: 'chips', role: 'group', 'aria-label': 'Period' },
-    [28, 90].map((d) =>
-      h(
-        'button',
-        { type: 'button', class: 'chip chip-btn', 'aria-pressed': String(d === days), onclick: () => onPick(d) },
-        `${d} days`
-      )
-    )
-  );
+  return filterChips(h, {
+    label: 'Period',
+    options: [28, 90].map((d) => ({ key: d, label: `${d} days` })),
+    current: days,
+    onPick,
+  });
 }
 
 // A list of folding groups with a search box above it. groups: [{key, text (searched), summary(),
@@ -956,7 +954,7 @@ function topicsPanel(box, data, { ctx, days, single, all, goTab, live }) {
               { class: 'row', style: { marginBottom: '12px' } },
               h(
                 'button',
-                { type: 'button', class: 'btn btn-primary btn-small', onclick: () => adoptLead(t) },
+                { type: 'button', class: 'btn btn-small', onclick: () => adoptLead(t) },
                 'Adopt the lead search'
               ),
               h('span', { class: 'small muted' }, `"${t.queries[0].query}", the busiest search in this topic.`)

@@ -106,7 +106,12 @@ export function fold(h, { title, count, open = false, body, id, remember } = {})
   const el = h(
     'details',
     { class: 'fold fold-section', id, open: startOpen },
-    h('summary', {}, h('h2', { class: 'section-title' }, hasCount ? `${title} (${count})` : title)),
+    h(
+      'summary',
+      {},
+      // The count sits in muted type after the title; the heading still reads "Verdicts (39)".
+      h('h2', { class: 'section-title' }, title, hasCount ? h('span', { class: 'fold-count' }, ` (${count})`) : null)
+    ),
     inside
   );
   // Only a change the founder makes is remembered: the toggle event a browser fires for a fold that was

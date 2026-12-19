@@ -64,7 +64,9 @@ Write a new page's `help` the same way: start with "Use this page to", name the 
 labels it, no dashes, under 220 characters.
 
 The sidebar is built in `views/nav.js` (`NAV`, `buildNav`): one link per question, each to its first
-page, with its count; the Ask link carries the compact ask field (`askBlock`); a divider; then Settings.
+page, with a small grey line icon before its words (`NAV_ICONS`: hand-written 16 by 16 SVG strings drawn
+in `currentColor`, `aria-hidden`; parsed with `DOMParser`, never from data) and its count on the right;
+the current page is a filled rounded row (`--raised`), with no side bar; the Ask link carries the compact ask field (`askBlock`); a divider; then Settings.
 Counts come from `GET /api/nav`. `views/counts.js` is the leaf module that turns a count into what is
 shown (`countView(entry, counts)`, `countSlot`, `linkTitle`), so the sidebar and the tab strip share it:
 before the reply the slot is empty; a key the reply does not carry shows `-` and "Not available yet.";
@@ -216,6 +218,21 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   opens into the card, `oppById` (Map) so week cards show their score, `extraActions`,
   `rowActions`, `rowButton` (a row also shows the card's first visible button that is not Done or Ignore, then Details), `selectable`, `onChange`. Item ids go in URLs through `encodeURIComponent`. Done on a
   live page change asks first, because it freezes the page for 28 days.
+- `views/panel.js` (the calm-screen habits; pure, `h` is passed in). `panelHead(h, {title, count, actions = [],
+updated, level = 'h2'})` draws `div.panel-head`: the title heading (`section-title`, none when there is no
+  title), `span.panel-count` (only when `count` is a number), `span.panel-updated` ("Updated 16 Dec, 2:29 pm",
+  only when `updated` is a Date or an ISO string; a bare date shows no time), and `div.panel-actions` on the
+  right (search, Export, a segmented switch). `filterChips(h, {label, options: [{key, label, count}], current,
+onPick})` is the one filter row: `div.chips role=group`, buttons `chip chip-btn` with `aria-pressed`, "Label
+  count" (a filter with no count draws none, nothing is invented); pressing moves the pressed state by itself,
+  then calls `onPick(key)`. `segmented(h, {...same})` is the same as one joined control (`div.segmented`) for a
+  panel that switches between two or three views of the same data (Decay: Pages or Searches, Shown less or
+  Shown more). `dataTable` takes `title`: its header line is then "Title count" on the left and the search box
+  and Download CSV on the right (without a title the right side only). Converted: the Improve pages
+  (Cannibalization, Decay, Runner-up, All ideas, Every search and its page), Newsroom, Keywords, Did it work?
+  (verdict, timeline and Done and put away filters, the folds' header line), Site health's Page checks (with
+  "Updated" from the latest audit's start) and AI visibility's assistant chips. `fold` keeps "Title (count)" as
+  the heading's words, with the count in `span.fold-count` (muted).
 - `views/show-more.js`: `showFirst(h, items, {first, step, render, noun, tag, listClass, onShow})` is the one way a
   long list starts short: the first `first` items, then `Show <k> more` and `Show all <N> <noun>`, drawn in
   place with no reload (what is drawn stays). `foldCount(first, total)` is the pure part. The Insights pages
@@ -313,36 +330,37 @@ check that would pass the limit (409 with a plain sentence, shown in a toast).
 
 ## CSS classes (all in app.css)
 
-| Class                                                                                                                                                             | Use                                                                                 |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `.page-head`, `.page-title`, `.page-sub`                                                                                                                          | The top of a page: big title, one or two plain lines under it, buttons on the right |
-| `.section`, `.section-head`, `.section-title`, `.section-note`                                                                                                    | A block of the page with its heading and a small note                               |
-| `.cols`                                                                                                                                                           | Two columns (wide left, narrow right) that stack under 900 px                       |
-| `.cols-even`, `.panel`, `.section-first`                                                                                                                          | Two equal columns that stack under 1100 px; a section drawn as a card               |
-| `.tiles-four`, `.tiles-one`, `.tiles-note`, `.tile-value.is-warn`, `.is-danger`                                                                                   | Four big numbers in a row (two under 1100 px); one; the line under them             |
-| `.table-flush`, `.table-compact`                                                                                                                                  | A table inside a panel without a second frame; tighter rows                         |
-| `.insight-links`, `.insight-link`, `.nav-count` (`.is-warn`, `.is-danger`)                                                                                        | The insight quick links row and its counts                                          |
-| `.legend`, `.legend-item`, `.seg-range`                                                                                                                           | Chart legend toggles; range buttons in a page head (inside `.seg`)                  |
-| `.stack`, `.row`                                                                                                                                                  | Vertical spacing between children; a wrapping row of small things                   |
-| `.tiles`, `.tile` (or `button.tile` with `aria-pressed`, laid out top down), `.tile-label`, `.tile-value` (`.is-text` for words), `.tile-change` (`.up`, `.down`) | Big numbers                                                                         |
-| `.btn`, `.btn-primary`, `.btn-quiet`, `.btn-danger`, `.btn-small`, `.icon-btn`                                                                                    | Buttons. One `.btn-primary` per area                                                |
-| `.chip`, `.chip-accent`, `.chip-bad`, `.chip-warn`, `.chip-hyp`                                                                                                   | Small labels. `.chip-hyp` is the dashed Hypothesis label                            |
-| `.chips`, `.chip-btn` with `aria-pressed`, `.count`                                                                                                               | Filter chips                                                                        |
-| `.tabs`, `.tab` with `aria-selected`, `.count`                                                                                                                    | Tabs with counts                                                                    |
-| `.toolbar`, `.grow`, `.input`, `.select`                                                                                                                          | Search box, sort and CSV row                                                        |
-| `.banner`, `.banner-warn`, `.banner-bad`, `.banner-accent`                                                                                                        | A message across the page                                                           |
-| `.empty`, `.loading`                                                                                                                                              | Empty state (say what to do next) and loading text                                  |
-| `.card`, `.card-top`, `.card-title`, `.facts`, `.card-actions`, `.card-links`                                                                                     | The card (drawn by card.js)                                                         |
-| `.item-row`                                                                                                                                                       | The compact row form of a card                                                      |
-| `.side-list`, `.side-date`, `.plain-list`                                                                                                                         | Lists with rules between items; a list without rules                                |
-| `.share-list`, `.share-head`, `.bar` (`.is-winner`)                                                                                                               | Horizontal share bars                                                               |
-| `.table-wrap`, `.table`, `.table-foot`, `.num`, `.cell-wrap`                                                                                                      | Tables (drawn by table.js)                                                          |
-| `.kv`                                                                                                                                                             | A small two column list of names and values                                         |
-| `.muted`, `.small`, `.num`, `.sr-only`                                                                                                                            | Text helpers                                                                        |
-| `.fb`, `.fb-chips`, `.chip-x`, `.fb-loading`, `.fb-summary`, `.fb-scope`                                                                                          | The filter bar, its removable chips, the loading and summary lines under it         |
-| `.chart-tools`, `.seg`                                                                                                                                            | The chart's Line / Area switch and Download image (drawn by chart.js)               |
-| `.dist`, `.dist-row`, `.dist-now`, `.dist-before`                                                                                                                 | "Where searches sit": this period's bar with the period before under it             |
-| `.bulk-bar`, `.fold-list`, `.fold`, `.fold-sum`, `.fold-meta`, `.fold-body`, `.switch-label`, `.dialog-wide`, `.input-small`, `.select-small`                     | Bulk buttons for a selection, folding groups (Topics, Keyword map), small controls  |
+| Class                                                                                                                                                      | Use                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `.page-head`, `.page-title`, `.page-sub`                                                                                                                   | The top of a page: big title, one or two plain lines under it, buttons on the right |
+| `.section`, `.section-head`, `.section-title`, `.section-note`                                                                                             | A block of the page with its heading and a small note                               |
+| `.cols`                                                                                                                                                    | Two columns (wide left, narrow right) that stack under 900 px                       |
+| `.cols-even`, `.panel`, `.section-first`                                                                                                                   | Two equal columns that stack under 1100 px; a section drawn as a card               |
+| `.tiles-four`, `.tiles-one`, `.tiles-note`, `.tile-value.is-warn`, `.is-danger`                                                                            | The number strip: four in a row (two only under 640 px); one; the line under them   |
+| `.panel-head`, `.panel-count`, `.panel-updated`, `.panel-actions`, `.segmented`, `.segmented-btn`, `.fold-count`, `.nav-icon`                              | The list header line, its muted count and date, the joined two-view switch, icons   |
+| `.table-flush`, `.table-compact`                                                                                                                           | A table inside a panel without a second frame; tighter rows                         |
+| `.insight-links`, `.insight-link`, `.nav-count` (`.is-warn`, `.is-danger`)                                                                                 | The insight quick links row and its counts                                          |
+| `.legend`, `.legend-item`, `.seg-range`                                                                                                                    | Chart legend toggles; range buttons in a page head (inside `.seg`)                  |
+| `.stack`, `.row`                                                                                                                                           | Vertical spacing between children; a wrapping row of small things                   |
+| `.tiles`, `.tile` (or `button.tile` with `aria-pressed`), `.tile-label`, `.tile-value` (22px; `.is-text` for words, 15px), `.tile-change` (`.up`, `.down`) | A slim number: small label, the number, and its plain words beside it or under it   |
+| `.btn`, `.btn-primary`, `.btn-quiet`, `.btn-danger`, `.btn-small`, `.icon-btn`                                                                             | Buttons. One `.btn-primary` per page, never on a card or a list row                 |
+| `.chip`, `.chip-accent`, `.chip-bad`, `.chip-warn`, `.chip-hyp`                                                                                            | Small labels. `.chip-hyp` is the dashed Hypothesis label                            |
+| `.chips`, `.chip-btn` with `aria-pressed`, `.count`                                                                                                        | Filter chips                                                                        |
+| `.tabs`, `.tab` with `aria-selected`, `.count`                                                                                                             | Tabs with counts                                                                    |
+| `.toolbar`, `.grow`, `.input`, `.select`                                                                                                                   | Search box, sort and CSV row                                                        |
+| `.banner`, `.banner-warn`, `.banner-bad`, `.banner-accent`                                                                                                 | A message across the page                                                           |
+| `.empty`, `.loading`                                                                                                                                       | Empty state (say what to do next) and loading text                                  |
+| `.card`, `.card-top`, `.card-title`, `.facts`, `.card-actions`, `.card-links`                                                                              | The card (drawn by card.js)                                                         |
+| `.item-row`                                                                                                                                                | The compact row form of a card                                                      |
+| `.side-list`, `.side-date`, `.plain-list`                                                                                                                  | Lists with rules between items; a list without rules                                |
+| `.share-list`, `.share-head`, `.bar` (`.is-winner`)                                                                                                        | Horizontal share bars                                                               |
+| `.table-wrap`, `.table`, `.table-foot`, `.num`, `.cell-wrap`                                                                                               | Tables (drawn by table.js)                                                          |
+| `.kv`                                                                                                                                                      | A small two column list of names and values                                         |
+| `.muted`, `.small`, `.num`, `.sr-only`                                                                                                                     | Text helpers                                                                        |
+| `.fb`, `.fb-chips`, `.chip-x`, `.fb-loading`, `.fb-summary`, `.fb-scope`                                                                                   | The filter bar, its removable chips, the loading and summary lines under it         |
+| `.chart-tools`, `.seg`                                                                                                                                     | The chart's Line / Area switch and Download image (drawn by chart.js)               |
+| `.dist`, `.dist-row`, `.dist-now`, `.dist-before`                                                                                                          | "Where searches sit": this period's bar with the period before under it             |
+| `.bulk-bar`, `.fold-list`, `.fold`, `.fold-sum`, `.fold-meta`, `.fold-body`, `.switch-label`, `.dialog-wide`, `.input-small`, `.select-small`              | Bulk buttons for a selection, folding groups (Topics, Keyword map), small controls  |
 
 Any element with the `hidden` attribute is hidden, whatever its class sets for `display`.
 
@@ -399,6 +417,10 @@ story is a card of slot `newsroom` ("Newsroom piece"); its Remove from this week
 
 ## Card rules worth knowing
 
+- One blue button per page. Buttons on cards and list rows (card.js, Newsroom, link suggestions, Leave it)
+  are all the plain style; the main one is still the first, so the order says which to press. A page keeps
+  `btn-primary` for its own main action (Lock the plan, Ask, Apply on the filter bar, a page's one job button,
+  Save as PDF, Save). A button inside a dialog or drawer may be primary there.
 - A week card's `why` (why it is in this week's list) is the first fact, "Why this week". There is no
   card for a used slot (big or small): the week page prints the server's `editStatus` line above the
   priorities. A page change card carries `size` (big or small) and its rank note says "Big page change"

@@ -128,7 +128,7 @@ function suggestionRow(ctx, s, keyword, onChange, reasons = []) {
             'button',
             {
               type: 'button',
-              class: 'btn btn-small btn-primary',
+              class: 'btn btn-small',
               title: 'You added this link on the live site',
               onclick: () => mark('done', 'Marked done.'),
             },

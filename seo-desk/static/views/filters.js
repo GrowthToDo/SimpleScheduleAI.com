@@ -255,7 +255,7 @@ export function filterBar(ctx, { route, state, countries = [], today, ranges = R
       },
       h('label', { class: 'fb-field' }, h('span', { class: 'small muted' }, 'From'), from),
       h('label', { class: 'fb-field' }, h('span', { class: 'small muted' }, 'To'), to),
-      h('button', { type: 'submit', class: 'btn btn-small btn-primary' }, 'Show these dates')
+      h('button', { type: 'submit', class: 'btn btn-small' }, 'Show these dates')
     ),
     customError,
     h('p', { class: 'small muted' }, `Search Console data runs to ${longDate(last, today)}. At most 16 months.`)

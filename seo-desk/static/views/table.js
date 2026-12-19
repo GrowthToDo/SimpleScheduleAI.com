@@ -18,6 +18,9 @@
 //   pageSize    rows shown before "Show more" (default 50)
 //   sort        {key, dir: 'asc'|'desc'} to start with
 //   label       what the table lists, for screen readers
+//   title       the list's name for its header line ("Target keywords 94"): the title and the row count
+//               on the left, the search box and Download CSV on the right (views/panel.js). Without a
+//               title the header line holds only the right side.
 //
 // Also returned: visibleRows() (searched, filtered and sorted, all of them, not only those shown),
 // step(row, delta) (moves to the row `delta` places away in that order, focuses it, marks it as
@@ -27,6 +30,7 @@
 //   toCsv(header, rows) and downloadCsv(fileName, header, rows) build a CSV in the page.
 
 import { h } from '../app.js';
+import { panelHead, filterChips } from './panel.js';
 
 // A CSV with a header row and CRLF line ends. A cell starting with = + - or @ is prefixed with a
 // quote mark so a spreadsheet keeps it as text.
@@ -71,6 +75,7 @@ export function dataTable(el, options = {}) {
     emptyText = 'Nothing to show yet.',
     pageSize = 50,
     label = 'Table',
+    title = null,
   } = options;
   const state = {
     rows: options.rows ?? [],
@@ -92,7 +97,7 @@ export function dataTable(el, options = {}) {
         title: 'Press / anywhere on the page to jump here',
       })
     : null;
-  const chipBox = filters.length ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Filter' }) : null;
+  const chipBox = filters.length ? h('div', { class: 'table-chips' }) : null;
   const tableBox = h('div', {});
   const foot = h('div', { class: 'table-foot' });
 
@@ -125,24 +130,33 @@ export function dataTable(el, options = {}) {
     if (!chipBox) return;
     const all = [{ key: null, label: 'All', test: () => true }, ...filters];
     chipBox.replaceChildren(
-      ...all.map((f) =>
-        h(
-          'button',
-          {
-            type: 'button',
-            class: 'chip chip-btn',
-            'aria-pressed': String(state.filter === f.key),
-            onclick: () => {
-              state.filter = f.key;
-              state.shown = pageSize;
-              draw();
-            },
-          },
-          `${f.label} `,
-          h('span', { class: 'count' }, state.rows.filter(f.test).length.toLocaleString('en-US'))
-        )
-      )
+      filterChips(h, {
+        label: 'Filter',
+        options: all.map((f) => ({ key: f.key, label: f.label, count: state.rows.filter(f.test).length })),
+        current: state.filter,
+        onPick: (key) => {
+          state.filter = key;
+          state.shown = pageSize;
+          draw();
+        },
+      })
     );
+  };
+
+  // The header line: the title and how many rows there are, then the search box and Download CSV. It is
+  // drawn once, so the search box keeps focus while the founder types; only the count is redrawn.
+  const csv = onCsv
+    ? h('button', { type: 'button', class: 'btn btn-small', onclick: () => onCsv() }, 'Download CSV')
+    : csvHref
+      ? h('a', { class: 'btn btn-small', href: csvHref, download: '' }, 'Download CSV')
+      : null;
+  const headLine =
+    title || search || csv
+      ? panelHead(h, { title, count: title ? state.rows.length : undefined, actions: [search, csv], level: 'h3' })
+      : null;
+  const countEl = headLine?.querySelector('.panel-count') ?? null;
+  const drawHead = () => {
+    if (countEl) countEl.textContent = state.rows.length.toLocaleString('en-US');
   };
 
   const cell = (col, row) => {
@@ -156,6 +170,7 @@ export function dataTable(el, options = {}) {
   };
 
   const draw = () => {
+    drawHead();
     drawChips();
     trOf = new Map();
     const rows = visible();
@@ -265,11 +280,7 @@ export function dataTable(el, options = {}) {
               `Show ${Math.min(pageSize, more)} more`
             )
           : null,
-        onCsv
-          ? h('button', { type: 'button', class: 'btn btn-small', onclick: () => onCsv() }, 'Download CSV')
-          : csvHref
-            ? h('a', { class: 'btn btn-small', href: csvHref, download: '' }, 'Download CSV')
-            : null
+        null
       )
     );
   };
@@ -309,11 +320,7 @@ export function dataTable(el, options = {}) {
     draw();
   });
 
-  const top =
-    search || chipBox
-      ? h('div', { class: 'toolbar' }, search ? h('div', { class: 'grow' }, search) : null, chipBox)
-      : null;
-  el.replaceChildren(...[top, tableBox, foot].filter(Boolean));
+  el.replaceChildren(...[headLine, chipBox, tableBox, foot].filter(Boolean));
   draw();
 
   return {

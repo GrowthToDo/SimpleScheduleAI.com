@@ -616,10 +616,12 @@ function controlFor(key, n, ctx, options) {
 }
 
 // One control of a card as an element: a button, a link, or the Snooze button that opens its menu.
-function buttonFor(key, n, ctx, options, { quiet = false } = {}) {
+function buttonFor(key, n, ctx, options) {
   const { h } = ctx;
   const c = controlFor(key, n, ctx, options);
-  const cls = `btn btn-small${c.primary && !quiet ? ' btn-primary' : ''}`;
+  // Every card button is the plain style: the page keeps its one blue button for its own main action.
+  // The main one is the first, which is what `c.primary` still says.
+  const cls = 'btn btn-small';
   if (c.href) return h('a', { class: cls, href: c.href, target: '_blank', rel: 'noopener noreferrer' }, c.label);
   if (c.menu) {
     const snooze = h(
@@ -798,7 +800,7 @@ function rowButtonOf(n, ctx, options) {
   // to offer. With nothing else, the card's first button stands (Done).
   const { visible } = cardButtonPlan(n, options);
   const key = visible.find((k) => k !== 'done' && k !== 'ignore') ?? visible[0];
-  return key ? buttonFor(key, n, ctx, options, { quiet: true }) : null;
+  return key ? buttonFor(key, n, ctx, options) : null;
 }
 
 function rowCard(n, ctx, options) {
@@ -880,7 +882,7 @@ function rowCard(n, ctx, options) {
 // null when the card does not offer it in its state.
 export function cardKeyButton(item, ctx, key, options = {}) {
   const n = normalize(item, options.oppById);
-  return cardKeys(n, options).actions.includes(key) ? buttonFor(key, n, ctx, options, { quiet: true }) : null;
+  return cardKeys(n, options).actions.includes(key) ? buttonFor(key, n, ctx, options) : null;
 }
 
 export function renderCard(item, ctx, options = {}) {

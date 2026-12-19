@@ -12,6 +12,7 @@
 
 import { jobBlock } from './jobs.js';
 import { showFirst } from './show-more.js';
+import { filterChips, panelHead } from './panel.js';
 
 export const SPEED_LINE = "Hints from the page's weight, not measured speed.";
 
@@ -88,20 +89,18 @@ export function auditSection(ctx, data, jobs) {
     },
   });
   const body = h('div', {});
-  const head = h(
-    'div',
-    { class: 'section-head p2-audit-head' },
-    h('h2', { class: 'section-title' }, 'Page checks'),
-    h(
-      'div',
-      { class: 'row' },
+  const head = panelHead(h, {
+    title: 'Page checks',
+    // When the latest audit started; no date until one has run.
+    updated: data.audit?.startedAt,
+    actions: [
       weeklySwitch(ctx, data.weeklyAudit),
       data.audit
         ? h('a', { class: 'btn btn-small btn-quiet', href: '/api/export/audit.csv', download: '' }, 'Download CSV')
         : null,
-      data.audit ? job.button : null
-    )
-  );
+      data.audit ? job.button : null,
+    ],
+  });
 
   const showRun = async (startedAt) => {
     try {
@@ -397,30 +396,23 @@ function issueList(ctx, a, hasPrev) {
   const bar = h('div', { class: 'toolbar au-filters' });
   const box = h('div', {});
   const draw = () => {
-    const chip = (key, label, n) =>
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'chip chip-btn',
-          'aria-pressed': String(state.severity === key),
-          onclick: () => {
-            state.severity = key;
-            draw();
-          },
-        },
-        `${label} `,
-        h('span', { class: 'count' }, String(n))
-      );
     bar.replaceChildren(
-      h(
-        'div',
-        { class: 'chips', role: 'group', 'aria-label': 'Severity' },
-        chip(null, 'All', filterIssues(a.issues, { quick: state.quick }).length),
-        SEVERITIES.map((sv) =>
-          chip(sv.key, sv.label, filterIssues(a.issues, { severity: sv.key, quick: state.quick }).length)
-        )
-      ),
+      filterChips(h, {
+        label: 'Severity',
+        options: [
+          { key: null, label: 'All', count: filterIssues(a.issues, { quick: state.quick }).length },
+          ...SEVERITIES.map((sv) => ({
+            key: sv.key,
+            label: sv.label,
+            count: filterIssues(a.issues, { severity: sv.key, quick: state.quick }).length,
+          })),
+        ],
+        current: state.severity,
+        onPick: (key) => {
+          state.severity = key;
+          draw();
+        },
+      }),
       h(
         'button',
         {

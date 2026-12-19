@@ -4,6 +4,7 @@
 
 import { renderCard } from './card.js';
 import { showFirst } from './show-more.js';
+import { filterChips, panelHead } from './panel.js';
 import { entryFor } from './nav.js';
 import { linksPanel, openCount } from './links.js';
 
@@ -126,23 +127,16 @@ async function renderList(el, ctx) {
   );
 
   // A status with nothing in it is not shown (the one picked always is).
-  const statusChips = h(
-    'div',
-    { class: 'chips', role: 'group', 'aria-label': 'Status' },
-    STATUS_VIEWS.filter((s) => s.key === status || s.count(data.counts.byStatus) > 0).map((s) =>
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'chip chip-btn',
-          'aria-pressed': String(s.key === status),
-          onclick: () => go({ status: s.key }),
-        },
-        `${s.label} `,
-        h('span', { class: 'count' }, fmt.num(s.count(data.counts.byStatus)))
-      )
-    )
-  );
+  const statusChips = filterChips(h, {
+    label: 'Status',
+    options: STATUS_VIEWS.filter((s) => s.key === status || s.count(data.counts.byStatus) > 0).map((s) => ({
+      key: s.key,
+      label: s.label,
+      count: s.count(data.counts.byStatus),
+    })),
+    current: status,
+    onPick: (key) => go({ status: key }),
+  });
 
   // State that lives only on this page: search text, sort, how many shown, selection.
   const state = {
@@ -457,7 +451,7 @@ async function renderList(el, ctx) {
   ctx.mount(
     el,
     h('div', { class: 'toolbar' }, statusChips),
-    h('div', { class: 'toolbar' }, h('div', { class: 'grow' }, search), sort, csv),
+    panelHead(h, { title: 'Ideas', count: data.items.length, actions: [search, sort, csv] }),
     type === 'competing-pages'
       ? h(
           'p',

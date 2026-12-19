@@ -670,7 +670,7 @@ function leaveItButton(w, ctx) {
     'button',
     {
       type: 'button',
-      class: 'btn btn-primary btn-small',
+      class: 'btn btn-small',
       title: `Put it away until ${w.leaveIt.untilText}. No page edit is recorded and nothing is frozen.`,
       onclick: async (e) => {
         const button = e.currentTarget;
