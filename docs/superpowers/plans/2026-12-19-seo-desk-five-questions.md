@@ -219,4 +219,40 @@ Restart the desk (`launchctl kickstart -k gui/$(id -u)/com.pandeyg.os.seo-desk`)
 - [ ] **Step 4: Run** the touched tests and the full suite. Expected: PASS.
 - [ ] **Step 5: Commit** `feat(seo-desk): calmer screens, after OpenSEO's look`.
 
+Also in this task (spec items 8 and 9): numbers carry their context words, panel headers show "Updated <date, time>" where the data has a source date, list filters become chips with counts (`filterChips(h, {options:[{key,label,count}], current, onPick}) -> Element`, current chip `aria-pressed="true"`), and a two-view switch inside a panel header uses a segmented control. Tests: `filterChips` renders each label with its count and marks the current one; a panel header with `updated` shows "Updated " plus the date.
+
 The controller then checks the addendum's acceptance in light and dark, with screenshots.
+
+### Task 9: List beside its detail on the Improve pages (spec item 6)
+
+**Files:**
+- Create: `seo-desk/static/views/list-detail.js`
+- Modify: `seo-desk/static/views/insight.js`, `seo-desk/static/views/opportunities.js`, `seo-desk/static/views/card.js` (render a full card into a given box), `seo-desk/static/app.css`
+- Test: new `seo-desk/tests/list-detail.test.mjs`
+
+**Interfaces:**
+- Produces: `listDetail(h, { groups: [{ title, items }], rowOf(item) -> Element, detailOf(item) -> Element, keyOf(item), selected }) -> Element`: a two-column `div.list-detail` with a `role="listbox"` list (each row `role="option"`, `aria-selected`) and a detail box (`aria-live="polite"`). The first item is selected when `selected` is unset. Arrow up and down move the selection. Under 900 pixels wide (CSS), the detail box renders under the selected row.
+- Consumes: `cardButtonPlan`, `renderCard` (full variant into the detail box), `showFirst` (the list keeps first 5, step 10, per group), `panelHead`, `filterChips` (Task 8).
+
+- [ ] **Step 1: Write failing tests**: with two groups, rows show group titles with counts; the first item is selected and its detail drawn; selecting another row redraws the detail only; ArrowDown moves the selection; the selected key survives a redraw (module-level memory per page, like the open-fold memory in Task 6).
+- [ ] **Step 2: Run.** Expected: FAIL.
+- [ ] **Step 3: Implement** and switch the five Improve list pages to it, passing the same card options as today so the detail is today's full card.
+- [ ] **Step 4: Run** the touched tests and the full suite. Expected: PASS.
+- [ ] **Step 5: Commit** `feat(seo-desk): Improve pages show the list beside the item you picked`.
+
+### Task 10: Biggest moves, up and down (spec item 7)
+
+**Files:**
+- Create: `seo-desk/static/views/moves.js`
+- Modify: the views behind How is the site doing? (performance/search) and Did my changes work? (`results.js`), reading the targets data the desk already serves (find the route that returns `targetsView`)
+- Test: new `seo-desk/tests/moves.test.mjs`
+
+**Interfaces:**
+- Produces: `biggestMoves(rows, { max = 5 }) -> { up: Row[], down: Row[], enough: boolean }` (pure; rows with `change` not null; up sorted by change descending, down by change ascending; `enough` when at least 3 rows are comparable) and `movesPanel(h, moves, { since }) -> Element`.
+- Consumes: `targetsView` rows (`keyword`, `position`, `prevPosition`, `change`).
+
+- [ ] **Step 1: Write failing tests**: `biggestMoves` on a fixture with 4 risers and 2 fallers returns them in order, capped at `max`; rows with `change: null` are ignored; fewer than 3 comparable rows gives `enough: false`; `movesPanel` shows "^ 3", the keyword and "8 -> 5" style old to new (written with words or arrows the desk already uses, no dashes), and with `enough: false` one plain line.
+- [ ] **Step 2: Run.** Expected: FAIL.
+- [ ] **Step 3: Implement** and place the panel on both pages.
+- [ ] **Step 4: Run** the touched tests and the full suite. Expected: PASS.
+- [ ] **Step 5: Commit** `feat(seo-desk): biggest moves up and down, on the site and results pages`.

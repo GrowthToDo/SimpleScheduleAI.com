@@ -172,3 +172,14 @@ The habits, as they land in the desk:
 5. **A plain word next to a number** only where the desk already works out that word (for example up or down on a change, or a status). No new thresholds are invented for this.
 
 Acceptance: at 800 by 600, every page keeps the targets above; no page shows more than one primary button on first load; every number strip is one row tall at 1280 wide; the sidebar shows an icon on all six entries in light and dark. Left to the builder: the exact icons, the strip's spacing, which lists already have a header the helper replaces.
+
+### More from OpenSEO's sub pages (approved 2026-12-19)
+
+Pradeep asked to look at OpenSEO's sub pages too (Domain Overview, Backlinks, Rank Tracking, Site Audit, Saved Keywords) and picked all four ideas offered:
+
+6. **List beside its detail** (after their Site Audit). On the Improve pages that list items (All ideas, Pages losing views, Two pages one search, Extra searches, Content gaps), the list sits on the left, grouped where the page already has groups (needs a look, watching), each group with its count. Pressing a row opens the full item on the right: what it is, what to do, the pages involved, and the item's buttons (Copy brief for Claude first). The first item is open on arrival. On a narrow window (under 900 pixels) the detail opens under the row instead, as Details does today. The keyboard moves up and down the list. This replaces opening rows one by one with Details on wide windows.
+7. **Biggest moves, up and down** (after their Rank Tracking). A short panel, "Biggest moves since the last period": up to 5 target searches that rose and up to 5 that fell, each with an arrow, how many places, and old place to new place. It uses the target-keyword positions the desk already computes (`targetsView` in `lib/api/search.mjs`: `position`, `prevPosition`, `change`), so no new data and no paid call. It goes on How is the site doing? and Did my changes work?. With fewer than 3 comparable searches it says so in one line instead of a panel.
+8. **Numbers with their context.** A number says what it counts and over what: "25 pages, last 28 days", "45 of 100", "21 on 42 pages". Each panel whose data comes from a source shows when that source was last updated in its header ("Updated 16 Dec, 2:29 pm").
+9. **Filter chips with counts, and tabs inside the panel header.** Where a list has filters today, they become one row of chips, each with its count ("All 20", "Comparison 5"), the current one filled. Where a panel switches between two views of the same data (for example searches or pages), the switch sits in the panel's header line as a small segmented control.
+
+Order: 6 and 7 are their own tasks after the habits task, because 6 changes how the Improve pages work and 7 adds a panel. 8 and 9 ride with the habits task.
