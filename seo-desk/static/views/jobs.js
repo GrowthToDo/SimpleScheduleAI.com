@@ -20,6 +20,7 @@ export function tile(h, label, value, change, { text = false, dir = '', warn = f
 
 // A confirmed job with its output. Returns {button, panel, resume}:
 //   button  put it in the page head; clicking asks with ctx.confirmBox({title, body, confirmLabel}),
+//           where confirm.body is a string, or a function (may be async) that builds it at the click,
 //           posts {confirm: true} to /api/jobs/<key>, polls /api/jobs and redraws the page when done
 //   panel   the status line and output tail; hidden until the job has run or is running
 //   resume  call once after the page is mounted: follows a job that was already running
@@ -98,7 +99,8 @@ export function jobBlock(ctx, jobsData, key, { label, primary = false, confirm }
   }
 
   async function start() {
-    const ok = await ctx.confirmBox({ title: confirm.title, body: confirm.body, confirmLabel: confirm.confirmLabel });
+    const body = typeof confirm.body === 'function' ? await confirm.body() : confirm.body;
+    const ok = await ctx.confirmBox({ title: confirm.title, body, confirmLabel: confirm.confirmLabel });
     if (!ok) return;
     button.disabled = true;
     try {

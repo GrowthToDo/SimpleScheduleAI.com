@@ -14,6 +14,8 @@ const ai = await import('../static/views/ai.js');
 const print = await import('../static/views/print-week.js');
 const results = await import('../static/views/results.js');
 const postAct = await import('../static/views/post-action.js');
+const spendView = await import('../static/views/spend.js');
+const jobsView = await import('../static/views/jobs.js');
 
 // ---------------------------------------------------------------- insight pages
 
@@ -274,4 +276,46 @@ test('post-action.js needs no browser: it imports nothing', () => {
   const src = fs.readFileSync(new URL('../static/views/post-action.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /^\s*import\s/m);
   assert.doesNotMatch(src, /\bdocument\b|\bwindow\b/);
+});
+
+// ---------------------------------------------------------------- paid buttons show the month line
+
+const LINE = 'This month so far, counted from 19 December: $0.00 of your $10.00 limit.';
+
+test('withSpendLine adds the month line after a blank line', () => {
+  assert.equal(spendView.withSpendLine('It costs about $0.62.', { line: LINE }), `It costs about $0.62.\n\n${LINE}`);
+});
+
+test('withSpendLine leaves the body unchanged when the spend reply is missing or has no line', () => {
+  assert.equal(spendView.withSpendLine('Body.', null), 'Body.');
+  assert.equal(spendView.withSpendLine('Body.', undefined), 'Body.');
+  assert.equal(spendView.withSpendLine('Body.', {}), 'Body.');
+  assert.equal(spendView.withSpendLine('Body.', { line: '' }), 'Body.');
+});
+
+test('a job button asks with the body its function builds at the click, and still asks if the body is plain text', async () => {
+  const run = async (body) => {
+    const asked = [];
+    const h = (tag, props = {}) => ({ tag, props, replaceChildren() {} });
+    const ctx = {
+      h,
+      fmt: {},
+      api: { post: async () => ({}), get: async () => ({ jobs: [], running: null }) },
+      toast() {},
+      reload() {},
+      confirmBox: async (opts) => {
+        asked.push(opts);
+        return false;
+      },
+    };
+    const job = jobsView.jobBlock(ctx, { jobs: [], running: null }, 'citations', {
+      label: 'Run it',
+      confirm: { title: 'T', body, confirmLabel: 'Run it (about $0.62)' },
+    });
+    await job.button.props.onclick();
+    return asked;
+  };
+  const asked = await run(async () => 'Built body.');
+  assert.deepEqual(asked, [{ title: 'T', body: 'Built body.', confirmLabel: 'Run it (about $0.62)' }]);
+  assert.equal((await run('Plain body.'))[0].body, 'Plain body.');
 });

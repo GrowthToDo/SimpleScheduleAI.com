@@ -8,6 +8,7 @@
 import { lineChart } from '../chart.js';
 import { dataTable } from './table.js';
 import { jobBlock, tile, daysText } from './jobs.js';
+import { withSpendLine } from './spend.js';
 
 const CSS = `
 .ai-chart { margin-top: 12px; }
@@ -42,10 +43,14 @@ export async function render(el, ctx) {
     primary: true,
     confirm: {
       title: 'Run the AI citation check?',
-      body:
-        `This reads a stored set of AI answers (each with its own date) for our name and the money keywords, and costs ${data.check.cost}.\n\n` +
-        `It adds one line to ${data.check.writes.join(', ')}, a file tracked in git, so it will show up as a change to commit.\n\n` +
-        'Nothing else changes.',
+      // Built at the click, so the month line is current; if /api/spend fails the text is unchanged.
+      body: async () =>
+        withSpendLine(
+          `This reads a stored set of AI answers (each with its own date) for our name and the money keywords, and costs ${data.check.cost}.\n\n` +
+            `It adds one line to ${data.check.writes.join(', ')}, a file tracked in git, so it will show up as a change to commit.\n\n` +
+            'Nothing else changes.',
+          await api.get('/api/spend').catch(() => null)
+        ),
       confirmLabel: `Run it (${data.check.cost})`,
     },
   });

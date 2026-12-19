@@ -9,39 +9,47 @@ except the desk's own `/api/...`.
 
 `ROUTES` in `app.js` maps each route to its module in `views/` (without `.js`):
 
-| Route                | Module                                                                                                    | Sidebar                                                                                      |
-| -------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `ask`                | `ask` (a question answered by Claude from the desk's data; `q=` only fills the field)                     | Above the groups: Ask, with the compact ask field under it                                   |
-| `week`               | `week`                                                                                                    | Plan: This week (count: worries, red above zero)                                             |
-| `month`              | `month` (one calendar month on one printable page; `m=2026-10` picks the month)                           | Plan: Monthly report                                                                         |
-| `newsroom`           | `newsroom` (news that fits the Newsroom method; `tab=covered`, `held`, `dropped` or `picked` opens a tab) | Plan: Newsroom (count: the suggested stories, at most five)                                  |
-| `performance`        | `overview`                                                                                                | Search: Performance                                                                          |
-| `queries`            | `search` (the Searches list, its filter bar and where searches sit; `tab=targets` opens Target keywords)  | Search: Queries                                                                              |
-| `pages`              | `pages`                                                                                                   | Search: Pages                                                                                |
-| `keyword-map`        | `keyword-map` (one table, counters that filter it)                                                        | Insights: Keyword map                                                                        |
-| `cannibalization`    | `cannibalization` (drawn by `insight.js`)                                                                 | Insights: Cannibalization (amber above zero)                                                 |
-| `runner-up`          | `runner-up` (drawn by `insight.js`)                                                                       | Insights: Runner-up keywords                                                                 |
-| `secondary-keywords` | `secondary-keywords` (drawn by `insight.js`)                                                              | Insights: Secondary keywords                                                                 |
-| `content-gaps`       | `content-gaps` (drawn by `insight.js`)                                                                    | Insights: Content gaps                                                                       |
-| `decay`              | `decay` (drawn by `insight.js`)                                                                           | Insights: Decay (amber above zero)                                                           |
-| `links`              | `internal-links` (wraps `links.js`)                                                                       | Insights: Internal links                                                                     |
-| `opportunities`      | `opportunities`                                                                                           | Insights: All opportunities                                                                  |
-| `audit`              | `health`                                                                                                  | Health and AI: Technical audit (count: open critical and high issues, "2 to fix", or a tick) |
-| `ai`                 | `ai`                                                                                                      | Health and AI: AI visibility                                                                 |
-| `visitors`           | `visitors`                                                                                                | Health and AI: Visitors                                                                      |
-| `results`            | `results`                                                                                                 | Workspace: Did it work?                                                                      |
-| `keywords`           | `keywords`                                                                                                | Workspace: Keywords                                                                          |
-| `competitors`        | `competitors`                                                                                             | Workspace: Competitors                                                                       |
-| `settings`           | `settings`                                                                                                | Workspace: Settings                                                                          |
-| `print/week`         | `print-week` (the week's plan to print or save as a PDF; This week links to it)                           | not in the sidebar                                                                           |
+| Route                | Module                                                                                                                           | Sidebar                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `ask`                | `ask` (a question answered by Claude from the desk's data; `q=` only fills the field)                                            | Above the groups: Ask, with the compact ask field under it                                          |
+| `week`               | `week`                                                                                                                           | Plan: This week (count: worries, red above zero)                                                    |
+| `month`              | `month` (one calendar month on one printable page; `m=2026-10` picks the month)                                                  | Plan: Monthly report                                                                                |
+| `newsroom`           | `newsroom` (news that fits the Newsroom method; `tab=covered`, `held`, `dropped` or `picked` opens a tab)                        | Plan: Newsroom (count: the suggested stories, at most five)                                         |
+| `data`               | no module of its own: `OLD_ROUTES` sends it to `performance`; every page below marked Data tab sits under this one sidebar entry | Data (one entry; the pages open as tabs)                                                            |
+| `performance`        | `overview`                                                                                                                       | Data tab Search: Performance                                                                        |
+| `queries`            | `search` (the Searches list, its filter bar and where searches sit; `tab=targets` opens Target keywords)                         | Data tab Search: Queries                                                                            |
+| `pages`              | `pages`                                                                                                                          | Data tab Search: Pages                                                                              |
+| `keyword-map`        | `keyword-map` (one table, counters that filter it)                                                                               | Insights: Keyword map                                                                               |
+| `cannibalization`    | `cannibalization` (drawn by `insight.js`)                                                                                        | Insights: Cannibalization (amber above zero)                                                        |
+| `runner-up`          | `runner-up` (drawn by `insight.js`)                                                                                              | Insights: Runner-up keywords                                                                        |
+| `secondary-keywords` | `secondary-keywords` (drawn by `insight.js`)                                                                                     | Insights: Secondary keywords                                                                        |
+| `content-gaps`       | `content-gaps` (drawn by `insight.js`)                                                                                           | Insights: Content gaps                                                                              |
+| `decay`              | `decay` (drawn by `insight.js`)                                                                                                  | Insights: Decay (amber above zero)                                                                  |
+| `links`              | `internal-links` (wraps `links.js`)                                                                                              | Insights: Internal links                                                                            |
+| `opportunities`      | `opportunities`                                                                                                                  | Insights: All opportunities                                                                         |
+| `audit`              | `health`                                                                                                                         | Data tab Site health: Technical audit (count: open critical and high issues, "2 to fix", or a tick) |
+| `ai`                 | `ai`                                                                                                                             | Data tab AI visibility                                                                              |
+| `visitors`           | `visitors`                                                                                                                       | Data tab Visitors                                                                                   |
+| `spend`              | `spend` (this month's paid-check spend against the limit, the box to change the limit, the log)                                  | Data tab Spend                                                                                      |
+| `results`            | `results`                                                                                                                        | Workspace: Did it work?                                                                             |
+| `keywords`           | `keywords`                                                                                                                       | Data tab Keywords                                                                                   |
+| `competitors`        | `competitors`                                                                                                                    | Data tab Competitors                                                                                |
+| `closed`             | `closed` (everything marked Done, Ignored or put away)                                                                           | Workspace: Closed                                                                                   |
+| `settings`           | `settings`                                                                                                                       | Workspace: Settings                                                                                 |
+| `print/week`         | `print-week` (the week's plan to print or save as a PDF; This week links to it)                                                  | not in the sidebar                                                                                  |
 
-Old addresses keep working (`OLD_ROUTES`, `resolveRoute`): `#/health` goes to `#/audit`, `#/search` to
-`#/performance`, a `#/search` link that names one of its lists or filters (`tab`, `q`, `pagefilter`,
+Old addresses keep working (`OLD_ROUTES`, `resolveRoute`): `#/health` goes to `#/audit`, `#/data` (the
+sidebar's Data entry) to `#/performance`, `#/search` to `#/performance`, a `#/search` link that names one of its lists or filters (`tab`, `q`, `pagefilter`,
 `country`, `device`, dates) goes to `#/queries`, and `tab=pages` (on `#/search` or `#/queries`) goes to
 `#/pages`, because the Pages list lives only there. Parameters are kept. The address is rewritten in
 place, so Back does not bounce. Queries does not repeat Performance's big numbers, chart, countries or
 devices. A hash that does not start with `#/` (the skip link's `#view`) is an in-page anchor, not an
 address (`isRouteHash`); the skip link moves focus to the page without changing the address.
+
+The sidebar has four groups: Plan, Data, Insights and Workspace. Data is one entry; the measuring pages
+sit under it as tabs across the top of each page (`views/data-tabs.js`): Search (Performance, Queries,
+Pages), Keywords, Competitors, Site health (the technical audit), AI visibility, Visitors and Spend.
+The routes and view modules did not change; only where they sit in the sidebar did.
 
 The sidebar groups, labels, plain sentences and count keys live in `views/nav.js` (`NAV`). Counts come
 from `GET /api/nav` (`countView(entry, counts)`): before the reply the slot is empty; a key the reply
@@ -55,7 +63,7 @@ button when it closes. The panel carries its own Close the menu button (`#side-c
 menu button sits in the inert area behind it. The sticky top bar's height is measured into `--topline-h`; anything else that
 sticks should sit at `top: calc(var(--topline-h) + 4px)`.
 
-The Ask entry is not in `NAV` (the five groups stay as they are): `ASK_ENTRY` and `askBlock(h, onAsk)` in
+The Ask entry is not in `NAV` (the four groups stay as they are): `ASK_ENTRY` and `askBlock(h, onAsk)` in
 `views/nav.js` draw the Ask link and a compact ask field above the groups; `buildNav(h, counts, {onAsk})`
 puts it first, and the shell's `onAsk` hands the question to the page in memory (`handOver`) and opens `#/ask`. `views/ask.js` reads `GET /api/ask`
 (`available`, `reason`, `suggestions`, `history`), sends `POST /api/ask` `{question}` and `DELETE
@@ -256,7 +264,11 @@ checks every kind in `lib/api/work.mjs` has a label.
 
 Before `POST /api/jobs/:key` (or anything else that spends money or writes a tracked file), show what
 will happen with `confirmBox`: the cost and the files from the API (`jobs[].cost`, `jobs[].writes`).
-Only then send `{confirm: true}`.
+Only then send `{confirm: true}`. A paid button also shows this month's spend: fetch `GET /api/spend`
+at the click and put its `line` under the text with `withSpendLine(body, spend)` from `views/spend.js`
+(`.catch(() => null)` on the fetch: if it fails the dialog opens with the text unchanged). The AI
+visibility citation check and the Newsroom results page check both do. The server still refuses a
+check that would pass the limit (409 with a plain sentence, shown in a toast).
 
 ## CSS classes (all in app.css)
 
@@ -301,7 +313,8 @@ The page must hold at 1280 px and at 390 px wide with no sideways scroll; wide t
 For pages that run a confirmed job or show big numbers. Import what you need:
 `import { jobBlock, tile, daysText } from './jobs.js';`
 
-- `jobBlock(ctx, jobsData, key, {label, primary, confirm: {title, body, confirmLabel}})` returns
+- `jobBlock(ctx, jobsData, key, {label, primary, confirm: {title, body, confirmLabel}})` (`body` may be a
+  function, async if need be, that builds the text at the click) returns
   `{button, panel, resume}`. `jobsData` is the reply of `GET /api/jobs`, fetched with the page's own
   data. Put `button` in the page head and `panel` under it. Clicking asks with `ctx.confirmBox`
   first, then sends `POST /api/jobs/<key>` with `{confirm: true}`, polls `GET /api/jobs` every

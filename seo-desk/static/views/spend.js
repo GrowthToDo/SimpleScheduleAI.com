@@ -16,6 +16,12 @@ export function chargedText(actual) {
   return typeof actual === 'number' ? dollarsText(actual) : 'not reported';
 }
 
+// A paid button's confirm text plus this month's line from GET /api/spend, after a blank line. With no
+// spend reply (the fetch failed) or no line in it, the text is unchanged, so the dialog still opens.
+export function withSpendLine(body, spend) {
+  return spend?.line ? `${body}\n\n${spend.line}` : body;
+}
+
 const MONTHS = [
   'January',
   'February',

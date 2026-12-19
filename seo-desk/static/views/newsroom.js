@@ -31,6 +31,7 @@
 // founder's Can we be first and Citable hook.
 
 import { renderAnswer } from './ask.js';
+import { withSpendLine } from './spend.js';
 
 export const TAB_KEYS = ['fresh', 'covered', 'held', 'dropped', 'picked'];
 
@@ -285,7 +286,10 @@ export async function render(el, ctx) {
           if (!q) return ctx.toast('Type the question to search first.', 'error');
           const ok = await ctx.confirmBox({
             title: 'Check the results page?',
-            body: `Search: ${q}\n\n${data.serp?.what ?? ''}`,
+            body: withSpendLine(
+              `Search: ${q}\n\n${data.serp?.what ?? ''}`,
+              await api.get('/api/spend').catch(() => null)
+            ),
             confirmLabel: `Yes, check it (${data.serp?.cost ?? 'it costs money'})`,
           });
           if (!ok) return;
