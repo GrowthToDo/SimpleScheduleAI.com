@@ -326,7 +326,8 @@ function modal(build) {
 // Resolves true when the person presses the confirm button, false otherwise.
 // select: { label, options: [[value, text], ...], value, bodyFor? } draws a pick above the buttons. On
 // confirm it sets select.value to the chosen value before resolving true. bodyFor(value), when given,
-// is the sentence under the title for that value and is redrawn as the pick changes.
+// is the sentence under the title for that value and is redrawn as the pick changes. hint is a muted
+// line under the pick.
 let selectCount = 0;
 export function confirmBox({
   title,
@@ -366,7 +367,13 @@ export function confirmBox({
       h('h2', {}, title),
       text,
       select
-        ? h('div', { class: 'dialog-field' }, h('label', { class: 'small muted', for: pick.id }, select.label), pick)
+        ? h(
+            'div',
+            { class: 'dialog-field' },
+            h('label', { class: 'small muted', for: pick.id }, select.label),
+            pick,
+            select.hint ? h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, select.hint) : null
+          )
         : null,
       h(
         'div',
@@ -471,10 +478,14 @@ export function closeMenu() {
 // in a new tab, drawn as a link so the browser's own link menu works.
 export function menu(anchor, items) {
   closeMenu();
-  const pick = (it) => () => {
+  const pick = (it) => (e) => {
+    // A link item opens its page from here: the menu is removed by closeMenu, and a removed link may not
+    // be followed. The link stays in the menu for the keyboard and for screen readers.
+    if (it.href) e?.preventDefault();
     closeMenu();
     anchor.focus();
-    it.onSelect?.();
+    if (it.href) window.open(it.href, '_blank', 'noopener');
+    else it.onSelect?.();
   };
   const el = h(
     'div',

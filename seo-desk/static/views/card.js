@@ -7,7 +7,8 @@
 //   variant       'full' (default) or 'row' (a compact line that opens into the full card)
 //   oppById       optional Map of Opp id -> Opp; week cards and worries no longer need it
 //                 (they carry their own score, typeLabel, test and brief)
-//   extraActions  [{label, onClick, primary}] buttons the host page adds (Remove, Swap in)
+//   extraActions  [{label, onClick, primary, featured}] buttons the host page adds (Remove, Swap in);
+//                 `featured` keeps one on view beside Done instead of under More
 //   selectable    {checked, onToggle(bool)} shows a checkbox (bulk actions)
 //   onChange      called after a button changed the item; default ctx.reload()
 //
@@ -324,12 +325,14 @@ export const sizePicked = (n) => (n?.sizePick === 'small' || n?.sizePick === 'bi
 // The pick inside the Done confirm on a page edit: was this a big change (a new or rewritten section)
 // or a small one (a title, meta description, heading, a single line or link)? It starts at the card's
 // own size. A card that is not a page edit has no pick.
+export const SIZE_HINT =
+  'A small change is a title, meta description, heading, a single line or a link. A big change is a new or rewritten section.';
 export const SIZE_OPTIONS = [
   ['big', 'This was a big change'],
   ['small', 'This was a small change'],
 ];
 export const doneSelect = (n) =>
-  n?.isPageEdit ? { label: 'Size of this change', options: SIZE_OPTIONS, value: sizePicked(n) } : null;
+  n?.isPageEdit ? { label: 'Size of this change', options: SIZE_OPTIONS, value: sizePicked(n), hint: SIZE_HINT } : null;
 
 async function doDone(n, ctx, options, anchor = null, picked = undefined) {
   const { fmt, confirmBox } = ctx;
@@ -543,15 +546,17 @@ export function cardButtonPlan(n, options = {}) {
   if (n.competitor) visible = firstOf(s !== 'done' && s !== 'ignored' ? 'seen' : 'reopen');
   else if (has('leave')) visible = ['leave'];
   else if (s === 'done' || s === 'ignored') visible = firstOf('reopen');
-  else if (has('brief')) visible = firstOf('brief', 'done');
-  else if (n.held) visible = firstOf('done', 'snooze', 'ignore').slice(0, 2);
-  else if (options.only) visible = actions.slice(0, 2);
-  else if (has('done'))
-    visible = [
-      ...firstOf('done'),
-      ...(has('brief-link') ? ['brief-link'] : firstOf('start', 'snooze', 'ignore').slice(0, 1)),
-    ];
-  else visible = actions.slice(0, 2);
+  else {
+    // In this order, at most two: the extra actions a host page marks `featured` (the card's own purpose,
+    // such as Adopt as secondary); the main button (the brief when it leads, else Done); the brief when
+    // Done leads, because the brief is how the work starts; then the first other action.
+    visible = (options.extraActions ?? []).filter((x) => x.featured).map((x) => `extra:${x.label}`);
+    if (has('brief')) visible.push(...firstOf('brief', 'done'));
+    else if (has('done')) visible.push('done', ...firstOf('brief-link'));
+    visible = [...new Set(visible)];
+    for (const k of actions) if (visible.length < 2 && !visible.includes(k)) visible.push(k);
+    visible = visible.slice(0, 2);
+  }
   if (!visible.length) visible = all.slice(0, 2);
   return { visible, more: all.filter((k) => !visible.includes(k)) };
 }

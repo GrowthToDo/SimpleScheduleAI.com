@@ -85,7 +85,7 @@ const FIXTURES = [
   {
     name: 'held card (its page may not be edited now)',
     n: card({ held: true }),
-    visible: ['done', 'snooze'],
+    visible: ['done', 'brief-link'],
     all: ['done', 'snooze', 'ignore', 'pin', 'note', 'brief-link', 'open-page', 'open-sc'],
   },
   {
@@ -136,10 +136,10 @@ const FIXTURES = [
     all: ['seen', 'snooze', 'note', 'open-their:0', 'open-their:1'],
   },
   {
-    name: 'cannibalization card limited by only, with a Dismiss label',
+    name: 'cannibalization or decay card limited by only, with a brief and a Dismiss label',
     n: card(),
     options: { only: ['done', 'snooze', 'ignore', 'reopen'], ignoreLabel: 'Dismiss', noPinNote: true },
-    visible: ['done', 'snooze'],
+    visible: ['done', 'brief-link'],
     all: ['done', 'snooze', 'ignore', 'brief-link', 'open-page', 'open-sc'],
   },
   {
@@ -150,15 +150,53 @@ const FIXTURES = [
     all: ['reopen', 'brief-link', 'open-page', 'open-sc'],
   },
   {
-    name: 'secondary keyword card with Adopt as secondary',
+    name: 'secondary keyword card: Adopt as secondary is featured and stays visible beside Done',
     n: card({ brief: null }),
     options: {
       only: ['done', 'ignore', 'reopen'],
       noPinNote: true,
-      extraActions: [{ label: 'Adopt as secondary' }],
+      extraActions: [{ label: 'Adopt as secondary', featured: true }],
     },
-    visible: ['done', 'ignore'],
+    visible: ['extra:Adopt as secondary', 'done'],
     all: ['done', 'ignore', 'extra:Adopt as secondary', 'open-page', 'open-sc'],
+  },
+  {
+    name: 'secondary keyword card already adopted (no extra action left)',
+    n: card({ brief: null }),
+    options: { only: ['done', 'ignore', 'reopen'], noPinNote: true, extraActions: [] },
+    visible: ['done', 'ignore'],
+    all: ['done', 'ignore', 'open-page', 'open-sc'],
+  },
+  {
+    name: 'a featured extra beside the brief leaves Done under More',
+    n: card(),
+    options: { extraActions: [{ label: 'Adopt as secondary', featured: true }] },
+    visible: ['extra:Adopt as secondary', 'brief'],
+    all: [
+      'brief',
+      'start',
+      'done',
+      'snooze',
+      'ignore',
+      'extra:Adopt as secondary',
+      'pin',
+      'note',
+      'open-page',
+      'open-sc',
+    ],
+  },
+  {
+    name: 'held card with no brief',
+    n: card({ held: true, brief: null }),
+    visible: ['done', 'snooze'],
+    all: ['done', 'snooze', 'ignore', 'pin', 'note', 'open-page', 'open-sc'],
+  },
+  {
+    name: 'decay card limited by only, no brief',
+    n: card({ brief: null }),
+    options: { only: ['done', 'snooze', 'ignore', 'reopen'], ignoreLabel: 'Dismiss', noPinNote: true },
+    visible: ['done', 'snooze'],
+    all: ['done', 'snooze', 'ignore', 'open-page', 'open-sc'],
   },
   {
     name: 'This week card with Remove from this week',
@@ -392,7 +430,7 @@ test('draw: a card with nothing hidden has no More', () => {
   assert.deepEqual(controls.map(label), ['Reopen']);
 });
 
-test('draw: a done card shows only Reopen, the rest under More, and the card-links row is gone', () => {
+test('draw: a done card shows only Reopen, the rest under More, and no row of quiet links is left', () => {
   const { controls, root } = drawn(at('done'));
   assert.deepEqual(controls.map(label), ['Reopen', 'More']);
   assert.equal(
@@ -413,7 +451,7 @@ test('draw: the extra action of a host page sits under More and runs', async () 
 });
 
 test("draw: a visible Snooze (a held card) still opens today's snooze menu", async () => {
-  const { controls, calls } = drawn(card({ held: true }));
+  const { controls, calls } = drawn(card({ held: true, brief: null }));
   assert.deepEqual(controls.map(label), ['Done', 'Snooze', 'More']);
   await click(controls[1]);
   assert.equal(calls.menus.length, 1);
@@ -431,6 +469,10 @@ test("Done on a page edit asks the size inside its confirm, starting at the card
   const { select, title } = calls.confirms[0];
   assert.equal(title, 'Mark this page change done?');
   assert.equal(select.label, 'Size of this change');
+  assert.equal(
+    select.hint,
+    'A small change is a title, meta description, heading, a single line or a link. A big change is a new or rewritten section.'
+  );
   assert.deepEqual(select.options, [
     ['big', 'This was a big change'],
     ['small', 'This was a small change'],
@@ -495,4 +537,19 @@ test('Done pick menu (a split search) is anchored on the button that was pressed
     calls.menus[0].items.map((i) => i.label),
     ['I changed A', 'None yet']
   );
+});
+
+test('draw: Adopt as secondary is drawn beside Done and runs; Dismiss sits under More', async () => {
+  let adopted = 0;
+  const { controls, calls } = drawn(card({ brief: null }), {
+    only: ['done', 'ignore', 'reopen'],
+    noPinNote: true,
+    ignoreLabel: 'Dismiss',
+    extraActions: [{ label: 'Adopt as secondary', featured: true, onClick: () => adopted++ }],
+  });
+  assert.deepEqual(controls.map(label), ['Adopt as secondary', 'Done', 'More']);
+  await click(controls[0]);
+  assert.equal(adopted, 1);
+  await click(controls.at(-1));
+  assert.ok(calls.menus[0].items.some((i) => i.label === 'Dismiss'));
 });

@@ -1056,6 +1056,11 @@ textarea.input {
   align-items: center;
 }
 
+/* The link under a result's detail (results.js). */
+.card-links {
+  margin-top: 8px;
+}
+
 /* Compact row form of a card: score, title, one line, expands into the full card. */
 .item-row {
   display: grid;

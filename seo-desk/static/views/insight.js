@@ -693,7 +693,10 @@ function secondaryCard(ctx, it, data) {
     only: ['done', 'ignore', 'reopen'],
     ignoreAs: 'dismiss',
     noPinNote: true,
-    extraActions: it.adopted || it.state?.status === 'ignored' ? [] : [{ label: 'Adopt as secondary', onClick: adopt }],
+    extraActions:
+      it.adopted || it.state?.status === 'ignored'
+        ? []
+        : [{ label: 'Adopt as secondary', onClick: adopt, featured: true }],
   });
 }
 
