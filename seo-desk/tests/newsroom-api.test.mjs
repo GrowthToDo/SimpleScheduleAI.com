@@ -718,9 +718,10 @@ test('check the results page: refused without confirm, with its cost; the confir
   assert.equal(r.status, 200, JSON.stringify(r.json));
   assert.equal(opened, 1);
   assert.equal(closed, 1);
-  assert.equal(calls[0][0], 'api_request');
-  assert.equal(calls[0][1].path, SERP_PATH);
-  assert.equal(calls[0][1].data[0].keyword, 'pine county staffing hospital');
+  assert.equal(calls[0][1].path, '/v3/appendix/user_data', 'the free account read comes first, on the same client');
+  const serpCall = calls.find((c) => c[1].path === SERP_PATH);
+  assert.equal(serpCall[0], 'api_request');
+  assert.equal(serpCall[1].data[0].keyword, 'pine county staffing hospital');
   const after = (await view()).cards.find((c) => c.id === card.id);
   assert.deepEqual(
     after.checks.serp.items.map((x) => [x.rank, x.title, x.domain]),
@@ -738,6 +739,105 @@ test('check the results page: refused without confirm, with its cost; the confir
   const failed = await post('/api/newsroom/check-serp', { id: card.id, query: 'x y', confirm: true });
   assert.equal(failed.status, 502);
   assert.match(failed.json.error, /needs sign in/);
+});
+
+// A fake DataForSEO client for the money guard: it answers the free user_data read (lifetime spend =
+// `lifetime`, the month's baseline seeded to 0 so that is also the month total) and the results page call,
+// and records the paths it was called with.
+const SPEND_FILE = path.join(DATA, 'state/spend.json');
+function spendClient({ lifetime, serpReply }) {
+  const paths = [];
+  const closed = { n: 0 };
+  const money = structuredClone(
+    JSON.parse(fs.readFileSync(new URL('./fixtures/dfs-user-data.json', import.meta.url), 'utf8')).tasks[0].result[0]
+      .money
+  );
+  money.total = 100;
+  money.balance = 100 - lifetime;
+  money.statistics.day.total = 0;
+  const client = {
+    call: async (tool, args) => {
+      paths.push(args.path);
+      if (args.path === '/v3/appendix/user_data') return { tasks: [{ result: [{ money }] }] };
+      return serpReply;
+    },
+    close: () => closed.n++,
+  };
+  return { client, paths, closed };
+}
+const SERP_REPLY = (extra = {}) => ({
+  ...extra,
+  tasks: [
+    { result: [{ items: [{ type: 'organic', rank_group: 1, title: 'First result', url: 'https://one.example/a' }] }] },
+  ],
+});
+const seedMonth = () => {
+  seedFilters();
+  fs.rmSync(SPEND_FILE, { force: true });
+  write('state/spend.json', {
+    limit: 10,
+    log: [],
+    account: { month: '2026-11', baseline: 0, since: '2026-11-01' },
+  });
+};
+const spendLog = () => JSON.parse(fs.readFileSync(SPEND_FILE, 'utf8')).log;
+
+test('the results page check is refused past the monthly limit', async () => {
+  seedMonth();
+  const card = (await view()).suggested[0];
+  const { client, paths, closed } = spendClient({ lifetime: 9.999, serpReply: SERP_REPLY() });
+  serpImpl = async () => client;
+  const r = await post('/api/newsroom/check-serp', {
+    id: card.id,
+    query: 'pine county staffing hospital',
+    confirm: true,
+  });
+  assert.equal(r.status, 409, JSON.stringify(r.json));
+  assert.match(r.json.error, /monthly limit/);
+  assert.ok(!paths.includes(SERP_PATH), 'the results page call is never made');
+  assert.equal(closed.n, 1, 'the client is closed');
+  assert.deepEqual(spendLog(), [], 'nothing is appended to the spend log');
+  // The busy flag was released: a check within the limit runs straight after.
+  seedMonth();
+  const ok = spendClient({ lifetime: 1, serpReply: SERP_REPLY() });
+  serpImpl = async () => ok.client;
+  const again = await post('/api/newsroom/check-serp', {
+    id: card.id,
+    query: 'pine county staffing hospital',
+    confirm: true,
+  });
+  assert.equal(again.status, 200, JSON.stringify(again.json));
+});
+
+test('a results page check is written to the spend log', async () => {
+  seedMonth();
+  const card = (await view()).suggested[0];
+  const { client, paths } = spendClient({ lifetime: 1, serpReply: SERP_REPLY({ cost: 0.0021 }) });
+  serpImpl = async () => client;
+  const r = await post('/api/newsroom/check-serp', {
+    id: card.id,
+    query: 'pine county staffing hospital',
+    confirm: true,
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  assert.deepEqual(paths, ['/v3/appendix/user_data', SERP_PATH]);
+  assert.match(r.json.spend.line, /^This month so far/);
+  const last = spendLog().at(-1);
+  assert.equal(last.what, 'Results page: "pine county staffing hospital"');
+  assert.equal(last.page, 'newsroom');
+  assert.equal(last.quoted, 0.002);
+  assert.equal(last.actual, 0.0021);
+  // A reply without a numeric cost logs actual as null; a failed results page call logs nothing.
+  const noCost = spendClient({ lifetime: 1, serpReply: SERP_REPLY() });
+  serpImpl = async () => noCost.client;
+  await post('/api/newsroom/check-serp', { id: card.id, query: 'second query here', confirm: true });
+  assert.equal(spendLog().at(-1).actual, null);
+  const before = spendLog().length;
+  const bad = spendClient({ lifetime: 1, serpReply: { tasks: [{ result: [{ items: [] }] }] } });
+  serpImpl = async () => bad.client;
+  const empty = await post('/api/newsroom/check-serp', { id: card.id, query: 'third query here', confirm: true });
+  assert.equal(empty.status, 502);
+  assert.equal(spendLog().length, before);
 });
 
 test('score: Can we be first and the hook are set on the card; a hook of 0 takes it off suggested', async () => {

@@ -8,6 +8,7 @@ import { readJson, writeJson } from '../store.mjs';
 import { transition, loadItems, saveItems } from '../lifecycle.mjs';
 import { getWeek, setTop5, planSizeOf } from '../week.mjs';
 import { plain } from '../text.mjs';
+import { guard, record } from '../spend.mjs';
 import { readPage } from '../sources/page-fetch.mjs';
 import { buildModel, invalidate, itemOf, itemState } from './model.mjs';
 import { weekModel, currentTop5 } from './work.mjs';
@@ -167,6 +168,7 @@ export async function pasteLink(body, { fetchPage }) {
 // step the AI citation check uses. The client is lib/mcp-client.mjs openServer('dataforseo'); tests
 // inject their own. The desk does not judge the list: it keeps it with the card, and Can we be first
 // stays the founder's check.
+export const SERP_PRICE = 0.002;
 export const SERP_COST = 'about $0.002';
 export const SERP_TOOL = 'api_request';
 export const SERP_PATH = '/v3/serp/google/organic/live/regular';
@@ -233,9 +235,13 @@ export async function checkSerp(body, { openClient }) {
   if (serpRunning) throw fail(429, SERP_BUSY);
   serpRunning = true;
   let data;
+  let spend;
   try {
     const client = await openClient();
     try {
+      // The money guard first, on the same client: it reads DataForSEO's own month total (free) and
+      // refuses with a 409 past the monthly limit, before the paid call is made.
+      spend = await guard({ quoted: SERP_PRICE, client, month: model.today.slice(0, 7), today: model.today });
       data = await client.call(SERP_TOOL, {
         method: 'POST',
         path: SERP_PATH,
@@ -258,6 +264,12 @@ export async function checkSerp(body, { openClient }) {
   }
   const items = topTen(data);
   if (!items.length) throw fail(502, 'DataForSEO sent back no results for that search, so nothing was kept.');
+  record({
+    what: `Results page: "${query}"`,
+    page: 'newsroom',
+    quoted: SERP_PRICE,
+    actual: typeof data?.cost === 'number' ? data.cost : null,
+  });
   const serp = { query, checkedAt: new Date().toISOString(), date: model.today, items, cost: SERP_COST };
   const all = loadChecks();
   saveChecks({ ...all, [id]: { ...(all[id] ?? {}), serp } });
@@ -265,6 +277,7 @@ export async function checkSerp(body, { openClient }) {
   return {
     id,
     serp,
+    spend: { line: spend.line },
     message: 'The top ten results are kept with the card. Read them and set Can we be first yourself.',
   };
 }
