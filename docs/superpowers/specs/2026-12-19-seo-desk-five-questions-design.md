@@ -158,3 +158,17 @@ One plan, built and checked task by task like stage 1:
 - Exact wording of each "what to do here" line (plain, one sentence, founder voice), checked by Pradeep at the end.
 - Menu styling, reusing `menu()` in app.js.
 - Whether the question link's count is a sum or the most urgent tab's count, as long as it follows today's tone rules.
+
+## Addendum: the OpenSEO look (approved 2026-12-19)
+
+Pradeep asked to take inspiration from OpenSEO's look and feel, and picked "Borrow the habits": the desk keeps its own colours and its light and dark switch, and adopts the habits that make OpenSEO's screens calm. Approaches he saw: match OpenSEO closely (its navy panels, blue accent and typefaces; changes every colour, two to three times the work) and sidebar only (smallest; pages unchanged). He picked the middle one.
+
+The habits, as they land in the desk:
+
+1. **Sidebar icons and a filled highlight.** An icon beside each of the five questions and Settings, drawn as small inline SVG line icons in `currentColor` (no icon library, nothing downloaded). The current entry is a filled, rounded row, not a side bar.
+2. **Numbers in one slim strip.** The number boxes (`.tiles`, used on 10 pages) become one slim row: small label, number beside or under it at about half today's size. A row of four fits in one line on a laptop and costs no more than about 70 pixels of height.
+3. **A header line on every list.** Each list sits in a panel whose first line is the list's title, its count in muted text, and the list's own buttons (filter, search, export) on the right. One helper draws it, so every list reads the same way.
+4. **One main (blue) button per screen.** On first load a page shows at most one primary-coloured button: the page's own main action. Buttons on cards are all the plain style; the first one on a card stays first, so the order still says which to press.
+5. **A plain word next to a number** only where the desk already works out that word (for example up or down on a change, or a status). No new thresholds are invented for this.
+
+Acceptance: at 800 by 600, every page keeps the targets above; no page shows more than one primary button on first load; every number strip is one row tall at 1280 wide; the sidebar shows an icon on all six entries in light and dark. Left to the builder: the exact icons, the strip's spacing, which lists already have a header the helper replaces.

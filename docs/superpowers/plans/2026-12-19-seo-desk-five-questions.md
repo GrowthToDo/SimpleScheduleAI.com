@@ -202,3 +202,21 @@ Each `help` starts with "Use this page to" and is one sentence, then at most one
 ### After Task 7: acceptance measurement (controller)
 
 Restart the desk (`launchctl kickstart -k gui/$(id -u)/com.pandeyg.os.seo-desk`), open it in the browser pane at 800 by 600, and run the measurement over every route: words, visible `<button>` elements inside `main` not inside a closed `details` or an open menu, and `scrollHeight / innerHeight`. Pass when: This week at most 5 screens and 25 buttons; Did it work? at most 6 screens; every Improve tab at most 6 screens; Newsroom at most 60 buttons; no card shows more than 3 buttons outside More; every route in `ROUTES` and `OLD_ROUTES` opens a page with no error. A page over target goes back to its task's implementer with the measured numbers.
+
+### Task 8: The OpenSEO habits (spec addendum)
+
+**Files:**
+- Modify: `seo-desk/static/app.css`, `seo-desk/static/views/nav.js` (icons), `seo-desk/static/views/show-more.js` or a new `seo-desk/static/views/panel.js` (`panelHead`), `seo-desk/static/views/card.js` (no primary on card buttons), the list views that draw their own list header
+- Test: `seo-desk/tests/shell.test.mjs`, `seo-desk/tests/card-buttons.test.mjs`, a new `seo-desk/tests/panel.test.mjs`
+
+**Interfaces:**
+- Produces: `NAV_ICONS` (key -> inline SVG markup string, `currentColor`, 16 by 16, `aria-hidden="true"`) for do, site, improve, changes, ask, settings; `panelHead(h, { title, count, actions = [] }) -> Element`: `<div class="panel-head">` holding an `h2.section-title` with the title, a `span.panel-count` with the count when it is a number, and a `div.panel-actions` with the actions.
+- Consumes: `cardButtonPlan`, `moreButton` (Task 3/4), `fold` (Task 6).
+
+- [ ] **Step 1: Write failing tests**: every NAV entry and Settings renders an `svg[aria-hidden="true"]`; `panelHead(fakeH, {title:'Keyword ideas', count:104, actions:[x]})` gives the title, '104' in `.panel-count`, and x inside `.panel-actions`; `count: undefined` draws no count; no card button carries `btn-primary` (card-buttons fixtures).
+- [ ] **Step 2: Run.** Expected: FAIL.
+- [ ] **Step 3: Implement.** CSS: `.nav-link[aria-current='page']` is a filled rounded row (no inset bar); `.tiles` becomes a slim strip (tile padding about 10px 16px, `.tile-value` about 22px). Use `panelHead` on lists that today draw a title plus count plus buttons (grep `section-head`). Remove `btn-primary` from card buttons; keep it on at most one page-level action per page.
+- [ ] **Step 4: Run** the touched tests and the full suite. Expected: PASS.
+- [ ] **Step 5: Commit** `feat(seo-desk): calmer screens, after OpenSEO's look`.
+
+The controller then checks the addendum's acceptance in light and dark, with screenshots.
