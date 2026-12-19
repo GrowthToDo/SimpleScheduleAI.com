@@ -771,6 +771,7 @@ const SERP_REPLY = (extra = {}) => ({
     { result: [{ items: [{ type: 'organic', rank_group: 1, title: 'First result', url: 'https://one.example/a' }] }] },
   ],
 });
+// '2026-11' is the month of this file's fixed today (SEO_DESK_TODAY 2026-11-16 above).
 const seedMonth = () => {
   seedFilters();
   fs.rmSync(SPEND_FILE, { force: true });
@@ -838,6 +839,26 @@ test('a results page check is written to the spend log', async () => {
   const empty = await post('/api/newsroom/check-serp', { id: card.id, query: 'third query here', confirm: true });
   assert.equal(empty.status, 502);
   assert.equal(spendLog().length, before);
+});
+
+test('a spend log that cannot be written never loses the paid results page', async () => {
+  seedMonth();
+  const card = (await view()).suggested[0];
+  // A folder where the log's temp file would go makes writing spend.json fail.
+  const blocker = `${SPEND_FILE}.${process.pid}.tmp`;
+  fs.mkdirSync(blocker);
+  try {
+    const { client } = spendClient({ lifetime: 1, serpReply: SERP_REPLY() });
+    serpImpl = async () => client;
+    const r = await post('/api/newsroom/check-serp', { id: card.id, query: 'unwritable log query', confirm: true });
+    assert.equal(r.status, 200, JSON.stringify(r.json));
+    assert.equal(r.json.serp.items[0].title, 'First result');
+    const kept = (await view()).cards.find((c) => c.id === card.id);
+    assert.equal(kept.checks.serp.query, 'unwritable log query', 'the results page is saved with the card');
+    assert.deepEqual(spendLog(), [], 'the log write failed, so nothing was appended');
+  } finally {
+    fs.rmSync(blocker, { recursive: true, force: true });
+  }
 });
 
 test('score: Can we be first and the hook are set on the card; a hook of 0 takes it off suggested', async () => {

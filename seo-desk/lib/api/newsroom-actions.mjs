@@ -264,16 +264,22 @@ export async function checkSerp(body, { openClient }) {
   }
   const items = topTen(data);
   if (!items.length) throw fail(502, 'DataForSEO sent back no results for that search, so nothing was kept.');
-  record({
-    what: `Results page: "${query}"`,
-    page: 'newsroom',
-    quoted: SERP_PRICE,
-    actual: typeof data?.cost === 'number' ? data.cost : null,
-  });
   const serp = { query, checkedAt: new Date().toISOString(), date: model.today, items, cost: SERP_COST };
   const all = loadChecks();
   saveChecks({ ...all, [id]: { ...(all[id] ?? {}), serp } });
   invalidate();
+  // The results page is already paid for and kept. A failure writing the spend log (a full disk, say)
+  // must never lose it, so the log entry comes last and its error is swallowed.
+  try {
+    record({
+      what: `Results page: "${query}"`,
+      page: 'newsroom',
+      quoted: SERP_PRICE,
+      actual: typeof data?.cost === 'number' ? data.cost : null,
+    });
+  } catch {
+    // the page is kept; the next account read still counts this spend
+  }
   return {
     id,
     serp,
