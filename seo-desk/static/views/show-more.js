@@ -2,11 +2,13 @@
 // "Show all 25 items". Pressing either draws more in place, without a reload, and keeps what is
 // already drawn (an open row stays open).
 //
-//   showFirst(h, items, { first = 10, step = 10, render, noun = ['item', 'items'], tag, listClass, onShow })
+//   showFirst(h, items, { first = 10, step = 10, render, noun = ['item', 'items'], tag, listClass, slotClass, onShow })
 //
 //   render(item, index)  draws one item
 //   noun                 [one, many]: "Show all 25 stories"
 //   tag, listClass       the element that holds the items (a ul, a stack) and its class
+//   slotClass            a class for the box under the items that holds Show more (none by default)
+//   The returned box carries `.list`, the element that holds the items.
 //   onShow(count)        called with how many items are on view, at the start and after each press
 //
 // `foldCount(first, total)` is the pure part: how many show now and how many are left.
@@ -22,11 +24,11 @@ export function foldCount(first, total) {
 export function showFirst(
   h,
   items,
-  { first = 10, step = 10, render, noun = ['item', 'items'], tag = 'div', listClass, onShow } = {}
+  { first = 10, step = 10, render, noun = ['item', 'items'], tag = 'div', listClass, slotClass, onShow } = {}
 ) {
   const total = items.length;
   const list = h(tag, listClass ? { class: listClass } : {});
-  const slot = h('div', {});
+  const slot = h('div', slotClass ? { class: slotClass } : {});
   let drawn = 0;
 
   const draw = (upTo) => {
@@ -70,7 +72,9 @@ export function showFirst(
   };
 
   draw(first);
-  return h('div', {}, list, slot);
+  const box = h('div', {}, list, slot);
+  box.list = list;
+  return box;
 }
 
 // A section folded behind its title: the title and a count, "Verdicts (39)", with the body drawn only

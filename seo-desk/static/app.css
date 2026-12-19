@@ -1386,7 +1386,7 @@ textarea.input {
 }
 
 /* Show more and Show all, under the rows they add to, inside the list column. */
-.ld-group > div:last-child > div:last-child {
+.ld-more {
   padding: 0 12px 8px;
 }
 

@@ -774,9 +774,13 @@ async function render({ keepScroll = false } = {}) {
     // tabs); the view module is not told.
     const question = questionFor(name);
     const strip = question && question.tabs.length ? questionStrip(h, name, getCounts()) : null;
+    // Focus on a button in the detail beside a list (Done, say) is lost when the page is drawn again: it
+    // goes to the picked row, so a keyboard user is not sent back to the top of the page.
+    const hadDetailFocus = Boolean(document.activeElement?.closest?.('.ld-detail'));
     view.replaceChildren(...(strip ? [strip] : []), ...box.childNodes);
     if (keepScroll) window.scrollTo(0, y);
     else window.scrollTo(0, 0);
+    if (hadDetailFocus) view.querySelector('.ld-row[tabindex="0"]')?.focus({ preventScroll: true });
     // A page outside the sidebar names itself (PRINT_TITLE on the print view); the desk alone otherwise.
     const label = entryFor(name)?.label ?? mod.PRINT_TITLE ?? null;
     document.title = label ? `${label} | SEO Desk` : 'SEO Desk';

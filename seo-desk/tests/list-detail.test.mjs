@@ -6,7 +6,9 @@ import fs from 'node:fs';
 // (views/list-detail.js). The helper is pure under node: `h` is passed in, so a stand-in draws it.
 // Every name and number here is invented.
 
-const { listDetail, rowLine, pickSelection, forgetSelection } = await import('../static/views/list-detail.js');
+const { listDetail, rowLine, pickSelection, forgetSelection, scrollToRow } = await import(
+  '../static/views/list-detail.js'
+);
 
 // ---------------------------------------------------------------- a tiny stand-in for the browser
 
@@ -24,6 +26,9 @@ function fakeH(tag, attrs = {}, ...children) {
     },
     setAttribute(k, v) {
       el.attrs[k] = String(v);
+    },
+    removeAttribute(k) {
+      delete el.attrs[k];
     },
     append(...xs) {
       // A browser turns an array into the text "[object HTMLDivElement],..." instead of drawing it.
@@ -138,11 +143,21 @@ test('listDetail: two groups show their titles with counts, and every row is an 
   );
 });
 
-test('listDetail: the list is a labelled listbox; a group with no title draws no header', () => {
+test('listDetail: each group is a labelled listbox (its title, or the page label with no title); no header without a title', () => {
   const root = make([{ title: null, items: people(3) }]);
   const [list] = byRole(root, 'listbox');
   assert.equal(list.attrs['aria-label'], 'Pages losing views');
   assert.equal(byClass(root, 'ld-group-head').length, 0);
+  const two = make([
+    { title: 'Needs a look', items: people(2) },
+    { title: 'Only watching', items: people(1, 3) },
+  ]);
+  assert.deepEqual(
+    byRole(two, 'listbox').map((l) => l.attrs['aria-label']),
+    ['Needs a look', 'Only watching']
+  );
+  assert.equal(byRole(two, 'group').length, 0, 'no group role: the listbox carries the title');
+  assert.equal(byClass(two, 'ld-list')[0].attrs.role, undefined, 'the column itself is not a listbox');
 });
 
 test('listDetail: a group with no items is not drawn', () => {
@@ -165,8 +180,11 @@ test('listDetail: the first item is selected on arrival and its detail is drawn'
     ['0', '-1', '-1'],
     'roving tabindex'
   );
-  const [list] = byRole(root, 'listbox');
-  assert.equal(list.attrs['aria-activedescendant'], rows[0].attrs.id);
+  assert.equal(
+    walk(root).filter((e) => e.attrs?.['aria-activedescendant']).length,
+    0,
+    'the roving tabindex is the one pointer; no aria-activedescendant'
+  );
   assert.deepEqual(drawnDetails, ['p1']);
   const detail = detailOf(root);
   assert.equal(detail.attrs['aria-live'], 'polite');
@@ -203,7 +221,6 @@ test('listDetail: clicking a row selects it and redraws the detail only, not the
     options(root).map((r) => r.attrs.tabindex),
     ['-1', '-1', '0']
   );
-  assert.equal(byRole(root, 'listbox')[0].attrs['aria-activedescendant'], options(root)[2].attrs.id);
   assert.match(textOf(detailOf(root)), /Title of Page 3/);
 });
 
@@ -272,8 +289,17 @@ test('showFirst: a group draws 10 rows with Show 10 more, inside the list column
   const root = make([{ title: null, items: people(25) }]);
   assert.equal(options(root).length, 10);
   const list = byRole(root, 'listbox')[0];
-  const buttons = walk(list).filter((e) => e.tag === 'button');
+  assert.equal(
+    walk(list).filter((e) => e.tag === 'button').length,
+    0,
+    'Show more and Show all sit outside the listbox'
+  );
+  const buttons = walk(byClass(root, 'ld-list')[0]).filter((e) => e.tag === 'button');
   assert.deepEqual(buttons.map(textOf), ['Show 10 more', 'Show all 25 items']);
+  assert.ok(
+    buttons.every((b) => byClass(root, 'ld-more').some((m) => walk(m).includes(b))),
+    'in the ld-more slot'
+  );
   fire(buttons[0], 'click');
   assert.equal(options(root).length, 20);
   key(options(root)[9], 'ArrowDown');
@@ -344,11 +370,43 @@ test('narrow: under 900 pixels the detail sits under the selected row and there 
   const root = make([{ title: null, items: people(3) }]);
   assert.equal(byClass(root, 'ld-side').length, 0, 'no right column');
   const items = byClass(root, 'ld-item');
+  const rows = byClass(root, 'ld-row');
   assert.ok(items[0].children.includes(detailOf(root)), 'under the first row');
-  fire(options(root)[2], 'click');
+  fire(rows[2], 'click');
   assert.ok(items[2].children.includes(detailOf(root)), 'it moves under the row picked');
   assert.ok(!items[0].children.includes(detailOf(root)));
-  assert.equal(items[2].children[0], options(root)[2], 'the row stays first, the detail follows it');
+  assert.equal(items[2].children[0], rows[2], 'the row stays first, the detail follows it');
+});
+
+test('narrow: a plain list, no listbox roles; the picked row says aria-current and the keys still work', () => {
+  globalThis.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+  const root = make([
+    { title: 'Needs a look', items: people(2) },
+    { title: 'Only watching', items: people(1, 3) },
+  ]);
+  for (const role of ['listbox', 'option', 'group']) assert.equal(byRole(root, role).length, 0, role);
+  const rows = byClass(root, 'ld-row');
+  assert.deepEqual(
+    rows.map((r) => r.attrs['aria-current']),
+    ['true', undefined, undefined]
+  );
+  assert.equal(
+    rows.filter((r) => r.attrs['aria-selected'] !== undefined).length,
+    0,
+    'aria-selected only belongs to options'
+  );
+  assert.deepEqual(
+    rows.map((r) => r.attrs.tabindex),
+    ['0', '-1', '-1']
+  );
+  key(rows[0], 'ArrowDown');
+  assert.deepEqual(
+    rows.map((r) => r.attrs['aria-current']),
+    [undefined, 'true', undefined]
+  );
+  assert.equal(focusedEl, rows[1]);
+  key(rows[1], 'ArrowDown');
+  assert.equal(rows[2].attrs['aria-current'], 'true', 'arrows cross the groups');
 });
 
 test('narrow: the layout follows the window when it is resized', () => {
@@ -363,14 +421,130 @@ test('narrow: the layout follows the window when it is resized', () => {
   });
   const root = make([{ title: null, items: people(2) }]);
   assert.equal(byClass(root, 'ld-side').length, 1);
+  assert.equal(byRole(root, 'listbox').length, 1);
   narrow = true;
   onChange();
   assert.equal(byClass(root, 'ld-side').length, 0);
+  assert.equal(byRole(root, 'listbox').length, 0, 'the listbox roles go on a narrow window');
+  assert.equal(byRole(root, 'option').length, 0);
   assert.ok(byClass(root, 'ld-item')[0].children.includes(detailOf(root)));
   narrow = false;
   onChange();
   assert.equal(byClass(root, 'ld-side').length, 1);
+  assert.equal(byRole(root, 'listbox').length, 1, 'and come back on a wide one');
+  assert.equal(byRole(root, 'option').length, 2);
+  assert.equal(options(root)[0].attrs['aria-current'], undefined);
   assert.ok(walk(byClass(root, 'ld-side')[0]).includes(detailOf(root)));
+});
+
+test('narrow: one change listener serves every list drawn, not one per redraw', () => {
+  let listeners = 0;
+  let onChange = null;
+  let narrow = false;
+  globalThis.matchMedia = () => ({
+    get matches() {
+      return narrow;
+    },
+    addEventListener: (type, fn) => {
+      listeners++;
+      onChange = fn;
+    },
+    removeEventListener() {},
+  });
+  const a = make([{ title: null, items: people(2) }]);
+  const b = make([{ title: null, items: people(2) }]);
+  make([{ title: null, items: people(2) }]);
+  assert.equal(listeners, 1);
+  narrow = true;
+  onChange();
+  assert.equal(byClass(a, 'ld-side').length, 0, 'every list follows the one listener');
+  assert.equal(byClass(b, 'ld-side').length, 0);
+});
+
+// ---------------------------------------------------------------- checkboxes, ids, keys, scroll
+
+test('checkboxes: only the picked row keeps its box in the tab order', () => {
+  const root = make([{ title: null, items: people(3) }], {
+    rowOf: (p) => rowLine(fakeH, { title: p.name, check: { checked: false, key: p.id, onToggle() {} } }),
+  });
+  const tab = () =>
+    walk(root)
+      .filter((e) => e.tag === 'input')
+      .map((e) => e.attrs.tabindex);
+  assert.deepEqual(tab(), [undefined, '-1', '-1']);
+  key(options(root)[0], 'ArrowDown');
+  assert.deepEqual(tab(), ['-1', undefined, '-1']);
+});
+
+test('keys: the same key in two groups is two rows; each is picked on its own', () => {
+  const root = make([
+    { title: 'A', items: people(2) },
+    { title: 'B', items: people(2) },
+  ]);
+  const rows = options(root);
+  assert.equal(rows.length, 4);
+  assert.equal(new Set(rows.map((r) => r.attrs.id)).size, 4, 'four ids');
+  key(rows[0], 'ArrowDown');
+  key(rows[1], 'ArrowDown');
+  assert.equal(selectedOf(root).length, 1);
+  assert.equal(selectedOf(root)[0], rows[2], 'the row in the second group, not the first with that key');
+  fire(rows[3], 'click');
+  assert.equal(selectedOf(root)[0], rows[3]);
+  assert.equal(drawnDetails.at(-1), 'p2');
+});
+
+test('ids: two lists on one page never share an id', () => {
+  const a = make([{ title: null, items: people(3) }]);
+  const b = make([{ title: null, items: people(3) }]);
+  const ids = [...options(a), ...options(b)].map((r) => r.attrs.id);
+  assert.equal(new Set(ids).size, 6);
+});
+
+test('memory: a pick the user did not make is not remembered, so a hidden pick is not forgotten', () => {
+  const first = make([{ title: null, items: people(4) }], { memoryKey: 'decay' });
+  fire(options(first)[2], 'click');
+  // A search hides the pick: the list is drawn again without it, and nobody picks anything.
+  make([{ title: null, items: people(4).filter((p) => p.id !== 'p3') }], { memoryKey: 'decay' });
+  const back = make([{ title: null, items: people(4) }], { memoryKey: 'decay' });
+  assert.equal(textOf(selectedOf(back)[0]), 'Page 3', 'the search cleared: the pick is back');
+});
+
+test('scroll: the picked row is brought into the list box by adjusting its scrollTop, never the window', () => {
+  const frames = [];
+  globalThis.requestAnimationFrame = (fn) => frames.push(fn);
+  let windowScrolled = 0;
+  const rect = (top, bottom) => ({ top, bottom });
+  try {
+    const root = make([{ title: null, items: people(25) }], { selected: 'p9' });
+    const list = byClass(root, 'ld-list')[0];
+    const row = selectedOf(root)[0];
+    list.scrollTop = 0;
+    list.getBoundingClientRect = () => rect(100, 500);
+    row.getBoundingClientRect = () => rect(620, 660);
+    row.scrollIntoView = () => {
+      windowScrolled++;
+    };
+    root.isConnected = true; // the page is on screen by the next frame
+    frames.forEach((f) => f());
+    assert.equal(list.scrollTop, 160, 'moved by how far the row sits below the box');
+    assert.equal(windowScrolled, 0, 'the window is left where it was');
+    // Above the box: scrolls up. Inside the box: left alone.
+    row.getBoundingClientRect = () => rect(40, 80);
+    scrollToRow(list, row);
+    assert.equal(list.scrollTop, 100);
+    row.getBoundingClientRect = () => rect(200, 240);
+    scrollToRow(list, row);
+    assert.equal(list.scrollTop, 100);
+  } finally {
+    delete globalThis.requestAnimationFrame;
+  }
+});
+
+test('app.js: after a reload, focus that was in the detail goes to the picked row without scrolling', () => {
+  const app = fs.readFileSync(new URL('../static/app.js', import.meta.url), 'utf8');
+  assert.match(app, /closest\?\.\('\.ld-detail'\)/);
+  assert.match(app, /\.ld-row\[tabindex="0"\]/);
+  assert.match(app, /preventScroll: true/);
 });
 
 // ---------------------------------------------------------------- the row line

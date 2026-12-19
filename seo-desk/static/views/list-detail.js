@@ -82,6 +82,33 @@ export function scoreNote(h, fmt, score) {
   return Number.isFinite(score?.total) ? [h('span', { class: 'sr-only' }, 'Score '), fmt.num(score.total)] : null;
 }
 
+// Brings a row into view inside the list's own scroll box by moving its scrollTop. The window is never
+// scrolled: the page has just been put back where it was.
+export function scrollToRow(box, row) {
+  if (!box?.getBoundingClientRect || !row?.getBoundingClientRect) return;
+  const b = box.getBoundingClientRect();
+  const r = row.getBoundingClientRect();
+  if (r.top < b.top) box.scrollTop += r.top - b.top;
+  else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom;
+}
+
+// One change listener on the 900 pixel query serves every list on the page; a list leaves it when its page
+// has been drawn again. (A new query object is made only if `matchMedia` itself is a different function.)
+const followers = new Set();
+let watched = { fn: null, query: null };
+function narrowQuery() {
+  const fn = globalThis.matchMedia;
+  if (!fn) return null;
+  if (watched.fn !== fn) {
+    watched = { fn, query: fn(NARROW) };
+    followers.clear();
+    watched.query.addEventListener?.('change', () => {
+      for (const f of [...followers]) f();
+    });
+  }
+  return watched.query;
+}
+
 let boxes = 0;
 
 export function listDetail(
@@ -125,20 +152,17 @@ export function listDetail(
         { wanted: selected, remembered: memoryKey ? memory.get(memoryKey) : null }
       )
     ];
+  // Only a pick the person made is remembered: a list drawn again by a search that hides the pick must not
+  // overwrite it.
   const remember = () => {
     if (memoryKey) memory.set(memoryKey, { key: current.key, index: entries.indexOf(current) });
   };
-  remember();
 
-  const media = globalThis.matchMedia ? globalThis.matchMedia(NARROW) : null;
+  const media = narrowQuery();
   const narrow = () => Boolean(media?.matches);
+  const rowLists = []; // each group's element of rows, with the label it has as a listbox
 
-  const list = h('div', {
-    class: 'ld-list',
-    role: 'listbox',
-    'aria-label': label,
-    'aria-activedescendant': current.id,
-  });
+  const list = h('div', { class: 'ld-list' });
   const detail = h('div', {
     class: 'ld-detail',
     role: 'region',
@@ -149,10 +173,22 @@ export function listDetail(
   const side = h('div', { class: 'ld-side' });
   const root = h('div', { class: 'list-detail' });
 
-  // Where the detail sits: in the right column, or under the picked row when the window is narrow.
+  // Where the detail sits: in the right column, or under the picked row when the window is narrow. Wide, each
+  // group's rows are a listbox of options. Narrow, they are a plain list (the picked row says aria-current):
+  // the detail sits among them, and a listbox may hold only options.
   const place = () => {
     const small = narrow();
     detail.setAttribute('class', `ld-detail${small ? ' is-inline' : ''}`);
+    for (const { el, name } of rowLists) {
+      if (small) {
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      } else {
+        el.setAttribute('role', 'listbox');
+        el.setAttribute('aria-label', name);
+      }
+    }
+    for (const e of onView()) paint(e);
     if (small) {
       root.replaceChildren(list);
       current.wrap.append(detail);
@@ -169,8 +205,24 @@ export function listDetail(
 
   const paint = (e) => {
     if (!e.option) return;
-    e.option.setAttribute('aria-selected', String(e === current));
-    e.option.setAttribute('tabindex', e === current ? '0' : '-1');
+    const picked = e === current;
+    if (narrow()) {
+      e.option.removeAttribute('role');
+      e.option.removeAttribute('aria-selected');
+      if (picked) e.option.setAttribute('aria-current', 'true');
+      else e.option.removeAttribute('aria-current');
+    } else {
+      e.option.setAttribute('role', 'option');
+      e.option.setAttribute('aria-selected', String(picked));
+      e.option.removeAttribute('aria-current');
+    }
+    e.option.setAttribute('tabindex', picked ? '0' : '-1');
+    // A box inside a row is reached from the picked row only; arrows are the way between rows.
+    const box = e.option.querySelector?.('input');
+    if (box) {
+      if (picked) box.removeAttribute('tabindex');
+      else box.setAttribute('tabindex', '-1');
+    }
   };
 
   const select = (entry, { focus = false } = {}) => {
@@ -182,7 +234,6 @@ export function listDetail(
     current = entry;
     paint(was);
     paint(entry);
-    list.setAttribute('aria-activedescendant', entry.id);
     remember();
     drawDetail();
     if (narrow()) entry.wrap.append(detail);
@@ -229,21 +280,12 @@ export function listDetail(
   };
 
   const drawRow = (entry) => {
-    const option = h(
-      'div',
-      {
-        class: 'ld-row',
-        role: 'option',
-        id: entry.id,
-        'aria-selected': String(entry === current),
-        tabindex: entry === current ? '0' : '-1',
-      },
-      rowOf(entry.item)
-    );
+    const option = h('div', { class: 'ld-row', id: entry.id }, rowOf(entry.item));
     option.addEventListener('click', onClick(entry));
     option.addEventListener('keydown', onKey(entry));
     entry.option = option;
     entry.wrap = h('div', { class: 'ld-item' }, option);
+    paint(entry);
     return entry.wrap;
   };
 
@@ -260,19 +302,17 @@ export function listDetail(
             h('span', { class: 'ld-group-count' }, String(g.items.length))
           )
         : null;
-      return h(
-        'div',
-        { class: 'ld-group', role: g.title ? 'group' : null, 'aria-labelledby': g.title ? `${uid}-g${gi}` : null },
-        head,
-        showFirst(h, g.items, {
-          first: startFor(gi),
-          step,
-          noun,
-          listClass: 'ld-rows',
-          render: (item, i) => drawRow(entries[start + i]),
-          onShow: () => onShow?.(onView().map((e) => e.item)),
-        })
-      );
+      const rows = showFirst(h, g.items, {
+        first: startFor(gi),
+        step,
+        noun,
+        listClass: 'ld-rows',
+        slotClass: 'ld-more',
+        render: (item, i) => drawRow(entries[start + i]),
+        onShow: () => onShow?.(onView().map((e) => e.item)),
+      });
+      rowLists.push({ el: rows.list, name: g.title || label });
+      return h('div', { class: 'ld-group' }, head, rows);
     })
   );
 
@@ -280,17 +320,24 @@ export function listDetail(
   place();
 
   // The window can cross 900 pixels while the page is open (a rotated tablet, a resized window).
-  if (media?.addEventListener) {
-    let seen = false;
+  if (media) {
     const follow = () => {
-      if (root.isConnected) seen = true;
-      else if (seen) {
-        media.removeEventListener?.('change', follow);
-        return;
-      }
-      place();
+      if (settled && !root.isConnected) followers.delete(follow);
+      else place();
     };
-    media.addEventListener('change', follow);
+    let settled = false;
+    followers.add(follow);
+    // Once the page is on screen: a list that never got there (drawn and thrown away) stops following, and
+    // the picked row is brought into the list's own scroll box. Only the box moves, never the window.
+    globalThis.requestAnimationFrame?.(() => {
+      settled = true;
+      if (!root.isConnected) followers.delete(follow);
+      else if (!narrow()) scrollToRow(list, current.option);
+    });
+  } else {
+    globalThis.requestAnimationFrame?.(() => {
+      if (root.isConnected !== false) scrollToRow(list, current.option);
+    });
   }
   return root;
 }
