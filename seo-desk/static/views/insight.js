@@ -16,6 +16,7 @@ import { entryFor, countText } from './nav.js';
 import { renderCard, priorityChip, postAction } from './card.js';
 import { dataTable } from './table.js';
 import { showFirst } from './show-more.js';
+import { listDetail, rowLine, scoreNote } from './list-detail.js';
 import { filterChips, panelHead, segmented } from './panel.js';
 
 const SITE = 'https://simplescheduleai.com';
@@ -159,16 +160,25 @@ function plainCard(
   );
 }
 
-// What a card function adds when its card is drawn as a row: one line, the card's first visible button,
-// then Details, which opens the same full card (every option the card was given stays on it).
-const asRow = (row) => (row ? { variant: 'row', rowButton: true } : {});
-
 // A list that starts with its first five items, then Show 10 more and Show all N. `render(item)` draws one.
+// Only the cluster conflicts use it now: they are not items, so they stay cards with no detail beside them.
 function itemList(ctx, items, { render, noun, emptyText, first = 5 }) {
   const { h } = ctx;
   if (!items.length) return h('p', { class: 'empty' }, emptyText);
   return showFirst(h, items, { first, step: 10, render, noun, listClass: 'stack' });
 }
+
+// The items of a page as a list beside the item you picked (views/list-detail.js). `groups` are the page's
+// own groups ([{ title, items }]; a title of null draws no header). The detail is the page's own card,
+// drawn with the same options it always had, so every button, choice and hint on it is unchanged.
+function itemDetail(ctx, groups, { rowOf, detailOf, noun, emptyText, memoryKey, label }) {
+  const { h } = ctx;
+  if (!groups.some((g) => g.items.length)) return h('p', { class: 'empty' }, emptyText);
+  return listDetail(h, { groups, rowOf, detailOf, keyOf: (it) => it.id, noun, memoryKey, label });
+}
+
+// The small muted piece of a row: how often the searches behind it were shown ("1,240 views").
+const viewsNote = (fmt, n) => (Number.isFinite(n) ? fmt.plural(n, 'view', 'views') : null);
 
 const reloadFrom = (ctx) => async () => {
   ctx.closeDrawer();
@@ -313,7 +323,7 @@ function choiceRow(ctx, it) {
   );
 }
 
-function cannibalCard(ctx, it, data, row = false) {
+function cannibalCard(ctx, it, data) {
   const { h, fmt } = ctx;
   const action = stripHypothesis(it.recommendation);
   const facts = [];
@@ -374,7 +384,6 @@ function cannibalCard(ctx, it, data, row = false) {
     only: ONLY,
     ignoreLabel: 'Dismiss',
     noPinNote: true,
-    ...asRow(row),
   });
 }
 
@@ -540,10 +549,18 @@ function cannibalizationPage(el, ctx, data, nav) {
     h(
       'section',
       { class: 'section ins-first' },
-      itemList(ctx, items, {
-        render: (it) => cannibalCard(ctx, it, data, true),
+      itemDetail(ctx, [{ title: null, items }], {
+        rowOf: (it) =>
+          rowLine(h, {
+            title: it.query,
+            note: viewsNote(fmt, it.impressions),
+            noteTitle: 'Times the two pages were shown for this search',
+          }),
+        detailOf: (it) => cannibalCard(ctx, it, data),
         noun: ['search', 'searches'],
         emptyText: 'No search is split between two of your pages right now.',
+        memoryKey: 'cannibalization',
+        label: 'Searches split between two pages',
       })
     ),
     leftAloneSection(ctx, data.leftAlone),
@@ -646,7 +663,7 @@ function runnerUpPage(el, ctx, data, nav) {
 
 const secondaryPath = (id) => `/api/insights/secondary-keywords/${encodeURIComponent(id)}`;
 
-function secondaryCard(ctx, it, data, row = false) {
+function secondaryCard(ctx, it, data) {
   const { h } = ctx;
   const path = secondaryPath;
   const action = stripHypothesis(it.recommendation);
@@ -691,7 +708,6 @@ function secondaryCard(ctx, it, data, row = false) {
       it.adopted || it.state?.status === 'ignored'
         ? []
         : [{ label: 'Adopt as secondary', onClick: adopt, featured: true }],
-    ...asRow(row),
   });
 }
 
@@ -766,7 +782,7 @@ function finishedSection(ctx, list) {
 }
 
 function secondaryPage(el, ctx, data, nav) {
-  const { fmt } = ctx;
+  const { h, fmt } = ctx;
   const items = data.items ?? [];
   const pages = new Set(items.map((it) => it.page)).size;
   ctx.mount(
@@ -790,10 +806,19 @@ function secondaryPage(el, ctx, data, nav) {
       'section',
       { class: 'section ins-first' },
       freeFilter(ctx, items, (list) =>
-        itemList(ctx, list, {
-          render: (it) => secondaryCard(ctx, it, data, true),
+        itemDetail(ctx, [{ title: null, items: list }], {
+          rowOf: (it) =>
+            rowLine(h, {
+              title: it.query,
+              titleHint: `${it.query} on ${it.page}`,
+              note: viewsNote(fmt, it.impressions),
+              noteTitle: `Times ${it.page} was shown for this search`,
+            }),
+          detailOf: (it) => secondaryCard(ctx, it, data),
           noun: ['search', 'searches'],
           emptyText: 'No page is shown often for a search it does not target.',
+          memoryKey: 'secondary-keywords',
+          label: 'Extra searches a page could win',
         })
       )
     ),
@@ -837,7 +862,7 @@ function freeFilter(ctx, items, draw) {
 
 // ------------------------------------------------------------------ Content gaps
 
-function gapCard(ctx, g, row = false) {
+function gapCard(ctx, g) {
   const { h, fmt } = ctx;
   const action = stripHypothesis(g.recommendation);
   const searches = h(
@@ -897,12 +922,11 @@ function gapCard(ctx, g, row = false) {
     only: ONLY,
     ignoreLabel: 'Dismiss',
     noPinNote: true,
-    ...asRow(row),
   });
 }
 
 function gapsPage(el, ctx, data, nav) {
-  const { fmt } = ctx;
+  const { h, fmt } = ctx;
   const items = data.items ?? [];
   const shown = items.reduce((s, g) => s + (g.impressions ?? 0), 0);
   ctx.mount(
@@ -920,8 +944,16 @@ function gapsPage(el, ctx, data, nav) {
     ctx.h(
       'section',
       { class: 'section ins-first' },
-      itemList(ctx, items, {
-        render: (g) => gapCard(ctx, g, true),
+      itemDetail(ctx, [{ title: null, items }], {
+        rowOf: (g) =>
+          rowLine(h, {
+            title: g.title,
+            note: viewsNote(fmt, g.impressions),
+            noteTitle: 'Times the searches in this gap were shown',
+          }),
+        detailOf: (g) => gapCard(ctx, g),
+        memoryKey: 'content-gaps',
+        label: 'Searches with no page',
         noun: ['gap', 'gaps'],
         emptyText:
           'No gap right now. A search one of your pages already shows for, or targets, is that page’s job: it is on All opportunities as Strengthen a page.',
@@ -934,7 +966,7 @@ function gapsPage(el, ctx, data, nav) {
 
 // A card whose advice is to leave the page (o.watch, from the server) shows "Watching" instead of a
 // priority, says why, and carries no eligibility chip.
-function decayCard(ctx, o, data, row = false) {
+function decayCard(ctx, o, data) {
   const { h } = ctx;
   const action = stripHypothesis(o.recommendation) || o.action;
   return renderCard({ ...o, action }, ctx, {
@@ -958,7 +990,6 @@ function decayCard(ctx, o, data, row = false) {
     only: ONLY,
     ignoreLabel: 'Dismiss',
     noPinNote: true,
-    ...asRow(row),
   });
 }
 
@@ -1070,7 +1101,7 @@ function decayTables(ctx, data) {
 }
 
 function decayPage(el, ctx, data, nav) {
-  const { fmt } = ctx;
+  const { h, fmt } = ctx;
   const items = data.items ?? [];
   ctx.mount(
     el,
@@ -1105,11 +1136,23 @@ function decayPage(el, ctx, data, nav) {
     ctx.h(
       'section',
       { class: 'section ins-first' },
-      itemList(ctx, items, {
-        render: (o) => decayCard(ctx, o, data, true),
-        noun: ['page', 'pages'],
-        emptyText: 'No page has lost enough views to look at.',
-      }),
+      itemDetail(
+        ctx,
+        // The two groups the page already has: the cards that need a look, and the ones only watched
+        // (the server's `watch`, the same split as its "pages to look at" tile).
+        [
+          { title: 'Needs a look', items: items.filter((o) => !o.watch) },
+          { title: 'Only watching', items: items.filter((o) => o.watch) },
+        ],
+        {
+          rowOf: (o) => rowLine(h, { title: o.title, note: scoreNote(h, fmt, o.score), noteTitle: 'Score' }),
+          detailOf: (o) => decayCard(ctx, o, data),
+          noun: ['page', 'pages'],
+          emptyText: 'No page has lost enough views to look at.',
+          memoryKey: 'decay',
+          label: 'Pages losing views',
+        }
+      ),
       busyWeekGroup(ctx, data)
     ),
     decayTables(ctx, data)

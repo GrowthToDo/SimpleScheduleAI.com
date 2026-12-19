@@ -235,9 +235,25 @@ onPick})` is the one filter row: `div.chips role=group`, buttons `chip chip-btn`
   the heading's words, with the count in `span.fold-count` (muted).
 - `views/show-more.js`: `showFirst(h, items, {first, step, render, noun, tag, listClass, onShow})` is the one way a
   long list starts short: the first `first` items, then `Show <k> more` and `Show all <N> <noun>`, drawn in
-  place with no reload (what is drawn stays). `foldCount(first, total)` is the pure part. The Insights pages
-  and All ideas, ranked list row cards (`rowButton`), five at first; Pages (Site health), Visitors, Keywords
-  folds and Newsroom use it too. `dataTable` keeps its own `pageSize`.
+  place with no reload (what is drawn stays). `foldCount(first, total)` is the pure part. The cluster conflicts on
+  Two pages, one search (row cards, five at first), the Improve lists through `listDetail` (ten at first in each
+  group); Pages (Site health), Visitors, Keywords folds and Newsroom use it too. `dataTable` keeps its own `pageSize`.
+- `views/list-detail.js`: `listDetail(h, {groups: [{title, items}], rowOf, detailOf, keyOf, selected, label, memoryKey,
+first, step, noun, onShow})` draws the Improve lists (All ideas, Pages losing views, Two pages one search, Extra
+  searches a page could win, Searches with no page) as `div.list-detail`: a `role="listbox"` list on the left
+  (each row `role="option"` with `aria-selected`, a roving `tabindex`, an `id`; the listbox carries
+  `aria-activedescendant`; a group with a title shows it with its count, one without shows no header) and the item
+  you picked on the right in `div.ld-detail` (`aria-live="polite"`), drawn by `detailOf` only when it is picked: the
+  same full `renderCard` with the same options the page always passed, so every button, choice row, featured extra
+  and `BRIEF_HINT` is unchanged. A row (`rowLine(h, {title, note, check})`) is one line: the title, a small muted
+  score or count (`scoreNote`) and, on All ideas, the bulk-select box; it carries no buttons. Up and Down move the
+  pick, Home and End go to the first and last row on view, Enter or Space on a row moves focus into the detail;
+  a click on a row selects it (not a box or link inside it). Each group keeps `showFirst` (10, step 10) inside the
+  list column. The pick is kept per page in a module-level Map (`memoryKey`, the route name): after a Done the page
+  reloads and, when the item has left the list, the item that took its place is picked (`pickSelection`). Under
+  900 px (CSS media query and a `matchMedia` check) the detail is drawn directly under the picked row and the right
+  column is not drawn. `rowOf`, `detailOf` and `keyOf` are the page's; the helper never reads an item. The two
+  columns are `minmax(260px, 2fr) 3fr`; the list scrolls on its own and the detail is sticky.
   `fold(h, {title, count, open, body, id, remember})` folds a whole section behind its title: a
   `<details class="fold fold-section">` whose summary holds the section's own h2 and reads `Title (count)` (count 0
   shows `(0)`; no count, none shown). `body()` is called once, the first time it opens, so a closed fold costs

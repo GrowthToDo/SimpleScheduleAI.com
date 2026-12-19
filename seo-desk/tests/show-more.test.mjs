@@ -281,10 +281,12 @@ test('row card: a row without rowButton is unchanged', () => {
 const src = (name) => fs.readFileSync(new URL(`../static/views/${name}`, import.meta.url), 'utf8');
 
 test('pages: every list that had its own cap draws through showFirst', () => {
-  for (const f of ['insight.js', 'opportunities.js', 'keywords.js', 'audit.js', 'visitors.js', 'newsroom.js']) {
+  // All ideas draws its list through list-detail.js, which calls showFirst for each group.
+  for (const f of ['insight.js', 'list-detail.js', 'keywords.js', 'audit.js', 'visitors.js', 'newsroom.js']) {
     assert.match(src(f), /from '\.\/show-more\.js'/, `${f} imports the helper`);
     assert.match(src(f), /showFirst\(/, `${f} calls it`);
   }
+  assert.match(src('opportunities.js'), /listDetail\(/, 'All ideas draws its list through listDetail');
   assert.doesNotMatch(src('opportunities.js'), /PAGE_SIZE/, 'no separate page size on All ideas');
   assert.doesNotMatch(src('audit.js'), /PAGES_SHOWN/);
   assert.doesNotMatch(src('visitors.js'), /BREAKDOWN_SHOWN/);
@@ -296,6 +298,7 @@ test('pages: the words are the same everywhere, with the right noun', () => {
   assert.doesNotMatch(src('opportunities.js'), /Showing \$\{slice\.length\} of/);
   for (const f of [
     'show-more.js',
+    'list-detail.js',
     'insight.js',
     'opportunities.js',
     'keywords.js',

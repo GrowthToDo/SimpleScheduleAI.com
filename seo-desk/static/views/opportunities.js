@@ -3,7 +3,7 @@
 // "competing" full view (#/opportunities?view=competing) now lives on the Cannibalization page.
 
 import { renderCard } from './card.js';
-import { showFirst } from './show-more.js';
+import { listDetail, rowLine, scoreNote } from './list-detail.js';
 import { filterChips, panelHead } from './panel.js';
 import { entryFor } from './nav.js';
 import { linksPanel, openCount } from './links.js';
@@ -232,8 +232,8 @@ async function renderList(el, ctx) {
         if (e.target.checked) state.selected.add(o.id);
         else state.selected.delete(o.id);
       }
-      for (const box of listBox.querySelectorAll('.item-row input[type="checkbox"]')) {
-        box.checked = state.selected.has(box.closest('.item-row').dataset.id);
+      for (const box of listBox.querySelectorAll('.ld-row input[type="checkbox"]')) {
+        box.checked = state.selected.has(box.dataset.key);
       }
       drawBulk();
     },
@@ -293,26 +293,31 @@ async function renderList(el, ctx) {
     drawnRows = [];
     drawBulk();
     listBox.replaceChildren();
-    // Row cards, five at first: each idea is one line with its first button and Details. "Select all
-    // shown" covers the rows on screen, so it follows how many are drawn.
+    // The ideas as a list beside the one you picked: each row is a line (a box to tick, the title, the score),
+    // and the picked idea opens on the right as the full card, with its buttons. "Select all shown" covers
+    // the rows on screen, so it follows how many are drawn.
     ctx.mount(
       listBox,
-      showFirst(h, rows, {
-        first: 5,
-        step: 10,
+      listDetail(h, {
+        groups: [{ title: null, items: rows }],
+        keyOf: (o) => o.id,
+        label: 'Ideas',
+        memoryKey: 'opportunities',
         noun: ['idea', 'ideas'],
-        onShow: (count) => {
-          drawnRows = rows.slice(0, count);
+        onShow: (items) => {
+          drawnRows = items;
           drawBulk();
         },
-        render: (o) =>
-          renderCard(o, ctx, {
-            variant: 'row',
-            rowButton: true,
-            selectable: ['done', 'ignored'].includes(o.status)
+        rowOf: (o) =>
+          rowLine(h, {
+            title: o.title,
+            note: scoreNote(h, fmt, o.score),
+            noteTitle: 'Score',
+            check: ['done', 'ignored'].includes(o.status)
               ? null
               : {
                   checked: state.selected.has(o.id),
+                  key: o.id,
                   onToggle: (on) => {
                     if (on) state.selected.add(o.id);
                     else state.selected.delete(o.id);
@@ -320,6 +325,7 @@ async function renderList(el, ctx) {
                   },
                 },
           }),
+        detailOf: (o) => renderCard(o, ctx, {}),
       })
     );
   };

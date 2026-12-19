@@ -1282,6 +1282,175 @@ textarea.input {
   accent-color: var(--accent-text);
 }
 
+/* ------------------------------------------------------------------ list beside its detail (list-detail.js) */
+
+/* The Improve pages: the list on the left, the item you picked open on the right. */
+.list-detail {
+  display: grid;
+  grid-template-columns: minmax(260px, 2fr) 3fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* The list scrolls on its own, below the sticky bar, and stays in view while the page scrolls. */
+.ld-list {
+  position: sticky;
+  top: calc(var(--topline-h, 60px) + 8px);
+  max-height: calc(100vh - var(--topline-h, 60px) - 24px);
+  overflow: auto;
+  min-width: 0;
+  padding-bottom: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.ld-group + .ld-group {
+  margin-top: 6px;
+}
+
+/* The group label: small, quiet capitals, with its count. */
+.ld-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 12px 6px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ld-group-count {
+  font-weight: 500;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.ld-rows {
+  margin: 0;
+  padding: 0;
+}
+
+.ld-row {
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.ld-row:hover {
+  background: var(--wash);
+}
+
+/* The picked row: a wash and an accent edge on its left. */
+.ld-row[aria-selected='true'] {
+  background: var(--accent-wash);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.ld-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ld-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ld-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 550;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ld-note {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ld-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-text);
+}
+
+/* Show more and Show all, under the rows they add to, inside the list column. */
+.ld-group > div:last-child > div:last-child {
+  padding: 0 12px 8px;
+}
+
+.ld-side {
+  min-width: 0;
+}
+
+/* The detail: the full card, in view while the list scrolls. */
+.ld-detail {
+  position: sticky;
+  top: calc(var(--topline-h, 60px) + 8px);
+  max-height: calc(100vh - var(--topline-h, 60px) - 24px);
+  overflow: auto;
+  min-width: 0;
+}
+
+.ld-detail:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ld-detail-count {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ld-detail > .card {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .ld-row[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Under 900 pixels the detail opens under the row you picked and the right column is not drawn. */
+@media (max-width: 899px) {
+  .list-detail {
+    display: block;
+  }
+
+  .ld-list {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .ld-side {
+    display: none;
+  }
+
+  .ld-detail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--wash);
+  }
+}
+
 /* ------------------------------------------------------------------ the week page */
 
 .ledger {
