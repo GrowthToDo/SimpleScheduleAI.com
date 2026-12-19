@@ -150,7 +150,7 @@ The desk never edits a page of the website. But a few buttons run a script that 
 Four buttons save record files:
 
 - **Judge now** (Did it work?): adds new verdicts to `docs/seo/change-log-verdicts.jsonl`. It shows a trial run first.
-- **Run citation check** (AI visibility): adds a line to `docs/seo/aeo-trend.jsonl`. This is the one that costs money.
+- **Run citation check** (AI visibility): adds a line to `docs/seo/aeo-trend.jsonl`. This is one of the two buttons that cost money (see What costs money above).
 - **Check competitors now** (Competitors): updates the saved snapshots and logs in `docs/seo/competitor-snapshots/` and `docs/seo/sitemap-snapshots/`.
 - **I edited a page** (Did it work?): adds a line to `docs/seo/change-log-notes.jsonl`.
 

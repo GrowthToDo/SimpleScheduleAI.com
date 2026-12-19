@@ -1749,6 +1749,20 @@ test('spend: when DataForSEO cannot be opened the citation job still starts, on 
   });
 });
 
+test('spend: a client whose close throws does not replace the guard result', async () => {
+  useFull();
+  const open = async () => ({
+    call: async () => userData({ lifetime: 20, day: 0 }),
+    close: () => {
+      throw new Error('close failed');
+    },
+  });
+  const { makeSpendGuard } = await import('../lib/api.mjs');
+  const result = await makeSpendGuard({ open })({ spend: { quoted: 0.62 } });
+  assert.equal(result.source, 'account');
+  assert.match(result.line, /of your \$10\.00 limit/);
+});
+
 test('spend: an opened DataForSEO client past the limit refuses the citation job and is closed', async () => {
   useFull();
   let closed = 0;

@@ -56,7 +56,11 @@ export function makeSpendGuard({ open = openSpendClientDefault } = {}) {
     try {
       return await guard({ quoted: def.spend.quoted, client: opened ?? unreachable, month: today.slice(0, 7), today });
     } finally {
-      opened?.close?.();
+      try {
+        opened?.close?.();
+      } catch {
+        // closing is best effort; it must not replace the guard's answer
+      }
     }
   };
 }

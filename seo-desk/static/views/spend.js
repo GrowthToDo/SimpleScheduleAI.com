@@ -22,6 +22,16 @@ export function withSpendLine(body, spend) {
   return spend?.line ? `${body}\n\n${spend.line}` : body;
 }
 
+// The calendar date of a stored UTC time in this browser's own zone, like the server's localDay(): the
+// desk runs on the same Mac, so both give the same day. '' when it is not a time.
+export function localDayText(iso) {
+  if (typeof iso !== 'string' || iso === '') return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const two = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
 const MONTHS = [
   'January',
   'February',
@@ -92,7 +102,7 @@ export async function render(el, ctx) {
   const box = h('div', {});
   dataTable(box, {
     columns: [
-      { key: 'at', label: 'When', format: (v) => fmt.date(String(v ?? '').slice(0, 10)) },
+      { key: 'at', label: 'When', format: (v) => fmt.date(localDayText(v)) },
       { key: 'what', label: 'What', wrap: true },
       { key: 'page', label: 'Page', wrap: true, format: (v) => v || h('span', { class: 'muted' }, 'none') },
       { key: 'quoted', label: 'Price quoted', align: 'right', format: (v) => dollarsText(v) },

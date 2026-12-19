@@ -13,8 +13,18 @@ process.env.SEO_DESK_DATA = root;
 process.env.SEO_DESK_TODAY = '2026-12-19';
 const spendPath = path.join(root, 'state/spend.json');
 
-const { dollars, loadSpend, setLimit, deskMonthSpend, accountMonthSpend, guard, spendLine, record, parseScriptSpend } =
-  await import('../lib/spend.mjs');
+const {
+  dollars,
+  logVersion,
+  loadSpend,
+  setLimit,
+  deskMonthSpend,
+  accountMonthSpend,
+  guard,
+  spendLine,
+  record,
+  parseScriptSpend,
+} = await import('../lib/spend.mjs');
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = JSON.parse(fs.readFileSync(path.join(here, 'fixtures/dfs-user-data.json'), 'utf8'));
@@ -79,7 +89,7 @@ test('setLimit keeps the log and the account baseline', async () => {
 
 test('month spend counts only this month', () => {
   const log = [
-    { at: '2026-11-30T23:00:00Z', quoted: 5, actual: 5 },
+    { at: '2026-11-30T12:00:00Z', quoted: 5, actual: 5 },
     { at: '2026-12-02T10:00:00Z', quoted: 0.62, actual: 0.61 },
     { at: '2026-12-03T10:00:00Z', quoted: 0.002, actual: null },
   ];
@@ -398,6 +408,42 @@ test('a failed account read is remembered for 60 seconds', async () => {
   assert.equal(opens, 1);
   assert.equal(again.account, null);
   t += 31 * 1000;
+  await get({});
+  assert.equal(opens, 2);
+});
+
+test('a paid check written to the log makes the cached account figure stale', async () => {
+  const calls = { n: 0, closed: 0 };
+  const t = 1_000_000;
+  const rs = makeSpendRoutes({ open: openWith(reply({ lifetime: 20, day: 0 }), calls), now: () => t });
+  const get = handlerOf(rs, 'GET', '/api/spend');
+  await get({});
+  await get({});
+  assert.equal(calls.n, 1, 'the second read came from the cache');
+  const before = logVersion();
+  record({ what: 'paid', page: '/a', quoted: 0.62, actual: 0.62 });
+  assert.equal(logVersion(), before + 1);
+  await get({});
+  assert.equal(calls.n, 2, 'a log write means the account is read again');
+  await get({});
+  assert.equal(calls.n, 2, 'and the new read is cached again');
+});
+
+test('a log write also drops a remembered failure', async () => {
+  let opens = 0;
+  const t = 7_000_000;
+  const rs = makeSpendRoutes({
+    open: async () => {
+      opens += 1;
+      throw new Error('down');
+    },
+    now: () => t,
+  });
+  const get = handlerOf(rs, 'GET', '/api/spend');
+  await get({});
+  await get({});
+  assert.equal(opens, 1);
+  record({ what: 'paid', page: '/a', quoted: 0.62, actual: 0.62 });
   await get({});
   assert.equal(opens, 2);
 });

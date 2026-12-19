@@ -72,11 +72,26 @@ export function setLimit(value) {
   return { limit: n };
 }
 
-// Sum of actual (else quoted) for entries whose ISO time starts with the month.
+// The calendar date (YYYY-MM-DD) of a stored ISO time in this machine's own time zone, or '' when it
+// is not a time. Log entries store UTC, but the desk's month and the Spend page follow the local day.
+export function localDay(iso) {
+  if (typeof iso !== 'string' || iso === '') return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const two = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
+// Counts every write to the log (this process only), so a reader that keeps the DataForSEO account
+// figure in memory can tell the figure is older than the last paid check.
+let logWrites = 0;
+export const logVersion = () => logWrites;
+
+// Sum of actual (else quoted) for entries made in the month (YYYY-MM), by local calendar day.
 export function deskMonthSpend(log, month) {
   let sum = 0;
   for (const e of Array.isArray(log) ? log : []) {
-    if (!String(e?.at ?? '').startsWith(month)) continue;
+    if (!localDay(e?.at).startsWith(month)) continue;
     const n = e.actual ?? e.quoted;
     if (isNum(n)) sum += n;
   }
@@ -164,6 +179,7 @@ export function record({ what, page, quoted, actual = null, at = new Date().toIS
   const state = loadSpend();
   state.log = [...state.log, entry].slice(-MAX_LOG);
   save(state);
+  logWrites += 1;
   return entry;
 }
 

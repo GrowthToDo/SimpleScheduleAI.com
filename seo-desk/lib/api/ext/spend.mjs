@@ -7,12 +7,20 @@
 //   POST /api/spend/limit   {limit}: saves the monthly limit
 //
 // The account total comes from the free DataForSEO user_data call and is kept in memory for five
-// minutes (per month). A failed read is remembered for 60 seconds, so reloads do not each wait for it. The limit is local, so saving it leaves the cache alone.
+// minutes (per month). A failed read is remembered for 60 seconds, so reloads do not each wait for it. Both are dropped as soon as a paid check is written to the log, so the page never shows a figure older than the guard's. The limit is local, so saving it leaves the cache alone.
 // When DataForSEO cannot be opened the page still reads the desk's own log, like the money guard does.
 
 import { buildModel, envelope } from '../model.mjs';
 import { monthName } from '../../month.mjs';
-import { loadSpend, setLimit, deskMonthSpend, accountMonthSpend, spendLine, dollars } from '../../spend.mjs';
+import {
+  loadSpend,
+  logVersion,
+  setLimit,
+  deskMonthSpend,
+  accountMonthSpend,
+  spendLine,
+  dollars,
+} from '../../spend.mjs';
 import { get, post, bodyOf } from '../kit.mjs';
 
 export const CACHE_MS = 5 * 60 * 1000;
@@ -24,12 +32,15 @@ export const LOG_LIMIT = 200;
 const openDefault = async () => (await import('../../api.mjs')).openSpendClientDefault();
 
 export function makeSpendRoutes({ open = openDefault, now = () => Date.now() } = {}) {
-  let cached = null; // { month, at, value: { amount, since } }
-  let failed = null; // { month, at }
+  let cached = null; // { month, at, version, value: { amount, since } }
+  let failed = null; // { month, at, version }
 
   async function account(month, today) {
-    if (cached && cached.month === month && now() - cached.at < CACHE_MS) return cached.value;
-    if (failed && failed.month === month && now() - failed.at < FAIL_MS) return null;
+    // A paid check written to the log since the read means the account figure is older than it.
+    const version = logVersion();
+    if (cached && cached.month === month && cached.version === version && now() - cached.at < CACHE_MS)
+      return cached.value;
+    if (failed && failed.month === month && failed.version === version && now() - failed.at < FAIL_MS) return null;
     let client = null;
     let value = null;
     try {
@@ -45,9 +56,9 @@ export function makeSpendRoutes({ open = openDefault, now = () => Date.now() } =
       }
     }
     if (value) {
-      cached = { month, at: now(), value };
+      cached = { month, at: now(), version, value };
       failed = null;
-    } else failed = { month, at: now() };
+    } else failed = { month, at: now(), version };
     return value;
   }
 
