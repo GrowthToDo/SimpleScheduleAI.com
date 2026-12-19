@@ -202,6 +202,14 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   place with no reload (what is drawn stays). `foldCount(first, total)` is the pure part. The Insights pages
   and All ideas, ranked list row cards (`rowButton`), five at first; Pages (Site health), Visitors, Keywords
   folds and Newsroom use it too. `dataTable` keeps its own `pageSize`.
+  `fold(h, {title, count, open, body, id, remember})` folds a whole section behind its title: a
+  `<details class="fold fold-section">` whose summary holds the section's own h2 and reads `Title (count)` (count 0
+  shows `(0)`; no count, none shown). `body()` is called once, the first time it opens, so a closed fold costs
+  nothing. `remember` is a Map (title to open or closed) a page keeps at module level, so a fold the founder
+  opened stays open when a button redraws the page. `el.openFold()` opens it and draws the body at once, for a link
+  that scrolls inside it (the Worries tile on This week). This week and Did it work? use it: the priorities and
+  the tiles stay on show, Worries (when it has items), Verdicts and a ready Due for a verdict open, the rest are
+  closed folds.
 - `views/drawer.js`: `openDrawer`, `closeDrawer`, and `evidenceView(opp)` (score parts and evidence
   rows).
 - `views/table.js`: `dataTable(el, {columns, rows, onRowClick, onKeyNav, rowKey, searchKeys, filters,

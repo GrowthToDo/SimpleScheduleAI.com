@@ -10,6 +10,8 @@
 //   onShow(count)        called with how many items are on view, at the start and after each press
 //
 // `foldCount(first, total)` is the pure part: how many show now and how many are left.
+//
+// `fold(h, { title, count, open, body })` (below) folds a whole section behind its title.
 
 export function foldCount(first, total) {
   const all = Math.max(0, Number(total) || 0);
@@ -69,4 +71,55 @@ export function showFirst(
 
   draw(first);
   return h('div', {}, list, slot);
+}
+
+// A section folded behind its title: the title and a count, "Verdicts (39)", with the body drawn only
+// the first time it opens, so a closed fold costs nothing. The h2 stays inside the summary, so
+// headings and screen reader navigation still find every section.
+//
+//   fold(h, { title, count, open = false, body, id, remember })
+//
+//   count      a number: 0 shows "(0)". Left out (or null), no count is shown.
+//   body()     draws the inside (an element, a list of them, or null); called once
+//   id         the id of the details element, for a link that scrolls to it
+//   remember   a Map from title to open or closed. The page keeps one, so a fold the founder opened
+//              (or closed) is drawn the same way after the page redraws. It beats `open`.
+//
+// The element carries `openFold()`: it opens the fold and draws the body at once, for a link that
+// scrolls to something inside a closed fold.
+export function fold(h, { title, count, open = false, body, id, remember } = {}) {
+  const startOpen = remember?.has(title) ? Boolean(remember.get(title)) : Boolean(open);
+  const hasCount = count !== null && count !== undefined && count !== '' && Number.isFinite(Number(count));
+  const inside = h('div', { class: 'fold-body' });
+  let built = false;
+  const build = () => {
+    if (built) return;
+    built = true;
+    const drawn = [body ? body() : null].flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
+    inside.append(...drawn);
+  };
+  const el = h(
+    'details',
+    { class: 'fold fold-section', id, open: startOpen },
+    h('summary', {}, h('h2', { class: 'section-title' }, hasCount ? `${title} (${count})` : title)),
+    inside
+  );
+  // Only a change the founder makes is remembered: the toggle event a browser fires for a fold that was
+  // drawn open says nothing new, and must not pin a default (Worries open) after the data changes.
+  let known = startOpen;
+  el.addEventListener('toggle', () => {
+    if (Boolean(el.open) !== known) {
+      known = Boolean(el.open);
+      remember?.set(title, known);
+    }
+    if (el.open) build();
+  });
+  el.openFold = () => {
+    el.open = true;
+    known = true;
+    remember?.set(title, true);
+    build();
+  };
+  if (startOpen) build();
+  return el;
 }

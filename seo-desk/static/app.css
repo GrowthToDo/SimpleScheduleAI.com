@@ -2587,6 +2587,38 @@ details.past summary {
   padding: 4px 16px 18px;
 }
 
+/* A whole page section folded behind its title (fold() in views/show-more.js): the title is the
+   section's own heading, drawn inside the summary, with an arrow that turns when it opens. */
+.fold.fold-section {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.fold-section > summary {
+  border-radius: calc(var(--radius) - 1px);
+}
+
+.fold-section > summary .section-title {
+  display: inline;
+  margin: 0;
+}
+
+.fold-section > summary .section-title::before {
+  content: '\25B8';
+  display: inline-block;
+  width: 1.1em;
+  color: var(--faint);
+}
+
+.fold-section[open] > summary .section-title::before {
+  content: '\25BE';
+}
+
+.fold-section > .fold-body > :first-child {
+  margin-top: 4px;
+}
+
 @media (max-width: 640px) {
   .fb {
     padding: 12px;

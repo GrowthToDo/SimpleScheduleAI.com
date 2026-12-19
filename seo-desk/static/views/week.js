@@ -6,6 +6,11 @@
 // biggest opportunities, the pages to leave alone this week, what is waiting, and past weeks.
 
 import { renderCard } from './card.js';
+import { fold, showFirst } from './show-more.js';
+
+// Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
+// the page does not fold them shut again.
+const openFolds = new Map();
 
 // "Since you last looked" compares with the previous visit. The visit is recorded once per
 // page load, after the first draw, and the first answer is kept so later redraws (after a
@@ -141,8 +146,12 @@ export async function render(el, ctx) {
             type: 'button',
             class: 'tile',
             title: 'Show the worries',
-            onclick: () =>
-              document.getElementById('week-worries')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+            onclick: () => {
+              // The worries are a fold: open it first, so there is something to scroll to.
+              const there = document.getElementById('week-worries');
+              there?.openFold?.();
+              there?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            },
           },
           h('span', { class: 'tile-label' }, 'Worries'),
           h('span', { class: 'tile-value' }, fmt.num(worryCounts.total)),
@@ -168,12 +177,10 @@ export async function render(el, ctx) {
     topFive(week, ctx, { ids, locked, saveFive }),
     blocked(week, ctx, { locked, swapIn }),
     worries(week, ctx, { locked, swapIn }),
-    h(
-      'div',
-      { class: 'cols' },
-      h('div', {}, biggest(week, ctx, { locked, swapIn })),
-      h('div', {}, leaveAlone(week, ctx), waiting(week, ctx))
-    ),
+    // Everything below the worries is a fold: a title with a count, closed until it is wanted.
+    biggest(week, ctx, { locked, swapIn }),
+    leaveAlone(week, ctx),
+    waiting(week, ctx),
     pastWeeks(week, ctx)
   );
 
@@ -472,52 +479,52 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
 
 function biggest(week, ctx, { locked, swapIn }) {
   const { h } = ctx;
-  return h(
-    'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, 'Biggest opportunities'),
-      h('a', { href: '#/opportunities', class: 'btn btn-quiet btn-small' }, 'See all opportunities')
-    ),
-    h(
-      'p',
-      { class: 'section-note', style: { marginBottom: '10px' } },
-      "The next ten by score that are not in this week's priorities, the ones you can work on now first. Live page changes say when they can be edited."
-    ),
-    week.opportunities.length
-      ? h(
-          'div',
-          {},
-          week.opportunities.map((o) =>
-            renderCard(o, ctx, {
-              variant: 'row',
-              // An item on a page that may not be edited now is never pushed: no Swap in.
-              rowActions:
-                locked || o.held
-                  ? []
-                  : [
-                      {
-                        label: 'Swap in',
-                        onClick: (e) => swapIn(`opp:${o.id}`, o.title, e.currentTarget, recentOf(o.eligibility)),
-                      },
-                    ],
-            })
+  return sectionFold(ctx, {
+    title: 'Biggest opportunities',
+    count: week.opportunities.length,
+    body: () => [
+      h(
+        'div',
+        { class: 'section-head' },
+        h(
+          'p',
+          { class: 'section-note' },
+          "The next ten by score that are not in this week's priorities, the ones you can work on now first. Live page changes say when they can be edited."
+        ),
+        h('a', { href: '#/opportunities', class: 'btn btn-quiet btn-small' }, 'See all opportunities')
+      ),
+      week.opportunities.length
+        ? h(
+            'div',
+            {},
+            week.opportunities.map((o) =>
+              renderCard(o, ctx, {
+                variant: 'row',
+                // An item on a page that may not be edited now is never pushed: no Swap in.
+                rowActions:
+                  locked || o.held
+                    ? []
+                    : [
+                        {
+                          label: 'Swap in',
+                          onClick: (e) => swapIn(`opp:${o.id}`, o.title, e.currentTarget, recentOf(o.eligibility)),
+                        },
+                      ],
+              })
+            )
           )
-        )
-      : h('p', { class: 'empty' }, 'No open opportunities right now.')
-  );
+        : h('p', { class: 'empty' }, 'No open opportunities right now.'),
+    ],
+  });
 }
 
-function sideHead(h, title, note) {
-  return h(
-    'div',
-    { class: 'section-head', style: { marginBottom: note ? '4px' : '10px' } },
-    h('h2', { class: 'section-title' }, title),
-    note ? h('span', { class: 'section-note' }, note) : null
-  );
+// A section of this page folded behind its title and count, remembering whether the founder opened it.
+function sectionFold(ctx, opts) {
+  return fold(ctx.h, { remember: openFolds, ...opts });
 }
+
+// The quiet line at the top of a fold's body.
+const noteLine = (h, text) => h('p', { class: 'section-note', style: { marginBottom: '8px' } }, text);
 
 // The line under the Worries number: what the number means, and how many pages are only being watched.
 export function worryTileNote(total, watching, fmt) {
@@ -546,92 +553,97 @@ function worries(week, ctx, { locked, swapIn }) {
       }),
       { title }
     );
-  return h(
-    'section',
-    { class: 'section', id: 'week-worries' },
-    sideHead(
-      h,
-      'Worries',
-      items.length ? `${items.length} ${items.length === 1 ? 'needs' : 'need'} a look this week` : null
-    ),
-    items.length
-      ? h(
-          'ul',
-          { class: 'side-list' },
-          items.map((w) =>
-            h(
-              'li',
-              { class: 'worry' },
-              h('div', { style: { fontWeight: 600, overflowWrap: 'anywhere' } }, w.title),
-              h('p', { class: 'item-row-line' }, w.measured),
-              w.fix ? h('p', { class: 'item-row-line' }, h('strong', {}, 'What to do: '), w.fix) : null,
-              w.editWhen ? h('p', { class: 'item-row-line' }, h('strong', {}, 'Page edits: '), `${w.editWhen}.`) : null,
-              h(
-                'div',
-                { class: 'row', style: { marginTop: '8px' } },
-                h(
-                  'button',
-                  { type: 'button', class: 'btn btn-small', onclick: details(w, 'Worry') },
-                  'Details and buttons'
-                ),
-                locked || w.held
-                  ? null
-                  : h(
-                      'button',
-                      {
-                        type: 'button',
-                        class: 'btn btn-quiet btn-small',
-                        onclick: (e) => swapIn(w.id, w.title, e.currentTarget, recentOf(w.eligibility)),
-                      },
-                      'Add to this week'
-                    )
-              )
-            )
-          )
-        )
-      : h(
-          'p',
-          { class: 'empty' },
-          'Nothing needs you this week. Nothing has broken or got worse in a way you can act on.'
-        ),
-    watched.length
-      ? h(
-          'details',
-          { style: { marginTop: '12px' } },
-          h(
-            'summary',
-            {},
-            `Watching, nothing to do yet (${watched.length}): pages best left alone for now and data sources the desk retries by itself`
-          ),
-          h(
-            'ul',
-            { class: 'side-list', style: { marginTop: '8px' } },
-            watched.map((w) =>
+  return sectionFold(ctx, {
+    title: 'Worries',
+    count: items.length,
+    // Open when something needs a look; the tile above jumps here and opens it when it is shut.
+    open: items.length > 0,
+    id: 'week-worries',
+    body: () => [
+      items.length ? noteLine(h, `${items.length} ${items.length === 1 ? 'needs' : 'need'} a look this week`) : null,
+      items.length
+        ? showFirst(h, items, {
+            first: 3,
+            step: 10,
+            tag: 'ul',
+            listClass: 'side-list',
+            noun: ['worry', 'worries'],
+            render: (w) =>
               h(
                 'li',
-                {},
+                { class: 'worry' },
                 h('div', { style: { fontWeight: 600, overflowWrap: 'anywhere' } }, w.title),
-                h('p', { class: 'item-row-line' }, h('strong', {}, 'Why nothing to do: '), w.watch),
                 h('p', { class: 'item-row-line' }, w.measured),
+                w.fix ? h('p', { class: 'item-row-line' }, h('strong', {}, 'What to do: '), w.fix) : null,
                 w.editWhen
                   ? h('p', { class: 'item-row-line' }, h('strong', {}, 'Page edits: '), `${w.editWhen}.`)
                   : null,
                 h(
                   'div',
                   { class: 'row', style: { marginTop: '8px' } },
-                  w.leaveIt ? leaveItButton(w, ctx) : null,
                   h(
                     'button',
-                    { type: 'button', class: 'btn btn-quiet btn-small', onclick: details(w, 'Watching') },
-                    'Details'
+                    { type: 'button', class: 'btn btn-small', onclick: details(w, 'Worry') },
+                    'Details and buttons'
+                  ),
+                  locked || w.held
+                    ? null
+                    : h(
+                        'button',
+                        {
+                          type: 'button',
+                          class: 'btn btn-quiet btn-small',
+                          onclick: (e) => swapIn(w.id, w.title, e.currentTarget, recentOf(w.eligibility)),
+                        },
+                        'Add to this week'
+                      )
+                )
+              ),
+          })
+        : h(
+            'p',
+            { class: 'empty' },
+            'Nothing needs you this week. Nothing has broken or got worse in a way you can act on.'
+          ),
+      watched.length
+        ? h(
+            'details',
+            { style: { marginTop: '12px' } },
+            h(
+              'summary',
+              {},
+              `Watching, nothing to do yet (${watched.length}): pages best left alone for now and data sources the desk retries by itself`
+            ),
+            h(
+              'ul',
+              { class: 'side-list', style: { marginTop: '8px' } },
+              watched.map((w) =>
+                h(
+                  'li',
+                  {},
+                  h('div', { style: { fontWeight: 600, overflowWrap: 'anywhere' } }, w.title),
+                  h('p', { class: 'item-row-line' }, h('strong', {}, 'Why nothing to do: '), w.watch),
+                  h('p', { class: 'item-row-line' }, w.measured),
+                  w.editWhen
+                    ? h('p', { class: 'item-row-line' }, h('strong', {}, 'Page edits: '), `${w.editWhen}.`)
+                    : null,
+                  h(
+                    'div',
+                    { class: 'row', style: { marginTop: '8px' } },
+                    w.leaveIt ? leaveItButton(w, ctx) : null,
+                    h(
+                      'button',
+                      { type: 'button', class: 'btn btn-quiet btn-small', onclick: details(w, 'Watching') },
+                      'Details'
+                    )
                   )
                 )
               )
             )
           )
-        )
-      : null
-  );
+        : null,
+    ],
+  });
 }
 
 // Leave it on a watched page: snoozes it until the date to look again. It records no page edit and
@@ -668,136 +680,131 @@ function leaveAlone(week, ctx) {
   const { h } = ctx;
   const list = week.leaveAlone ?? [];
   const summary = week.leaveAloneSummary ?? null;
-  return h(
-    'section',
-    { class: 'section' },
-    sideHead(h, summary?.name ?? 'Pages to leave alone', list.length ? `${list.length}` : null),
-    summary?.text ? h('p', { class: 'section-note', style: { marginBottom: '8px' } }, `${summary.text}.`) : null,
-    list.length
-      ? h(
-          'ul',
-          { class: 'side-list' },
-          list.map((x) =>
-            h(
-              'li',
-              {},
+  return sectionFold(ctx, {
+    title: summary?.name ?? 'Pages to leave alone',
+    count: list.length,
+    body: () => [
+      summary?.text ? noteLine(h, `${summary.text}.`) : null,
+      list.length
+        ? h(
+            'ul',
+            { class: 'side-list' },
+            list.map((x) =>
               h(
-                'a',
-                {
-                  href: `#/pages?page=${encodeURIComponent(x.page)}`,
-                  style: { overflowWrap: 'anywhere', fontWeight: 600 },
-                },
-                x.page
-              ),
-              h('div', { class: 'small muted', style: { overflowWrap: 'anywhere' } }, x.reason)
+                'li',
+                {},
+                h(
+                  'a',
+                  {
+                    href: `#/pages?page=${encodeURIComponent(x.page)}`,
+                    style: { overflowWrap: 'anywhere', fontWeight: 600 },
+                  },
+                  x.page
+                ),
+                h('div', { class: 'small muted', style: { overflowWrap: 'anywhere' } }, x.reason)
+              )
             )
           )
-        )
-      : h('p', { class: 'empty' }, 'No page needs leaving alone this week.')
-  );
+        : h('p', { class: 'empty' }, 'No page needs leaving alone this week.'),
+    ],
+  });
 }
 
 function waiting(week, ctx) {
   const { h } = ctx;
-  return h(
-    'section',
-    { class: 'section' },
-    sideHead(h, 'Waiting'),
-    h(
-      'p',
-      { class: 'section-note', style: { marginBottom: '8px' } },
-      'Nothing to do here. Shown so you know it is handled.'
-    ),
-    week.waiting.length
-      ? h(
-          'ul',
-          { class: 'side-list' },
-          week.waiting.map((w) =>
-            h(
-              'li',
-              {},
-              h('span', { class: 'side-date' }, w.dateText),
-              h('div', { class: 'small', style: { overflowWrap: 'anywhere' } }, w.title)
+  return sectionFold(ctx, {
+    title: 'Waiting',
+    count: week.waiting.length,
+    body: () => [
+      noteLine(h, 'Nothing to do here. Shown so you know it is handled.'),
+      week.waiting.length
+        ? h(
+            'ul',
+            { class: 'side-list' },
+            week.waiting.map((w) =>
+              h(
+                'li',
+                {},
+                h('span', { class: 'side-date' }, w.dateText),
+                h('div', { class: 'small', style: { overflowWrap: 'anywhere' } }, w.title)
+              )
             )
           )
-        )
-      : h('p', { class: 'empty' }, 'No verdicts or frozen pages are waiting.')
-  );
+        : h('p', { class: 'empty' }, 'No verdicts or frozen pages are waiting.'),
+    ],
+  });
 }
 
 function blocked(week, ctx, { locked, swapIn }) {
   const { h } = ctx;
   if (!week.blockedOnYou?.length) return null;
-  return h(
-    'section',
-    { class: 'section' },
-    sideHead(h, 'Waiting on you'),
-    h(
-      'p',
-      { class: 'section-note', style: { marginBottom: '8px' } },
-      'Open items from docs/seo/OPEN-WORK.md that need you.'
-    ),
-    h(
-      'ul',
-      { class: 'side-list' },
-      week.blockedOnYou.map((b) =>
-        h(
-          'li',
-          {},
-          h('div', { style: { fontWeight: 600, overflowWrap: 'anywhere' } }, b.title.replace(/:\s*$/, '')),
-          h('div', { class: 'small muted' }, b.section),
-          locked
-            ? null
-            : h(
-                'button',
-                {
-                  type: 'button',
-                  class: 'btn btn-quiet btn-small',
-                  style: { marginLeft: '-8px' },
-                  onclick: (e) => swapIn(b.id, b.title.replace(/:\s*$/, ''), e.currentTarget),
-                },
-                'Add to this week'
-              )
+  return sectionFold(ctx, {
+    title: 'Waiting on you',
+    count: week.blockedOnYou.length,
+    body: () => [
+      noteLine(h, 'Open items from docs/seo/OPEN-WORK.md that need you.'),
+      h(
+        'ul',
+        { class: 'side-list' },
+        week.blockedOnYou.map((b) =>
+          h(
+            'li',
+            {},
+            h('div', { style: { fontWeight: 600, overflowWrap: 'anywhere' } }, b.title.replace(/:\s*$/, '')),
+            h('div', { class: 'small muted' }, b.section),
+            locked
+              ? null
+              : h(
+                  'button',
+                  {
+                    type: 'button',
+                    class: 'btn btn-quiet btn-small',
+                    style: { marginLeft: '-8px' },
+                    onclick: (e) => swapIn(b.id, b.title.replace(/:\s*$/, ''), e.currentTarget),
+                  },
+                  'Add to this week'
+                )
+          )
         )
-      )
-    )
-  );
+      ),
+    ],
+  });
 }
 
 function pastWeeks(week, ctx) {
   const { h } = ctx;
-  return h(
-    'section',
-    { class: 'section' },
-    sideHead(h, 'Past weeks'),
-    week.pastWeeks.length
-      ? week.pastWeeks.map((w) =>
-          h(
-            'details',
-            { class: 'past' },
+  return sectionFold(ctx, {
+    title: 'Past weeks',
+    count: week.pastWeeks.length,
+    body: () =>
+      week.pastWeeks.length
+        ? week.pastWeeks.map((w) =>
             h(
-              'summary',
-              {},
-              `${w.weekLabel}: ${w.doneCount} of ${w.cards.length} done${w.locked ? '' : ' (not locked)'}`
-            ),
-            h(
-              'ul',
-              { class: 'side-list' },
-              w.cards.map((c) =>
-                h(
-                  'li',
-                  { class: 'row', style: { justifyContent: 'space-between' } },
-                  h('span', { style: { overflowWrap: 'anywhere' } }, c.title),
+              'details',
+              { class: 'past' },
+              h(
+                'summary',
+                {},
+                `${w.weekLabel}: ${w.doneCount} of ${w.cards.length} done${w.locked ? '' : ' (not locked)'}`
+              ),
+              h(
+                'ul',
+                { class: 'side-list' },
+                w.cards.map((c) =>
                   h(
-                    'span',
-                    { class: `chip ${c.status === 'done' ? 'chip-accent' : ''}` },
-                    c.status === 'done' ? 'Done' : c.status.replace('-', ' ')
+                    'li',
+                    { class: 'row', style: { justifyContent: 'space-between' } },
+                    h('span', { style: { overflowWrap: 'anywhere' } }, c.title),
+                    h(
+                      'span',
+                      { class: `chip ${c.status === 'done' ? 'chip-accent' : ''}` },
+                      c.status === 'done' ? 'Done' : c.status.replace('-', ' ')
+                    )
                   )
                 )
               )
             )
           )
-        )
-      : h('p', { class: 'empty' }, 'Past weeks show here once a week ends.')
-  );
+        : h('p', { class: 'empty' }, 'Past weeks show here once a week ends.'),
+  });
 }

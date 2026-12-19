@@ -7,6 +7,23 @@ import { lineChart } from '../chart.js';
 import { jobBlock } from './jobs.js';
 import { markerLabel, markerText } from './markers.js';
 import { confirmSecondEdit } from './card.js';
+import { fold, showFirst } from './show-more.js';
+
+// Which folds the founder has opened or closed (title to true or false), kept so a button that redraws
+// the page does not fold them shut again.
+const openFolds = new Map();
+
+// A section of this page folded behind its title and count.
+const sectionFold = (ctx, opts) => fold(ctx.h, { remember: openFolds, ...opts });
+
+// The quiet line (and the buttons beside it) at the top of a fold's body.
+const bodyHead = (h, note, ...actions) =>
+  h(
+    'div',
+    { class: 'section-head', style: { marginBottom: '8px' } },
+    note ? h('p', { class: 'section-note' }, note) : null,
+    actions.length ? h('div', { class: 'row' }, ...actions) : null
+  );
 
 // The status of a lesson in words: Trial (still being tried), Proven, Dropped.
 const LESSON_WORD = { trial: 'Trial', proven: 'Proven', dropped: 'Dropped' };
@@ -136,18 +153,13 @@ export async function render(el, ctx) {
         )
       )
     ),
-    h(
-      'div',
-      { class: 'cols' },
-      h(
-        'div',
-        {},
-        verdictSection(verdicts, ctx, lessons),
-        dueSection(dueGroups, ctx, data.dueReady),
-        pendingSection(pendingGroups, ctx)
-      ),
-      h('div', {}, leaveAloneSection(data, ctx), annotationsSection(data, ctx))
-    ),
+    // Every section below the tiles is a fold: a title with a count. Verdicts is open, and Due for a
+    // verdict is open when something can be judged now.
+    verdictSection(verdicts, ctx, lessons),
+    dueSection(dueGroups, ctx, data.dueReady),
+    pendingSection(pendingGroups, ctx),
+    leaveAloneSection(data, ctx),
+    annotationsSection(data, ctx),
     lessonsSection(lessons, data.verdicts, ctx),
     timelineSection(data, chartData, ctx)
   );
@@ -517,7 +529,7 @@ function verdictSection(verdicts, ctx, lessons) {
     },
   ].filter((f) => f.key === 'all' || results.some(f.test));
   let current = 'all';
-  const list = h('div', { class: 'stack' });
+  const list = h('div', {});
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show verdicts' });
   const chip = (key, label, n) =>
     h(
@@ -545,37 +557,52 @@ function verdictSection(verdicts, ctx, lessons) {
         : '',
       waitingRows.length ? chip('waiting', 'Waiting', waitingRows.length) : ''
     );
+    // The filter applies to the whole list; the newest 10 of what it keeps show first.
     list.replaceChildren(
-      ...shown.map((v) => {
-        const card = verdictCard(v, ctx);
-        // A lesson can start from any judged verdict the desk keeps (not the money page reads).
-        if (lessons && !v.money && v.judgedOn) {
-          card.append(
-            h(
-              'div',
-              { class: 'card-actions' },
-              h('button', { type: 'button', class: 'btn btn-small', onclick: () => addLesson(ctx, v) }, 'Add a lesson')
-            )
-          );
-        }
-        return card;
+      showFirst(h, shown, {
+        first: 10,
+        step: 10,
+        listClass: 'stack',
+        noun: ['verdict', 'verdicts'],
+        render: (v) => {
+          const card = verdictCard(v, ctx);
+          // A lesson can start from any judged verdict the desk keeps (not the money page reads).
+          if (lessons && !v.money && v.judgedOn) {
+            card.append(
+              h(
+                'div',
+                { class: 'card-actions' },
+                h(
+                  'button',
+                  { type: 'button', class: 'btn btn-small', onclick: () => addLesson(ctx, v) },
+                  'Add a lesson'
+                )
+              )
+            );
+          }
+          return card;
+        },
       })
     );
   };
-  draw();
-  return h(
-    'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, 'Verdicts'),
-      h('a', { class: 'btn btn-quiet btn-small', href: '/api/export/verdicts.csv', download: '' }, 'Download CSV')
-    ),
-    verdicts.length
-      ? h('div', {}, h('div', { class: 'toolbar' }, chips), list)
-      : h('p', { class: 'empty' }, 'No change has been judged yet. Verdicts appear 30 days after a change.')
-  );
+  return sectionFold(ctx, {
+    title: 'Verdicts',
+    count: verdicts.length,
+    open: true,
+    body: () => {
+      draw();
+      return [
+        bodyHead(
+          h,
+          null,
+          h('a', { class: 'btn btn-quiet btn-small', href: '/api/export/verdicts.csv', download: '' }, 'Download CSV')
+        ),
+        verdicts.length
+          ? h('div', {}, h('div', { class: 'toolbar' }, chips), list)
+          : h('p', { class: 'empty' }, 'No change has been judged yet. Verdicts appear 30 days after a change.'),
+      ];
+    },
+  });
 }
 
 // ------------------------------------------------------------------ lessons
@@ -728,41 +755,33 @@ function lessonsSection(lessons, verdicts, ctx) {
   const { h, fmt } = ctx;
   if (!lessons) return null;
   const c = lessons.counts ?? {};
-  return h(
-    'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, 'What we have learned'),
-      h(
-        'div',
-        { class: 'row' },
-        h(
-          'span',
-          { class: 'section-note' },
-          `${fmt.num(c.trial ?? 0)} trial, ${fmt.num(c.proven ?? 0)} proven, ${fmt.num(c.dropped ?? 0)} dropped`
-        ),
+  return sectionFold(ctx, {
+    title: 'What we have learned',
+    count: lessons.items?.length ?? 0,
+    body: () => [
+      bodyHead(
+        h,
+        `${fmt.num(c.trial ?? 0)} trial, ${fmt.num(c.proven ?? 0)} proven, ${fmt.num(c.dropped ?? 0)} dropped`,
         h('button', { type: 'button', class: 'btn btn-small', onclick: () => addLesson(ctx) }, 'Add a lesson')
-      )
-    ),
-    h(
-      'p',
-      { class: 'section-note', style: { marginBottom: '12px' } },
-      `${lessons.explain ?? ''} ${lessons.ruleNote ?? ''}`.trim()
-    ),
-    lessons.items?.length
-      ? h(
-          'div',
-          { class: 'cols-even section-first lsn-grid' },
-          lessons.items.map((l) => lessonCard(ctx, l, verdicts))
-        )
-      : h(
-          'p',
-          { class: 'empty' },
-          'No lesson yet. Press Add a lesson on a verdict above to write down what it taught you.'
-        )
-  );
+      ),
+      h(
+        'p',
+        { class: 'section-note', style: { marginBottom: '12px' } },
+        `${lessons.explain ?? ''} ${lessons.ruleNote ?? ''}`.trim()
+      ),
+      lessons.items?.length
+        ? h(
+            'div',
+            { class: 'cols-even section-first lsn-grid' },
+            lessons.items.map((l) => lessonCard(ctx, l, verdicts))
+          )
+        : h(
+            'p',
+            { class: 'empty' },
+            'No lesson yet. Press Add a lesson on a verdict above to write down what it taught you.'
+          ),
+    ],
+  });
 }
 
 function changeRow(g, ctx, { dateText }) {
@@ -807,26 +826,26 @@ function changeRow(g, ctx, { dateText }) {
 
 function dueSection(groups, ctx, dueReady) {
   const { h } = ctx;
-  if (!groups.length) return null;
-  return h(
-    'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head' },
-      h('h2', { class: 'section-title' }, 'Due for a verdict'),
-      dueReady?.judgeText ? h('span', { class: 'section-note' }, `Press Judge now. ${dueReady.judgeText}`) : null
-    ),
-    h(
-      'ul',
-      { class: 'side-list' },
-      // A change the Search Console data does not cover yet says what date it waits for; one another edit
-      // overlaps says it cannot be read.
-      groups.map((g) =>
-        changeRow(g, ctx, { dateText: g.waitingText ?? (g.overlapping ? 'Cannot be read' : 'Can be read now') })
-      )
-    )
-  );
+  return sectionFold(ctx, {
+    title: 'Due for a verdict',
+    count: groups.length,
+    // Open when anything can be judged now.
+    open: (dueReady?.readable ?? 0) > 0,
+    body: () => [
+      dueReady?.judgeText ? bodyHead(h, `Press Judge now. ${dueReady.judgeText}`) : null,
+      groups.length
+        ? h(
+            'ul',
+            { class: 'side-list' },
+            // A change the Search Console data does not cover yet says what date it waits for; one another edit
+            // overlaps says it cannot be read.
+            groups.map((g) =>
+              changeRow(g, ctx, { dateText: g.waitingText ?? (g.overlapping ? 'Cannot be read' : 'Can be read now') })
+            )
+          )
+        : h('p', { class: 'empty' }, 'No change has finished its 28 day wait yet.'),
+    ],
+  });
 }
 
 function pendingSection(groups, ctx) {
@@ -860,24 +879,24 @@ function pendingSection(groups, ctx) {
     );
   };
   draw();
-  return h(
-    'section',
-    { class: 'section' },
-    h('div', { class: 'section-head' }, h('h2', { class: 'section-title' }, 'Waiting for a verdict')),
-    groups.length
-      ? h(
-          'div',
-          {},
-          h(
-            'p',
-            { class: 'section-note', style: { marginBottom: '8px' } },
-            `${fmt.plural(total, 'page change', 'page changes')}, grouped into ${fmt.plural(groups.length, 'change', 'changes')}: a commit that touched several pages at once is one line. Deliberate edits come first. The first can be judged on ${fmt.date(firstDate)}.`
-          ),
-          list,
-          groups.length > PENDING_SHOWN ? more : null
-        )
-      : h('p', { class: 'empty' }, 'No change is waiting. A change shows here the day it goes live.')
-  );
+  return sectionFold(ctx, {
+    title: 'Waiting for a verdict',
+    count: groups.length,
+    body: () =>
+      groups.length
+        ? h(
+            'div',
+            {},
+            h(
+              'p',
+              { class: 'section-note', style: { marginBottom: '8px' } },
+              `${fmt.plural(total, 'page change', 'page changes')}, grouped into ${fmt.plural(groups.length, 'change', 'changes')}: a commit that touched several pages at once is one line. Deliberate edits come first. The first can be judged on ${fmt.date(firstDate)}.`
+            ),
+            list,
+            groups.length > PENDING_SHOWN ? more : null
+          )
+        : h('p', { class: 'empty' }, 'No change is waiting. A change shows here the day it goes live.'),
+  });
 }
 
 // ------------------------------------------------------------------ the side column
@@ -887,40 +906,35 @@ function pendingSection(groups, ctx) {
 function leaveAloneSection(data, ctx) {
   const { h, fmt } = ctx;
   const list = data.leaveAlone ?? [];
-  return h(
-    'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head', style: { marginBottom: '4px' } },
-      h('h2', { class: 'section-title' }, data.leaveAloneSummary?.name ?? 'Pages to leave alone'),
-      list.length ? h('span', { class: 'section-note' }, fmt.num(list.length)) : null
-    ),
-    h(
-      'p',
-      { class: 'section-note', style: { marginBottom: '8px' } },
-      `A page changed lately is left alone for 28 days, so its verdict is clean.${data.leaveAloneSummary?.text ? ` ${data.leaveAloneSummary.text}.` : ''}`
-    ),
-    list.length
-      ? h(
-          'ul',
-          { class: 'side-list' },
-          list.map((f) =>
-            h(
-              'li',
-              {},
-              f.until ? h('span', { class: 'side-date' }, `Until ${fmt.date(f.until)}`) : null,
+  return sectionFold(ctx, {
+    title: data.leaveAloneSummary?.name ?? 'Pages to leave alone',
+    count: list.length,
+    body: () => [
+      bodyHead(
+        h,
+        `A page changed lately is left alone for 28 days, so its verdict is clean.${data.leaveAloneSummary?.text ? ` ${data.leaveAloneSummary.text}.` : ''}`
+      ),
+      list.length
+        ? h(
+            'ul',
+            { class: 'side-list' },
+            list.map((f) =>
               h(
-                'div',
-                { style: { overflowWrap: 'anywhere' } },
-                h('a', { href: `#/pages?page=${encodeURIComponent(f.page)}` }, f.page)
-              ),
-              h('div', { class: 'small muted', style: { overflowWrap: 'anywhere' } }, f.reason)
+                'li',
+                {},
+                f.until ? h('span', { class: 'side-date' }, `Until ${fmt.date(f.until)}`) : null,
+                h(
+                  'div',
+                  { style: { overflowWrap: 'anywhere' } },
+                  h('a', { href: `#/pages?page=${encodeURIComponent(f.page)}` }, f.page)
+                ),
+                h('div', { class: 'small muted', style: { overflowWrap: 'anywhere' } }, f.reason)
+              )
             )
           )
-        )
-      : h('p', { class: 'empty' }, 'No page needs leaving alone. Any page may be edited.')
-  );
+        : h('p', { class: 'empty' }, 'No page needs leaving alone. Any page may be edited.'),
+    ],
+  });
 }
 
 function annotationsSection(data, ctx) {
@@ -1141,46 +1155,52 @@ function annotationsSection(data, ctx) {
     },
     archivedOpen ? 'Hide archived notes' : 'Show archived notes'
   );
-  if (archivedOpen) loadArchived();
-
   const items = [...data.annotations].filter((a) => !a.archived).sort((a, b) => b.date.localeCompare(a.date));
-  return h(
-    'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head', style: { marginBottom: '4px' } },
-      h('h2', { class: 'section-title' }, 'Your notes'),
-      h('button', { type: 'button', class: 'btn btn-small', onclick: () => editForm(null) }, 'Add a note')
-    ),
-    h(
-      'p',
-      { class: 'section-note', style: { marginBottom: '8px' } },
-      'Things that happened outside the site. They show as dots on every chart.'
-    ),
-    items.length
-      ? h(
-          'ul',
-          { class: 'side-list' },
-          items.map((a) =>
-            h(
-              'li',
-              {},
-              h('span', { class: 'side-date' }, spanText(a.date, a.endDate, fmt.date)),
-              ...noteBody(a),
-              h(
-                'div',
-                { class: 'row', style: { marginLeft: '-8px' } },
-                h('button', { type: 'button', class: 'btn btn-quiet btn-small', onclick: () => editForm(a) }, 'Edit'),
-                h('button', { type: 'button', class: 'btn btn-quiet btn-small', onclick: () => archive(a) }, 'Archive')
+  return sectionFold(ctx, {
+    title: 'Your notes',
+    count: items.length,
+    body: () => {
+      // The archived list is fetched only once this fold is open.
+      if (archivedOpen) loadArchived();
+      return [
+        bodyHead(
+          h,
+          'Things that happened outside the site. They show as dots on every chart.',
+          h('button', { type: 'button', class: 'btn btn-small', onclick: () => editForm(null) }, 'Add a note')
+        ),
+        items.length
+          ? h(
+              'ul',
+              { class: 'side-list' },
+              items.map((a) =>
+                h(
+                  'li',
+                  {},
+                  h('span', { class: 'side-date' }, spanText(a.date, a.endDate, fmt.date)),
+                  ...noteBody(a),
+                  h(
+                    'div',
+                    { class: 'row', style: { marginLeft: '-8px' } },
+                    h(
+                      'button',
+                      { type: 'button', class: 'btn btn-quiet btn-small', onclick: () => editForm(a) },
+                      'Edit'
+                    ),
+                    h(
+                      'button',
+                      { type: 'button', class: 'btn btn-quiet btn-small', onclick: () => archive(a) },
+                      'Archive'
+                    )
+                  )
+                )
               )
             )
-          )
-        )
-      : h('p', { class: 'empty' }, 'No notes yet.'),
-    toggleArchived,
-    archivedBox
-  );
+          : h('p', { class: 'empty' }, 'No notes yet.'),
+        toggleArchived,
+        archivedBox,
+      ];
+    },
+  });
 }
 
 // ------------------------------------------------------------------ timeline
@@ -1188,13 +1208,15 @@ function annotationsSection(data, ctx) {
 function timelineSection(data, chartData, ctx) {
   const { h, fmt } = ctx;
   const chartBox = h('div', {});
-  if (chartData) {
+  // Drawn when the fold first opens, so the chart measures a box that is on screen.
+  const drawChart = () => {
+    if (!chartData) return;
     lineChart(chartBox, {
       series: chartData.series,
       markers: data.timeline.map((m) => ({ date: m.date, label: markerText(m) })),
       label: 'Times shown on Google each day',
     });
-  }
+  };
   const FILTERS = [
     { key: 'all', label: 'All', test: () => true },
     { key: 'publish', label: 'Published', test: (m) => m.kind === 'publish' },
@@ -1285,27 +1307,30 @@ function timelineSection(data, chartData, ctx) {
     );
   };
   draw();
-  return h(
-    'section',
-    { class: 'section' },
-    h(
-      'div',
-      { class: 'section-head', style: { marginBottom: '4px' } },
-      h('h2', { class: 'section-title' }, 'Timeline')
-    ),
-    h(
-      'p',
-      { class: 'section-note', style: { marginBottom: '10px' } },
-      chartData
-        ? `Times shown on Google each day, ${fmt.range(chartData.range)}. Each dot on the bottom line is a publish, an edit, a note or a Google ranking update. Hover a dot to read it.`
-        : 'Publishes, edits, notes and Google ranking updates from the last 120 days.'
-    ),
-    data.googleUpdatesNote
-      ? h('p', { class: 'small p2-stopped', role: 'status', style: { marginBottom: '10px' } }, data.googleUpdatesNote)
-      : null,
-    chartData ? chartBox : null,
-    h('div', { class: 'toolbar', style: { marginTop: '12px' } }, chips),
-    events.length ? list : h('p', { class: 'empty' }, 'Nothing happened in the last 120 days.'),
-    events.length ? foot : null
-  );
+  return sectionFold(ctx, {
+    title: 'Timeline',
+    count: events.length,
+    body: () => {
+      drawChart();
+      return [
+        bodyHead(
+          h,
+          chartData
+            ? `Times shown on Google each day, ${fmt.range(chartData.range)}. Each dot on the bottom line is a publish, an edit, a note or a Google ranking update. Hover a dot to read it.`
+            : 'Publishes, edits, notes and Google ranking updates from the last 120 days.'
+        ),
+        data.googleUpdatesNote
+          ? h(
+              'p',
+              { class: 'small p2-stopped', role: 'status', style: { marginBottom: '10px' } },
+              data.googleUpdatesNote
+            )
+          : null,
+        chartData ? chartBox : null,
+        h('div', { class: 'toolbar', style: { marginTop: '12px' } }, chips),
+        events.length ? list : h('p', { class: 'empty' }, 'Nothing happened in the last 120 days.'),
+        events.length ? foot : null,
+      ];
+    },
+  });
 }
