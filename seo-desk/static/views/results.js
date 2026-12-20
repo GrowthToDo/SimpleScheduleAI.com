@@ -627,23 +627,29 @@ function verdictSection(verdicts, ctx, lessons) {
   const draw = () => {
     const f = FILTERS.find((x) => x.key === current);
     const shown = current === 'waiting' ? waitingRows : results.filter(f.test);
+    // The Waiting chip is drawn only when something is waiting; the empty slots are dropped, as a
+    // browser prints a null given to replaceChildren as the text "null".
     chips.replaceChildren(
-      h('span', { class: 'small muted' }, 'Page results:'),
-      filterChips(h, {
-        label: 'Show verdicts',
-        options: FILTERS.map((x) => ({ key: x.key, label: x.label, count: results.filter(x.test).length })),
-        current,
-        onPick: pick,
-      }),
-      waitingRows.length ? h('span', { class: 'small muted', style: { marginLeft: '12px' } }, 'Not judged yet:') : null,
-      waitingRows.length
-        ? filterChips(h, {
-            label: 'Verdicts not judged yet',
-            options: [{ key: 'waiting', label: 'Waiting', count: waitingRows.length }],
-            current,
-            onPick: pick,
-          })
-        : null
+      ...[
+        h('span', { class: 'small muted' }, 'Page results:'),
+        filterChips(h, {
+          label: 'Show verdicts',
+          options: FILTERS.map((x) => ({ key: x.key, label: x.label, count: results.filter(x.test).length })),
+          current,
+          onPick: pick,
+        }),
+        waitingRows.length
+          ? h('span', { class: 'small muted', style: { marginLeft: '12px' } }, 'Not judged yet:')
+          : null,
+        waitingRows.length
+          ? filterChips(h, {
+              label: 'Verdicts not judged yet',
+              options: [{ key: 'waiting', label: 'Waiting', count: waitingRows.length }],
+              current,
+              onPick: pick,
+            })
+          : null,
+      ].filter(Boolean)
     );
     // The filter applies to the whole list; the newest 10 of what it keeps show first.
     list.replaceChildren(
