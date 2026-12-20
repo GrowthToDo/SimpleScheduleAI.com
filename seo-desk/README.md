@@ -16,6 +16,8 @@ If you installed the daily run (see below), the desk is already running whenever
 
 The desk opens on "This week". If a source of data is more than 12 hours old, it refreshes in the background and the page updates when it is done.
 
+To check the desk after a change, run `npm run test:seo-desk` (the unit tests, drawn with one strict stand-in for the browser in `tests/helpers/fake-dom.mjs`), then, with the desk running, `npm run smoke:seo-desk`. The smoke check opens every page in a hidden browser and fails if a page does not load, the browser console shows an error, or a page has other than one main heading. It only reads pages.
+
 ## The layout
 
 The menu is down the left side: Ask at the very top, then four groups: Plan, Data, Insights and Workspace. At the top of the page you see "Data through" with a date, one dot for each source of data, and a **Refresh now** button. On a phone the menu folds away behind a menu button.

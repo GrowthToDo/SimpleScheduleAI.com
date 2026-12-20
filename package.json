@@ -39,7 +39,8 @@
     "gsc-pull": "node scripts/gsc-pull.mjs",
     "gsc-diagnose": "node scripts/gsc-diagnose.mjs",
     "seo-desk": "node seo-desk/server.mjs",
-    "test:seo-desk": "node --test seo-desk/tests/*.test.mjs"
+    "test:seo-desk": "node --test seo-desk/tests/*.test.mjs",
+    "smoke:seo-desk": "node seo-desk/smoke-routes.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
