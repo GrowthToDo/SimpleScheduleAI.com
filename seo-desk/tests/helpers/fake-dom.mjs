@@ -363,11 +363,7 @@ export const mount = app.mount;
 // ---------------------------------------------------------------- reading what was drawn
 
 export const textOf = (el) =>
-  el === null || el === undefined
-    ? ''
-    : typeof el === 'object'
-      ? (el.children ?? []).map(textOf).join('')
-      : String(el);
+  el === null || el === undefined ? '' : typeof el === 'object' ? (el.children ?? []).map(textOf).join('') : String(el);
 
 export const walk = (el, out = []) => {
   if (el && typeof el === 'object') {
@@ -377,7 +373,10 @@ export const walk = (el, out = []) => {
   return out;
 };
 
-export const hasClass = (el, cls) => String(el?.attrs?.class ?? '').split(/\s+/).includes(cls);
+export const hasClass = (el, cls) =>
+  String(el?.attrs?.class ?? '')
+    .split(/\s+/)
+    .includes(cls);
 export const byClass = (root, cls) => walk(root).filter((e) => hasClass(e, cls));
 export const byTag = (root, tag) => walk(root).filter((e) => e.tag === tag);
 export const byRole = (root, role) => walk(root).filter((e) => e.attrs?.role === role);

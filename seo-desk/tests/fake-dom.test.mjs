@@ -60,7 +60,12 @@ test('fake-dom: querySelector reads tags, classes, attributes, descendants and :
   const root = fakeH(
     'div',
     { class: 'item-row' },
-    fakeH('div', { class: 'item-row-side' }, fakeH('a', { class: 'btn', href: '#x' }, 'A'), fakeH('button', { class: 'btn' }, 'B')),
+    fakeH(
+      'div',
+      { class: 'item-row-side' },
+      fakeH('a', { class: 'btn', href: '#x' }, 'A'),
+      fakeH('button', { class: 'btn' }, 'B')
+    ),
     fakeH('div', { class: 'ld-row', tabindex: '0' }, 'row')
   );
   assert.equal(textOf(root.querySelector('.item-row-side .btn:last-child')), 'B');

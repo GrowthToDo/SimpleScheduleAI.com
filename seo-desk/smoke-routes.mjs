@@ -48,7 +48,9 @@ async function checkRoute(browser, name) {
       broken: document.querySelector('#view .banner-bad')?.textContent.trim() ?? null,
       h1s: [...document.querySelectorAll('h1')].map((e) => e.textContent.trim()),
       // A null, undefined or array handed to the browser's own append prints as this text.
-      junk: (document.getElementById('view')?.innerText.match(/.{0,30}(null|undefined|\[object \w+\]|NaN).{0,30}/g) ?? []).slice(0, 3),
+      junk: (
+        document.getElementById('view')?.innerText.match(/.{0,30}(null|undefined|\[object \w+\]|NaN).{0,30}/g) ?? []
+      ).slice(0, 3),
     }));
     if (facts.broken) problems.push(`could not load: ${facts.broken}`);
     for (const j of facts.junk) problems.push(`stray text on the page: "${j.trim()}"`);
