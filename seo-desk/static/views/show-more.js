@@ -74,8 +74,8 @@ export function showFirst(
   // first new item when nothing is left to press.
   const press = (upTo) => {
     const fresh = draw(upTo);
-    const target = slot.querySelector ? slot.querySelector('button') : slot.children?.[0]?.children?.[0];
-    const into = fresh[0]?.querySelector?.('button, a, input, summary') ?? fresh[0];
+    const target = slot.querySelector('button');
+    const into = fresh[0]?.querySelector('button, a, input, summary') ?? fresh[0];
     (target ?? into)?.focus?.();
   };
 

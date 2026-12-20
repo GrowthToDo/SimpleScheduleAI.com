@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { installDocument, fakeH, textOf, walk } from './helpers/fake-dom.mjs';
 
 // Bing and Copilot citations: Clarity's citation tools read on each refresh, normalised, put into the
 // AI visibility reply and drawn as one section. Every number and question here is invented, in the
@@ -285,33 +286,8 @@ test('bingCopilotOf: null with no data, the numbers with data, an error when the
 
 // ---------------------------------------------------------------- the view
 
-const flatten = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-function fakeH(tag, attrs = {}, ...children) {
-  const el = {
-    tag,
-    attrs: attrs ?? {},
-    children: flatten(children),
-    listeners: {},
-    addEventListener() {},
-    append(...xs) {
-      el.children.push(...flatten(xs));
-    },
-    replaceChildren(...xs) {
-      el.children = flatten(xs);
-    },
-    focus() {},
-  };
-  return el;
-}
-const textOf = (el) =>
-  typeof el === 'string' || typeof el === 'number' ? String(el) : (el.children ?? []).map(textOf).join('');
-const walk = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) walk(c, out);
-  }
-  return out;
-};
+installDocument();
+
 const ctx = { h: fakeH, fmt: { num: (n) => String(n) } };
 const MODEL = bingCopilotOf({
   citations: {

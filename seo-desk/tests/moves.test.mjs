@@ -1,25 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { installDocument, fakeH, textOf, byClass, walk } from './helpers/fake-dom.mjs';
 
 // Task 10: "Biggest moves, last 28 days against the 28 before". A short panel of the target searches that rose and
 // fell, drawn from the rows targetsView already serves. Every keyword and number is invented.
 
 const { biggestMoves, movesPanel, sinceText } = await import('../static/views/moves.js');
 
-const flatten = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-function fakeH(tag, attrs = {}, ...children) {
-  return { tag, attrs: attrs ?? {}, children: flatten(children) };
-}
-const walk = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) walk(c, out);
-  }
-  return out;
-};
-const textOf = (el) => (typeof el === 'object' ? (el.children ?? []).map(textOf).join('') : String(el));
-const byClass = (root, cls) => walk(root).filter((e) => new RegExp(`(^| )${cls}( |$)`).test(e.attrs?.class ?? ''));
+installDocument();
 
 // change = prevPosition - position, so a positive change rose.
 const row = (keyword, prevPosition, position) => ({

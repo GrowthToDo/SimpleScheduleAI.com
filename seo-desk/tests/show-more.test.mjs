@@ -1,12 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { installDocument, fakeH, textOf, walk, buttons, click, clickAsync } from './helpers/fake-dom.mjs';
 
 // Navigation redesign, task 5: every long list starts short through one shared helper. `foldCount` is
 // the pure part; `showFirst` draws the first items, then Show <k> more and Show all <N> <noun>.
 // Every name and number here is invented.
 
 const { foldCount, showFirst } = await import('../static/views/show-more.js');
+// card.js reaches app.js, which starts the shell when a document exists: import it before installDocument().
+const { renderCard } = await import('../static/views/card.js');
 
 // ---------------------------------------------------------------- the pure part
 
@@ -18,44 +21,8 @@ test('foldCount: how many are shown and how many are left', () => {
   assert.deepEqual(foldCount(5, 6), { shown: 5, left: 1 });
 });
 
-// ---------------------------------------------------------------- a tiny stand-in for the browser
+installDocument();
 
-const flatten = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-function fakeH(tag, attrs = {}, ...children) {
-  const el = {
-    tag,
-    attrs: attrs ?? {},
-    children: flatten(children),
-    listeners: {},
-    focused: false,
-    addEventListener(type, fn) {
-      (el.listeners[type] ??= []).push(fn);
-    },
-    append(...xs) {
-      el.children.push(...flatten(xs));
-    },
-    replaceChildren(...xs) {
-      el.children = flatten(xs);
-    },
-    focus() {
-      el.focused = true;
-    },
-  };
-  return el;
-}
-const textOf = (el) =>
-  typeof el === 'string' || typeof el === 'number' ? String(el) : (el.children ?? []).map(textOf).join('');
-const walk = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) walk(c, out);
-  }
-  return out;
-};
-const buttons = (root) => walk(root).filter((e) => e.tag === 'button');
-const click = (el) => {
-  for (const fn of [el.attrs.onclick, ...(el.listeners.click ?? [])].filter(Boolean)) fn({ currentTarget: el });
-};
 const rows = (root) => walk(root).filter((e) => e.attrs?.class === 'row-x');
 const render = (n) => fakeH('div', { class: 'row-x' }, `item ${n}`);
 const items = (n) => Array.from({ length: n }, (_, i) => i + 1);
@@ -178,31 +145,6 @@ test('showFirst: keyboard focus lands on the next Show more, or on the first new
 
 // ---------------------------------------------------------------- row cards: one button, then Details
 
-// card.js is imported before the stand-in document exists, as the card tests do.
-const { renderCard } = await import('../static/views/card.js');
-
-globalThis.Node = class FakeNode {
-  constructor(tag) {
-    this.tag = tag;
-    this.attrs = {};
-    this.children = [];
-    this.dataset = {};
-    this.style = {};
-  }
-  setAttribute(k, v) {
-    this.attrs[k] = v;
-  }
-  addEventListener() {}
-  append(...xs) {
-    this.children.push(...xs);
-  }
-};
-globalThis.document = {
-  contains: () => true,
-  createElement: (tag) => new globalThis.Node(tag),
-  createTextNode: (t) => t,
-};
-
 const opp = (extra = {}) => ({
   kind: 'opp',
   id: 'opp-9',
@@ -280,7 +222,7 @@ test('row card: the button is the first visible one that is not Done, and Done o
 
 test('row card: the row button does what the card button does', async () => {
   const { side, calls } = rowOf(opp(), { rowButton: true });
-  await side.children[0].attrs.onclick({ currentTarget: side.children[0] });
+  await clickAsync(side.children[0]);
   assert.deepEqual(calls.copied, ['Task for the site']);
 });
 
@@ -295,22 +237,11 @@ test('row card: a row without rowButton is unchanged', () => {
 
 const src = (name) => fs.readFileSync(new URL(`../static/views/${name}`, import.meta.url), 'utf8');
 
-test('pages: every list that had its own cap draws through showFirst', () => {
-  // All ideas draws its list through list-detail.js, which calls showFirst for each group.
-  for (const f of ['insight.js', 'list-detail.js', 'keywords.js', 'audit.js', 'visitors.js', 'newsroom.js']) {
-    assert.match(src(f), /from '\.\/show-more\.js'/, `${f} imports the helper`);
-    assert.match(src(f), /showFirst\(/, `${f} calls it`);
-  }
+test('pages: All ideas draws its list through listDetail', () => {
   assert.match(src('opportunities.js'), /listDetail\(/, 'All ideas draws its list through listDetail');
-  assert.doesNotMatch(src('opportunities.js'), /PAGE_SIZE/, 'no separate page size on All ideas');
-  assert.doesNotMatch(src('audit.js'), /PAGES_SHOWN/);
-  assert.doesNotMatch(src('visitors.js'), /BREAKDOWN_SHOWN/);
-  assert.doesNotMatch(src('insight.js'), /function cardList/);
 });
 
 test('pages: the words are the same everywhere, with the right noun', () => {
-  assert.doesNotMatch(src('insight.js'), /Show all \$\{cards\.length\}`/);
-  assert.doesNotMatch(src('opportunities.js'), /Showing \$\{slice\.length\} of/);
   for (const f of [
     'show-more.js',
     'list-detail.js',

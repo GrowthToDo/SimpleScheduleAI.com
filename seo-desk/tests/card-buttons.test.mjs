@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { installDocument, fakeH, textOf, walk, clickAsync as click } from './helpers/fake-dom.mjs';
 
 // Navigation redesign, task 3: a card shows at most two buttons plus More, and every action it has
 // today stays reachable. `cardButtonPlan` is the one list; `fullCard` draws from it. Every page,
@@ -249,59 +250,7 @@ test('plan: no fixture has more than two visible keys, and every card with hidde
 
 // ---------------------------------------------------------------- drawing from the plan
 
-// A tiny stand-in for the browser: elements are plain objects, clicks call the handlers.
-const flatten = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-function fakeH(tag, attrs = {}, ...children) {
-  const listeners = {};
-  const el = {
-    tag,
-    attrs: attrs ?? {},
-    children: flatten(children),
-    listeners,
-    disabled: false,
-    addEventListener(type, fn) {
-      (listeners[type] ??= []).push(fn);
-    },
-    focus() {},
-  };
-  return el;
-}
-const textOf = (el) =>
-  typeof el === 'string' || typeof el === 'number' ? String(el) : (el.children ?? []).map(textOf).join('');
-const walk = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) walk(c, out);
-  }
-  return out;
-};
-const click = async (el) => {
-  const handlers = [el.attrs.onclick, ...(el.listeners.click ?? [])].filter(Boolean);
-  for (const fn of handlers) await fn({ currentTarget: el });
-};
-
-// The status chips on a card are drawn by the shell's own `h`, which needs a document.
-globalThis.Node = class FakeNode {
-  constructor(tag) {
-    this.tag = tag;
-    this.attrs = {};
-    this.children = [];
-    this.dataset = {};
-    this.style = {};
-  }
-  setAttribute(k, v) {
-    this.attrs[k] = v;
-  }
-  addEventListener() {}
-  append(...xs) {
-    this.children.push(...xs);
-  }
-};
-globalThis.document = {
-  contains: () => true,
-  createElement: (tag) => new globalThis.Node(tag),
-  createTextNode: (t) => t,
-};
+installDocument();
 
 function drawn(n, options = {}, extra = {}) {
   const calls = { posts: [], confirms: [], menus: [], prompts: [], toasts: [], copied: [] };
@@ -344,7 +293,7 @@ const label = (el) => textOf(el).replace(' ▾', '');
 
 test('draw: the copy toast tells the next two steps truthfully: paste, then Done once the change is live', async () => {
   const { controls, calls } = drawn(card());
-  await controls[0].attrs.onclick({ currentTarget: controls[0] });
+  await click(controls[0]);
   assert.deepEqual(calls.copied, ['Task for the site']);
   assert.deepEqual(calls.toasts, [
     'Brief copied. Paste it into Claude Code to start the work. Press Done here once the change is live.',

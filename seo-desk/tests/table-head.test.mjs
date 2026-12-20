@@ -1,55 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { installDocument, fakeH, walk } from './helpers/fake-dom.mjs';
 
 // The table's header line: the title is a heading whose tag the page chooses, so a page that has no h2
 // above the table does not jump from h1 to h3. The module is imported before the fake document exists,
 // because app.js starts the shell when it finds one.
 const { dataTable } = await import('../static/views/table.js');
 
-class FakeNode {
-  constructor(tag) {
-    this.tag = tag;
-    this.attrs = {};
-    this.children = [];
-    this.dataset = {};
-    this.style = {};
-  }
-  setAttribute(k, v) {
-    this.attrs[k] = v;
-  }
-  addEventListener() {}
-  append(...xs) {
-    this.children.push(...xs);
-  }
-  replaceChildren(...xs) {
-    this.children = xs;
-  }
-  querySelector(sel) {
-    const cls = sel.replace(/^\./, '');
-    const find = (n) => {
-      if (n.className === cls || n.attrs?.class === cls) return n;
-      for (const c of n.children ?? []) {
-        const r = typeof c === 'object' ? find(c) : null;
-        if (r) return r;
-      }
-      return null;
-    };
-    return find(this);
-  }
-}
-globalThis.Node = FakeNode;
-globalThis.document = { createElement: (t) => new FakeNode(t), createTextNode: (t) => t, addEventListener() {} };
+installDocument();
 
-const walk = (n, out = []) => {
-  if (n && typeof n === 'object') {
-    out.push(n);
-    for (const c of n.children ?? []) walk(c, out);
-  }
-  return out;
-};
 const headings = (el) => walk(el).filter((n) => /^h\d$/.test(n.tag));
 const draw = (extra = {}) => {
-  const el = new FakeNode('div');
+  const el = fakeH('div');
   dataTable(el, { label: 'Things', title: 'Things', rows: [{ a: 1 }], columns: [{ key: 'a', label: 'A' }], ...extra });
   return el;
 };
@@ -66,17 +28,14 @@ test('dataTable: the title is an h3 unless the page says titleLevel', () => {
 });
 
 test('dataTable: the count sits beside the title and follows update()', () => {
-  const el = new FakeNode('div');
+  const el = fakeH('div');
   const table = dataTable(el, {
     label: 'Things',
     title: 'Things',
     rows: [{ a: 1 }],
     columns: [{ key: 'a', label: 'A' }],
   });
-  const count = () => {
-    const n = el.querySelector('.panel-count');
-    return n.textContent ?? n.children.join('');
-  };
+  const count = () => el.querySelector('.panel-count').textContent;
   assert.equal(count(), '1');
   table.update([{ a: 1 }, { a: 2 }, { a: 3 }]);
   assert.equal(count(), '3');
@@ -91,8 +50,8 @@ test('the pages with no h2 above their table ask for one', async () => {
 });
 
 test('dataTable: with a searchSlot the search and CSV go there and the table draws no header line', () => {
-  const slot = new FakeNode('div');
-  const el = new FakeNode('div');
+  const slot = fakeH('div');
+  const el = fakeH('div');
   dataTable(el, {
     label: 'Things',
     rows: [{ a: 1 }],

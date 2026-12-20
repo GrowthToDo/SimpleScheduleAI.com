@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { installDocument, fakeH, mount, textOf, walk, hasClass, click, fireNow } from './helpers/fake-dom.mjs';
 
 // Navigation redesign, task 6: This week and Did it work? open on what matters and fold every other
-// section behind a title that shows a count. The page views are drawn here with a tiny stand-in for
-// the browser (no jsdom in this repo). Every name and number is invented.
+// section behind a title that shows a count. The page views are drawn here with the shared fake
+// document (no jsdom in this repo). Every name and number is invented.
 
 const { fold } = await import('../static/views/show-more.js');
 // The page modules reach app.js, which starts the shell when a document exists: import them first.
@@ -11,66 +12,16 @@ const weekView = await import('../static/views/week.js');
 const resultsView = await import('../static/views/results.js');
 const { entryFor } = await import('../static/views/nav.js');
 
-// ---------------------------------------------------------------- a tiny stand-in for the browser
+installDocument();
 
-const flatten = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-const registry = new Map();
-function fakeH(tag, attrs = {}, ...children) {
-  const el = {
-    tag,
-    attrs: attrs ?? {},
-    children: flatten(children),
-    listeners: {},
-    open: Boolean(attrs?.open),
-    scrolled: 0,
-    addEventListener(type, fn) {
-      (el.listeners[type] ??= []).push(fn);
-    },
-    append(...xs) {
-      el.children.push(...flatten(xs));
-    },
-    replaceChildren(...xs) {
-      el.children = flatten(xs);
-    },
-    scrollIntoView() {
-      el.scrolled += 1;
-    },
-    focus() {},
-    setAttribute(k, v) {
-      el.attrs[k] = v;
-    },
-  };
-  if (attrs?.id) registry.set(attrs.id, el);
-  return el;
-}
-globalThis.Node = class FakeNode {};
-globalThis.document = {
-  createElement: (tag) => fakeH(tag, {}),
-  createTextNode: (t) => t,
-  addEventListener() {},
-  getElementById: (id) => registry.get(id) ?? null,
-  contains: () => true,
-};
-const textOf = (el) =>
-  typeof el === 'string' || typeof el === 'number' ? String(el) : (el.children ?? []).map(textOf).join('');
-const walk = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) walk(c, out);
-  }
-  return out;
-};
-const folds = (root) => walk(root).filter((e) => e.tag === 'details' && /\bfold\b/.test(e.attrs?.class ?? ''));
+const folds = (root) => walk(root).filter((e) => e.tag === 'details' && hasClass(e, 'fold'));
 const summaryOf = (d) => textOf(d.children.find((c) => c.tag === 'summary'));
 const byTitle = (root, start) => folds(root).find((d) => summaryOf(d).startsWith(start));
 const toggle = (d, open) => {
   d.open = open;
-  for (const fn of d.listeners.toggle ?? []) fn({ target: d });
+  fireNow(d, 'toggle', { target: d });
 };
-const isRow = (e) => /(^| )verdict-row( |$)/.test(e.attrs?.class ?? '');
-const press = (el) => {
-  for (const fn of [el.attrs.onclick, ...(el.listeners.click ?? [])].filter(Boolean)) fn({ currentTarget: el });
-};
+const isRow = (e) => hasClass(e, 'verdict-row');
 
 // ---------------------------------------------------------------- fold itself
 
@@ -79,7 +30,7 @@ test('fold: closed draws a details with "Title (count)" in an h2 inside the summ
   const d = fold(fakeH, { title: 'Verdicts', count: 39, open: false, body: () => ((calls += 1), fakeH('p', {}, 'x')) });
   assert.equal(d.tag, 'details');
   assert.match(d.attrs.class, /\bfold\b/);
-  assert.equal(d.attrs.open, false);
+  assert.equal(d.open, false);
   const summary = d.children.find((c) => c.tag === 'summary');
   assert.equal(textOf(summary), 'Verdicts (39)');
   assert.equal(summary.children[0].tag, 'h2', 'the heading stays inside the summary');
@@ -96,7 +47,7 @@ test('fold: open calls body once, at once', () => {
     body: () => ((calls += 1), fakeH('p', {}, 'inside')),
   });
   assert.equal(calls, 1);
-  assert.equal(d.attrs.open, true);
+  assert.equal(d.open, true);
   assert.match(textOf(d), /inside/);
   toggle(d, false);
   toggle(d, true);
@@ -135,13 +86,13 @@ test('fold: a fold the founder opened stays open when the page is drawn again', 
   const remember = new Map();
   const make = (open) => fold(fakeH, { title: 'Timeline', count: 8, open, remember, body: () => null });
   const first = make(false);
-  assert.equal(first.attrs.open, false);
+  assert.equal(first.open, false);
   toggle(first, true);
   const second = make(false);
-  assert.equal(second.attrs.open, true, 'opened by the founder, so it is drawn open again');
+  assert.equal(second.open, true, 'opened by the founder, so it is drawn open again');
   toggle(second, false);
   const third = make(true);
-  assert.equal(third.attrs.open, false, 'closed by the founder, so it stays closed even where it opens by default');
+  assert.equal(third.open, false, 'closed by the founder, so it stays closed even where it opens by default');
 });
 
 test('fold: the toggle a browser fires for a fold drawn open does not pin it open', () => {
@@ -150,7 +101,7 @@ test('fold: the toggle a browser fires for a fold drawn open does not pin it ope
   toggle(d, true);
   assert.equal(remember.has('Worries'), false, 'nothing the founder did, so nothing remembered');
   const next = fold(fakeH, { title: 'Worries', count: 0, open: false, remember, body: () => null });
-  assert.equal(next.attrs.open, false, 'the default decides again when the data changes');
+  assert.equal(next.open, false, 'the default decides again when the data changes');
 });
 
 test('fold: a fold the founder closed reopens by itself when its count rises past the count it had', () => {
@@ -158,15 +109,15 @@ test('fold: a fold the founder closed reopens by itself when its count rises pas
   const make = (count, open = true) => fold(fakeH, { title: 'Worries', count, open, remember, body: () => null });
   const first = make(3);
   toggle(first, false);
-  assert.equal(make(3).attrs.open, false, 'same count: stays closed');
-  assert.equal(make(2).attrs.open, false, 'fewer: stays closed');
+  assert.equal(make(3).open, false, 'same count: stays closed');
+  assert.equal(make(2).open, false, 'fewer: stays closed');
   const grown = make(4);
-  assert.equal(grown.attrs.open, true, 'more than when it was closed: opens again');
+  assert.equal(grown.open, true, 'more than when it was closed: opens again');
   toggle(grown, false);
-  assert.equal(make(4).attrs.open, false, 'closed again at 4: stays closed at 4');
-  assert.equal(make(5).attrs.open, true);
+  assert.equal(make(4).open, false, 'closed again at 4: stays closed at 4');
+  assert.equal(make(5).open, true);
   const unknown = fold(fakeH, { title: 'Worries', open: true, remember, body: () => null });
-  assert.equal(unknown.attrs.open, false, "no count to compare: the founder's choice stands");
+  assert.equal(unknown.open, false, "no count to compare: the founder's choice stands");
 });
 
 test('fold: no dash in the summary and no colour literal needed', () => {
@@ -199,10 +150,7 @@ const makeCtx = (routes) => ({
     post: async () => ({}),
   },
   envelope() {},
-  mount(el, ...children) {
-    el.children = flatten(children);
-    return el;
-  },
+  mount,
   toast() {},
   reload: async () => {},
   menu() {},
@@ -251,6 +199,8 @@ async function drawWeek(data, { posts, menus } = {}) {
   const ctx = makeCtx({ '/api/week': data });
   if (posts) ctx.api.post = async (url, body) => (posts.push([url, body]), {});
   if (menus) ctx.menu = (anchor, items) => menus.push(items);
+  // On the page, the view sits in the document: the Worries tile finds its fold by id.
+  document.body.replaceChildren(el);
   await render(el, ctx);
   return el;
 }
@@ -284,21 +234,21 @@ test('This week: a done priority is one line with no Why or Recommendation text 
   assert.ok(buttonLabels(done).includes('Reopen'), 'Reopen stays on the line');
   assert.ok(buttonLabels(done).includes('Details'));
   assert.equal(buttonLabels(done).includes('More ▾') || buttonLabels(done).includes('More'), false);
-  press(walk(done).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  click(walk(done).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
   assert.match(textOf(done), /Because reason 2/, 'Details draws the full item');
   assert.match(textOf(open), /Because reason 1/, 'a not-done priority is full from the start');
   assert.equal(buttonLabels(open).includes('Details'), false);
   // leave the shared state as it was found
-  press(walk(done).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+  click(walk(done).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
 });
 
 test('This week: an opened done priority stays open after the page is drawn again', async () => {
   const data = () => weekData({ top5: [priority(1, 'done'), priority(2)] });
   const first = await drawWeek(data());
-  press(walk(ledgerItems(first)[0]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  click(walk(ledgerItems(first)[0]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
   const second = await drawWeek(data());
   assert.match(textOf(ledgerItems(second)[0]), /Because reason 1/);
-  press(walk(ledgerItems(second)[0]).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+  click(walk(ledgerItems(second)[0]).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
   const third = await drawWeek(data());
   assert.equal(/Because reason 1/.test(textOf(ledgerItems(third)[0])), false);
 });
@@ -325,7 +275,7 @@ test('This week: reordering lives under More, Move up and Move down, only where 
   assert.doesNotMatch(note, /arrows/);
   const labelsOf = (li) => {
     menus.length = 0;
-    press(walk(li).find((e) => e.tag === 'button' && /^More/.test(textOf(e))));
+    click(walk(li).find((e) => e.tag === 'button' && /^More/.test(textOf(e))));
     return menus.at(-1).map((x) => x.label);
   };
   const first = labelsOf(items[0]);
@@ -365,7 +315,7 @@ test('This week: a locked plan has no Move up or Move down and no drag handle', 
   );
   const more = walk(li).find((e) => e.tag === 'button' && /^More/.test(textOf(e)));
   if (more) {
-    press(more);
+    click(more);
     assert.equal(
       menus.at(-1).some((x) => /^Move/.test(x.label)),
       false
@@ -408,7 +358,7 @@ test('This week: priorities stay a plain section; worries open with their first 
     'the priorities are never folded'
   );
   const w = byTitle(el, 'Worries');
-  assert.equal(w.attrs.open, true, 'worries are open when there are some');
+  assert.equal(w.open, true, 'worries are open when there are some');
   assert.equal(w.attrs.id, 'week-worries');
   const worryRows = walk(w).filter((e) => e.attrs?.class === 'item-row');
   assert.equal(worryRows.length, 3, 'the first 3 show, each as a row card');
@@ -429,7 +379,7 @@ test('This week: priorities stay a plain section; worries open with their first 
     'and Show all names the rest'
   );
   for (const t of ['Biggest opportunities', 'Pages to leave alone', 'Waiting', 'Waiting on you', 'Past weeks']) {
-    assert.equal(byTitle(el, t).attrs.open, false, `${t} starts closed`);
+    assert.equal(byTitle(el, t).open, false, `${t} starts closed`);
   }
   // A closed fold has drawn nothing: the opportunities' cards are not built yet.
   assert.equal(
@@ -442,7 +392,7 @@ test('This week: with no worries the Worries fold is closed and says (0)', async
   const el = await drawWeek(weekData());
   const w = byTitle(el, 'Worries');
   assert.equal(summaryOf(w), 'Worries (0)');
-  assert.equal(w.attrs.open, false);
+  assert.equal(w.open, false);
 });
 
 test('This week: the Worries tile opens the closed fold before it scrolls there', async () => {
@@ -450,7 +400,7 @@ test('This week: the Worries tile opens the closed fold before it scrolls there'
   const tile = walk(el).find((e) => e.tag === 'button' && e.attrs.title === 'Show the worries');
   const w = byTitle(el, 'Worries');
   assert.equal(w.open, false);
-  press(tile);
+  click(tile);
   assert.equal(w.open, true, 'opened first');
   assert.equal(w.scrolled, 1, 'then scrolled to');
   assert.match(textOf(w), /Nothing needs you this week/, 'and the body is drawn');
@@ -460,8 +410,8 @@ test('This week: a fold the founder opened stays open after a redraw', async () 
   const first = await drawWeek(weekData({ pastWeeks: [{ weekLabel: 'W', doneCount: 1, cards: [], locked: true }] }));
   toggle(byTitle(first, 'Past weeks'), true);
   const second = await drawWeek(weekData({ pastWeeks: [{ weekLabel: 'W', doneCount: 1, cards: [], locked: true }] }));
-  assert.equal(byTitle(second, 'Past weeks').attrs.open, true);
-  assert.equal(byTitle(second, 'Biggest opportunities').attrs.open, false, 'what was not opened stays closed');
+  assert.equal(byTitle(second, 'Past weeks').open, true);
+  assert.equal(byTitle(second, 'Biggest opportunities').open, false, 'what was not opened stays closed');
 });
 
 // ---------------------------------------------------------------- Did it work?
@@ -549,7 +499,7 @@ test('Did it work?: verdicts open with the newest 10; due is closed when nothing
     'Timeline (1)',
   ]);
   const v = byTitle(el, 'Verdicts');
-  assert.equal(v.attrs.open, true);
+  assert.equal(v.open, true);
   assert.equal(walk(v).filter((e) => isRow(e)).length, 10, 'the newest 10, one line each');
   assert.equal(
     walk(v).some((e) => e.tag === 'article'),
@@ -557,9 +507,9 @@ test('Did it work?: verdicts open with the newest 10; due is closed when nothing
     'no full card until Details'
   );
   assert.ok(walk(v).some((e) => e.tag === 'button' && textOf(e) === 'Show all 39 verdicts'));
-  assert.equal(byTitle(el, 'Due for a verdict').attrs.open, false);
+  assert.equal(byTitle(el, 'Due for a verdict').open, false);
   for (const t of ['Waiting for a verdict', 'Pages to leave alone', 'Your notes', 'What we have learned', 'Timeline']) {
-    assert.equal(byTitle(el, t).attrs.open, false, `${t} starts closed`);
+    assert.equal(byTitle(el, t).open, false, `${t} starts closed`);
   }
   // Closed folds have drawn nothing.
   assert.equal(
@@ -581,7 +531,7 @@ test('Did it work?: Due for a verdict opens when something can be judged now', a
   );
   const d = byTitle(el, 'Due for a verdict');
   assert.equal(summaryOf(d), 'Due for a verdict (1)');
-  assert.equal(d.attrs.open, true);
+  assert.equal(d.open, true);
 });
 
 test('Did it work?: a verdict filter still applies to the whole list, then shows its newest 10', async () => {
@@ -589,7 +539,7 @@ test('Did it work?: a verdict filter still applies to the whole list, then shows
   const el = await drawResults(resultsData({ verdicts }));
   const v = byTitle(el, 'Verdicts');
   const better = walk(v).find((e) => e.tag === 'button' && /^Better/.test(textOf(e)));
-  press(better);
+  click(better);
   assert.equal(walk(v).filter((e) => isRow(e)).length, 10);
   assert.ok(walk(v).some((e) => e.tag === 'button' && textOf(e) === 'Show all 20 verdicts'));
 });
@@ -635,8 +585,8 @@ test('Did it work?: opening a closed fold draws its body, and a redraw keeps it 
   toggle(notes, true);
   assert.match(textOf(notes), /Core update/);
   const second = await drawResults(data());
-  assert.equal(byTitle(second, 'Your notes').attrs.open, true, 'still open after the page redraws');
-  assert.equal(byTitle(second, 'Timeline').attrs.open, false);
+  assert.equal(byTitle(second, 'Your notes').open, true, 'still open after the page redraws');
+  assert.equal(byTitle(second, 'Timeline').open, false);
 });
 
 test('Did it work?: a verdict is one line with five parts, and no table until Details is pressed', async () => {
@@ -656,7 +606,7 @@ test('Did it work?: a verdict is one line with five parts, and no table until De
   );
   const details = walk(rowEl).find((e) => e.tag === 'button' && textOf(e) === 'Details');
   assert.ok(details, 'a Details button');
-  press(details);
+  click(details);
   const open = walk(v).find((e) => isRow(e));
   assert.equal(
     walk(open).some((e) => e.tag === 'table'),
@@ -667,14 +617,14 @@ test('Did it work?: a verdict is one line with five parts, and no table until De
   assert.match(textOf(open), /See this page/);
   const less = walk(open).find((e) => e.tag === 'button' && textOf(e) === 'Show less');
   assert.ok(less);
-  press(less); // leave the shared state as it was found
+  click(less); // leave the shared state as it was found
 });
 
 test('Did it work?: a verdict that was opened stays open after the page is drawn again', async () => {
   const data = () => resultsData({ verdicts: [verdict(1), verdict(2)] });
   const first = await drawResults(data());
   const rows = walk(byTitle(first, 'Verdicts')).filter((e) => isRow(e));
-  press(walk(rows[1]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  click(walk(rows[1]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
   const second = await drawResults(data());
   const again = walk(byTitle(second, 'Verdicts')).filter((e) => isRow(e));
   assert.equal(
@@ -688,7 +638,7 @@ test('Did it work?: a verdict that was opened stays open after the page is drawn
     'the opened one is open'
   );
   // Show less puts it back to a line and forgets it.
-  press(walk(again[1]).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+  click(walk(again[1]).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
   const third = await drawResults(data());
   const last = walk(byTitle(third, 'Verdicts')).filter((e) => isRow(e));
   assert.equal(
@@ -714,6 +664,6 @@ test('Did it work?: a due change is one line too, and opens into the full change
     false,
     'the full change is not drawn yet'
   );
-  press(walk(lines[0]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  click(walk(lines[0]).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
   assert.match(textOf(lines[0]), /edit 1/, 'the subject shows when it is opened');
 });

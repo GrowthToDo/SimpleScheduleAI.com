@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { installDocument, fakeH, walk, textOf, click } from './helpers/fake-dom.mjs';
 
 // The pure parts of the phase 2 task 7 pages: the audit section's grouping and scores, the link
 // suggestion sentence and Claude brief, the verdict care line, and the visitors breakdown gate.
@@ -193,35 +194,7 @@ test('the second page edit confirm uses the rule in plain words', async () => {
 
 // ---------------------------------------------------------------- two long pages start short
 
-// A tiny stand-in for the browser, enough to draw linksPanel and count what it puts on screen.
-const flat = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-function fakeH(tag, attrs = {}, ...children) {
-  const el = {
-    tag,
-    attrs: attrs ?? {},
-    children: flat(children),
-    listeners: {},
-    addEventListener(type, fn) {
-      (el.listeners[type] ??= []).push(fn);
-    },
-    append(...xs) {
-      el.children.push(...flat(xs));
-    },
-    replaceChildren(...xs) {
-      el.children = flat(xs);
-    },
-  };
-  return el;
-}
-const nodes = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) nodes(c, out);
-  }
-  return out;
-};
-const textIn = (el) =>
-  typeof el === 'string' || typeof el === 'number' ? String(el) : (el.children ?? []).map(textIn).join('');
+installDocument();
 
 test('linksPanel: more than 3 pages draw 3 suggestion lists, then Show 5 more and Show all N pages', () => {
   const page = (n) => ({
@@ -238,21 +211,21 @@ test('linksPanel: more than 3 pages draw 3 suggestion lists, then Show 5 more an
   };
   const pages = Array.from({ length: 9 }, (_, i) => page(i + 1));
   const root = links.linksPanel(ctx, { pages });
-  const lists = () => nodes(root).filter((e) => e.tag === 'ul' && e.attrs?.class === 'p2-suggs lk-list');
-  const buttons = () => nodes(root).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e)));
+  const lists = () => walk(root).filter((e) => e.tag === 'ul' && e.attrs?.class === 'p2-suggs lk-list');
+  const buttons = () => walk(root).filter((e) => e.tag === 'button' && /^Show /.test(textOf(e)));
   assert.equal(lists().length, 3);
-  assert.deepEqual(buttons().map(textIn), ['Show 5 more', 'Show all 9 pages']);
+  assert.deepEqual(buttons().map(textOf), ['Show 5 more', 'Show all 9 pages']);
   // The first three are the first three pages, in order.
   assert.deepEqual(
-    lists().map((u) => nodes(u).find((e) => e.attrs?.class === 'lk-anchor').children[0]),
+    lists().map((u) => walk(u).find((e) => e.attrs?.class === 'lk-anchor').children[0]),
     ['rota 1', 'rota 2', 'rota 3']
   );
-  buttons()[0].attrs.onclick();
+  click(buttons()[0]);
   assert.equal(lists().length, 8);
   // Three pages or fewer draw no Show more.
   const few = links.linksPanel(ctx, { pages: pages.slice(0, 3) });
-  assert.equal(nodes(few).filter((e) => e.tag === 'ul' && e.attrs?.class === 'p2-suggs lk-list').length, 3);
-  assert.equal(nodes(few).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e))).length, 0);
+  assert.equal(walk(few).filter((e) => e.tag === 'ul' && e.attrs?.class === 'p2-suggs lk-list').length, 3);
+  assert.equal(walk(few).filter((e) => e.tag === 'button' && /^Show /.test(textOf(e))).length, 0);
 });
 
 test('decay table: the every-page-and-search table shows 10 rows before Show more', async () => {
@@ -279,21 +252,21 @@ test('suggestionList: a page with more than 3 links draws 3 rows, then Show all 
     suggestions: Array.from({ length: 8 }, (_, i) => sugg(i + 1)),
   };
   const root = links.suggestionList(ctx, page, { onChange() {} });
-  const rows = () => nodes(root).filter((e) => e.tag === 'li');
-  const buttons = () => nodes(root).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e)));
+  const rows = () => walk(root).filter((e) => e.tag === 'li');
+  const buttons = () => walk(root).filter((e) => e.tag === 'button' && /^Show /.test(textOf(e)));
   assert.equal(rows().length, 3);
-  assert.deepEqual(buttons().map(textIn), ['Show all 8 links'], 'the 5 left fit one step: a single button');
+  assert.deepEqual(buttons().map(textOf), ['Show all 8 links'], 'the 5 left fit one step: a single button');
   assert.deepEqual(
-    rows().map((li) => nodes(li).find((e) => e.attrs?.class === 'lk-anchor').children[0]),
+    rows().map((li) => walk(li).find((e) => e.attrs?.class === 'lk-anchor').children[0]),
     ['rota 1', 'rota 2', 'rota 3'],
     'the first three, in server order'
   );
-  buttons()[0].attrs.onclick();
+  click(buttons()[0]);
   assert.equal(rows().length, 8);
   assert.equal(buttons().length, 0);
   // A page with 3 links or fewer draws them all and no button; no links draws nothing.
   const few = links.suggestionList(ctx, { ...page, suggestions: page.suggestions.slice(0, 3) }, { onChange() {} });
-  assert.equal(nodes(few).filter((e) => e.tag === 'li').length, 3);
-  assert.equal(nodes(few).filter((e) => e.tag === 'button' && /^Show /.test(textIn(e))).length, 0);
+  assert.equal(walk(few).filter((e) => e.tag === 'li').length, 3);
+  assert.equal(walk(few).filter((e) => e.tag === 'button' && /^Show /.test(textOf(e))).length, 0);
   assert.equal(links.suggestionList(ctx, { suggestions: [] }, { onChange() {} }), null);
 });

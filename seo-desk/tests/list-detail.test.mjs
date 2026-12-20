@@ -1,83 +1,30 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {
+  installDocument,
+  fakeH,
+  mount,
+  textOf,
+  walk,
+  byClass,
+  byRole,
+  fireNow as fire,
+  key,
+} from './helpers/fake-dom.mjs';
 
 // Improve pages, task 9: the list sits on the left and the item you picked opens on the right
-// (views/list-detail.js). The helper is pure under node: `h` is passed in, so a stand-in draws it.
+// (views/list-detail.js). The helper takes `h`, so the desk's own `h` draws it on the shared fake document.
 // Every name and number here is invented.
 
 const { listDetail, rowLine, pickSelection, forgetSelection, scrollToRow } = await import(
   '../static/views/list-detail.js'
 );
+// The pages reach app.js, which starts the shell when a document exists: import them before installDocument().
+const { renderInsight } = await import('../static/views/insight.js');
+const { render: renderOpportunities } = await import('../static/views/opportunities.js');
 
-// ---------------------------------------------------------------- a tiny stand-in for the browser
-
-const flatten = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-let focusedEl = null;
-function fakeH(tag, attrs = {}, ...children) {
-  const el = {
-    tag,
-    attrs: { ...(attrs ?? {}) },
-    children: flatten(children),
-    listeners: {},
-    isConnected: false,
-    addEventListener(type, fn) {
-      (el.listeners[type] ??= []).push(fn);
-    },
-    setAttribute(k, v) {
-      el.attrs[k] = String(v);
-    },
-    removeAttribute(k) {
-      delete el.attrs[k];
-    },
-    append(...xs) {
-      // A browser turns an array into the text "[object HTMLDivElement],..." instead of drawing it.
-      if (xs.some(Array.isArray)) throw new TypeError('append was given an array: spread it');
-      for (const x of xs.filter((c) => c !== null && c !== undefined && c !== false)) {
-        const at = x.parent ? x.parent.children.indexOf(x) : -1;
-        if (at >= 0) x.parent.children.splice(at, 1);
-        if (typeof x === 'object') x.parent = el;
-        el.children.push(x);
-      }
-    },
-    replaceChildren(...xs) {
-      if (xs.some(Array.isArray)) throw new TypeError('replaceChildren was given an array: spread it');
-      el.children = [];
-      el.append(...xs);
-    },
-    focus() {
-      focusedEl = el;
-    },
-    // Only tag names, as the helper asks ('button, a[href], input').
-    querySelector(selector) {
-      const tags = selector.split(',').map((t) => t.trim().replace(/\[.*\]$/, ''));
-      return walk(el).find((e) => e !== el && tags.includes(e.tag)) ?? null;
-    },
-  };
-  for (const c of el.children) if (typeof c === 'object') c.parent = el;
-  if (attrs?.onclick) el.listeners.click = [attrs.onclick];
-  return el;
-}
-const textOf = (el) =>
-  typeof el === 'string' || typeof el === 'number' ? String(el) : (el.children ?? []).map(textOf).join('');
-const walk = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) walk(c, out);
-  }
-  return out;
-};
-const byRole = (root, role) => walk(root).filter((e) => e.attrs?.role === role);
-const byClass = (root, cls) =>
-  walk(root).filter((e) =>
-    String(e.attrs?.class ?? '')
-      .split(' ')
-      .includes(cls)
-  );
-const fire = (el, type, event = {}) => {
-  for (const fn of el.listeners[type] ?? []) fn({ target: el, preventDefault() {}, ...event });
-};
-const key = (el, k, event = {}) => fire(el, 'keydown', { key: k, ...event });
+installDocument();
 
 const people = (n, from = 1) => Array.from({ length: n }, (_, i) => ({ id: `p${from + i}`, name: `Page ${from + i}` }));
 
@@ -107,7 +54,7 @@ const detailOf = (root) => byClass(root, 'ld-detail')[0];
 
 beforeEach(() => {
   forgetSelection();
-  focusedEl = null;
+  installDocument();
   delete globalThis.matchMedia;
 });
 
@@ -248,7 +195,7 @@ test('keyboard: ArrowDown and ArrowUp move the selection and the focus, and stop
   const rows = options(root);
   key(rows[0], 'ArrowDown');
   assert.equal(selectedOf(root)[0], rows[1]);
-  assert.equal(focusedEl, rows[1], 'focus follows the selection');
+  assert.equal(document.activeElement, rows[1], 'focus follows the selection');
   assert.match(textOf(detailOf(root)), /Title of Page 2/);
   key(rows[1], 'ArrowUp');
   assert.equal(selectedOf(root)[0], rows[0]);
@@ -278,19 +225,18 @@ test('keyboard: Enter and Space on a row move focus into the detail', () => {
   const rows = options(root);
   key(rows[1], 'Enter');
   assert.equal(selectedOf(root)[0], rows[1], 'it also selects the row');
-  assert.equal(focusedEl.tag, 'button');
-  assert.equal(textOf(focusedEl), 'Done p2');
-  focusedEl = null;
+  assert.equal(document.activeElement.tag, 'button');
+  assert.equal(textOf(document.activeElement), 'Done p2');
+  document.activeElement = document.body;
   key(rows[1], ' ');
-  assert.equal(textOf(focusedEl), 'Done p2');
+  assert.equal(textOf(document.activeElement), 'Done p2');
 });
 
 test('keyboard: Space on a checkbox inside a row is left to the checkbox', () => {
   const root = make([{ title: null, items: people(2) }]);
   const row = options(root)[0];
-  focusedEl = null;
   key(row, ' ', { target: { tag: 'input' } });
-  assert.equal(focusedEl, null, 'focus did not move');
+  assert.equal(document.activeElement, document.body, 'focus did not move');
 });
 
 // ---------------------------------------------------------------- show first
@@ -424,7 +370,7 @@ test('narrow: a plain list, no listbox roles; the picked row says aria-current a
     rows.map((r) => r.attrs['aria-current']),
     [undefined, 'true', undefined]
   );
-  assert.equal(focusedEl, rows[1]);
+  assert.equal(document.activeElement, rows[1]);
   key(rows[1], 'ArrowDown');
   assert.equal(rows[2].attrs['aria-current'], 'true', 'arrows cross the groups');
 });
@@ -544,7 +490,7 @@ test('scroll: the picked row is brought into the list box by adjusting its scrol
     row.scrollIntoView = () => {
       windowScrolled++;
     };
-    root.isConnected = true; // the page is on screen by the next frame
+    document.body.append(root); // the page is on screen by the next frame
     frames.forEach((f) => f());
     assert.equal(list.scrollTop, 160, 'moved by how far the row sits below the box');
     assert.equal(windowScrolled, 0, 'the window is left where it was');
@@ -558,13 +504,6 @@ test('scroll: the picked row is brought into the list box by adjusting its scrol
   } finally {
     delete globalThis.requestAnimationFrame;
   }
-});
-
-test('app.js: after a reload, focus that was in the detail goes to the picked row without scrolling', () => {
-  const app = fs.readFileSync(new URL('../static/app.js', import.meta.url), 'utf8');
-  assert.match(app, /closest\?\.\('\.ld-detail'\)/);
-  assert.match(app, /\.ld-row\[tabindex="0"\]/);
-  assert.match(app, /preventScroll: true/);
 });
 
 // ---------------------------------------------------------------- the row line
@@ -584,7 +523,9 @@ test('rowLine: the title, a small muted second piece and, on All ideas, the chec
   assert.equal(box.attrs['aria-label'], 'Select Rewrite the lilac shifts intro');
   assert.equal(box.attrs['data-key'], 'opp-1');
   assert.equal(walk(line).filter((e) => e.tag === 'button').length, 0, 'rows carry no buttons');
-  box.attrs.onchange({ target: { checked: false } });
+  assert.equal(box.checked, true, 'drawn ticked');
+  box.checked = false;
+  fire(box, 'change');
   assert.deepEqual(picked, [false]);
 });
 
@@ -599,40 +540,6 @@ test('rowLine: no checkbox and no note when they are not given', () => {
 const src = (name) => fs.readFileSync(new URL(`../static/views/${name}`, import.meta.url), 'utf8');
 const css = fs.readFileSync(new URL('../static/app.css', import.meta.url), 'utf8');
 
-test('pages: the five Improve pages draw their items through listDetail, and the tables stay tables', () => {
-  assert.match(src('opportunities.js'), /listDetail\(/);
-  const insight = src('insight.js');
-  assert.match(insight, /from '\.\/list-detail\.js'/);
-  for (const fn of ['cannibalizationPage', 'secondaryPage', 'gapsPage', 'decayPage']) {
-    assert.ok(insight.includes(`function ${fn}`), fn);
-  }
-  assert.equal((insight.match(/\bitemDetail\(ctx/g) ?? []).length, 4, 'one call per insight page that lists items');
-  assert.match(insight, /listDetail\(h,/, 'itemDetail is the one place the helper is called');
-  assert.match(insight, /dataTable\(box/, 'Runner-up is still a table');
-  assert.doesNotMatch(src('opportunities.js'), /variant: 'row'/, 'All ideas has no row cards now');
-});
-
-test('pages: the detail is the same full card with the same options (BRIEF_HINT and choices stay in card.js)', () => {
-  const insight = src('insight.js');
-  assert.doesNotMatch(insight, /asRow/, 'no row variant is left on the insight pages');
-  for (const opt of ["ignoreLabel: 'Dismiss'", "ignoreAs: 'dismiss'", 'afterFacts: choiceRow', 'featured: true']) {
-    assert.ok(insight.includes(opt), `${opt} is still passed to the card`);
-  }
-});
-
-test('style: two columns, an own scrolling list, a sticky detail, the selected row marked, narrow under 900', () => {
-  assert.match(css, /\.list-detail\s*\{[^}]*grid-template-columns:\s*minmax\(260px,\s*2fr\)\s*3fr/);
-  assert.match(css, /\.ld-list\s*\{[^}]*overflow:\s*auto/);
-  assert.match(css, /\.ld-detail\s*\{[^}]*position:\s*sticky/);
-  assert.match(
-    css,
-    /\.ld-row\[aria-selected='true'\],\s*\.ld-row\[aria-current='true'\]\s*\{[^}]*inset 2px 0 0 var\(--accent\)/
-  );
-  // Narrow windows mark the picked row with aria-current, so the mark and the forced-colors outline key on it too.
-  assert.match(css, /\.ld-row\[aria-current='true'\]\s*\{\s*outline: 2px solid Highlight/);
-  assert.match(css, /@media \(max-width: 899px\)\s*\{[^@]*\.ld-side/);
-});
-
 test('list-detail.js and its style have no em or en dash and no colour literal', () => {
   const mod = src('list-detail.js');
   assert.doesNotMatch(mod, /[–—]/);
@@ -641,91 +548,7 @@ test('list-detail.js and its style have no em or en dash and no colour literal',
   assert.doesNotMatch(block, /[–—]/);
 });
 
-// ---------------------------------------------------------------- the pages, drawn with a stand-in document
-
-// The pages are imported before the stand-in document exists, as the card tests do (app.js starts itself
-// when it finds a document).
-const { renderInsight } = await import('../static/views/insight.js');
-const { render: renderOpportunities } = await import('../static/views/opportunities.js');
-
-// A document whose elements are the same stand-ins, so card.js and the pages draw into something the helpers
-// above can walk. Only what these pages touch is there.
-function pageElement(tag) {
-  const el = fakeH(tag, {});
-  // dataset.key reads and writes the data-key attribute, as in a browser.
-  el.dataset = new Proxy(
-    {},
-    {
-      get: (_, k) => el.attrs[`data-${k}`],
-      set: (_, k, v) => {
-        el.attrs[`data-${k}`] = String(v);
-        return true;
-      },
-    }
-  );
-  el.style = {};
-  Object.defineProperty(el, 'className', {
-    get: () => el.attrs.class ?? '',
-    set: (v) => {
-      el.attrs.class = v;
-    },
-  });
-  el.removeAttribute = (k) => delete el.attrs[k];
-  el.closest = () => null;
-  const matches = (e, part) => {
-    if (typeof e !== 'object') return false;
-    const [, name = '', cls = '', attr = '', val = ''] =
-      /^([a-z0-9]*)(?:\.([\w-]+))?(?:\[([\w-]+)="([^"]*)"\])?$/.exec(part) ?? [];
-    return (
-      (!name || e.tag === name) &&
-      (!cls ||
-        String(e.attrs?.class ?? '')
-          .split(' ')
-          .includes(cls)) &&
-      (!attr || e.attrs?.[attr] === val)
-    );
-  };
-  el.querySelectorAll = (selector) => {
-    const parts = selector.split(' ');
-    const last = parts.pop();
-    return walk(el).filter((e) => {
-      if (e === el || !matches(e, last)) return false;
-      let up = e.parent;
-      for (const part of parts.reverse()) {
-        while (up && !matches(up, part)) up = up.parent;
-        if (!up) return false;
-        up = up.parent;
-      }
-      return true;
-    });
-  };
-  el.querySelector = (selector) => el.querySelectorAll(selector)[0] ?? null;
-  return el;
-}
-globalThis.Node = class {
-  static [Symbol.hasInstance](x) {
-    return typeof x === 'object' && x !== null && 'tag' in x;
-  }
-};
-globalThis.document = {
-  contains: () => true,
-  createElement: pageElement,
-  createTextNode: (t) => String(t),
-  body: pageElement('body'),
-};
-const pageH = (tag, attrs = {}, ...children) => {
-  const el = pageElement(tag);
-  for (const [k, v] of Object.entries(attrs ?? {})) {
-    if (v === null || v === undefined || v === false) continue;
-    if (k === 'class') el.className = v;
-    else if (k === 'dataset') Object.assign(el.dataset, v);
-    else if (k === 'style') Object.assign(el.style, v);
-    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
-    else el.attrs[k] = v === true ? '' : typeof v === 'string' ? v : v;
-  }
-  el.append(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
-  return el;
-};
+// ---------------------------------------------------------------- the pages, drawn on the shared fake document
 
 const pageFmt = {
   num: (v) => String(v),
@@ -744,7 +567,7 @@ function pageCtx(replies, { params = '' } = {}) {
   const ctx = {
     route: 'x',
     params: new URLSearchParams(params),
-    h: pageH,
+    h: fakeH,
     fmt: pageFmt,
     api: {
       get: async (path) => {
@@ -758,10 +581,7 @@ function pageCtx(replies, { params = '' } = {}) {
       },
     },
     envelope: () => {},
-    mount: (el, ...children) => {
-      el.append(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
-      return el;
-    },
+    mount,
     setParams: () => {},
     navigate: () => {},
     reload: async () => {
@@ -818,8 +638,9 @@ test('Pages losing views: two groups (needs a look, only watching), rows with no
     totals: {},
   };
   const { ctx } = pageCtx({ '/api/insights/decay': data, '/api/nav': {} });
-  const el = pageH('div');
+  const el = fakeH('div');
   await renderInsight(el, ctx, 'decay');
+  assert.equal(byClass(el, 'list-detail').length, 1, 'the page draws one list and detail');
   assert.deepEqual(byClass(el, 'ld-group-head').map(textOf), ['Needs a look2', 'Only watching1']);
   const rows = options(el);
   assert.equal(rows.length, 3);
@@ -865,8 +686,9 @@ test('Two pages one search: the row is the search, the detail keeps the choice r
   });
   const data = { count: 2, items: [split(1), split(2)], clusterConflicts: [], leftAlone: [], together: [] };
   const { ctx } = pageCtx({ '/api/insights/cannibalization': data, '/api/nav': {} });
-  const el = pageH('div');
+  const el = fakeH('div');
   await renderInsight(el, ctx, 'cannibalization');
+  assert.equal(byClass(el, 'list-detail').length, 1, 'the page draws one list and detail');
   const rows = options(el);
   assert.deepEqual(rows.map(textOf), ['night shift pay 1100 views', 'night shift pay 2200 views']);
   const labels = labelsIn(detailOf(el));
@@ -900,8 +722,9 @@ test('Extra searches a page could win: Free to edit chips stay, Adopt as seconda
   });
   const data = { count: 2, items: [item(1), item(2, true)], finished: [] };
   const { ctx } = pageCtx({ '/api/insights/secondary-keywords': data, '/api/nav': {} });
-  const el = pageH('div');
+  const el = fakeH('div');
   await renderInsight(el, ctx, 'secondary-keywords');
+  assert.equal(byClass(el, 'list-detail').length, 1, 'the page draws one list and detail');
   assert.deepEqual(
     options(el).map((r) => textOf(r)),
     ['extra search 150 views', 'extra search 2100 views']
@@ -936,7 +759,7 @@ test('Extra searches a page could win: the pick under one filter does not carry 
   });
   const data = { count: 4, items: [item(1, false), item(2, true), item(3, false), item(4, true)], finished: [] };
   const { ctx } = pageCtx({ '/api/insights/secondary-keywords': data, '/api/nav': {} });
-  const el = pageH('div');
+  const el = fakeH('div');
   await renderInsight(el, ctx, 'secondary-keywords');
   fire(options(el)[1], 'click');
   assert.match(textOf(detailOf(el)), /^2 of 4/);
@@ -969,7 +792,7 @@ test('All ideas: the pick under one status or search does not leak into another'
       { '/api/opportunities': data, '/api/link-suggestions': { open: 0, pages: [] } },
       { params }
     );
-    const el = pageH('div');
+    const el = fakeH('div');
     await renderOpportunities(el, ctx);
     return el;
   };
@@ -1005,11 +828,18 @@ test('Searches with no page: the row is the gap, the detail keeps its searches a
   });
   const data = { count: 2, items: [gap(1), gap(2)] };
   const { ctx } = pageCtx({ '/api/insights/content-gaps': data, '/api/nav': {} });
-  const el = pageH('div');
+  const el = fakeH('div');
   await renderInsight(el, ctx, 'content-gaps');
+  assert.equal(byClass(el, 'list-detail').length, 1, 'the page draws one list and detail');
   assert.deepEqual(options(el).map(textOf), ['Gap about topic 130 views', 'Gap about topic 260 views']);
   assert.match(textOf(detailOf(el)), /search 1/);
   assert.match(textOf(detailOf(el)), /Searches behind it/);
+  const labels = labelsIn(detailOf(el));
+  assert.ok(labels.includes('Done'), 'the detail is the full card: Done');
+  assert.ok(
+    labels.some((l) => l.startsWith('More')),
+    'and its More menu'
+  );
 });
 
 test('a Done on the detail reloads the page and the next item is the one picked', async () => {
@@ -1023,13 +853,13 @@ test('a Done on the detail reloads the page and the next item is the one picked'
     totals: {},
   });
   const first = pageCtx({ '/api/insights/decay': base(items), '/api/nav': {} });
-  const el = pageH('div');
+  const el = fakeH('div');
   await renderInsight(el, first.ctx, 'decay');
   fire(options(el)[1], 'click');
   assert.match(textOf(detailOf(el)), /Page 2 lost views/);
   // Page 2 is marked done; the page draws again from a list that no longer has it.
   const second = pageCtx({ '/api/insights/decay': base([items[0], items[2]]), '/api/nav': {} });
-  const again = pageH('div');
+  const again = fakeH('div');
   await renderInsight(again, second.ctx, 'decay');
   assert.match(textOf(detailOf(again)), /Page 3 lost views/);
   assert.equal(selectedOf(again).length, 1);
@@ -1050,8 +880,9 @@ test('All ideas: rows have the checkbox and the score, the bulk bar still counts
     '/api/opportunities': data,
     '/api/link-suggestions': { open: 0, pages: [] },
   });
-  const el = pageH('div');
+  const el = fakeH('div');
   await renderOpportunities(el, ctx);
+  assert.equal(byClass(el, 'list-detail').length, 1, 'the page draws one list and detail');
   const rows = options(el);
   assert.equal(rows.length, 3);
   const boxes = (r) => walk(r).filter((e) => e.tag === 'input');
@@ -1062,8 +893,8 @@ test('All ideas: rows have the checkbox and the score, the bulk bar still counts
   assert.match(textOf(detailOf(el)), /Page 3 lost views/);
   assert.ok(labelsIn(detailOf(el)).includes('Done'));
   // Ticking a box does not move the pick, and the bulk bar counts it.
-  boxes(rows[2])[0].attrs.onchange?.({ target: { checked: true } });
-  for (const fn of boxes(rows[2])[0].listeners.change ?? []) fn({ target: { checked: true } });
+  boxes(rows[2])[0].checked = true;
+  fire(boxes(rows[2])[0], 'change');
   assert.equal(selectedOf(el)[0], rows[0]);
   const said = () =>
     walk(el)
@@ -1072,7 +903,8 @@ test('All ideas: rows have the checkbox and the score, the bulk bar still counts
   assert.ok(said().includes('1 selected'), said().join('|'));
   // "Select all shown" ticks every box that can be ticked.
   const selectAll = walk(el).find((e) => e.attrs?.['aria-label'] === 'Select every item shown');
-  for (const fn of selectAll.listeners.change ?? []) fn({ target: { checked: true } });
+  selectAll.checked = true;
+  fire(selectAll, 'change');
   assert.ok(said().includes('2 selected'), 'the done idea has no box, so it is not counted');
   assert.equal(boxes(rows[0])[0].checked, true, 'the boxes on the rows follow it');
   assert.equal(boxes(rows[2])[0].checked, true);

@@ -1,34 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { installDocument, fakeH, textOf, byClass, walk, click } from './helpers/fake-dom.mjs';
 
 // Task 8: the OpenSEO habits. One panel header line, filter chips with counts, a segmented switch.
-// The helpers take `h`, so they are drawn here with a tiny stand-in for it. Every name and number is
-// invented.
+// The helpers take `h`, so they are drawn here with the desk's own h on the shared fake document. Every name
+// and number is invented.
 
 const { panelHead, filterChips, segmented, updatedText } = await import('../static/views/panel.js');
 
-const flatten = (xs) => xs.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
-function fakeH(tag, attrs = {}, ...children) {
-  const el = {
-    tag,
-    attrs: attrs ?? {},
-    children: flatten(children),
-    setAttribute(k, v) {
-      el.attrs[k] = v;
-    },
-  };
-  return el;
-}
-const walk = (el, out = []) => {
-  if (el && typeof el === 'object') {
-    out.push(el);
-    for (const c of el.children ?? []) walk(c, out);
-  }
-  return out;
-};
-const textOf = (el) => (typeof el === 'object' ? (el.children ?? []).map(textOf).join('') : String(el));
-const byClass = (root, cls) => walk(root).filter((e) => new RegExp(`(^| )${cls}( |$)`).test(e.attrs?.class ?? ''));
+installDocument();
+
 const one = (root, cls) => {
   const found = byClass(root, cls);
   assert.equal(found.length, 1, `exactly one .${cls}`);
@@ -94,7 +76,6 @@ const OPTIONS = [
   { key: 'glossary', label: 'Glossary', count: 2 },
   { key: 'plain', label: 'No count here' },
 ];
-const press = (el) => el.attrs.onclick({ currentTarget: el });
 
 test('filterChips: one group of chip buttons, each with its count, the current one pressed', () => {
   const chips = filterChips(fakeH, {
@@ -128,7 +109,7 @@ test('filterChips: one group of chip buttons, each with its count, the current o
 test('filterChips: pressing a chip says which, and moves the pressed state', () => {
   const heard = [];
   const chips = filterChips(fakeH, { label: 'Pick', options: OPTIONS, current: 'all', onPick: (k) => heard.push(k) });
-  press(chips.children[2]);
+  click(chips.children[2]);
   assert.deepEqual(heard, ['glossary']);
   assert.deepEqual(
     chips.children.map((b) => b.attrs['aria-pressed']),
@@ -176,7 +157,7 @@ test('segmented: a small button group for two or three views of the same data', 
     seg.children.map((b) => b.attrs['aria-pressed']),
     ['true', 'false']
   );
-  press(seg.children[1]);
+  click(seg.children[1]);
   assert.deepEqual(heard, ['pages']);
   assert.deepEqual(
     seg.children.map((b) => b.attrs['aria-pressed']),
