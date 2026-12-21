@@ -167,6 +167,28 @@ These shipped on a live post once and are now prevented. Some are gated by `chec
 - **Never self-label "managed service" (gated).** SSAI's self-label is "AI-native nurse scheduling service" (or "nurse scheduling software we build and operate, delivered as a service"). "SimpleScheduleAI is a managed service" trips `check-blog`. Category/comparison/title use ("managed service vs software") is fine.
 - **Every external source link must resolve (network gate).** Government URLs move silently (a CMS PDF on `/files/document/...` becomes `/downloads/...`). Run `npm run check-links <PATH>` before publish; the offline gate cannot see a dead citation.
 
+### 3.6 Worked examples, excerpts and example links (added 2026-12-21, founder's live review)
+
+Apply these while drafting. The founder's quotes and the before-and-after wording are in
+`docs/seo/founder-feedback-themes.md` (T4, T14, T30).
+
+- **The excerpt makes one step.** Who stops doing what, and what happens to the others. Roster
+  assumptions (shift length, nurses per shift) wait for the body.
+- **Bold lead-ins are plain instructions.** Say "Count the cost before you agree", in words a nurse
+  manager would say aloud. Never use "yes" as a noun (gated, WARN).
+- **Name every number before using it in a formula.** "250 × 36 ÷ 40" fails if the reader has not
+  been told that 250 is the hours of time off a 40-hour nurse takes in a year. Explain it in
+  numbered steps above the table.
+- **One unit per table column.** Never turn shifts into weekends, or hours into shifts, inside a
+  cell. Give each unit its own column, and state the conversion (a full weekend is 2 shifts).
+- **Write the assumption down, then show the other case.** If the math assumes a nurse works both
+  weekend days, say so, and say what changes when the nurse works only one.
+- **When you tell readers to use their own figure, follow it through your own steps.** Check that
+  the figure they will find is the same kind as the one it replaces, so nothing is counted or
+  scaled twice.
+- **Link the name of the page it opens**, never a noun inside the example such as "example roster"
+  (gated, WARN).
+
 ---
 
 ---

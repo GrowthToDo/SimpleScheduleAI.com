@@ -1,9 +1,9 @@
 # Founder feedback themes — the final-check file
 
 Every theme here came from founder feedback on a real post. **Process rule
-(publish-pipeline.md phase 7): read the draft against this list before flipping
-any post live, and fix what fails.** Judgment only; mechanical rules live in
-check-blog.
+(publish-pipeline.md phases 2 and 8): read this list before drafting, then read
+the draft against it before flipping any post live, and fix what fails.**
+Judgment only; mechanical rules live in check-blog.
 
 **Keep this file short.** It has to be read in full, in one pass, on every
 publish. A theme is one line of rule plus one line of check, with the example in
@@ -52,7 +52,6 @@ underclaims with equal care.
 ## Language
 
 **T4. The reader's words, not stat-speak or formal register.**
-**The excerpt takes one step only.** Say who stops doing what, and what happens to the others. Leave the roster assumptions for the body. ("Too difficult to understand" on "On an example roster of 11 nurses, with two on every 12-hour shift, the third yes to 'no weekends' puts everyone else on every other weekend", 2026-12-21. Now: "letting three stop working weekends can leave the other eight working every other weekend".)
 Read each abstract noun and ask whether a DON says it aloud.
 ("consumer" for a time cost; "patient safety" where a nurse says "falls" or "med errors"; "a hospital may not require HOURS beyond the shift" — founder 2026-09-02: "what is requiring hours?" Put the person in the sentence: making a nurse keep working after her shift ends.)
 Research write-ups are where this fails hardest. A study's own vocabulary (study designs, confidence intervals, p-values, "treated" or "comparison" groups, sensitivity checks) stays out of the body; say once, in plain words, who was compared with whom, and translate each number into what it means for one county or one hospital. Every count names its noun ("3 of the 14 closed hospitals", never "3 of the 14").
@@ -62,6 +61,7 @@ When a table carries derived numbers, put the working in the table itself: one r
 (Founder 2026-11-09, Texas Medicaid expansion article: "most expansion adults must show 80 hours a month of work or similar activity" in a Key Takeaway: "this sentence reads weird. what are expansion adults?" A policy term of art from the statute ("expansion adults", "the expansion group") used as if the reader knew it. Fixed by saying who they are every time: "adults who get Medicaid through an expansion", and by spelling out "similar activity". The phrase now fails check-blog.)
 (Founder 2026-11-06, CARE rule article: "How did we get Staff hours saved each year number in table? I didnt understand. In fact all the calculation should be shown in the table only"; and a KT line packing a share comparison and a per-hospital average into one breath was "not easy to understand".)
 (Founder 2026-10-15, fair schedule post: "Signing off two more nurses brings the share to about 7 in 10: I didn't understand this. How?"; on counting a half-time nurse as half: "Is this practical? This how it works in real life?"; "if senior nurses are getting leaves, why would they push back?")
+**The excerpt takes one step only.** Say who stops doing what, and what happens to the others. Leave the roster assumptions for the body. ("Too difficult to understand" on "On an example roster of 11 nurses, with two on every 12-hour shift, the third yes to 'no weekends' puts everyone else on every other weekend", 2026-12-21. Now: "letting three stop working weekends can leave the other eight working every other weekend".)
 
 **T5. Simple sentences. If the founder asks what a passage means, a reader is already lost.**
 Any sentence needing two reads gets split. Most-repeated feedback in the project.

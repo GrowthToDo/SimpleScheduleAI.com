@@ -114,7 +114,7 @@ const FOUNDER_BANNED_WORDS = [
   // "weird sentence" (2026-12-21). The lookahead keeps "a yes/no question" and
   // "a yes-or-no answer" legal.
   [
-    '(?:a|each|every|third|same) yes(?![/-])',
+    '(?:(?:a|each|every|third|same) |[a-z]+["”] )yes(?![/-])',
     'do not use "yes" as a noun; say "agree to the request" (founder 2026-12-21)',
   ],
   ['expansion adults', 'say "adults who get Medicaid through an expansion" (founder 2026-11-09)'],
@@ -880,6 +880,20 @@ function check(file) {
     if (fm && fm.image && unquote(fm.image).startsWith('~/assets/images/pool/') && !fm.imageCredit) {
       fail("Pool image needs `imageCredit: 'AI-generated illustration'` in frontmatter", 0, '');
     }
+
+    // (iv-b) LINK ON THE WORD "EXAMPLE". Founder 2026-12-21, on "Take our
+    // [example roster](...) of 11 nurses": "why is the hyperlink on example
+    // roster? giving wrong sense". The reader expects the roster and gets a
+    // guide. Zero live hits when added.
+    body.forEach((line, i) => {
+      for (const m of line.matchAll(/\[([^\]]*\bexample\b[^\]]*)\]\(\/[^)]*\)/gi)) {
+        warn(
+          'Link sits on the word "example": link the name of the guide it opens instead (founder 2026-12-21)',
+          bodyOffset + i + 1,
+          m[1].slice(0, 100)
+        );
+      }
+    });
 
     // (v) KEY TAKEAWAYS WITH NO LINKS. Founder 2026-08-31: "No hyperlink/internal
     // link for KT section or initial bits?" The takeaways are the most-read part
