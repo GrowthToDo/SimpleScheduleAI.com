@@ -110,6 +110,13 @@ const FOUNDER_BANNED_WORDS = [
   ['rota', 'say "schedule" or "roster" (cold read 2026-09-01)'],
   // Statute shorthand. The founder read "most expansion adults must show 80 hours"
   // in a Key Takeaway and asked "what are expansion adults?" (2026-11-09).
+  // "Yes" used as a noun. The founder on "Put a number on every 'no weekends' yes":
+  // "weird sentence" (2026-12-21). The lookahead keeps "a yes/no question" and
+  // "a yes-or-no answer" legal.
+  [
+    '(?:a|each|every|third|same) yes(?![/-])',
+    'do not use "yes" as a noun; say "agree to the request" (founder 2026-12-21)',
+  ],
   ['expansion adults', 'say "adults who get Medicaid through an expansion" (founder 2026-11-09)'],
 ];
 

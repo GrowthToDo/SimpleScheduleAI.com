@@ -5,9 +5,8 @@ updateDate: 2026-12-21T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Flexible Scheduling for Nurses: What a Small Hospital Can Offer'
 excerpt: >
-  On an example roster of 11 nurses, with two on every 12-hour shift, the third yes to "no weekends" puts
-  everyone else on every other weekend. Some flexible schedules leave no shifts open. Here is how to tell which
-  is which before you answer.
+  On a team of 11 nurses, letting three stop working weekends can leave the other eight working every other weekend.
+  Some flexible schedules leave no shifts open. Here is how to tell the difference before you agree.
 image: https://images.unsplash.com/photo-1435527173128-983b87201f4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
 imageCredit: 'Photo on Unsplash'
 category: Healthcare Operations
@@ -24,7 +23,7 @@ metadata:
 ## Key Takeaways
 
 - **Start with the options that leave no shifts open.** Fixed days off, a day or night preference, and shift swaps move shifts between nurses. The number of shifts to fill stays the same.
-- **Put a number on every "no weekends" yes.** Take our [example roster](/blog/nursing-staff-scheduling-small-hospital) of 11 nurses, with two on every 12-hour shift. One nurse off weekends gives each of the others about 4 more weekend shifts a year. Three nurses off weekends puts the other eight on every other weekend.
+- **Count the cost before you agree to "no weekends".** Picture a hospital with 11 nurses, where two nurses work every 12-hour shift. If one nurse stops working weekends, each of the others works about 4 more weekend shifts a year. If three nurses stop, each of the other eight works every other weekend. The example uses the roster from our [nursing staff scheduling guide](/blog/nursing-staff-scheduling-small-hospital).
 - **Check your spare shifts before you cut a nurse's hours.** Spare shifts are the shifts your nurses can work in a year beyond the ones you need to fill. On the same roster, one nurse going from 36 to 24 hours a week uses up nearly all of the spare shifts. A second nurse doing the same leaves almost one 12-hour shift open every week.
 - **Write each arrangement down with an end date.** A written agreement says who approved the arrangement, when it is reviewed, and how many nurses can have it at one time.
 
@@ -42,7 +41,7 @@ metadata:
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-A nurse asks for no weekends, or for two shifts a week in place of three. At a large hospital, a float pool (nurses who move to whichever unit is short) can fill the gap. At a hospital with 25 beds or fewer, the other nurses on the roster fill it. This guide shows what each kind of flexible schedule costs those nurses, so you can say yes to more requests and know the price of each one.
+A nurse asks for no weekends, or for two shifts a week in place of three. At a large hospital, a float pool (nurses who move to whichever unit is short) can fill the gap. At a hospital with 25 beds or fewer, the other nurses on the roster fill it. This guide shows what each kind of flexible schedule costs those nurses, so you can agree to more requests and know what each one costs.
 
 ## What Is Flexible Scheduling for Nurses?
 
@@ -54,7 +53,7 @@ Self-scheduling is one more example. Nurses pick their own shifts, within rules,
 
 Nurses say it does, though we found no study that measures how many resignations it prevents at a small hospital. In a [2025 study by nursing researchers at New York University](https://stacks.cdc.gov/view/cdc/261550/cdc_261550_DS1.pdf), nurses and nurse managers named "scheduling flexibility, autonomy, and equity" as what makes them satisfied with a schedule. One nurse said of the schedule: "That is the only reason I would leave this job."
 
-That study interviewed 16 people at one large city hospital, so treat it as a description of what nurses care about. Two of its points matter for a small roster. Nurses named fairness together with flexibility. The authors also wrote that "Inadequate staffing makes it nearly impossible to create satisfactory schedules". On a short roster, that is why each yes needs a count behind it. The other ways the schedule keeps or loses nurses are in our guide to [nurse retention at a rural hospital](/blog/nurse-retention-strategies-rural-hospital).
+That study interviewed 16 people at one large city hospital, so treat it as a description of what nurses care about. Two of its points matter for a small roster. Nurses named fairness together with flexibility. The authors also wrote that "Inadequate staffing makes it nearly impossible to create satisfactory schedules". With few nurses on the roster, count the open shifts before you agree to a request. The other ways the schedule keeps or loses nurses are in our guide to [nurse retention at a rural hospital](/blog/nurse-retention-strategies-rural-hospital).
 
 Many Texas hospitals already offer flexible schedules. In a [2024 Texas state survey](https://www.dshs.texas.gov/sites/default/files/chs/cnws/HNSS/2024/2024_HNSS_Staffing_accessible.pdf), about 6 in 10 of the hospitals that answered said they use flexible scheduling or job sharing to recruit nurses.
 
@@ -121,11 +120,11 @@ Read the middle column first. The first three rows leave no shifts open. The nex
 
 ## Which Flexible Nurse Schedules Leave No Shifts Open?
 
-Fixed days off, a day or night preference, and shift swaps leave no shifts open, because the nurse still works the same number of hours. A later start comes close, with 2 hours to cover at the start of each stretch of shifts. Each option still needs a check before you say yes.
+Fixed days off, a day or night preference, and shift swaps leave no shifts open, because the nurse still works the same number of hours. A later start comes close, with 2 hours to cover at the start of each stretch of shifts. Each option still needs a check before you agree.
 
 **Fixed days off.** A nurse who needs every Tuesday off can still work three shifts on other days. Before you agree, count how many nurses already have that day off. If you need four nurses on a Tuesday, make sure more than four can still work it.
 
-**Day or night preference.** Agree to days only for a nurse if enough other nurses can work the nights. Before you say yes, count how many nights each of those nurses would then work.
+**Day or night preference.** Agree to days only for a nurse if enough other nurses can work the nights. Before you agree, count how many nights each of those nurses would then work.
 
 **One-time requests.** Some nurses need a certain date off rather than the same day every week. Give each nurse the same number of requests per schedule, such as two in every four weeks. When two nurses ask for the same day and you can release only one, a written rule decides. Our [fair nurse schedule guide](/blog/fair-nurse-schedule-small-hospital) has an example rule based on seniority.
 
@@ -139,53 +138,62 @@ Fixed days off, a day or night preference, and shift swaps leave no shifts open,
 
 ## What Does a No-Weekends Schedule Cost the Other Nurses?
 
-Each nurse who stops working weekends leaves the same weekend shifts to fewer people. In our example of 11 nurses, the first nurse off weekends adds about 4 weekend shifts a year for each of the others. The third puts everyone else on every other weekend.
+Each nurse who stops working weekends leaves the same weekend shifts to fewer people. In our example of 11 nurses, when one nurse stops working weekends, each of the others works about 4 more weekend shifts a year. When three nurses stop, each of the other eight works every other weekend.
 
 The example is illustrative, not a real hospital. It uses the roster from our [nursing staff scheduling guide](/blog/nursing-staff-scheduling-small-hospital):
 
 1. Two licensed nurses (RNs or LVNs) work every 12-hour shift. Two nurses on days and two on nights is 4 nurses on each weekend day.
 2. A year has 104 weekend days, so 104 × 4 = 416 weekend shifts to fill.
 3. The roster has 11 full-time nurses, each on three 12-hour shifts a week.
+4. A full weekend is 2 shifts for one nurse, Saturday and Sunday. The table assumes a nurse who works a weekend works both days.
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
     <caption class="text-left text-xs text-slate-600 dark:text-slate-400 pb-2">Example: 416 weekend shifts a year on a roster of 11 nurses. Our math, not a benchmark.</caption>
     <thead>
       <tr class="bg-slate-100 dark:bg-slate-700">
-        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Nurses off weekends</th>
-        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Nurses sharing weekends</th>
-        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100" style="width:40%">Weekend shifts each, per year</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100" style="width:20%">Nurses off weekends</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100" style="width:20%">Nurses who share the weekends</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100" style="width:27%">Weekend shifts for each nurse, per year</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100" style="width:33%">Full weekends for each nurse, out of 52 a year</th>
       </tr>
     </thead>
     <tbody>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">None</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">11</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 11 = about 38, a little over one weekend in three</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 11 = about 38</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">About 19, a little over one weekend in three</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">One</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">10</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 10 = about 42</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">About 21, two weekends in five</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Two</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">9</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 9 = about 46</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">About 23, a little under every other weekend</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Three</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">8</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 8 = 52, which is every other weekend</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 8 = 52</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">26, which is every other weekend</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Four</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">7</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 7 = about 59, more than every other weekend</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">416 ÷ 7 = about 59</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">About 30, more than every other weekend</td>
       </tr>
     </tbody>
   </table>
 </div>
+
+If a nurse works only one day of a weekend, the number of shifts stays the same, but they fall on more weekends. A nurse with 38 weekend shifts works 19 full weekends, or one day on 38 weekends.
 
 You can work out your own limit in three steps:
 
@@ -195,7 +203,7 @@ You can work out your own limit in three steps:
 
 A part-time nurse who works, or would work, as many weekends as a full-time nurse counts as one. A part-time nurse who works, or would work, half as many counts as half. Leave out PRN nurses, because they can choose not to offer weekend dates.
 
-With three nurses off weekends, one resignation puts the rest over every other weekend. A limit of two leaves room for one nurse to resign or go on long leave.
+With three nurses off weekends, one resignation means the rest work more than every other weekend. A limit of two leaves room for one nurse to resign or go on long leave.
 
 If you are already over your limit, keep the arrangements you have until their review dates, and agree no new ones until you are back under it.
 
@@ -205,7 +213,13 @@ If more nurses ask than your limit allows, offer something smaller. A nurse coul
 
 Other nurses have to work the shifts that nurse gives up. If your roster has spare shifts, they cover some of the loss. If it does not, you need PRN nurses, a new hire or overtime. In our example, 11 full-time nurses have enough spare shifts for one nurse to go from 36 to 24 hours a week. There are not enough for two.
 
-The table works that out one row at a time. Time off comes from our [relief factor guide](/blog/nurse-staffing-relief-factor), which shows how many extra nurses you need to cover vacation and sick time. That guide uses 250 hours of time off a year for a 40-hour nurse. We scale it to each nurse's hours and round each nurse's shifts to a whole number.
+The table works that out one row at a time. It starts with how many shifts one nurse works in a year:
+
+1. **Start with paid hours.** A nurse on 36 hours a week is paid for 36 × 52 = 1,872 hours a year.
+2. **Take away time off.** Vacation, holidays, sick days and education days are paid, but the nurse is not working a shift. We assume a nurse on 40 hours a week takes 250 hours off a year, the same example figure as our [relief factor guide](/blog/nurse-staffing-relief-factor). A nurse on fewer hours takes less. For 36 hours a week, that is 36/40 of 250, or 225 hours. For 24 hours a week, it is 24/40 of 250, or 150 hours.
+3. **Divide what is left by 12.** The answer is the number of 12-hour shifts the nurse works, rounded to a whole shift.
+
+For your own roster, use the time off each nurse actually took, from last year's payroll report. Do not scale it, because it already matches that nurse's hours.
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -225,7 +239,7 @@ The table works that out one row at a time. Time off comes from our [relief fact
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Shifts one 36-hour nurse works</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">36 × 52 = 1,872 paid hours. Time off is 250 × 36 ÷ 40 = 225 hours. That leaves 1,647 hours, ÷ 12</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">1,872 paid hours − 225 hours of time off = 1,647 hours, then 1,647 ÷ 12</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">About 137</td>
       </tr>
       <tr class="align-top">
@@ -235,7 +249,7 @@ The table works that out one row at a time. Time off comes from our [relief fact
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Shifts one 24-hour nurse works</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">24 × 52 = 1,248 paid hours. Time off is 250 × 24 ÷ 40 = 150 hours. That leaves 1,098 hours, ÷ 12</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">24 × 52 = 1,248 paid hours − 150 hours of time off = 1,098 hours, then 1,098 ÷ 12</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300">About 92</td>
       </tr>
       <tr class="align-top">
@@ -257,21 +271,21 @@ The table works that out one row at a time. Time off comes from our [relief fact
   </table>
 </div>
 
-The 47 spare shifts exist only because the math calls for about 10.6 nurses and you cannot hire part of a person. Your own number may be smaller, or below zero.
+The example has 47 spare shifts because the work needs about 10.6 nurses and the hospital employs 11. Your own number may be smaller, or below zero.
 
 To count your own spare shifts:
 
 1. **For each regular nurse, take the hours a week you hired the nurse for and multiply by 52.** Include part-time nurses. Leave out PRN nurses and overtime.
 2. **Subtract the nurse's time off in hours.** Last year's payroll report shows it.
 3. **Divide by your shift length.** The answer is the shifts that nurse can work in a year.
-4. **Add up all the nurses, then subtract the shifts you have to fill in a year.** If the answer is below zero, you already rely on PRN nurses, overtime or agency nurses, or some shifts go unfilled.
+4. **Add up all the nurses, then subtract the shifts you have to fill in a year.** If the answer is below zero, your regular nurses cannot cover every shift. PRN nurses, overtime or agency nurses are filling the rest, or some shifts go unfilled.
 
-Then compare a yes with a no. Suppose the nurse will leave if you refuse:
+Then compare agreeing with refusing. Suppose the nurse will leave if you refuse:
 
 - **If the nurse leaves,** three shifts a week are open until you hire someone. The [2026 NSI National Health Care Retention and RN Staffing Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf), a yearly survey of US hospitals, puts the average time to fill an RN vacancy at 78 days, about 11 weeks. That is 11 × 3 = 33 open shifts. The same report puts the [average cost of replacing one staff RN](/blog/cost-of-losing-a-nurse-rural-hospital) at $60,090.
 - **If you agree to 24 hours,** about 45 shifts a year need another nurse, every year. You keep a nurse who knows your unit, and you avoid the cost of replacing one.
 
-On open shifts alone, a yes costs more: 45 a year against 33 once. Your spare shifts decide it. If they cover the 45, no shift goes open and agreeing is usually the better choice. If they do not, find the cover before you agree. A [PRN pool](/blog/prn-pool-critical-access-hospital), a list of nurses who work only the dates they offer, is one way to do that.
+On open shifts alone, agreeing costs more: 45 shifts every year, against 33 one time. Your spare shifts decide it. If they cover the 45, no shift goes open and agreeing is usually the better choice. If they do not, find the cover before you agree. A [PRN pool](/blog/prn-pool-critical-access-hospital), a list of nurses who work only the dates they offer, is one way to do that.
 
 Check benefits too. Under the [IRS rules on employer health coverage](https://www.irs.gov/affordable-care-act/employers/identifying-full-time-employees), an employee who averages 30 hours a week or more counts as full-time. The rules apply to employers with 50 or more full-time employees on average, with part-time hours counted toward that number. A 36-hour nurse is over the 30-hour line, and a 24-hour nurse is under it. Your hospital's own plan decides what the nurse keeps, so ask HR before the nurse decides.
 
@@ -328,7 +342,7 @@ Some other parts stay with you. Nurses do not log in to our service, so requests
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
   <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">
-    On a roster of 11, the first nurse off weekends costs each of the others about 4 weekend shifts a year, and a team can live with that. The trouble starts when a third and a fourth nurse get the same yes and nobody has counted. Say yes early to fixed days off, day or night preferences and swaps. For weekends and reduced hours, set the limit before the first nurse asks. Our own aim is no more than every other weekend for any nurse.
+    On a team of 11, when one nurse stops working weekends, each of the others works about 4 more weekend shifts a year. A team can live with that. The trouble starts when a third and a fourth nurse stop too, and nobody has counted. Agree early to fixed days off, day or night preferences and swaps. For weekends and reduced hours, set the limit before the first nurse asks. Our own aim is no more than every other weekend for any nurse.
   </p>
 </div>
 
@@ -357,7 +371,7 @@ Fixed days off, a day or night preference, and shift swaps leave no shifts open,
 
 **How many nurses can be off weekends at one time?**
 
-It depends on how many weekends you want the other nurses to work. Every other weekend is 52 weekend shifts a year. Divide the weekend shifts you fill in a year by 52, round up, and subtract the result from all your regular nurses, including any who are off weekends now. In our example, 416 ÷ 52 = 8, and 11 − 8 = 3. A limit of two leaves room for a resignation.
+It depends on how many weekends you want the other nurses to work. Every other weekend, both days, is 26 weekends or 52 weekend shifts a year. Divide the weekend shifts you fill in a year by 52, round up, and subtract the result from all your regular nurses, including any who are off weekends now. In our example, 416 ÷ 52 = 8, and 11 − 8 = 3. A limit of two leaves room for a resignation.
 
 **Can a nurse manager say no to a flexible schedule request?**
 
