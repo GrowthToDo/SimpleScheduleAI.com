@@ -2381,7 +2381,8 @@ details.past summary {
 
   .topline {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    /* The name keeps its own width; the status text gets the rest and wraps inside it. */
+    grid-template-columns: auto auto minmax(0, 1fr);
     grid-template-areas:
       'menu brand status'
       'standing standing standing';
@@ -2398,7 +2399,7 @@ details.past summary {
   .topline .topline-brand {
     display: inline-flex;
     grid-area: brand;
-    min-width: 0;
+    white-space: nowrap;
   }
 
   .status {
@@ -2416,6 +2417,12 @@ details.past summary {
   /* "Data through" stays; it wraps under the sentence and Refresh now. */
   .topline .status {
     row-gap: 0;
+    min-width: 0;
+  }
+
+  /* "Refreshing Index checks (2 of 2)" is wider than a small phone has room for. */
+  .topline .status .btn {
+    white-space: normal;
   }
 
   #through {
@@ -2423,10 +2430,6 @@ details.past summary {
     flex-basis: 100%;
     text-align: right;
     font-size: 12px;
-  }
-
-  .topline .topline-brand {
-    white-space: nowrap;
   }
 }
 
