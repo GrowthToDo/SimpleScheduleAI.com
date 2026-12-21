@@ -185,9 +185,9 @@ For most 25-bed hospitals the honest reading is 12-hour shifts as the backbone, 
 
 ## How SimpleScheduleAI Helps
 
-SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. It builds schedules for whichever pattern you choose, 8-hour, 12-hour, or a hybrid, and applies your coverage minimums for every shift type, your weekend distribution rules, and fatigue caps before a draft reaches you. For Texas Critical Access Hospitals, the same draft tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold, so a callout pickup does not quietly tip someone into unplanned overtime.
+SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. As of December 2026, it builds 12-hour schedules only: one day shift and one night shift on each unit. It applies your coverage minimums for both shifts, your weekend distribution rules, and fatigue caps before a draft reaches you. For Texas Critical Access Hospitals, the same draft tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold, so a callout pickup does not quietly tip someone into unplanned overtime.
 
-The [AI nurse scheduling](/ai-nurse-scheduling) engine handles the constraint math while the nurse manager keeps the judgment calls. See the full process on our [nurse scheduling software](/nurse-scheduling-software) page, read [how the scheduling process works](/how-it-works), or watch the AI apply fatigue and coverage constraints to a live roster in the [interactive simulator](/simulator). One honest limitation: the tool does not pick your shift length for you, and it is not the right fit for a facility whose roster is too thin to staff either pattern safely. In that case it shows you the coverage risk honestly, but it cannot create nurses who are not there.
+The [AI nurse scheduling](/ai-nurse-scheduling) engine handles the constraint math while the nurse manager keeps the judgment calls. See the full process on our [nurse scheduling software](/nurse-scheduling-software) page, read [how the scheduling process works](/how-it-works), or watch the AI apply fatigue and coverage constraints to a live roster in the [interactive simulator](/simulator). It has two honest limitations. It is not the right fit for a unit that runs 8-hour shifts or a hybrid. It also cannot fix a roster that is too thin to staff 12-hour shifts safely. In that case it shows you which shifts are short, but it cannot create nurses who are not there.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -202,14 +202,14 @@ The [AI nurse scheduling](/ai-nurse-scheduling) engine handles the constraint ma
 2. **Pull your last eight weeks and count callout gaps.** If they cluster and each costs a half-day of coverage, your 12-hour pattern is concentrating risk on a small group.
 3. **Confirm your FLSA overtime model.** Decide whether you run the standard 40-hour workweek or the 8-and-80 healthcare option. If you use 8-and-80, make sure the agreement was made before the work and is on record. Then check whether your scheduling tool tracks the threshold you actually use.
 4. **Set fatigue caps as hard rules, not guidelines.** Whatever pattern you run, cap consecutive shifts and require a recovery gap between night and day blocks, applied before posting rather than after a grievance.
-5. **Book a call with our team** to see how an automated draft would staff your roster on either pattern, with the coverage, fairness, and overtime guards already applied.
+5. **Book a call with our team** to see how an automated draft would staff your roster on 12-hour shifts, with the coverage, fairness, and overtime guards already applied.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI builds a compliant schedule for your shift pattern, with coverage, fairness, and overtime guards already applied. We build it, you approve it.
+    See how SimpleScheduleAI builds a compliant 12-hour schedule, with coverage, fairness, and overtime guards already applied. We build it, you approve it.
   </p>
   <a
     href="/how-it-works"
