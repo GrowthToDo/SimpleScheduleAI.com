@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "slug": "flexible-scheduling-nurses-small-hospital",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:01.541Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:01.842Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:06.939Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:06.964Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:07.032Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:07.032Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:07.033Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-21T15:45:07.034Z",
+      "contentHash": "4df616da775fe1a02a47fc4b112e14e869d7037519fdaba170e32060d3d78996"
+    }
+  },
+  "recorded": {
+    "proofread": {
+      "value": "READY",
+      "setBy": "feature-dev:code-reviewer (5 rounds, incl. themes T1-T30)",
+      "setAt": "2026-12-21T15:45:18.513Z",
+      "contentHash": "fe838ba1eebe7d2c6c646686294e13157b2f93fe4f42b768e23a1131d3abc1ed"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "general-purpose fact-check agent (4 rounds; its last two required sentences applied verbatim)",
+      "setAt": "2026-12-21T15:45:18.658Z",
+      "contentHash": "fe838ba1eebe7d2c6c646686294e13157b2f93fe4f42b768e23a1131d3abc1ed"
+    },
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder (Q1, Q2, Q4 answered in chat 2026-12-21; Q3 skipped)",
+      "setAt": "2026-12-21T15:45:18.805Z",
+      "contentHash": "fe838ba1eebe7d2c6c646686294e13157b2f93fe4f42b768e23a1131d3abc1ed"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder (chat 2026-12-21: 'Once done, take it live without indexnow and GSC')",
+      "setAt": "2026-12-21T15:45:18.942Z",
+      "contentHash": "fe838ba1eebe7d2c6c646686294e13157b2f93fe4f42b768e23a1131d3abc1ed"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 71.4,
+        "headings": 85.7,
+        "actionability": 71.4,
+        "attention": 92.9
+      },
+      "overall": 77.5,
+      "counts": {
+        "sections": 14,
+        "rereads": 13,
+        "undefinedTerms": 11,
+        "headingsAnswered": 12,
+        "mondayActions": 5,
+        "blockedActions": 2,
+        "quitPoints": 1
+      },
+      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-12-21T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "run (first day of each run)",
+          "cyclical scheduling",
+          "paid hours",
+          "federal 40-hour rule",
+          "clinical nurse specialist",
+          "licensed practical nurse (post otherwise says LVN)",
+          "42 CFR",
+          "26 TAC",
+          "AI-native",
+          "the draft",
+          "benchmark"
+        ],
+        "mondayActions": [
+          "List every flexible arrangement I already have, including unwritten ones",
+          "Work out my weekend limit: yearly weekend shifts divided by 52, rounded up, subtracted from the nurses who share weekends",
+          "Copy the sample agreement and fill it in for the oldest unwritten arrangement, with a six-month review date",
+          "Check qualifications, weekly hours and 11 hours of rest before approving the next swap",
+          "Send medical, pregnancy or religious requests to HR before answering"
+        ],
+        "blockedActions": [
+          "Count my spare shifts from last year's payroll report: I could not tell how shifts worked minus shifts to fill would show a spare, or whether overtime and extra shifts count",
+          "Compare a yes with a no when a nurse may leave: 137 a year, 33 open shifts and 45 every year were all given, and I could not tell which to compare"
+        ],
+        "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Table of Contents",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Is Flexible Scheduling for Nurses?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does Flexible Scheduling Help Hospitals Keep Nurses?",
+            "rereadCount": 0,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "Which Flexible Scheduling Options Can a Small Hospital Offer?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Which Flexible Nurse Schedules Leave No Shifts Open?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does a No-Weekends Schedule Cost the Other Nurses?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Happens When a Full-Time Nurse Drops to Part-Time?",
+            "rereadCount": 5,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "Do 4-Hour and 10-Hour Nursing Shifts Work at a Small Hospital?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What Should a Flexible Schedule Agreement for a Nurse Say?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Help With Flexible Scheduling?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Sources",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-12-21T10:56:31.597Z",
+      "contentHash": "7c307499ad6702f5d3c522493ace25761fdd3b2df1ef24d651a9ac3ea59ae3d8"
+    }
+  }
+}

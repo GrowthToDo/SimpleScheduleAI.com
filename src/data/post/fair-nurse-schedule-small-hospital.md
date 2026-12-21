@@ -180,7 +180,7 @@ An uneven schedule is still fair when a written rule explains the gap and the ru
 
 **A written limit on certain days.** A nurse who cannot work Saturdays for a documented reason will have a lower weekend count. Write down the limit, who approved it and when it ends. Check with HR before you write a limit tied to a medical condition or religious observance.
 
-**Weekend exemptions.** In the example, one exemption costs every other nurse about 4 weekend shifts a year on 12-hour shifts, and about 7 on 8-hour shifts. That is a fair thing to ask of a team when the reason is written down and the exemption has a review date. Some hospitals pay a separate crew to work only weekends, called a Baylor shift, and our guide to the [Baylor shift](/blog/what-is-a-baylor-shift) covers what that does to everyone else.
+**Weekend exemptions.** In the example, one exemption costs every other nurse about 4 weekend shifts a year on 12-hour shifts, and about 7 on 8-hour shifts. That is a fair thing to ask of a team when the reason is written down and the exemption has a review date. Our guide to [flexible scheduling for nurses](/blog/flexible-scheduling-nurses-small-hospital) works out how many exemptions a roster can carry, and has sample wording for the agreement. Some hospitals pay a separate crew to work only weekends, called a Baylor shift, and our guide to the [Baylor shift](/blog/what-is-a-baylor-shift) covers what that does to everyone else.
 
 Write these rules down. When a nurse asks why their weekend count is higher than a colleague's, the written rule explains the difference. Without it, the same gap looks like favoritism.
 

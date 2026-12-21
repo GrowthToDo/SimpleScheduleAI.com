@@ -1159,6 +1159,14 @@
     "note": "Newsroom 2026-12-14. Peg: Nurse.org roundup (2026-12-11) of Wired, AI Now, NNU survey and Russell v. HCA. 'hca timpani' 720/mo, 1,300 Oct-Nov 2026 (DFS); SERP is HCA employee/app pages plus Becker's, no buyer-side analysis. Hook: 1 percent of requested days off on a 15-nurse staff = about 8 a year (illustrative). Brief docs/seo/briefs/2026-12-hca-timpani-ai-nurse-scheduling-small-hospital.md."
   },
   {
+    "slug": "flexible-scheduling-nurses-small-hospital",
+    "type": "post",
+    "url": "/blog/flexible-scheduling-nurses-small-hospital",
+    "primaryKeyword": "flexible scheduling for nurses",
+    "pillar": "/critical-access-hospital-scheduling",
+    "note": "Plan docs/seo/next-15-blogs-2026-11.md #9, drafted 2026-12-21. 'flexible scheduling for nurses' 170/mo. Split: owns the list of flexible arrangements a manager can offer and what each costs the rest of the schedule; self-scheduling stays with cyclical-scheduling-vs-self-scheduling-small-hospital and self-scheduling-problems-critical-access-hospital, weekend counts with fair-nurse-schedule-small-hospital. Brief docs/seo/briefs/2026-12-flexible-scheduling-nurses-small-hospital.md."
+  },
+  {
     "slug": "nurse-fatigue-scheduling-small-hospital",
     "type": "post",
     "url": "/blog/nurse-fatigue-scheduling-small-hospital",

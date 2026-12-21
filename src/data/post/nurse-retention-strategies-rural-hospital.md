@@ -68,7 +68,7 @@ The retention strategies a rural nurse manager controls week to week are all sch
 
 **Distribute nights, weekends, and holidays transparently.** Track who has worked recent hard shifts, then rotate the burden so it does not concentrate on the same names. A holiday rotation that visibly moves year to year does more for morale than a one-time bonus, because it signals the load is shared.
 
-**Publish schedules far in advance.** Posting at least two weeks ahead, further for holidays, lets nurses arrange childcare, sleep, and family time. Predictability is a retention benefit that costs nothing, and its absence is a common reason nurses leave for a steadier employer.
+**Publish schedules far in advance.** Posting at least two weeks ahead, further for holidays, lets nurses arrange childcare, sleep, and family time. Predictability is a retention benefit that costs nothing, and its absence is a common reason nurses leave for a steadier employer. When a nurse needs more than notice, such as set days off or fewer hours, our guide to [flexible schedules for nurses](/blog/flexible-scheduling-nurses-small-hospital) shows which options leave no shifts open and which ones do.
 
 **Cap chronic overtime.** Watch each nurse's running hours and stop the slow drift where the reliable few are always pushed past their planned shifts. Protecting people from involuntary overtime protects your roster and keeps you inside [FLSA overtime thresholds](/blog/texas-nursing-overtime-compliance-cah).
 
