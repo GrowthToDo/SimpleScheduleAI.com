@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:39.547Z",
+      "checkedAt": "2026-12-21T17:03:50.597Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:39.864Z",
+      "checkedAt": "2026-12-21T17:03:50.898Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:53.556Z",
+      "checkedAt": "2026-12-21T17:03:52.046Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:53.582Z",
+      "checkedAt": "2026-12-21T17:03:52.056Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:53.650Z",
+      "checkedAt": "2026-12-21T17:03:52.119Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:53.650Z",
+      "checkedAt": "2026-12-21T17:03:52.119Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:53.651Z",
+      "checkedAt": "2026-12-21T17:03:52.120Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T16:56:53.655Z",
+      "checkedAt": "2026-12-21T17:03:52.120Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     }
   },
@@ -68,6 +68,18 @@
       "setBy": "founder (chat 2026-12-21: 'Once done, take it live without indexnow and GSC')",
       "setAt": "2026-12-21T15:45:18.942Z",
       "contentHash": "fe838ba1eebe7d2c6c646686294e13157b2f93fe4f42b768e23a1131d3abc1ed"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "npm run indexnow 2026-12-21 (163 URLs, 200)",
+      "setAt": "2026-12-21T17:03:50.220Z",
+      "contentHash": "a8a560fe8d33f560648bb7d3d1f9c58ad9778be94a786008c02c830ebacc0459"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "sitemap-index.xml submitted 2026-12-21, accepted, pending processing",
+      "setAt": "2026-12-21T17:03:50.362Z",
+      "contentHash": "a8a560fe8d33f560648bb7d3d1f9c58ad9778be94a786008c02c830ebacc0459"
     }
   },
   "overrides": [],
