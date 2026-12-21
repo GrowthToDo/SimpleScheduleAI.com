@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:50.597Z",
+      "checkedAt": "2026-12-21T17:04:19.319Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:50.898Z",
+      "checkedAt": "2026-12-21T17:04:19.614Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:52.046Z",
+      "checkedAt": "2026-12-21T17:04:21.015Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:52.056Z",
+      "checkedAt": "2026-12-21T17:04:21.033Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:52.119Z",
+      "checkedAt": "2026-12-21T17:04:21.104Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:52.119Z",
+      "checkedAt": "2026-12-21T17:04:21.104Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:52.120Z",
+      "checkedAt": "2026-12-21T17:04:21.105Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-21T17:03:52.120Z",
+      "checkedAt": "2026-12-21T17:04:21.106Z",
       "contentHash": "7f0e670e7fcb02832e4ec59f0caacc3c42aa9c225916e661f1cc3b38591f4656"
     }
   },
@@ -65,9 +65,9 @@
     },
     "founderApproval": {
       "value": "YES",
-      "setBy": "founder (chat 2026-12-21: 'Once done, take it live without indexnow and GSC')",
-      "setAt": "2026-12-21T15:45:18.942Z",
-      "contentHash": "fe838ba1eebe7d2c6c646686294e13157b2f93fe4f42b768e23a1131d3abc1ed"
+      "setBy": "founder, 2026-12-21: 'Submit it' after live review",
+      "setAt": "2026-12-21T17:04:19.096Z",
+      "contentHash": "a8a560fe8d33f560648bb7d3d1f9c58ad9778be94a786008c02c830ebacc0459"
     },
     "indexNow": {
       "value": "DONE",
@@ -79,6 +79,12 @@
       "value": "DONE",
       "setBy": "sitemap-index.xml submitted 2026-12-21, accepted, pending processing",
       "setAt": "2026-12-21T17:03:50.362Z",
+      "contentHash": "a8a560fe8d33f560648bb7d3d1f9c58ad9778be94a786008c02c830ebacc0459"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder, 2026-12-21: 'Submit it' after being told that also OKs the photo",
+      "setAt": "2026-12-21T17:04:18.960Z",
       "contentHash": "a8a560fe8d33f560648bb7d3d1f9c58ad9778be94a786008c02c830ebacc0459"
     }
   },
