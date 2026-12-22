@@ -82,6 +82,20 @@ Balanced. Raw output: `docs/seo/data/worked-example-2026-11-23/` (kept locally, 
 the first was NOT-READY because the preference flags were mislabelled; after the fixes the second review's two blockers
 were fixed too. The hold below runs to 2026-12-30.
 
+## Hold overlap (2026-12-22, founder-asked fact fixes)
+
+The app changed on 2026-12-20 (1.28.0: two options, 23 rules) and the founder asked for every page and post to
+match it. That touched all four held pages inside the window:
+
+- /nurse-scheduling-software: sentence fixes in commit b0151d0e, then the worked example re-run on 1.28.0 and
+  rewritten (same H2, same hospital and dates, one-column table: 252 of 252, 0 safety breaks, 0 overtime, 15 flags,
+  Cost option not offered). Raw output is in the side-session notes folder `worked-example-1.28/`, not committed.
+- The three held blog posts: sentence-level fact fixes only (commits 74c69bd2 and 465f2007), titles, headings and
+  links unchanged.
+
+When reading the 2026-12-30 result: the tested section existed for the whole window and kept its shape, so a move
+still says something about the section. The last 8 days carry the new numbers, so treat a small move as noise.
+
 ## Hold list (2026-11-23, founder-approved)
 
 To keep the week 2 test readable, no other edits and no site-wide sweeps touch these pages until 30 days after
