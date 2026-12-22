@@ -40,8 +40,8 @@
     { label: '10-hour rest between shifts', rules: ['rest10h'] },
     { label: 'No 6th consecutive day', rules: ['maxConsecutive5'] },
     { label: 'Charge nurse on every shift', rules: ['chargeCoverage'] },
-    { label: 'Right skill mix (RNs + aides)', rules: ['rnCoverage', 'supportCoverage'] },
-    { label: 'Under 60 hours per nurse', rules: ['maxHours60'] },
+    { label: 'Staffed by role (RNs and aides)', rules: ['rnCoverage', 'supportCoverage'] },
+    { label: 'No more than 60 hours in 7 days', rules: ['maxHours60'] },
     { label: 'Approved leave respected', rules: ['approvedLeave'] },
   ];
 
@@ -153,9 +153,9 @@
     const g = coverageGaps.find((x) => x.day !== undefined) ?? coverageGaps[0]!;
     const where = g.day !== undefined && g.type !== undefined ? `${DAY_NAMES[g.day]} ${g.type} shift` : 'This shift';
     if (coverageGaps.some((x) => x.rule === 'chargeCoverage'))
-      return `${where} still needs a charge nurse — only a charge-qualified RN can cover the charge seat.`;
+      return `${where} still needs a charge nurse: only a charge-qualified RN can cover the charge seat.`;
     if (coverageGaps.some((x) => x.rule === 'rnCoverage'))
-      return `${where} still needs another registered nurse — an aide (LPN/CNA) can't fill a nursing seat.`;
+      return `${where} still needs another registered nurse: an LPN or CNA can't fill a registered nurse seat.`;
     return `${where} still needs a support aide (an LPN or CNA).`;
   });
 
@@ -264,12 +264,12 @@
         pushUndo();
         schedule = trial;
         track('demo_break_attempt', { nurse: nurse.name, rule_target: 'maxConsecutive5' });
-        stressNote = `Stress test: we stacked ${nurse.name} onto Mon–Fri — 5 days straight, ${nurseHoursInWeek(schedule, nurse.id)}h (the weekly cap). Now try adding them to Saturday.`;
+        stressNote = `Stress test: we stacked ${nurse.name} onto Monday to Friday: 5 days straight, ${nurseHoursInWeek(schedule, nurse.id)}h (the 60 hour limit). Now try adding them to Saturday.`;
         picker = { day: sixth, type: 'day', mode: 'breakit', kind: 'rn', highlightId: nurse.id };
         return;
       }
     }
-    flash('Could not set up a stress test on this roster — try a call-out instead.');
+    flash('Could not set up a stress test on this roster. Try a call-out instead.');
   }
 
   // ── 3. CALL-OUTS — each leaves a role-specific gap the picker fills by skill. ──
@@ -336,10 +336,10 @@
         const label =
           stillNeeds === 'charge' ? 'a charge-qualified RN' : stillNeeds === 'rn' ? 'another RN' : 'a support aide (LPN/CNA)';
         track('demo_callout_resolved', { nurse: c.nurse.name, stillNeeds });
-        flash(`${c.nurse.name} fills the seat — but the shift still needs ${label}.`);
+        flash(`${c.nurse.name} fills the seat, but the shift still needs ${label}.`);
       } else {
         track('demo_callout_resolved', { nurse: c.nurse.name });
-        flash(`${c.nurse.name} picked up the shift. Gap filled, still zero violations.`);
+        flash(`${c.nurse.name} picked up the shift. Gap filled.`);
       }
       didCallout = true; // tour: the call-out step is done
     }
@@ -367,7 +367,7 @@
     schedule = [...base, { nurseId: c.nurse.id, day: p.day, type: p.type }];
     if (p.mode === 'breakit') didBreak = true; // tour: the "try to break a rule" step is done
     track('demo_force_violation', { nurse: c.nurse.name, rule: c.violations[0]?.rule });
-    flash(`Forced — and flagged: ${reason}`);
+    flash(`Forced and flagged: ${reason}`);
     picker = null;
   }
 
@@ -436,11 +436,10 @@
 <div class="ssa-root">
 <section class="ssa-demo" aria-labelledby="ssa-demo-title">
   <header class="ssa-head">
-    <span class="ssa-badge"><span aria-hidden="true">●</span> Demo data — not a real hospital</span>
-    <h2 id="ssa-demo-title">Build a safe ICU week in under a minute.</h2>
+    <span class="ssa-badge"><span aria-hidden="true">●</span> Demo data, not a real hospital</span>
+    <h2 id="ssa-demo-title">Build an ICU week in under a minute.</h2>
     <p class="ssa-sub">
-      One unit, one week, 17 fictional staff — RNs, LPNs and CNAs. The same explainable safety rules our
-      scheduling team relies on — every decision traceable, nothing hidden in a black box.
+      One unit, one week, 17 fictional staff: RNs, LPNs and CNAs. This small demo checks a few safety rules and says why it flags something. The full scheduler checks 23 rules: 14 safety and 9 fairness.
     </p>
   </header>
 
@@ -450,10 +449,10 @@
       <h3>{phase === 'ready' ? 'Team this week' : 'The team available this week'}</h3>
       {#if phase === 'ready'}
         <span class="ssa-fair">
-          Balanced: {fairness.min}–{fairness.max}h each · weekends across {fairness.weekendNurses} people · nobody over 60h
+          Hours: {fairness.min} to {fairness.max}h each · weekends across {fairness.weekendNurses} people{fairness.max <= 60 ? ' · nobody over 60h' : ''}
         </span>
       {:else}
-        <span class="ssa-fair">17 staff — 12 RNs, 2 LPNs, 3 CNAs · every shift gets the right mix</span>
+        <span class="ssa-fair">17 staff: 12 RNs, 2 LPNs, 3 CNAs · each shift has its own staffing by role</span>
       {/if}
     </div>
     <ul class="ssa-roster">
@@ -469,7 +468,7 @@
             {#if r.nurse.role === 'LPN'}<span class="ssa-badge2 lpn">LPN</span>{/if}
             {#if r.nurse.role === 'CNA'}<span class="ssa-badge2 cna">CNA</span>{/if}
             {#if r.nurse.employment === 'PRN'}<span class="ssa-badge2 prn">PRN · weekends</span>{/if}
-            {#if r.nurse.leaveDays}<span class="ssa-badge2 leave">on leave {(r.nurse.leaveDays ?? []).map(dayShort).join('–')}</span>{/if}
+            {#if r.nurse.leaveDays}<span class="ssa-badge2 leave">on leave {(r.nurse.leaveDays ?? []).map(dayShort).join(' and ')}</span>{/if}
           </span>
           <span class="ssa-rbar" aria-hidden="true"><span class="ssa-rfill" style="width:{Math.round((r.hours / 60) * 100)}%"></span></span>
           <span class="ssa-rhours">{r.hours}h</span>
@@ -485,7 +484,7 @@
         <button class="ssa-btn ssa-btn-primary ssa-btn-lg ssa-pulse-cta" onclick={build}>Fill all the slots →</button>
         {#if guide === 'fill'}<span class="ssa-cta-dot" aria-hidden="true"></span>{/if}
       </span>
-      <p class="ssa-hint">Every seat below is empty. <strong>Click to start</strong> — one click staffs the whole week, safely.</p>
+      <p class="ssa-hint">Every seat below is empty. <strong>Click to start</strong>: one click fills the whole demo week.</p>
     </div>
   {:else}
     <!-- Rule checklist -->
@@ -518,7 +517,7 @@
                 ? 'needs an RN'
                 : 'needs a support aide'}
           {:else}
-            {coveredShifts}/{totalShifts} shifts staffed · 0 violations
+            {coveredShifts}/{totalShifts} shifts staffed · nothing flagged
           {/if}
         </span>
         <div class="ssa-action-btns">
@@ -550,7 +549,7 @@
         <div class="ssa-alert ssa-warn" role="status">
           <span aria-hidden="true">○</span>
           <div>
-            <strong>{safetyBreaks.length > 0 ? "Plus a coverage gap — the shift isn't fully staffed." : "Coverage gap — safe, but the shift isn't fully staffed."}</strong>
+            <strong>{safetyBreaks.length > 0 ? "Plus a coverage gap: the shift isn't fully staffed." : "Coverage gap: the shift isn't fully staffed."}</strong>
             <span>{coverageSummary}</span>
           </div>
         </div>
@@ -569,8 +568,8 @@
   <div class="ssa-grid" role="table" aria-label="ICU weekly schedule">
     <div class="ssa-col-head" role="row" aria-hidden="true">
       <span></span>
-      <span>Day · 07:00–19:00</span>
-      <span>Night · 19:00–07:00</span>
+      <span>Day · 07:00 to 19:00</span>
+      <span>Night · 19:00 to 07:00</span>
     </div>
     {#each DAY_NAMES as name, d}
       <div class="ssa-day-row" role="row">
@@ -615,11 +614,11 @@
     <div class="ssa-deliver">
       <div class="ssa-deliver-item">
         <span class="ssa-deliver-icon" aria-hidden="true">⏳</span>
-        <span><strong>The boring part of the week — handled.</strong> By hand, a schedule like this takes hours of a nurse manager's week, every week.</span>
+        <span><strong>The boring part of the week, handled.</strong> By hand, a schedule like this takes hours of a nurse manager's week, every week.</span>
       </div>
       <div class="ssa-deliver-item">
         <span class="ssa-deliver-icon" aria-hidden="true">📨</span>
-        <span><strong>Every Thursday, it lands in your inbox.</strong> A clean PDF + Excel, already checked by our scheduling team. You review and approve — that's it.</span>
+        <span><strong>Every Thursday, it lands in your inbox.</strong> A clean PDF and Excel, already checked by our scheduling team. You review and approve.</span>
       </div>
     </div>
 
@@ -668,11 +667,11 @@
     <div class="ssa-sheet-head">
       <h3 id="ssa-picker-title">
         {#if p.mode === 'callout'}
-          {nurseById(p.calledOut ?? '').name} called out — find a {seatLabel(p.kind)}
+          {nurseById(p.calledOut ?? '').name} called out: find a {seatLabel(p.kind)}
         {:else if p.mode === 'breakit'}
           Who can take the {DAY_NAMES[p.day]} {p.type} shift?
         {:else}
-          {DAY_NAMES[p.day]} · {p.type === 'day' ? 'Day' : 'Night'} — fill the {seatLabel(p.kind)} seat
+          {DAY_NAMES[p.day]} · {p.type === 'day' ? 'Day' : 'Night'}: fill the {seatLabel(p.kind)} seat
         {/if}
       </h3>
       <button class="ssa-x" onclick={() => (picker = null)} aria-label="Close">✕</button>
@@ -680,14 +679,14 @@
 
     {#if p.mode === 'breakit' && p.highlightId}
       <p class="ssa-tip">
-        Tip: try assigning <strong>{nurseById(p.highlightId).name}</strong> — the engine will explain why it can't.
+        Tip: try assigning <strong>{nurseById(p.highlightId).name}</strong>. The demo will explain why it can't.
       </p>
     {:else if p.kind === 'charge'}
-      <p class="ssa-tip">This is the <span class="ssa-shield">⬢</span> charge seat — only a charge-qualified RN can take it.</p>
+      <p class="ssa-tip">This is the <span class="ssa-shield">⬢</span> charge seat: only a charge-qualified RN can take it.</p>
     {:else if p.kind === 'rn'}
-      <p class="ssa-tip">This is a registered-nurse seat — aides are reserved for support seats.</p>
+      <p class="ssa-tip">This is a registered-nurse seat. Aides are reserved for support seats.</p>
     {:else}
-      <p class="ssa-tip">This is a support-aide seat — for an LPN or CNA.</p>
+      <p class="ssa-tip">This is a support-aide seat, for an LPN or CNA.</p>
     {/if}
 
     <ul class="ssa-cands">

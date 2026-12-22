@@ -8,23 +8,33 @@
   const S = {
     mg: { name: 'Maria G.', role: 'RN', charge: true, bg: '#dfe9e4', fg: '#1f4538' },
     jw: { name: 'James W.', role: 'RN', charge: true, bg: '#dfe9e4', fg: '#1f4538' },
-    ed: { name: 'Emily D.', role: 'RN', charge: false, bg: '#dfe9e4', fg: '#1f4538' },
+    ed: { name: 'Emily D.', role: 'RN', charge: true, bg: '#dfe9e4', fg: '#1f4538' },
+    rp: { name: 'Rosa P.', role: 'RN', charge: true, bg: '#dfe9e4', fg: '#1f4538' },
+    ln: { name: 'Linda N.', role: 'RN', charge: true, bg: '#dfe9e4', fg: '#1f4538' },
+    kt: { name: 'Kim T.', role: 'RN', charge: true, bg: '#dfe9e4', fg: '#1f4538' },
     mb: { name: 'Michael B.', role: 'RN', charge: false, bg: '#dfe9e4', fg: '#1f4538' },
     sc: { name: 'Sarah C.', role: 'RN', charge: false, bg: '#dfe9e4', fg: '#1f4538' },
-    jr: { name: 'Jessica R.', role: 'LPN', charge: false, bg: '#ede9fe', fg: '#5b21b6' },
+    dh: { name: 'Devon H.', role: 'RN', charge: false, bg: '#dfe9e4', fg: '#1f4538' },
+    nv: { name: 'Nina V.', role: 'RN', charge: false, bg: '#dfe9e4', fg: '#1f4538' },
+    jr: { name: 'Jessica R.', role: 'LVN', charge: false, bg: '#ede9fe', fg: '#5b21b6' },
+    ta: { name: 'Tara A.', role: 'LVN', charge: false, bg: '#ede9fe', fg: '#5b21b6' },
+    bo: { name: 'Ben O.', role: 'LVN', charge: false, bg: '#ede9fe', fg: '#5b21b6' },
+    ms: { name: 'Marcus S.', role: 'LVN', charge: false, bg: '#ede9fe', fg: '#5b21b6' },
     jt: { name: 'Jennifer W.', role: 'CNA', charge: false, bg: '#e2e8f0', fg: '#334155' },
+    lp: { name: 'Luis P.', role: 'CNA', charge: false, bg: '#e2e8f0', fg: '#334155' },
+    ko: { name: 'Kara O.', role: 'CNA', charge: false, bg: '#e2e8f0', fg: '#334155' },
     aw: { name: 'Amanda W.', role: 'RN', charge: true, bg: '#dfe9e4', fg: '#1f4538' },
   };
 
-  // 7-day schedule (Mon Jun 2 – Sun Jun 8 2026)
+  // 7-day schedule (Mon Jun 1 to Sun Jun 7 2026)
   const DAYS = [
-    { lbl: 'Mon', dt: 'Jun 2', wk: false, day: ['mg', 'ed', 'jr', 'jt'], dR: 4, night: ['jw', 'mb', 'sc'], nR: 3 },
-    { lbl: 'Tue', dt: 'Jun 3', wk: false, day: ['jw', 'sc', 'mb', 'jt'], dR: 4, night: ['mg', 'ed', 'jr'], nR: 3 },
-    { lbl: 'Wed', dt: 'Jun 4', wk: false, day: ['mg', 'ed', 'sc', 'jt'], dR: 4, night: ['jw', 'mb', 'jr'], nR: 3 },
-    { lbl: 'Thu', dt: 'Jun 5', wk: false, day: ['jw', 'ed', 'jr', 'jt'], dR: 4, night: ['mg', 'mb', 'sc'], nR: 3 },
-    { lbl: 'Fri', dt: 'Jun 6', wk: false, day: ['mg', 'sc', 'mb', 'jt'], dR: 4, night: ['jw', 'ed', 'jr'], nR: 3 },
-    { lbl: 'Sat', dt: 'Jun 7', wk: true, day: ['jw', 'mb', 'jt'], dR: 3, night: ['mg', 'sc'], nR: 2 },
-    { lbl: 'Sun', dt: 'Jun 8', wk: true, day: ['mg', 'ed', 'jr'], dR: 3, night: ['jw', 'mb'], nR: 2 },
+    { lbl: 'Mon', dt: 'Jun 1', wk: false, day: ['rp', 'ed', 'jr', 'lp'], dR: 4, night: ['kt', 'nv', 'bo'], nR: 3 },
+    { lbl: 'Tue', dt: 'Jun 2', wk: false, day: ['jw', 'dh', 'ta', 'jt'], dR: 4, night: ['ed', 'mb', 'ms'], nR: 3 },
+    { lbl: 'Wed', dt: 'Jun 3', wk: false, day: ['ln', 'sc', 'bo', 'ko'], dR: 4, night: ['rp', 'mb', 'ms'], nR: 3 },
+    { lbl: 'Thu', dt: 'Jun 4', wk: false, day: ['mg', 'kt', 'ta', 'lp'], dR: 4, night: ['jw', 'dh', 'jr'], nR: 3 },
+    { lbl: 'Fri', dt: 'Jun 5', wk: false, day: ['ln', 'nv', 'ms', 'jt'], dR: 4, night: ['kt', 'sc', 'ta'], nR: 3 },
+    { lbl: 'Sat', dt: 'Jun 6', wk: true, day: ['ln', 'mb', 'ko'], dR: 3, night: ['mg', 'sc'], nR: 2 },
+    { lbl: 'Sun', dt: 'Jun 7', wk: true, day: ['rp', 'jw', 'ko'], dR: 3, night: ['ed', 'nv'], nR: 2 },
   ];
 
   // Flat sequence: walk row-by-row, day then night
@@ -46,38 +56,38 @@
       type: 'Float Pool',
       tBg: '#dfe9e4',
       tFg: '#1f4538',
-      pros: ['Available · no conflicts', 'Charge qualified', '0h OT risk', '14h rest ✓'],
+      pros: ['Trained on this unit', 'Charge qualified', 'No overtime', '10h+ rest ✓'],
       flags: [],
     },
     {
       rank: 2,
-      id: 'pc',
-      name: 'Patricia C.',
-      type: 'Per Diem',
-      tBg: '#dcfce7',
-      tFg: '#166534',
-      pros: ['PRN availability confirmed', 'Charge qualified'],
-      flags: ['36h week → OT risk'],
-    },
-    {
-      rank: 3,
       id: 'cs',
       name: 'Carol S.',
       type: 'Part-Time',
       tBg: '#f3f4f6',
       tFg: '#374151',
-      pros: ['Available'],
-      flags: ['Only 11h rest since last shift'],
+      pros: ['Charge qualified', 'No overtime'],
+      flags: ['Prefers day shifts'],
+    },
+    {
+      rank: 3,
+      id: 'pc',
+      name: 'Patricia C.',
+      type: 'Per Diem',
+      tBg: '#dcfce7',
+      tFg: '#166534',
+      pros: ['Offered this date', 'Charge qualified'],
+      flags: ['36h this week → overtime'],
     },
   ];
 
   const ANN = {
-    1: { icon: '✦', text: 'AI filling shifts. 13 compliance rules enforced on every slot', bg: BLUE, fg: '#fff', spin: false },
-    2: { icon: '⟳', text: 'Validating 13 compliance + 9 fairness rules…', bg: '#1a2332', fg: '#fff', spin: true },
-    3: { icon: '✓', text: 'Schedule complete · All 45 shifts staffed · Post-ready', bg: '#16a34a', fg: '#fff', spin: false },
-    4: { icon: '⚠', text: 'Callout received · Scanning 33 staff for coverage', bg: '#ea580c', fg: '#fff', spin: false },
-    5: { icon: '⚡', text: '3 candidates ranked by availability, OT risk & fairness', bg: BLUE, fg: '#fff', spin: false },
-    6: { icon: '✓', text: 'Coverage confirmed in 1 click · Audit trail logged', bg: '#16a34a', fg: '#fff', spin: false },
+    1: { icon: '✦', text: 'AI filling shifts. 14 safety rules checked on every slot', bg: BLUE, fg: '#fff', spin: false },
+    2: { icon: '⟳', text: 'Checking 14 safety + 9 fairness rules…', bg: '#1a2332', fg: '#fff', spin: true },
+    3: { icon: '✓', text: 'Draft complete · All 45 assignments filled · Ready for review', bg: '#16a34a', fg: '#fff', spin: false },
+    4: { icon: '⚠', text: 'Callout logged · Checking who can cover', bg: '#ea580c', fg: '#fff', spin: false },
+    5: { icon: '⚡', text: '3 eligible replacements ranked · No overtime first, agency last', bg: BLUE, fg: '#fff', spin: false },
+    6: { icon: '✓', text: 'Nurse said yes · Pick recorded in the change log', bg: '#16a34a', fg: '#fff', spin: false },
   };
 
   // Reactive state
@@ -185,7 +195,7 @@
               ruleIntervalId = setInterval(() => {
                 r++;
                 rules = r;
-                if (r >= 22) {
+                if (r >= 23) {
                   clearInterval(ruleIntervalId);
                   ruleIntervalId = null;
                   at(() => (phase = 3), 350);
@@ -202,7 +212,7 @@
       }, 2400);
 
       const fillDone = 2050 + TOTAL * 165 + 500;
-      const validateDone = fillDone + 22 * 85 + 350;
+      const validateDone = fillDone + 23 * 85 + 350;
       const phase3Hold = 3800;
       const calloutAt = validateDone + phase3Hold;
 
@@ -472,7 +482,7 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"
           ><polyline points="20 6 9 17 4 12" /></svg
         >
-        <span style="font-size:11px;font-weight:700;color:#15803d;">Amanda W. confirmed · Audit trail logged</span>
+        <span style="font-size:11px;font-weight:700;color:#15803d;">Amanda W. confirmed · Change log updated</span>
       {:else}
         <svg
           width="12"
@@ -485,7 +495,7 @@
           ><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg
         >
         <span style="font-size:11px;font-weight:700;color:#c2410c;"
-          >Callout: Emily Davis · Tue Jun 3 · Night Shift · Sick</span
+          >Callout: Emily Davis · Tue Jun 2 · Night Shift · Sick</span
         >
         <span style="margin-left:auto;font-size:9px;color:#9ca3af;">9:14 PM</span>
       {/if}
@@ -503,7 +513,7 @@
         <div>
           <div style="font-size:11px;font-weight:600;color:#111;">Finding replacements…</div>
           <div style="font-size:10px;color:#9ca3af;margin-top:1px;">
-            Checking 33 staff · 13 compliance rules · OT limits · charge qualification
+            Checking rest, hours, unit training and charge qualification
           </div>
         </div>
       </div>
@@ -514,7 +524,7 @@
           <div
             style="margin-bottom:8px;padding:5px 9px;background:#fffbeb;border-radius:7px;border:1px solid #fcd34d;font-size:10px;color:#92400e;font-weight:500;"
           >
-            ⚠ Emily held charge. Only charge-qualified nurses shown.
+            ⚠ Emily held charge, so each replacement shown is charge qualified.
           </div>
         {/if}
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">
@@ -599,7 +609,7 @@
         <div style="width:10px;height:10px;border-radius:50%;background:{c};"></div>
       {/each}
       <span style="margin-left:5px;font-size:10px;color:#6b7280;font-family:monospace;"
-        >ICU · Week of Jun 2-8, 2026</span
+        >ICU · Week of Jun 1 to 7, 2026</span
       >
       <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
         {#if phase === 3}
@@ -608,7 +618,7 @@
             style="font-size:10px;color:#16a34a;font-weight:700;display:flex;align-items:center;gap:3px;"
             ><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
               ><polyline points="20 6 9 17 4 12" /></svg
-            >22 rules · 0 violations</span
+            >23 rules checked</span
           >
         {/if}
         <button
@@ -669,11 +679,11 @@
       <span style="font-size:10px;color:#2d5a4a;font-weight:600;">Checking rules…</span>
       <div style="flex:1;height:3px;border-radius:9999px;background:#dce8e3;overflow:hidden;">
         <div
-          style="height:100%;background:{BLUE};border-radius:9999px;width:{(rules / 22) *
+          style="height:100%;background:{BLUE};border-radius:9999px;width:{(rules / 23) *
             100}%;transition:width .08s linear;"
         ></div>
       </div>
-      <span style="font-size:10px;font-weight:700;color:{BLUE};min-width:34px;">{rules}/22</span>
+      <span style="font-size:10px;font-weight:700;color:{BLUE};min-width:34px;">{rules}/23</span>
     </div>
 
     <!-- Column headers -->
@@ -728,7 +738,7 @@
             style="position:absolute;bottom:10px;right:10px;display:inline-flex;align-items:center;gap:6px;background:{ann.bg};color:{ann.fg};border-radius:9999px;padding:7px 14px;font-size:10px;font-weight:700;box-shadow:0 3px 14px rgba(0,0,0,0.2);max-width:380px;z-index:5;pointer-events:none;"
           >
             <span class={ann.spin ? 'spin' : ''} style="font-size:13px;">{ann.icon}</span>
-            {phase === 2 ? `Validating rule ${Math.min(rules, 22)} of 22…` : ann.text}
+            {phase === 2 ? `Validating rule ${Math.min(rules, 23)} of 23…` : ann.text}
           </div>
         {/key}
       {/if}
@@ -741,7 +751,7 @@
       <div style="display:flex;align-items:center;gap:4px;">
         <div style="width:6px;height:6px;border-radius:50%;background:{phase >= 3 ? '#22c55e' : '#d1d5db'};"></div>
         <span
-          >{phase >= 3 ? '22 rules validated · 0 violations' : phase === 2 ? `${rules}/22 rules…` : 'Pending validation'}</span
+          >{phase >= 3 ? '23 rules checked · 0 open shifts' : phase === 2 ? `${rules}/23 rules…` : 'Pending check'}</span
         >
       </div>
       <div style="display:flex;align-items:center;gap:4px;">
@@ -749,7 +759,7 @@
         <span>{filled}/{TOTAL} assignments filled</span>
       </div>
       <div style="margin-left:auto;display:flex;gap:4px;">
-        {#each ['PDF Ready', 'Excel Workbook', 'Manager Summary'] as l}
+        {#each ['Excel Workbook', 'Change Log'] as l}
           <span
             style="border-radius:9999px;border:1px solid #e5e7eb;background:#fff;padding:2px 7px;font-size:8px;font-weight:600;color:{phase >=
             3

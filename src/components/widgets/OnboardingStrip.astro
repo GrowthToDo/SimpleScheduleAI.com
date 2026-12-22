@@ -15,11 +15,11 @@ const { id, isDark = false, classes = {}, bg = await Astro.slots.render('bg') } 
 const steps = [
   {
     title: 'Send the Excel you already keep',
-    description: 'Your staff list and shift structure, as they are. No cleanup project.',
+    description: 'Your staff list and your 12-hour day and night shifts, as they are. No cleanup project.',
   },
   {
     title: 'We configure your rules',
-    description: 'Charge coverage, skill mix, on-call limits: mapped to your unit before your first cycle.',
+    description: 'Staff numbers by role, charge coverage, on-call limits: mapped to your unit before your first cycle.',
   },
   {
     title: 'You check a test cycle',
@@ -74,7 +74,7 @@ const steps = [
         <div class="mt-6 grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
           <div class="rounded-xl border border-hairline p-4">
             <p class="font-mono text-xs font-semibold text-muted">YourRoster.xlsx</p>
-            <p class="mt-1 text-sm text-muted">The staff Excel you already keep, uploaded as it is.</p>
+            <p class="mt-1 text-sm text-muted">The staff Excel you already keep. Send it as it is and we load it.</p>
           </div>
           <div class="flex items-center justify-center text-muted" aria-hidden="true">
             <span class="hidden sm:block">&rarr;</span>

@@ -1,7 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import SchemaOrg from '~/components/common/SchemaOrg.astro';
-import StoryVideo from '~/components/common/StoryVideo.astro';
 import DarkHero from '~/components/widgets/DarkHero.astro';
 import SchedulerDemoSection from '~/components/widgets/SchedulerDemoSection.astro';
 import ProductFlow from '~/components/widgets/ProductFlow.astro';
@@ -11,7 +10,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 const metadata = {
   title: 'Product Tour | AI Nurse Scheduling Software',
   description:
-    'Every shift covered, without leaning on the same few nurses. Nurse scheduling software for hospitals of 25 beds or fewer.',
+    'A fair schedule every cycle, without leaning on the same few nurses. Nurse scheduling software for hospitals of 25 beds or fewer.',
   robots: { index: false, follow: true },
   canonical: 'https://simplescheduleai.com/product',
 };
@@ -46,18 +45,19 @@ const softwareAppSchema = {
   operatingSystem: 'Web',
   url: 'https://simplescheduleai.com/product',
   description:
-    'AI-native nurse scheduling software for critical access hospitals. Generates balanced, fairness-optimized, and cost-optimized schedule drafts, ranks callout replacements, tracks the 40-hour weekly FLSA overtime threshold, and exports post-ready PDF and Excel schedules.',
+    'AI-native nurse scheduling software for critical access hospitals. Builds a fairness-optimized schedule draft, offers a cost-optimized option when it saves money, checks 23 rules, ranks callout replacements, tracks the 40-hour weekly FLSA overtime threshold, and exports Excel schedules.',
   audience: {
     '@type': 'Audience',
     audienceType: 'Nurse Managers, Directors of Nursing, CAH Administrators',
   },
   featureList: [
     'AI-generated nurse schedules',
-    'Three draft options: balanced, fairness-optimized, cost-optimized',
-    'Real-time callout replacement shortlist',
+    'Fairness-optimized draft, plus a cost-optimized option when it saves money',
+    '23 automated rule checks: 14 safety, 9 fairness',
+    'Ranked callout replacement shortlist',
     'Excel roster upload',
     'FLSA overtime threshold tracking',
-    'Audit trail logging',
+    'Change log of schedule changes',
   ],
   offers: {
     '@type': 'AggregateOffer',
@@ -77,34 +77,13 @@ const softwareAppSchema = {
   <DarkHero
     badge="For 25-bed hospitals"
     title={'Next month\'s schedule <span class="text-sage">in minutes, not weekends</span>'}
-    subtitle="Every shift covered, without leaning on the same few nurses. The AI builds your schedule, 22 automated rule checks validate every draft, you approve. Runs in the browser, nothing to install."
+    subtitle="A fair schedule every cycle. When your own nurses can't cover a shift, it turns to per diem and agency, not the same few nurses. The AI builds your schedule, 23 automated rule checks (14 safety, 9 fairness) validate every draft, you approve. Runs in the browser, nothing to install."
     actions={[
       { text: 'Try the interactive demo', href: '/simulator', variant: 'primary' },
       { text: 'Book a call with our team', href: ctaLink, variant: 'secondary' },
     ]}
   >
     <p class="text-sm text-ivory/50">The demo runs in your browser. No signup, no sales call first.</p>
-    <div class="mx-auto mt-10 max-w-4xl">
-      <StoryVideo
-        id="product-video"
-        tone="dark"
-        src="/videos/ssai-product-v4e.mp4"
-        poster="/videos/ssai-product-v4d-poster.jpg"
-        width={1280}
-        height={720}
-        soundLabel="Play with sound (1 min)"
-        cta={{
-          href: '/simulator',
-          label: 'Try the interactive demo',
-          from: 57.6,
-          left: 34,
-          top: 58.5,
-          width: 32,
-          height: 11,
-        }}
-        label="Product video with captions: a nurse calls out at 5:12 a.m.; the nursing leader's phone list and the CEO's overtime and agency costs both start in the schedule; SimpleScheduleAI builds next month as three drafts checked against 22 safety and fairness rules, and for a callout ranks nurses without overtime first and agency last, filled in one click"
-      />
-    </div>
   </DarkHero>
 
   <!-- Trust row: pre-launch credibility via what it plugs into and what it checks -->
@@ -112,10 +91,10 @@ const softwareAppSchema = {
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted" data-reveal>
         <span class="flex items-center gap-2"
-          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Excel roster in, PDF + Excel out</span
+          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Excel roster in, Excel schedule out</span
         >
         <span class="flex items-center gap-2"
-          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>22 automated rule checks per draft</span
+          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>23 automated rule checks per draft</span
         >
         <span class="flex items-center gap-2"
           ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Runs in the browser, nothing to install</span
@@ -167,7 +146,7 @@ const softwareAppSchema = {
   <SchedulerDemoSection
     tagline="Try it yourself"
     title="Watch it fill a week."
-    subtitle="The engine fills every slot against 22 rule checks, right in your browser. No signup."
+    subtitle="A sample week fills under safety rules, right in your browser. No signup."
     ctaText="Try the interactive demo"
     ctaHref="/simulator"
   />
@@ -190,31 +169,33 @@ const softwareAppSchema = {
             class="rounded-xl border border-hairline bg-white shadow-[0_14px_40px_-28px_rgb(26_35_50/0.22)] overflow-hidden flex-1 flex flex-col"
           >
             <div class="bg-primary px-4 py-3">
-              <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Cycle drafts</p>
-              <p class="text-sm font-bold text-white mt-0.5">Week of Jul 13 · Pick one of three</p>
+              <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Schedule options</p>
+              <p class="text-sm font-bold text-white mt-0.5">Jul 13 to 19 · Fairness is your draft</p>
             </div>
             <div class="p-4 space-y-3 flex-1">
               <div class="rounded-lg border-2 border-primary bg-primary/5 p-3">
                 <div class="flex items-center justify-between">
-                  <p class="text-sm font-semibold">Balanced</p>
-                  <span class="rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-700">Selected</span>
+                  <p class="text-sm font-semibold">Fairness Optimized</p>
+                  <span class="rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-700">Your draft</span
+                  >
                 </div>
-                <p class="mt-1 text-xs text-muted">Coverage 100% · Fairness 92 · Overtime 0h</p>
+                <p class="mt-1 text-xs text-muted">All shifts staffed · 1 overtime shift · 3 preferences not met</p>
               </div>
               <div class="rounded-lg border border-hairline p-3">
-                <p class="text-sm font-semibold">Fairness-optimized</p>
-                <p class="mt-1 text-xs text-muted">Coverage 100% · Fairness 97 · Overtime 4h</p>
-              </div>
-              <div class="rounded-lg border border-hairline p-3">
-                <p class="text-sm font-semibold">Cost-optimized</p>
-                <p class="mt-1 text-xs text-muted">Coverage 100% · Fairness 88 · Overtime 0h · Lowest premium hours</p>
+                <p class="text-sm font-semibold">Cost Optimized</p>
+                <p class="mt-1 text-xs text-muted">Same coverage · $420 lower estimated labor cost</p>
+                <p class="mt-1 text-xs text-amber-700">
+                  Dan B. would drop from 36h to 24h. Applying it needs a reason.
+                </p>
               </div>
             </div>
             <div class="border-t border-hairline px-4 py-2.5 bg-ivory">
-              <span class="text-xs text-muted">Every draft covers every shift. You pick the trade-off.</span>
+              <span class="text-xs text-muted"
+                >A Cost option appears only if it saves at least $50 with no less coverage.</span
+              >
             </div>
           </div>
-          <p class="mt-3 text-center text-xs text-muted">The AI builds three complete drafts each cycle.</p>
+          <p class="mt-3 text-center text-xs text-muted">A Fairness draft, plus a Cost option when it saves money.</p>
         </div>
 
         {/* Frame 2: rule check scan */}
@@ -225,46 +206,48 @@ const softwareAppSchema = {
             <div class="bg-primary px-4 py-3 flex items-center justify-between">
               <div>
                 <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Rule checks</p>
-                <p class="text-sm font-bold text-white mt-0.5">Draft validation</p>
+                <p class="text-sm font-bold text-white mt-0.5">Draft check</p>
               </div>
               <span class="rounded-full bg-white/20 border border-white/30 px-2.5 py-1 text-xs font-semibold text-white"
-                >21 / 21</span
+                >23 rules</span
               >
             </div>
             <div class="p-4 space-y-2.5 text-xs flex-1">
               <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>Charge nurse on every shift</span>
-              </div>
-              <div class="flex items-center gap-2">
                 <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >Skill mix holds on nights and weekends</span
+                  >Charge nurse on shifts that require one</span
                 >
               </div>
               <div class="flex items-center gap-2">
                 <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >40-hour weekly FLSA overtime threshold clear</span
+                  >Skill mix flagged if a shift is all one level</span
+                >
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
+                  >No more than 60 hours in any 7 days</span
                 >
               </div>
               <div class="rounded-lg bg-amber-50 border border-amber-200 p-2.5">
-                <p class="font-semibold text-amber-800">Caught before posting</p>
+                <p class="font-semibold text-amber-800">Flagged for your review</p>
                 <p class="mt-0.5 text-amber-700">
-                  Dan B. was headed to 41h. Swapped Thursday night to Emma C., zero overtime.
+                  Emma C. is at 48h, 8 hours over the 40-hour weekly FLSA overtime threshold.
                 </p>
               </div>
               <div class="flex items-center gap-2">
                 <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >Rest gaps between 12-hour stretches</span
+                  >10 hours of rest between shifts</span
                 >
               </div>
               <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>16 more checks, all passing</span>
+                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>18 more rules checked</span>
               </div>
             </div>
             <div class="border-t border-hairline px-4 py-2.5 bg-ivory">
-              <span class="text-xs text-muted">No rule can be quietly skipped.</span>
+              <span class="text-xs text-muted">Each flag says which rule and why.</span>
             </div>
           </div>
-          <p class="mt-3 text-center text-xs text-muted">22 automated checks validate every draft before you see it.</p>
+          <p class="mt-3 text-center text-xs text-muted">23 automated rule checks: 14 safety, 9 fairness.</p>
         </div>
 
         {/* Frame 3: callout shortlist */}
@@ -278,7 +261,7 @@ const softwareAppSchema = {
                 <p class="text-sm font-bold text-white mt-0.5">Tue 02:14 AM · Replacement shortlist</p>
               </div>
               <span class="rounded-full bg-white/20 border border-white/30 px-3 py-1 text-xs font-semibold text-white"
-                >3 candidates</span
+                >3 eligible</span
               >
             </div>
 
@@ -288,38 +271,32 @@ const softwareAppSchema = {
                   <p class="font-semibold text-sm">1. Jessica R. <span class="text-muted font-normal">RN</span></p>
                   <span class="rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-700">Best fit</span>
                 </div>
-                <p class="mt-1 text-xs text-muted">
-                  Night-qualified · 24h this week, no overtime risk · 2 weekends below rotation average
-                </p>
+                <p class="mt-1 text-xs text-muted">Night-qualified · 24h this week · no overtime</p>
               </div>
               <div class="py-4">
                 <div class="flex items-center justify-between">
                   <p class="font-semibold text-sm">2. Michael B. <span class="text-muted font-normal">RN</span></p>
-                  <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700"
-                    >Watch hours</span
-                  >
+                  <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">Overtime</span>
                 </div>
                 <p class="mt-1 text-xs text-muted">
-                  Night-qualified · 34h this week, overtime if extended · charge-eligible backup
+                  Night-qualified · 34h this week, this shift adds overtime · can take charge
                 </p>
               </div>
               <div class="py-4">
                 <div class="flex items-center justify-between">
-                  <p class="font-semibold text-sm">3. Amanda W. <span class="text-muted font-normal">LVN</span></p>
-                  <span class="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold text-gray-600">Role check</span>
+                  <p class="font-semibold text-sm">3. Agency nurse <span class="text-muted font-normal">RN</span></p>
+                  <span class="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold text-gray-600">Agency</span>
                 </div>
-                <p class="mt-1 text-xs text-muted">
-                  Available · skill mix holds only if paired with the on-shift RN · 18h this week
-                </p>
+                <p class="mt-1 text-xs text-muted">Qualified for the unit · agency is always listed last</p>
               </div>
             </div>
 
             <div class="flex items-center justify-between border-t border-hairline px-5 py-3 bg-ivory">
               <div class="flex items-center gap-1.5">
                 <span class="h-2 w-2 rounded-full bg-green-500"></span>
-                <span class="text-xs text-muted">FLSA thresholds checked · charge coverage holds</span>
+                <span class="text-xs text-muted">You make the call. The app never calls or texts.</span>
               </div>
-              <span class="text-xs font-medium text-primary">Ranked in 4s</span>
+              <span class="text-xs font-medium text-primary">With reasons</span>
             </div>
           </div>
 
@@ -337,7 +314,7 @@ const softwareAppSchema = {
                 <p class="text-sm font-bold text-white mt-0.5">Fri night · Awaiting your call</p>
               </div>
               <span class="rounded-full bg-white/20 border border-white/30 px-2.5 py-1 text-xs font-semibold text-white"
-                >Pre-checked</span
+                >Checked</span
               >
             </div>
             <div class="p-4 space-y-2.5 text-xs flex-1">
@@ -345,7 +322,7 @@ const softwareAppSchema = {
                 <p class="text-sm font-semibold">
                   Sarah C. gives away <span class="text-muted font-normal">Fri 19:00 to 07:00</span>
                 </p>
-                <p class="mt-0.5 text-muted">Requested from her phone, Tue 8:52 PM</p>
+                <p class="mt-0.5 text-muted">Requested from a phone, Tue 8:52 PM</p>
               </div>
               <div class="rounded-lg border border-hairline p-2.5">
                 <p class="text-sm font-semibold">
@@ -355,29 +332,29 @@ const softwareAppSchema = {
               </div>
               <div class="flex items-center gap-2">
                 <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >Skill mix holds on both shifts</span
+                  >Charge and ICU/ER skill rules hold</span
                 >
               </div>
               <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>No overtime created</span>
+                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>Approved leave respected</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>Rest gaps preserved</span>
+                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>Rest and 60-hour limits hold</span
+                >
               </div>
             </div>
             <div class="border-t border-hairline px-4 py-2.5 bg-ivory">
-              <span class="text-xs text-muted">One tap to approve; the schedule updates itself.</span>
+              <span class="text-xs text-muted">The other nurse accepts, then you approve.</span>
             </div>
           </div>
-          <p class="mt-3 text-center text-xs text-muted">Swaps arrive pre-checked against the same rules.</p>
+          <p class="mt-3 text-center text-xs text-muted">Swaps are checked against safety rules before approval.</p>
         </div>
       </div>
 
       <p class="mt-8 text-center text-xs text-muted" data-reveal>
-        Illustrative screens with sample data, matching the engine in the <a
-          href="/simulator"
-          class="text-primary underline">interactive demo</a
-        >.
+        Illustrative screens with sample data. The <a href="/simulator" class="text-primary underline"
+          >interactive demo</a
+        > runs a simplified engine.
       </p>
     </div>
   </section>
@@ -432,7 +409,7 @@ const softwareAppSchema = {
           </div>
           <div class="px-4 py-4">
             <p class="text-xs font-semibold uppercase tracking-wider text-muted">We do</p>
-            <p class="mt-1 text-sm">Run test cycles against your real roster until every rule holds</p>
+            <p class="mt-1 text-sm">Run test cycles against your real roster until the drafts fit your unit</p>
             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">You do</p>
             <p class="mt-1 text-xs text-muted italic">Nothing. We are testing.</p>
           </div>
@@ -484,7 +461,7 @@ const softwareAppSchema = {
               <p class="text-sm">Map your units and rules with you: charge coverage, skill mix, on-call limits</p>
             </div>
             <div class="px-4 py-5 border-l border-hairline">
-              <p class="text-sm">Run test cycles against your real roster until every rule holds</p>
+              <p class="text-sm">Run test cycles against your real roster until the drafts fit your unit</p>
             </div>
             <div class="px-4 py-5 border-l border-hairline">
               <p class="text-sm">Train your Director of Nursing on a full live cycle</p>
@@ -577,13 +554,13 @@ const softwareAppSchema = {
       {
         title: 'Do my nurses need to create accounts or download anything?',
         description:
-          'Nothing to download. Nurses get a portal built primarily for their phone, in the browser: schedule calendar, log a callout, request leave or swaps, and, for per-diem staff, keep availability current.<br /><br />The manager approves everything from the schedule side and can still export a post-ready PDF and Excel for the unit board.',
+          'Nothing to download. Nurses get a portal built primarily for their phone, in the browser: see their schedule, request leave or a swap, and, for per-diem staff, keep availability current. When the manager approves a leave request, those shifts open up and the nurses who are eligible to cover them can put their names forward from the same portal.<br /><br />The manager approves every request and every pick from the schedule side and can still export an Excel schedule for the unit board.',
       },
 
       {
         title: "What happens when there's a call-out at 2AM?",
         description:
-          'Log the callout and the system ranks the top 3 replacement candidates with reasons: skills, role, charge coverage, overtime risk. You pick one and reach out to that nurse; once they accept, you record it in the schedule and a corrected copy is ready to post.<br /><br />Three targeted calls instead of working down the whole roster.',
+          'Log the callout and the system ranks up to 3 eligible replacements in under two minutes, with reasons: role, charge coverage, hours that week, overtime. Agency is always listed last. You pick one and call that nurse; the app never calls or texts. Once they accept, you record it and the updated schedule is ready to export.<br /><br />Up to three targeted calls instead of working down the whole roster.',
       },
     ]}
   />

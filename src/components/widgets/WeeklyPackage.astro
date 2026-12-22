@@ -7,7 +7,7 @@ type Props = Widget;
 
 const { id, isDark = false, classes = {}, bg = await Astro.slots.render('bg') } = Astro.props;
 
-const title = 'Every Thursday: a post-ready schedule, scored options, and the audit trail';
+const title = 'Every Thursday: a post-ready schedule, a cost check, and the change log';
 const subtitle = 'Delivered at 3pm (or your chosen cadence). Just post and hand off.';
 
 const deliverables = [
@@ -17,20 +17,21 @@ const deliverables = [
   },
   {
     title: 'Keep working in Excel',
-    description: 'Workbook with the final schedule, exceptions log, and risk flags. Export → Edit → Re-import anytime.',
+    description: "Workbook with the schedule grid, leave and callouts, and each nurse's shifts.",
   },
   {
     title: 'Pick the trade-off, not the cells',
-    description: 'Multiple drafts scored by coverage, fairness, and cost. You pick the best fit.',
+    description:
+      'Your draft is the fairness option. A cheaper one is offered only when it saves at least $50 with no less coverage, and it names any nurse under contract who would lose hours.',
   },
   {
     title: 'Walk into Monday briefed',
     description:
-      'Manager summary: what we did this cycle (drafts built, callouts covered, changes applied), pending approvals, and budget impact.',
+      'Manager summary: what we did this cycle (schedule built, callouts covered, changes applied), pending approvals, and budget impact.',
   },
   {
     title: 'Answer the surveyor with a lookup',
-    description: 'Audit trail: complete history of every change: who, what, when.',
+    description: 'Change log: what changed and when, with the reason where one is required.',
   },
 ];
 ---
@@ -65,7 +66,7 @@ const deliverables = [
       <div class="bg-primary px-5 py-4 flex items-center justify-between">
         <div>
           <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">CAH Medical-Surgical Unit</p>
-          <p class="text-sm font-bold text-white mt-0.5">Week of Jun 2 to 8, 2026</p>
+          <p class="text-sm font-bold text-white mt-0.5">Week of Jun 1 to 7, 2026</p>
         </div>
         <span class="rounded-full bg-white/20 border border-white/30 px-3 py-1 text-xs font-semibold text-white"
           >PDF Ready</span
@@ -84,7 +85,7 @@ const deliverables = [
           </thead>
           <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
             <tr>
-              <td class="py-2.5 font-semibold">Mon Jun 2</td>
+              <td class="py-2.5 font-semibold">Mon Jun 1</td>
               <td class="py-2.5">
                 <p>Maria G. <span class="text-primary font-medium">Charge</span></p>
                 <p class="text-muted">Emily D. · Lisa A.</p>
@@ -95,7 +96,7 @@ const deliverables = [
               </td>
             </tr>
             <tr>
-              <td class="py-2.5 font-semibold">Tue Jun 3</td>
+              <td class="py-2.5 font-semibold">Tue Jun 2</td>
               <td class="py-2.5">
                 <p>Maria G. <span class="text-primary font-medium">Charge</span></p>
                 <p class="text-muted">Ashley J. · Amanda W.</p>
@@ -106,7 +107,7 @@ const deliverables = [
               </td>
             </tr>
             <tr>
-              <td class="py-2.5 font-semibold">Thu Jun 5</td>
+              <td class="py-2.5 font-semibold">Thu Jun 4</td>
               <td class="py-2.5">
                 <p>Maria G. <span class="text-primary font-medium">Charge</span></p>
                 <p class="text-muted">
@@ -131,12 +132,12 @@ const deliverables = [
         <div class="flex items-center gap-3">
           <div class="flex items-center gap-1.5">
             <span class="h-2 w-2 rounded-full bg-green-500"></span>
-            <span class="text-xs text-muted">22 rules validated · 0 violations</span>
+            <span class="text-xs text-muted">23 rules checked</span>
           </div>
           <span class="text-xs text-muted">·</span>
-          <span class="text-xs text-muted">3 fairness flags reviewed</span>
+          <span class="text-xs text-muted">3 fairness flags to review</span>
         </div>
-        <span class="text-xs font-medium text-primary">Thu 8:04 AM</span>
+        <span class="text-xs font-medium text-primary">Thu 3:00 PM</span>
       </div>
     </div>
   </div>

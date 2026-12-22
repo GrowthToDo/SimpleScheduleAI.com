@@ -27,13 +27,15 @@ const scenarios = [
 const commonScenarios = {
   title: 'Common CAH Scenarios We Handle',
   items: [
-    '7 PM call-out → System auto-finds top 3 replacements with reasons',
-    'Leave approved → Affected shifts get replacement candidates automatically',
-    'Weekend fairness complaints → No nurse should work more than 3 weekends per 6-week period',
-    'Junior-heavy shift → Competency pairing rules require a Level 4+ nurse on the shift',
+    '7 PM call-out → Up to 3 eligible replacements with reasons, agency last, ranked in under two minutes',
+    'Leave approved → The affected shifts come off and are listed to be filled',
+    'Census goes up or down → RN, LVN and CNA numbers follow the census you give us',
+    'Nurses who cover two units → Rest and hours are counted across both',
+    'Weekend fairness complaints → Saturday and Sunday count as one weekend, with a limit of 3 in 6 weeks by default, and anyone over it is flagged',
+    'Newer nurse in ICU or ER → A Level 2 nurse needs a Level 4 or higher RN on the same shift',
     'PRN scheduling chaos → Only scheduled on days they marked available',
-    'Holiday assignment disputes → Fair rotation tracked annually across the team',
-    'Who approved what? → Full audit trail of every change',
+    'Holiday assignment disputes → Holidays counted across the year, and a nurse above the average is flagged',
+    'What changed, and when? → A change log, with the reason where one is required',
   ],
 };
 ---

@@ -8,9 +8,9 @@ type Props = Widget;
 
 const { id, isDark = true, classes = {}, bg = await Astro.slots.render('bg') } = Astro.props;
 
-const title = 'Every schedule is compliant before it posts.';
+const title = 'Every schedule is checked before it posts.';
 const subtitle =
-  '13 rules protect safe staffing on every schedule. 9 more track fairness for your team. All checked automatically. Nothing slips through.';
+  '14 safety rules guard staffing on every schedule. A short shift posts only as a named open gap with a reason. 9 fairness rules are checked and flagged for your review.';
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
@@ -28,8 +28,8 @@ const subtitle =
     <!-- Left: existing text content -->
     <div class="text-left" data-reveal>
       <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-sage">What we check every cycle</p>
-      <div class="mb-2 text-8xl font-semibold font-heading text-sage sm:text-9xl leading-none" data-countup="22">
-        22
+      <div class="mb-2 text-8xl font-semibold font-heading text-sage sm:text-9xl leading-none" data-countup="23">
+        23
       </div>
       <p class="text-sm font-medium text-ivory/60 mb-4">rules checked on every schedule</p>
       <Headline

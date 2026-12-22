@@ -2,30 +2,33 @@
 
 > AI-native nurse scheduling service for Critical Access Hospitals
 > (CAHs, ≤25 beds) in Texas. The AI builds the schedule, our scheduling
-> team checks it, you approve. Reduces nurse overtime, automates callout
-> coverage, and supports Texas nursing compliance documentation.
+> team checks it, you approve. Checks overtime against the 40-hour week and ranks
+> callout replacements.
 
 ## Product
 
 SimpleScheduleAI is a web-based scheduling service that helps nurse managers
 at small rural hospitals generate optimized nurse schedules, handle last-minute
-callouts with ranked replacement shortlists, and maintain audit trails for
-regulatory compliance. It is not an EHR; it specializes exclusively in nurse
+callouts with ranked replacement shortlists, and keep a change log of schedule
+edits. It is not an EHR; it specializes exclusively in nurse
 workforce scheduling.
 
 ## Who It's For
 
 - Nurse Managers and Directors of Nursing (DONs) at Critical Access Hospitals
 - CAH Administrators and Hospital CEOs focused on reducing labor costs
-- Texas hospitals with ≤25 beds and ≤25 full-time nursing staff
+- Texas hospitals with 25 beds or fewer and up to 40 nurses on the roster (larger rosters and multi-facility groups by quote)
 
 ## Core Features
 
-- Excel roster upload (no complex IT integration required)
-- Three AI-generated schedule drafts: balanced, fairness-optimized, cost-optimized
-- Real-time callout replacement shortlist (ranked by availability, compliance, fairness)
-- Texas overtime compliance tracking and alerts
-- Audit trail logging for regulatory review
+- Excel roster upload (no IT integration; Excel files out)
+- Two schedule options: Fairness Optimized, and Cost Optimized only when it saves at least $50 without covering less
+- 23 rules checked: 14 safety and 9 fairness
+- Staffing by role (RN, LVN, CNA) from the census, on 12-hour day and night shifts
+- Open shifts named with a reason before posting
+- Callout shortlist of up to 3 eligible replacements, agency last (a person makes the call; no texting or phoning)
+- 40-hour weekly overtime threshold tracking
+- Change log of schedule edits and decisions
 
 ## Key Pages
 
@@ -40,7 +43,7 @@ workforce scheduling.
 ## Documentation
 
 - [FAQ](https://simplescheduleai.com/#faq)
-- [How It Works — Implementation Guide](https://simplescheduleai.com/how-it-works)
+- [How It Works: Implementation Guide](https://simplescheduleai.com/how-it-works)
 
 ## Company
 

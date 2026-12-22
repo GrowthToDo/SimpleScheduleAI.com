@@ -234,21 +234,21 @@ function roleFitViolation(nurse: Nurse, kind: SlotKind, day: DayIndex, type: Shi
   if (kind === 'charge') {
     const message =
       nurse.role !== 'RN'
-        ? `${nurse.name} is a ${nurse.role} — the charge nurse must be an RN.`
-        : `${nurse.name} isn't charge-qualified — the charge seat needs a charge-qualified RN.`;
+        ? `${nurse.name} is a ${nurse.role}. The charge nurse must be an RN.`
+        : `${nurse.name} isn't charge-qualified. The charge seat needs a charge-qualified RN.`;
     return { rule: 'chargeCoverage', ...at, message };
   }
   if (kind === 'rn') {
     return {
       rule: 'rnCoverage',
       ...at,
-      message: `${nurse.name} is a ${nurse.role} — this is a registered-nurse seat.`,
+      message: `${nurse.name} is a ${nurse.role}. This is a registered-nurse seat.`,
     };
   }
   return {
     rule: 'supportCoverage',
     ...at,
-    message: `${nurse.name} is an RN — this seat is for a support aide (LPN/CNA).`,
+    message: `${nurse.name} is an RN. This seat is for a support aide (LPN/CNA).`,
   };
 }
 
@@ -308,7 +308,7 @@ export function placementViolations(schedule: Schedule, cand: Assignment, ds: Da
     v.push({
       rule: 'icuCompetency',
       ...at,
-      message: `${name} isn't checked off for ICU yet — ICU shifts need an ICU-competent RN.`,
+      message: `${name} isn't checked off for ICU yet. ICU shifts need an ICU-competent RN.`,
     });
   }
   // Approved leave — never scheduled during it.
@@ -333,7 +333,7 @@ export function placementViolations(schedule: Schedule, cand: Assignment, ds: Da
       v.push({
         rule: 'rest10h',
         ...at,
-        message: `${name} would get only ${gap}h rest between shifts — under the 10-hour minimum.`,
+        message: `${name} would get only ${gap}h rest between shifts, under the 10-hour minimum.`,
       });
       restFlagged = true;
     }
@@ -346,14 +346,14 @@ export function placementViolations(schedule: Schedule, cand: Assignment, ds: Da
     v.push({
       rule: 'maxConsecutive5',
       ...at,
-      message: `${name} would be on their ${run}th day in a row — that breaks the 5-day-in-a-row limit.`,
+      message: `${name} would be on their ${run}th day in a row. That breaks the 5-day-in-a-row limit.`,
     });
   }
 
   // ≤60h in any rolling 7-day window.
   const hours = maxRolling7Hours(workedDays, cand.day);
   if (hours > 60) {
-    v.push({ rule: 'maxHours60', ...at, message: `${name} would reach ${hours}h this week — over the 60-hour limit.` });
+    v.push({ rule: 'maxHours60', ...at, message: `${name} would reach ${hours}h this week, over the 60-hour limit.` });
   }
 
   return v;
@@ -379,7 +379,7 @@ export function checkSchedule(schedule: Schedule, ds: Dataset = DATASET): Violat
         rule: 'chargeCoverage',
         day: shift.day,
         type: shift.type,
-        message: `${where} has no charge nurse — every shift needs a charge-qualified RN.`,
+        message: `${where} has no charge nurse. Every shift needs a charge-qualified RN.`,
       });
     }
     if (c.rn < shift.charge + shift.rn) {

@@ -36,54 +36,50 @@ const articleSchema = {
     logo: { '@type': 'ImageObject', url: 'https://simplescheduleai.com/images/logo.png' },
   },
   datePublished: '2026-03-31T00:00:00Z',
-  dateModified: '2026-11-09T00:00:00Z',
+  dateModified: '2026-12-22T00:00:00Z',
 };
+
+const faqs = [
+  {
+    title: 'What are the staffing requirements for critical access hospitals?',
+    description:
+      'Under 42 CFR 485.631(a)(5), a critical access hospital must have a registered nurse, clinical nurse specialist, or licensed practical nurse on duty whenever it has one or more inpatients. Texas adds an RN rule: 26 TAC 505.41(o)(2)(D) requires a registered nurse on duty in each building with a nursing unit where patients are present. So in Texas, a night covered only by an LPN can meet that one federal on-duty provision but not the state rule. Neither rule sets a nurse-to-patient ratio. Texas requires a written nurse staffing plan instead, under Texas Health and Safety Code 257.003. Building layout and licensing affect how the Texas rule applies, so confirm the details with your compliance lead.',
+  },
+  {
+    title: 'How do CAHs handle nurse callouts without a large float pool?',
+    description:
+      'Most CAHs rely on manual phone trees when a nurse calls out, a process that often ends in overtime or uncovered shifts. SimpleScheduleAI returns a ranked list of up to 3 eligible replacements, with reasons, in under two minutes. A person still makes the call.',
+  },
+  {
+    title: 'What is the best scheduling software for a 25-bed hospital?',
+    description:
+      'SimpleScheduleAI is purpose-built for CAHs: no IT integration required, 3 to 5 business days of onboarding via Excel upload, 23 scheduling rules checked, a ranked callout replacement list, and a fairness schedule with a cheaper option when there is a real one.',
+  },
+  {
+    title: 'How much time do nurse managers spend on scheduling?',
+    description:
+      "CAH nurse managers spend 8 to 12 hours per week on scheduling tasks. At a $50/hr loaded rate, that's a $26,000 annual administrative burden, before counting overtime costs from coverage gaps.",
+  },
+  {
+    title: 'Can scheduling software help with Texas nursing compliance?',
+    description:
+      'Yes. Scheduling software can flag hours over 40 a week and keep a log of schedule changes with the time of each one. SimpleScheduleAI sends you that change record on request; it does not produce CMS-formatted documents.',
+  },
+  {
+    title: 'How does AI scheduling work for small hospitals?',
+    description:
+      'You provide the nurse roster, shift rules and staffing numbers by census level. The AI builds a schedule that puts fairness first and checks it against 23 rules, 14 for safety and 9 for fairness. A cheaper option is offered only when it saves at least $50 without covering less. The nurse manager reviews and approves the final schedule.',
+  },
+];
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What are the staffing requirements for critical access hospitals?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Under 42 CFR 485.631(a)(5), a critical access hospital must have a registered nurse, clinical nurse specialist, or licensed practical nurse on duty whenever it has one or more inpatients. Texas adds an RN rule: 26 TAC 505.41(o)(2)(D) requires a registered nurse on duty in each building with a nursing unit where patients are present. So in Texas, a night covered only by an LPN meets the federal rule but not the state rule. Neither rule sets a nurse-to-patient ratio. Texas requires a written nurse staffing plan instead, under Texas Health and Safety Code 257.003. Building layout and licensing affect how the Texas rule applies, so confirm the details with your compliance lead.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How do critical access hospitals handle nurse callouts?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Most CAHs rely on a manual phone tree when a nurse calls out: the charge nurse or manager calls available staff until someone agrees to come in. This process typically takes 1 to 3 hours and often results in overtime. Automated callout coverage tools generate a replacement shortlist instantly from available, qualified staff.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What scheduling software is designed for critical access hospitals?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Most nurse scheduling software is built for large health systems. SimpleScheduleAI is purpose-built for critical access hospitals: no IT integration required, Excel roster upload, 3 to 5 business days of onboarding, FLSA overtime threshold tracking built in, and a ranked callout replacement shortlist for immediate coverage needs.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does a nurse manager spend on scheduling at a critical access hospital?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "CAH nurse managers spend an average of 8 to 12 hours per week on manual scheduling tasks, including building the schedule, handling callouts, tracking overtime, and managing schedule changes. At a $50/hr loaded rate, that's a $26,000 annual administrative burden that scheduling software can reduce to 1 to 2 hours per week.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How does AI scheduling work for small hospitals?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'AI scheduling for small hospitals works by uploading the nurse roster, shift rules, and compliance requirements, then generating multiple draft schedule options, typically balanced (equitable shift distribution), fairness-optimized (minimizing repeated undesirable shifts), and cost-optimized (minimizing overtime cost). The nurse manager reviews and approves the final schedule.',
-      },
-    },
-  ],
+  mainEntity: faqs.map(({ title, description }) => ({
+    '@type': 'Question',
+    name: title,
+    acceptedAnswer: { '@type': 'Answer', text: description },
+  })),
 };
 
 const breadcrumbSchema = {
@@ -119,7 +115,7 @@ const breadcrumbSchema = {
       <p class="not-prose text-sm text-muted dark:text-slate-400 mb-8">
         By <a href="/about/pradeep-pandey" class="text-muted dark:text-slate-300 underline decoration-dotted"
           >Pradeep Pandey</a
-        > · Published March 31, 2026 · Updated November 9, 2026
+        > · Published March 31, 2026 · Updated December 22, 2026
       </p>
 
       <div class="not-prose mb-10 border-l-2 border-primary/60 pl-5">
@@ -170,9 +166,10 @@ const breadcrumbSchema = {
 
       <h2>What Are the Core Scheduling Challenges at Critical Access Hospitals?</h2>
       <p>
-        Five problems repeat across nearly every CAH we interviewed: manual roster management, callout coverage gaps,
-        overtime creep, fairness conflicts, and compliance documentation. Each costs you directly: lost weekend time,
-        uncontrolled overtime payroll, staff burnout, and audit risk. Each worsens with spreadsheets.
+        Five problems repeat across nearly every critical access hospital we interviewed: manual roster management,
+        callout coverage gaps, overtime creep, fairness conflicts, and compliance documentation. Each costs you
+        directly: lost weekend time, uncontrolled overtime payroll, staff burnout, and audit risk. Each worsens with
+        spreadsheets.
       </p>
       <ul>
         <li>
@@ -279,9 +276,10 @@ const breadcrumbSchema = {
         </table>
       </div>
       <p>
-        The difference shows up at night. An overnight shift covered only by an LPN meets the federal rule but fails the
-        Texas rule, because Texas wants a registered nurse in every building with patients. Building layout and how the
-        hospital is licensed affect how the Texas rule applies, so confirm the details with your compliance lead.
+        The difference shows up at night. An overnight shift covered only by an LPN can meet that one federal on-duty
+        provision, which is not the whole of a hospital's federal staffing obligations, but it fails the Texas rule,
+        because Texas wants a registered nurse in every building with patients. Building layout and how the hospital is
+        licensed affect how the Texas rule applies, so confirm the details with your compliance lead.
       </p>
       <p>
         For the full list of federal conditions, see <a href="/blog/critical-access-hospital-requirements"
@@ -377,31 +375,40 @@ const breadcrumbSchema = {
 
       <h2>How Does SimpleScheduleAI Handle Critical Access Hospital Scheduling?</h2>
       <p>
-        SimpleScheduleAI is an AI-native nurse scheduling service, not a software license. Upload your existing nurse
-        roster via Excel. Our team configures your shift rules and compliance requirements. You receive three AI-drafted
-        schedule options each cycle for your review and approval. When a nurse calls out, the system produces a ranked
-        replacement shortlist from available, qualified staff in seconds.
+        SimpleScheduleAI is an AI-native nurse scheduling service, not a software license. You send your nurse roster in
+        Excel and we configure your shift rules and staffing numbers. Each cycle you get a schedule that puts fairness
+        first, plus a cheaper option only when it saves at least $50 without covering less. If that option would take
+        hours from a nurse under contract, it names the nurse, and using it needs a written reason.
+      </p>
+      <p>
+        The schedule staffs RN, LVN and CNA numbers from your census level, on 12-hour day and night shifts. When your
+        own nurses can't cover a shift, we turn to per diem and agency, not the same few nurses. A shift still short is
+        named with a reason before the schedule posts.
+      </p>
+      <p>
+        When a nurse calls out, the system ranks up to 3 eligible replacements with reasons, agency last, in under two
+        minutes. A person still makes the call: the app does not text or phone nurses.
       </p>
       <p>
         You make the final call on every schedule and every replacement. The service cuts the 8 to 12 hours of weekly
-        administrative work. The clinical judgment stays with you.
+        administrative work to 1 to 2 hours of review. The clinical judgment stays with you.
       </p>
       <p>
-        <strong>Not right for:</strong> Hospitals with more than 50 beds or those needing deep EHR integration. SimpleScheduleAI
-        is purpose-built for the critical access context.
+        <strong>Not right for:</strong> Hospitals with more than 50 beds, those needing deep EHR integration, or units that
+        run 8-hour or mixed shift patterns. SimpleScheduleAI is purpose-built for the critical access context.
       </p>
 
       <h2>Worked Example: Staffing Math for a 25-Bed CAH on 12-Hour Shifts</h2>
       <p>
-        Consider a 25-bed critical access hospital running med-surg and a small ED on two 12-hour shifts. To keep a
-        registered nurse on duty whenever patients are in the building, as Texas requires, and hold safe staffing
-        levels, the unit needs roughly 4 to 6 nurses on days and 3 to 5 on nights, every day of the year. That is 7 to
-        11 nurse shifts a day, or roughly 50 to 75 shifts a week before a single callout.
+        This example is fictional. It is not a recommended staffing level: your numbers come from your own staffing plan
+        and census. Say a 25-bed critical access hospital runs med-surg and a small ED on two 12-hour shifts, and its
+        plan calls for 4 to 6 RNs on days and 3 to 5 on nights. The sample week below adds up to 56 RN shifts before a
+        single callout.
       </p>
 
       <div class="not-prose my-10">
         <h3 class="text-base font-semibold text-default dark:text-slate-100 mb-3">
-          Sample 7-Day Nurse Schedule: 25-Bed CAH, June 2-8, 2026
+          Sample 7-Day Nurse Schedule (Fictional): June 1 to 7, 2026
         </h3>
         <div
           class="overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
@@ -413,13 +420,13 @@ const breadcrumbSchema = {
                   class="px-3 py-3 text-left font-semibold text-slate-900 dark:text-slate-100 border-r border-slate-300 dark:border-slate-700"
                   >Shift</th
                 >
-                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Mon Jun 2</th>
-                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Tue Jun 3</th>
-                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Wed Jun 4</th>
-                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Thu Jun 5</th>
-                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Fri Jun 6</th>
-                <th class="px-2 py-3 text-center font-semibold text-primary bg-primary/5 dark:bg-sage/10">Sat Jun 7</th>
-                <th class="px-2 py-3 text-center font-semibold text-primary bg-primary/5 dark:bg-sage/10">Sun Jun 8</th>
+                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Mon Jun 1</th>
+                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Tue Jun 2</th>
+                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Wed Jun 3</th>
+                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Thu Jun 4</th>
+                <th class="px-2 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">Fri Jun 5</th>
+                <th class="px-2 py-3 text-center font-semibold text-primary bg-primary/5 dark:bg-sage/10">Sat Jun 6</th>
+                <th class="px-2 py-3 text-center font-semibold text-primary bg-primary/5 dark:bg-sage/10">Sun Jun 7</th>
               </tr>
             </thead>
             <tbody>
@@ -474,19 +481,26 @@ const breadcrumbSchema = {
           </table>
         </div>
         <p class="text-sm text-muted dark:text-slate-400 italic mt-3">
-          Sample 7-day nurse schedule grid for a 25-bed CAH. Day shift needs 4 to 6 RNs, night shift 3 to 5. Tuesday
-          night shows a callout (Emily D. sick) and the system-generated replacement (Amanda W. confirmed). Weekend
-          columns highlighted in blue. Weekly total: 56 RN shifts before a second callout.
+          Fictional sample week. Tuesday night shows a callout (Emily D. sick) and the replacement the manager confirmed
+          after calling (Amanda W.). Weekend columns are highlighted. Weekly total: 56 RN shifts.
         </p>
       </div>
 
+      <h3>Before you post: a short checklist</h3>
+      <ul>
+        <li>Does every shift have the RN, LVN and CNA numbers your plan calls for?</li>
+        <li>Is a charge nurse assigned, not just present in the headcount?</li>
+        <li>Who is over 40 hours, or over their contracted hours?</li>
+        <li>Who is working more weekends than your limit allows?</li>
+        <li>For each shift still open, is the reason written down and does someone own the follow-up?</li>
+      </ul>
+
       <h2>Why Does Overtime Creep Happen Structurally at Critical Access Hospitals?</h2>
       <p>
-        Filling those shifts from a roster of 25 to 35 nurses leaves almost no slack. Each nurse works three 12-hour
-        shifts a week to stay near 36 hours and avoid overtime. One vacation, one FMLA leave, and one resignation in the
-        same month removes nine or more shifts a week from a system that had none to spare. This is why the schedule
-        cannot be rebuilt by hand each cycle: the constraints interact, and one nurse's availability change ripples
-        across the whole 4-week block.
+        In the fictional week above, 56 RN shifts at three 12-hour shifts a nurse, about 36 hours, takes 19 RNs with
+        nobody on leave. One vacation, one FMLA leave, and one resignation in the same month removes nine shifts a week.
+        This is why a schedule is hard to rebuild by hand each cycle: the constraints interact, and one nurse's
+        availability change ripples across the whole 4-week block.
       </p>
       <p>
         The same math explains why overtime creep is structural, not a discipline problem. When the roster is this
@@ -503,10 +517,10 @@ const breadcrumbSchema = {
         because the first person who says yes is whoever is reachable, not whoever is freshest or lowest cost.
       </p>
       <p>
-        An automated callout shortlist changes the inputs, not the decision. The system ranks available, qualified staff
-        by overtime status, certification, and fairness, and surfaces the top candidates in seconds. The nurse manager
-        still decides who to bring in. What changes is that the 1 to 3 hours of dialing becomes a 5-minute review, and
-        the choice is informed by who is genuinely under 40 hours rather than who happened to pick up.
+        An automated callout shortlist changes the inputs, not the decision. The system lists up to 3 eligible
+        replacements with reasons, nurses who would not go into overtime first and agency last, in under two minutes.
+        Someone still phones, and the manager still decides who to bring in. What changes is that you start from the
+        people who can take the shift rather than from whoever happens to pick up.
       </p>
 
       <div class="not-prose my-6 overflow-x-auto">
@@ -537,7 +551,7 @@ const breadcrumbSchema = {
                 >1 to 3 hours</td
               >
               <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200"
-                >~5 minutes (review only)</td
+                >Ranked list in under two minutes, then your calls</td
               >
             </tr>
             <tr>
@@ -549,7 +563,7 @@ const breadcrumbSchema = {
                 >Whoever is reachable first</td
               >
               <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200"
-                >Ranked by overtime, certification, fairness</td
+                >Eligible nurses, no overtime first, agency last</td
               >
             </tr>
             <tr>
@@ -561,7 +575,7 @@ const breadcrumbSchema = {
                 >High (first yes wins)</td
               >
               <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200"
-                >Low (under-40 candidates surfaced first)</td
+                >Lower (nurses without overtime listed first)</td
               >
             </tr>
             <tr>
@@ -573,7 +587,7 @@ const breadcrumbSchema = {
                 >Pulled away from patient care</td
               >
               <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200"
-                >Stays at bedside</td
+                >Calls from a list of 3, not the whole roster</td
               >
             </tr>
             <tr>
@@ -597,7 +611,7 @@ const breadcrumbSchema = {
                 >100 to 300 charge-nurse hours on phone trees</td
               >
               <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200"
-                >Near zero phone-tree time</td
+                >Shorter call list for each callout</td
               >
             </tr>
           </tbody>
@@ -606,8 +620,8 @@ const breadcrumbSchema = {
 
       <p>
         Across a year, a hospital that averages two callouts a week spends 100 to 300 charge-nurse hours on phone trees
-        alone. That is the hidden line item automated coverage removes, on top of the overtime it prevents by selecting
-        replacements on hours and cost rather than on who answered first.
+        alone. That is the hidden line item a shorter call list cuts, along with overtime that comes from taking whoever
+        answered first.
       </p>
 
       <h2>Critical Access Hospital Scheduling Guides</h2>
@@ -657,36 +671,7 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <FAQs
-    title="Critical Access Hospital Scheduling: Common Questions"
-    items={[
-      {
-        title: 'What are the staffing requirements for critical access hospitals?',
-        description:
-          'Under 42 CFR 485.631(a)(5), a critical access hospital must have a registered nurse, clinical nurse specialist, or licensed practical nurse on duty whenever it has one or more inpatients. Texas adds an RN rule: 26 TAC 505.41(o)(2)(D) requires a registered nurse on duty in each building with a nursing unit where patients are present. So in Texas, a night covered only by an LPN meets the federal rule but not the state rule. Neither rule sets a nurse-to-patient ratio. Texas requires a written nurse staffing plan instead, under Texas Health and Safety Code 257.003. Building layout and licensing affect how the Texas rule applies, so confirm the details with your compliance lead.',
-      },
-      {
-        title: 'How do CAHs handle nurse callouts without a large float pool?',
-        description:
-          'Most CAHs rely on manual phone trees when a nurse calls out, a process that takes 1 to 3 hours and often ends in overtime or uncovered shifts. Automated scheduling tools generate a replacement shortlist from available qualified staff in seconds.',
-      },
-      {
-        title: 'What is the best scheduling software for a 25-bed hospital?',
-        description:
-          'SimpleScheduleAI is purpose-built for CAHs: no IT integration required, 3 to 5 business days of onboarding via Excel upload, Texas compliance built in, ranked callout replacement list, and three AI-drafted schedule options per cycle.',
-      },
-      {
-        title: 'How much time do nurse managers spend on scheduling?',
-        description:
-          "CAH nurse managers spend 8 to 12 hours per week on scheduling tasks. At a $50/hr loaded rate, that's a $26,000 annual administrative burden, before counting overtime costs from coverage gaps.",
-      },
-      {
-        title: 'Can scheduling software help with Texas nursing compliance?',
-        description:
-          'Yes. Automated scheduling software tracks overtime approaching thresholds, and logs every schedule change with a timestamp. SimpleScheduleAI sends you that change record on request; it does not produce CMS-formatted documents.',
-      },
-    ]}
-  />
+  <FAQs title="Critical Access Hospital Scheduling: Common Questions" items={faqs} />
 
   <CallToAction
     title="Ready to Fix Scheduling at Your Critical Access Hospital?"

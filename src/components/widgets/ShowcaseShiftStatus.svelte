@@ -128,7 +128,7 @@
         <span class="text-gray-400 text-[10px]">RN</span>
       </li>
     </ul>
-    <p class="text-[11px] font-semibold text-red-700 dark:text-red-400">✕ Charge nurse required. Must fix before publishing.</p>
+    <p class="text-[11px] font-semibold text-red-700 dark:text-red-400">✕ Charge nurse needed. Posts only as a named gap with a reason.</p>
 
     <!-- Popup for C -->
     {#if highlight === 'C' && showPopup}
@@ -137,7 +137,7 @@
       >
         <p class="text-xs font-bold text-red-800 dark:text-red-300 mb-1">✕ Shift Issues (1)</p>
         <p class="text-[11px] font-semibold text-red-700 dark:text-red-400 mb-0.5">Charge Nurse Required</p>
-        <p class="text-[11px] text-red-700 dark:text-red-400">This shift requires a designated charge nurse.</p>
+        <p class="text-[11px] text-red-700 dark:text-red-400">Assign a charge nurse, or post the gap with a written reason.</p>
       </div>
     {/if}
   </div>

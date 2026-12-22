@@ -24,6 +24,7 @@ test('product-mode-leak: runs in the browser, no installation phrase flagged', (
 test('product-mode-leak: 22 automated rule checks phrase flagged', () => {
   bad('22 automated rule checks validate every draft.', 'product-mode-leak');
   bad('21 automated rule checks validate every draft.', 'product-mode-leak');
+  bad('23 automated rule checks validate every draft.', 'product-mode-leak');
 });
 
 test('product-mode-leak: service-mode wording passes clean', () => {

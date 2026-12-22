@@ -27,18 +27,19 @@ const softwareAppSchema = {
   operatingSystem: 'Web',
   url: 'https://simplescheduleai.com',
   description:
-    'AI-powered nurse scheduling software for critical access hospitals. Generates balanced, fair, and cost-optimized nurse schedules, handles callout replacements automatically, and tracks the 40-hour weekly FLSA overtime threshold.',
+    'AI-native nurse scheduling service for Critical Access Hospitals. The AI builds a fairness schedule, offers a cheaper option when there is a real one, ranks callout replacements and tracks the 40-hour weekly FLSA overtime threshold.',
   audience: {
     '@type': 'Audience',
     audienceType: 'Nurse Managers, Directors of Nursing, CAH Administrators',
   },
   featureList: [
     'AI-generated nurse schedules',
-    'Three draft options: balanced, fairness-optimized, cost-optimized',
-    'Real-time callout replacement shortlist',
+    'Fairness Optimized schedule, with a Cost Optimized option when it saves at least $50',
+    '23 scheduling rules checked: 14 safety and 9 fairness',
+    'Callout replacement shortlist with reasons',
     'Excel roster upload',
     'FLSA overtime threshold tracking',
-    'Audit trail logging',
+    'Change log of schedule edits and decisions',
   ],
   offers: {
     '@type': 'AggregateOffer',
@@ -95,28 +96,36 @@ const howItWorksBreadcrumbSchema = {
             </li>
             <li class="py-3.5 leading-relaxed text-default/80">PRN availability submissions and leave requests</li>
             <li class="py-3.5 leading-relaxed text-default/80">
-              Unit rules: weekend requirements, escalation order, OT thresholds
+              Unit needs and rules: RN, LVN and CNA numbers by census level, charge needs, weekend limits
             </li>
           </ul>
-          <p class="mt-4 text-sm text-muted">Export your current data, edit in Excel, re-import. Simple.</p>
+          <p class="mt-4 text-sm text-muted">
+            Send your Excel roster for setup. After that, tell us what changed and we update it. Shifts are 12-hour day
+            and night.
+          </p>
         </div>
 
         <div class="md:border-l md:border-ink/10 md:pl-12 lg:pl-16">
           <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-primary">What you get back</h3>
           <ul class="divide-y divide-ink/10 border-t border-ink/10">
             <li class="py-3.5 leading-relaxed text-default">
-              Compliant, post-ready schedule (22 rules checked automatically)
+              A schedule checked against 23 rules, with any open shift named and explained
             </li>
             <li class="py-3.5 leading-relaxed text-default">
-              Multiple schedule drafts showing different coverage, cost, and fairness trade-offs
+              A fairness schedule, plus a cheaper option when one saves at least $50 without covering less
             </li>
-            <li class="py-3.5 leading-relaxed text-default">Auto-recommended replacements when leave is approved</li>
-            <li class="py-3.5 leading-relaxed text-default">Full audit trail of every change for compliance</li>
+            <li class="py-3.5 leading-relaxed text-default">
+              Up to 3 eligible replacements, with reasons, when approved leave or a callout opens a shift
+            </li>
+            <li class="py-3.5 leading-relaxed text-default">A change log of what was changed and when</li>
           </ul>
-          <p class="mt-4 text-sm text-muted">Nothing is final until your team signs off.</p>
+          <p class="mt-4 text-sm text-muted">
+            Nothing is final until your team signs off. When your own nurses can't cover a shift, we turn to per diem
+            and agency, not the same few nurses.
+          </p>
           <p class="mt-2 text-sm text-muted">
             <span class="font-semibold text-default">Delivered every Thursday, 3pm.</span> PDF schedule, a manager summary
-            with flagged items, and full data for your records, ready for review before posting.
+            with flagged items, and an Excel file for your records, ready for review before posting.
           </p>
         </div>
       </div>
@@ -145,7 +154,7 @@ const howItWorksBreadcrumbSchema = {
       {
         title: 'Build and validate',
         description:
-          'Our AI builds the schedule and checks all 22 rules: coverage, safety requirements, fairness, and scheduling conflicts, and our team validates the result.',
+          'Our AI builds the schedule and checks 23 rules, 14 for safety and 9 for fairness, and our team reviews the result.',
         icon: 'tabler:number-3',
       },
       {
@@ -201,10 +210,10 @@ const howItWorksBreadcrumbSchema = {
   <!-- Weekly cadence: how a week runs once the rules are locked -->
   <WeeklyCadence />
 
-  <!-- 22 automated quality checks (dark band, leads into the full rule list) -->
+  <!-- 23 automated quality checks (dark band, leads into the full rule list) -->
   <QualityChecks />
 
-  <!-- 13 + 9 Rules Detail -->
+  <!-- 14 + 9 Rules Detail -->
   <ComplianceRules id="compliance-rules" />
 
   <!-- Callout workflow detail (the exception path) -->
@@ -225,22 +234,23 @@ const howItWorksBreadcrumbSchema = {
       },
       {
         title: 'How do we get our data in?',
-        description: 'Excel upload. Export your current data, edit, re-import anytime. No new software for your staff.',
+        description:
+          'Excel upload. We load your roster at setup. A new import replaces everything, so after setup you tell us what changed and we make the changes in place. No new software for your staff.',
       },
       {
         title: 'What happens when someone calls out?',
         description:
-          'The system auto-finds the top 3 replacement candidates with reasons. You approve with one click. You do not have to call us, but we are reachable if something unusual comes up.',
+          'Log the callout with us and the system ranks up to 3 eligible replacements with reasons, agency last, checked by our scheduling team. You pick who to call, because the app does not text or phone nurses. Once someone accepts, we update the schedule and send the corrected copy.',
       },
       {
         title: 'How is fairness tracked?',
         description:
-          'Weekends (no more than 3 per 6-week period), holidays (tracked annually), overtime, and charge duty distribution. All automatic.',
+          'Weekends are counted as Saturday and Sunday pairs with a limit, 3 in 6 weeks unless your unit sets another. Holidays, overtime, charge duty and staff preferences are checked too, and hours are compared with each nurse’s contract. When a fairness rule cannot be met, it is flagged for you to see.',
       },
       {
         title: 'What about compliance and audits?',
         description:
-          'Full audit trail of every change: who, what, when. Exportable anytime. Staffing committee packet ready in one click.',
+          'The change log records what changed, when, the role that made the change, and the reason where one is required, such as posting with an open shift. We send you the record on request. It is not a CMS document or a staffing committee packet.',
       },
       {
         title: 'What if we already use a scheduling system?',

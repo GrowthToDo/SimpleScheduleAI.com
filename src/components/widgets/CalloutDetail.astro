@@ -10,22 +10,22 @@ const { id, isDark = false, classes = {}, bg = await Astro.slots.render('bg') } 
 
 const title = 'Call-outs become a workflow, not a fire drill';
 const subtitle =
-  "A nurse cancels at 9 PM. You're off the clock. The system logs the callout, finds charge-qualified replacements, flags overtime risks, and has a name ready for your approval before your shift starts.";
+  "A nurse cancels at 9 PM. You're off the clock. Once the callout is logged, the system ranks up to 3 eligible replacements with reasons, in under two minutes. You decide who to ask, and a person makes the call.";
 
 const details = [
-  'Eligible staff are checked first: skills, role, charge',
-  'Your escalation order ranks candidates: float staff first, then voluntary overtime, then fill any remaining gaps if needed',
-  'Every change lands in the Exceptions and Decisions Log for later review',
+  'Only eligible nurses make the list, with up to 3 replacements and the reasons shown',
+  'Nurses who would not go into overtime come before those who would, and agency is always last',
+  'The app does not call or text nurses. The pick is recorded in the change log for later review',
 ];
 
 const logExample = {
-  title: 'Exceptions Log Entry Example',
+  title: 'Callout Record Example',
   event: '9PM CALL-OUT (MS UNIT) - Emma C.',
   eligibility: '2 CHARGE-QUALIFIED',
-  escalation: 'STEP 1 (FLOAT POOL)',
-  decision: 'CAROL A. ASSIGNED (FLOAT POOL)',
-  reason: 'PROTECT CHARGE MIX ON NEXT SHIFT',
-  note: 'Defendable in a huddle, ready for staffing committee.',
+  ranking: 'NO OVERTIME, AGENCY LAST',
+  decision: 'CAROL A. ACCEPTED BY PHONE, ASSIGNED',
+  reason: 'CHARGE QUALIFIED, NO OVERTIME',
+  note: 'Easy to explain in a huddle.',
 };
 ---
 
@@ -55,7 +55,7 @@ const logExample = {
         <div class="mt-4 space-y-2">
           <p><span class="text-sage">EVENT:</span> {logExample.event}</p>
           <p><span class="text-sage">ELIGIBILITY CHECK:</span> {logExample.eligibility}</p>
-          <p><span class="text-sage">ESCALATION:</span> {logExample.escalation}</p>
+          <p><span class="text-sage">RANKING:</span> {logExample.ranking}</p>
           <p><span class="text-sage">DECISION:</span> {logExample.decision}</p>
           <p><span class="text-sage">REASON:</span> {logExample.reason}</p>
         </div>

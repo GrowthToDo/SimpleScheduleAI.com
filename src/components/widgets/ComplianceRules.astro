@@ -8,105 +8,107 @@ type Props = Widget;
 
 const { id, isDark = true, classes = {}, bg = await Astro.slots.render('bg') } = Astro.props;
 
-const title = '22 rules validated on every schedule';
-const subtitle = 'Every draft is automatically checked before it reaches you. No rule can be quietly skipped.';
+const title = '23 rules checked on every schedule';
+const subtitle =
+  'Every draft is checked before it reaches you. The numbers below are defaults. What the schedule cannot meet is flagged for you to see.';
 
 const complianceRules = [
   {
-    rule: 'Charge nurse on every shift',
-    why: 'State regulation: required on all inpatient units',
+    rule: 'Each shift has the required number of RNs, LVNs and CNAs',
+    why: 'Enough staff on the floor',
   },
   {
-    rule: 'Minimum RN-to-patient ratio met per shift',
-    why: 'CMS Conditions of Participation',
+    rule: 'A charge nurse on every shift that needs one: an RN, charge qualified, Level 4 or higher',
+    why: 'Someone in charge',
   },
   {
-    rule: 'Minimum rest between shifts (configurable, default 10 hours)',
-    why: 'Fatigue prevention; Joint Commission standard',
+    rule: 'Patients per RN stay within your census tier ratio (default 2 to 1, checked when a census number is entered)',
+    why: 'Patient load',
   },
   {
-    rule: 'Maximum 5 working days per 7-day period (configurable)',
-    why: 'Prevents chronic fatigue; labor law standard',
+    rule: 'At least 10 hours of rest between shifts (default)',
+    why: 'Fatigue',
   },
   {
-    rule: 'No double-booking: a nurse cannot be assigned to overlapping shifts',
-    why: 'Basic scheduling integrity',
+    rule: 'No more than 5 days in a row (default)',
+    why: 'Fatigue',
   },
   {
-    rule: 'No scheduling during approved PTO',
-    why: 'Contractual obligation',
+    rule: 'ICU and ER need competency Level 2 or higher',
+    why: 'Skill on the shift',
   },
   {
-    rule: 'PRN staff scheduled only within their contracted availability',
-    why: 'Contract compliance',
+    rule: 'A Level 1 nurse outside ICU and ER needs a Level 5 on the same shift',
+    why: 'Support for new nurses',
   },
   {
-    rule: 'On-call shift limits enforced (max 1 per week, max 1 on-call weekend per month)',
-    why: 'Prevents chronic fatigue from repeated on-call duties',
+    rule: 'Staffed ICU and ER shifts have a Level 4+ RN, so a Level 2 nurse is never without one',
+    why: 'Skill on the shift',
   },
   {
-    rule: 'ICU and ER assignments require minimum Level 4+ competency',
-    why: 'State licensure and patient safety',
+    rule: 'No nurse holds two overlapping shifts',
+    why: 'One person, one place',
   },
   {
-    rule: 'Level 1 nurses require Level 5 preceptor supervision on every shift',
-    why: 'Patient safety: novice nurses require bedside supervision',
+    rule: 'Nurses work only their home unit or a unit they are cross trained for (agency exempt)',
+    why: 'Knows the unit',
   },
   {
-    rule: 'Level 2 nurses in ICU/ER require Level 4+ supervision',
-    why: 'Patient safety in high-acuity settings',
+    rule: 'Per diem nurses only on dates they offered',
+    why: 'Availability',
   },
   {
-    rule: 'Minimum total staff count per shift',
-    why: 'Regulatory safe staffing floor',
+    rule: 'No shift that starts on an approved leave date',
+    why: 'Approved time off',
   },
   {
-    rule: 'Maximum 60 hours in any 7-day rolling period',
-    why: 'OSHA safety standard',
+    rule: 'No more than 1 on-call shift a week and 1 on-call weekend a month (default)',
+    why: 'Rest',
+  },
+  {
+    rule: 'No more than 60 hours in any rolling 7 days',
+    why: 'Fatigue',
   },
 ];
 
 const fairnessGoals = [
-  'Weekend equity: no nurse works more than 3 weekends in any 6-week period',
-  'Holiday shifts distributed fairly across the team, tracked annually',
-  'Charge duty distributed evenly across eligible staff',
-  'Consecutive weekends capped: no nurse works more than 2 weekends in a row',
-  'Staff shift preferences honored when possible',
-  'Overtime and extra hours above FTE kept low and spread evenly',
-  'Float pool assignments rotated fairly',
-  'Each shift mixes experience levels instead of pairing only the newest nurses',
-  'Weekend-exempt staff kept off weekend shifts',
+  'Overtime and extra hours: flags time over 40 hours a week or over a nurse’s contract',
+  'Staff preferences: day or night, days off, weekends and days in a row',
+  'Weekends: Saturday and Sunday count as one, with a limit (default 3 in 6 weeks)',
+  'Weekends in a row: flags more than 2 (default)',
+  'Holidays: flags a regular nurse who has worked more than the year’s average',
+  'Skill mix: flags shifts where everyone has the same level or only low levels',
+  'Floating to another unit is kept low',
+  'Charge qualified nurses are spread across shifts, not bunched on one',
+  'Weekend exempt staff work weekends only as a last resort',
 ];
 
 const competencyLevels = [
   {
     level: '1',
-    label: 'Novice / Orientee',
-    description:
-      'Cannot take patients independently. Requires a Level 5 preceptor on every shift. Counts as 0 FTE toward staffing ratios.',
+    label: 'Orientee',
+    description: 'Never placed in ICU or ER. On other units, needs a Level 5 on the same shift.',
   },
   {
     level: '2',
     label: 'Advanced Beginner',
-    description:
-      'Can work Med-Surg and Swing Bed independently. ICU/ER assignments require a Level 4+ nurse on the same shift.',
+    description: 'Can work other units. In ICU or ER, needs a Level 4+ RN on the same shift.',
   },
   {
     level: '3',
     label: 'Competent',
-    description: 'Fully independent. ACLS/PALS certified. Can take standard ICU/ER patient loads.',
+    description: 'Can work ICU and ER. Does not count as the Level 4+ RN cover.',
   },
   {
     level: '4',
-    label: 'Proficient (Trauma Ready)',
-    description:
-      'TNCC certified. Can handle codes and trauma alone until backup arrives. Can supervise Level 2 in ICU/ER.',
+    label: 'Proficient',
+    description: 'An RN at this level gives the ICU and ER Level 4+ cover, and can be charge if charge qualified.',
   },
   {
     level: '5',
     label: 'Expert / Charge / Preceptor',
     description:
-      'Qualified for charge nurse role. Required as preceptor for Level 1 orientees. Takes the most complex patients.',
+      'Needed on the shift for a Level 1 outside ICU and ER. An RN at this level can also be charge if charge qualified.',
   },
 ];
 ---
@@ -128,12 +130,13 @@ const competencyLevels = [
 
   <!-- Rule detail: two editorial columns, hairline-divided, no icons or boxes -->
   <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-    {/* 13 Compliance and Safety Rules */}
+    {/* 14 Safety Rules */}
     <div>
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-red-400">Required</p>
-      <h3 class="mt-1 font-heading text-xl font-semibold text-white">13 Compliance and Safety Rules</h3>
+      <h3 class="mt-1 font-heading text-xl font-semibold text-white">14 Safety Rules</h3>
       <p class="mt-2 text-sm text-gray-400">
-        These must pass on every schedule. If any fail, the draft is flagged before delivery.
+        A schedule can post short of staff, a charge nurse, Level 4+ RN cover or the patient ratio only when each open
+        gap is named with a reason. Any other safety rule break blocks posting.
       </p>
       <ul class="mt-6 divide-y divide-white/10 border-t border-white/10">
         {
@@ -150,16 +153,15 @@ const competencyLevels = [
     {/* 9 Fairness Goals */}
     <div class="lg:border-l lg:border-white/10 lg:pl-16">
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage">Optimized</p>
-      <h3 class="mt-1 font-heading text-xl font-semibold text-white">9 Fairness and Preference Goals</h3>
+      <h3 class="mt-1 font-heading text-xl font-semibold text-white">9 Fairness Rules</h3>
       <p class="mt-2 text-sm text-gray-400">
-        These are actively optimized on every draft. Flags are surfaced so you can choose the best trade-off.
+        The schedule works toward these. When one cannot be met, it is flagged so you can decide.
       </p>
       <ul class="mt-6 divide-y divide-white/10 border-t border-white/10">
         {fairnessGoals.map((goal) => <li class="py-3 text-sm text-gray-200">{goal}</li>)}
       </ul>
       <p class="mt-5 text-sm text-sage">
-        Every fairness flag is explained. You see which trade-off was made and why, so you can approve or adjust with
-        full context.
+        Each flag says what was missed, so you can approve or adjust before the schedule posts.
       </p>
     </div>
   </div>
