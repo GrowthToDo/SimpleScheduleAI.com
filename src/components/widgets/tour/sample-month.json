@@ -1,0 +1,136 @@
+{
+  "source": "cah-scheduler 1.28.0 (f8bb91f), its own code on a scratch database: public/sample-hospital-data.xlsx, ICU, two approved leaves, seed 2",
+  "rows": [
+    {
+      "name": "Priya Nair",
+      "days": "D....DD.....DDD.DD....D...DD",
+      "busiest": 36
+    },
+    {
+      "name": "Samuel Okafor",
+      "days": ".N...NN.N...NN.NNN....N...NN",
+      "busiest": 36
+    },
+    {
+      "name": "Teresa Holloway",
+      "days": "...DD..D.D.D.....D.DDD.DD...",
+      "busiest": 36
+    },
+    {
+      "name": "Andre Castillo",
+      "days": "N..NN..N..NN..N..N..NN..NN..",
+      "busiest": 36
+    },
+    {
+      "name": "Megan Foley",
+      "days": ".DN....DNN.....D..NN..DN.D..",
+      "busiest": 36
+    },
+    {
+      "name": "Vincent Alvarez",
+      "days": "..DDD...DDD...LLLLLLLLLLLLLL",
+      "busiest": 36
+    },
+    {
+      "name": "Dominic Rhodes",
+      "days": "..N..NNN.NN....N...NN.NN..D.",
+      "busiest": 36
+    },
+    {
+      "name": "Leah Hartman",
+      "days": ".D...DD...DD...D...DDD..DD..",
+      "busiest": 36
+    },
+    {
+      "name": "Owen Gallagher",
+      "days": "N..N...LLLLLLLLLLLLLLN....NN",
+      "busiest": 36
+    },
+    {
+      "name": "Shannon Pruitt",
+      "days": "D.D.....D...DDD.D......D...D",
+      "busiest": 36
+    },
+    {
+      "name": "Carlos Mendez",
+      "days": ".N..N.......NNN.N.......NN..",
+      "busiest": 24
+    },
+    {
+      "name": "Float nurses",
+      "days": "...........N......B.........",
+      "busiest": null
+    },
+    {
+      "name": "Agency",
+      "days": "..................D.........",
+      "busiest": null
+    }
+  ],
+  "need": {
+    "day": 2,
+    "night": 2
+  },
+  "filled": {
+    "day": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "night": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  }
+}

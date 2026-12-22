@@ -41,7 +41,20 @@ unreachable; never required (check-blog WARNs only). Existing dark: code may rem
 - **Page hero:** `DarkHero` widget (ink band, sage badge chip, ivory Fraunces H1).
   Homepage's custom `Hero` + station backdrop is a sanctioned exception (conversion
   redesign 2026-07-12).
-- **Eyebrow:** uppercase `tracking-[0.18em] text-primary` (tracking-widest tolerated).
+- **Eyebrow:** none on the homepage (founder 2026-12-22): the heading stands alone, and labels
+  inside cards and tables are sentence case. Other pages may keep the uppercase
+  `tracking-[0.18em] text-primary` eyebrow (tracking-widest tolerated) until they are revisited.
+- **Homepage motion:** the video under the headline (`StoryVideo`, silent until asked) and one moving
+  piece below it, `HoursShift.svelte`. That one runs once, can be replayed, and holds still with
+  reduced motion. No looping motion elsewhere on the page. No left accent
+  stripes and no 01/02/03 numerals on lists whose order does not matter.
+- **Step animations:** `/product` uses `ScreenTour.svelte` and `/how-it-works` uses `WeekFlow.svelte`.
+  Both share `widgets/tour/` (player, sample month, rules, callout list): each screen runs once, waits
+  while off screen, stops when a visitor picks a step, and shows its finished state with reduced motion.
+  `tour/sample-month.json` and `tour/sample-files.json` are real app output on the sample roster; never
+  edit them by hand.
+- **Deliverables:** `DeliverableFiles.svelte` on `/how-it-works#files` (click to open, no autoplay). The
+  home page reuses its `tour/BoardSheet.svelte`, so both pages show the same schedule.
 - **FAQ:** `FAQs` accordion widget on pages. (Resource pages with bespoke FAQ markup:
   converge opportunistically.)
 - **Dark bands** (Footer, CallToAction, DarkHero, deck canvas): bg-ink, ivory text,

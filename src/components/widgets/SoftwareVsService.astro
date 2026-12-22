@@ -48,11 +48,10 @@ const rows = [
 const cols = 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]';
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
   <div class="max-w-2xl" data-reveal>
-    <p class="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">Spreadsheet, software, or service</p>
     <h2 class="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-      Most of the alternatives hand you the <span class="text-primary">work</span>.
+      Excel and scheduling software still leave the work with you
     </h2>
     <p class="mt-4 text-lg leading-relaxed text-muted">
       A spreadsheet does what you tell it. It won't tell you the shift has nobody charge-qualified on it. Scheduling
@@ -65,25 +64,25 @@ const cols = 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0
     <!-- Column headers (desktop) -->
     <div class={`hidden lg:grid ${cols} gap-x-8 pb-3`}>
       <div></div>
-      <div class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Excel</div>
-      <div class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Scheduling software</div>
-      <div class="text-xs font-semibold uppercase tracking-[0.14em] text-primary">SimpleScheduleAI</div>
+      <div class="font-medium text-muted">Excel</div>
+      <div class="font-medium text-muted">Scheduling software</div>
+      <div class="font-semibold text-primary">SimpleScheduleAI</div>
     </div>
 
     {
       rows.map((row) => (
         <div class={`grid grid-cols-1 ${cols} gap-x-8 gap-y-1 border-t border-ink/10 py-5`}>
           <div class="font-semibold text-default">{row.attr}</div>
-          <div class="text-default/70">
-            <span class="mr-1 text-xs uppercase tracking-wider text-muted lg:hidden">Excel:</span>
+          <div class="text-ink/70">
+            <span class="mr-1 text-sm text-muted lg:hidden">Excel:</span>
             {row.excel}
           </div>
-          <div class="text-default/70">
-            <span class="mr-1 text-xs uppercase tracking-wider text-muted lg:hidden">Software:</span>
+          <div class="text-ink/70">
+            <span class="mr-1 text-sm text-muted lg:hidden">Software:</span>
             {row.soft}
           </div>
-          <div class="text-default">
-            <span class="mr-1 text-xs uppercase tracking-wider text-primary lg:hidden">SimpleScheduleAI:</span>
+          <div class="font-medium text-default">
+            <span class="mr-1 text-sm font-medium text-primary lg:hidden">SimpleScheduleAI:</span>
             {row.serv}
           </div>
         </div>

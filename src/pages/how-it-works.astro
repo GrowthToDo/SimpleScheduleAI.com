@@ -2,9 +2,8 @@
 import Layout from '~/layouts/PageLayout.astro';
 import SchemaOrg from '~/components/common/SchemaOrg.astro';
 import DarkHero from '~/components/widgets/DarkHero.astro';
-import SchedulerDemoSection from '~/components/widgets/SchedulerDemoSection.astro';
-import Steps from '~/components/widgets/Steps.astro';
-import WeeklyCadence from '~/components/widgets/WeeklyCadence.astro';
+import DeliverableFiles from '~/components/widgets/DeliverableFiles.svelte';
+import WeekFlow from '~/components/widgets/WeekFlow.svelte';
 import QualityChecks from '~/components/widgets/QualityChecks.astro';
 import ComplianceRules from '~/components/widgets/ComplianceRules.astro';
 import CalloutDetail from '~/components/widgets/CalloutDetail.astro';
@@ -74,96 +73,41 @@ const howItWorksBreadcrumbSchema = {
     ]}
   />
 
-  <!-- What you send / What you get -->
+  <!-- One week of the service, told once -->
   <section class="bg-page">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div class="max-w-2xl" data-reveal>
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Simple handoff</p>
+      <div class="max-w-3xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-          What you send us. What you get back.
+          What does a week with us look like?
         </h2>
         <p class="mt-4 text-lg text-muted">
-          We work with the format you already use. Excel is fine. No new software for your staff.
+          You send what changed, we send back a checked schedule, and you approve it.
         </p>
       </div>
-
-      <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-0" data-reveal-group>
-        <div class="md:pr-12 lg:pr-16">
-          <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-muted">What you send us</h3>
-          <ul class="divide-y divide-ink/10 border-t border-ink/10">
-            <li class="py-3.5 leading-relaxed text-default/80">
-              Staff roster via Excel (roles, competency levels, home units)
-            </li>
-            <li class="py-3.5 leading-relaxed text-default/80">PRN availability submissions and leave requests</li>
-            <li class="py-3.5 leading-relaxed text-default/80">
-              Unit needs and rules: RN, LVN and CNA numbers by census level, charge needs, weekend limits
-            </li>
-          </ul>
-          <p class="mt-4 text-sm text-muted">
-            Send your Excel roster for setup. After that, tell us what changed and we update it. Shifts are 12-hour day
-            and night.
-          </p>
-        </div>
-
-        <div class="md:border-l md:border-ink/10 md:pl-12 lg:pl-16">
-          <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-primary">What you get back</h3>
-          <ul class="divide-y divide-ink/10 border-t border-ink/10">
-            <li class="py-3.5 leading-relaxed text-default">
-              A schedule checked against 23 rules, with any open shift named and explained
-            </li>
-            <li class="py-3.5 leading-relaxed text-default">
-              A fairness schedule, plus a cheaper option when one saves at least $50 without covering less
-            </li>
-            <li class="py-3.5 leading-relaxed text-default">
-              Up to 3 eligible replacements, with reasons, when approved leave or a callout opens a shift
-            </li>
-            <li class="py-3.5 leading-relaxed text-default">A change log of what was changed and when</li>
-          </ul>
-          <p class="mt-4 text-sm text-muted">
-            Nothing is final until your team signs off. When your own nurses can't cover a shift, we turn to per diem
-            and agency, not the same few nurses.
-          </p>
-          <p class="mt-2 text-sm text-muted">
-            <span class="font-semibold text-default">Delivered every Thursday, 3pm.</span> PDF schedule, a manager summary
-            with flagged items, and an Excel file for your records, ready for review before posting.
-          </p>
-        </div>
+      <div class="mt-10">
+        <WeekFlow client:visible />
       </div>
     </div>
   </section>
 
-  <!-- Scheduler Demo Widget (animated end-to-end demo) -->
-  <SchedulerDemoSection />
-
-  <!-- 4-step workflow -->
-  <Steps
-    title="Four steps. No surprises."
-    subtitle="A structured collaboration that respects your existing process."
-    tagline="The process"
-    items={[
-      {
-        title: 'Kickoff and rules',
-        description: 'We document your rules, constraints, and what a good schedule looks like for your unit.',
-        icon: 'tabler:number-1',
-      },
-      {
-        title: 'Inputs and handoff',
-        description: 'Your team shares availability and coverage requirements in the format you already use.',
-        icon: 'tabler:number-2',
-      },
-      {
-        title: 'Build and validate',
-        description:
-          'Our AI builds the schedule and checks 23 rules, 14 for safety and 9 for fairness, and our team reviews the result.',
-        icon: 'tabler:number-3',
-      },
-      {
-        title: 'Your review and approval',
-        description: 'Your team reviews, adjusts if needed, and approves. You stay in full control.',
-        icon: 'tabler:number-4',
-      },
-    ]}
-  />
+  <!-- The files that arrive each cycle, on the same sample unit -->
+  <section class="bg-page" id="files">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div class="max-w-3xl" data-reveal>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">What do you get every cycle?</h2>
+        <p class="mt-4 text-lg text-muted">Four files, shown here for a sample ICU. Pick one to open it.</p>
+      </div>
+      <div class="mt-8">
+        <DeliverableFiles client:visible />
+      </div>
+      <p class="mt-6 text-center text-sm text-muted">
+        Sample names and hours. Your files carry your own unit and rules.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <a href="/contact" class="btn-primary">Get your first schedule</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Setup: the objection scheduling software cannot answer -->
   <section class="bg-page">
@@ -206,9 +150,6 @@ const howItWorksBreadcrumbSchema = {
       </div>
     </div>
   </section>
-
-  <!-- Weekly cadence: how a week runs once the rules are locked -->
-  <WeeklyCadence />
 
   <!-- 23 automated quality checks (dark band, leads into the full rule list) -->
   <QualityChecks />

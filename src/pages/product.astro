@@ -4,6 +4,8 @@ import SchemaOrg from '~/components/common/SchemaOrg.astro';
 import DarkHero from '~/components/widgets/DarkHero.astro';
 import SchedulerDemoSection from '~/components/widgets/SchedulerDemoSection.astro';
 import ProductFlow from '~/components/widgets/ProductFlow.astro';
+import ScreenTour from '~/components/widgets/ScreenTour.svelte';
+import StoryVideo from '~/components/common/StoryVideo.astro';
 import PortalFlow from '~/components/widgets/PortalFlow.svelte';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -78,13 +80,35 @@ const softwareAppSchema = {
   <DarkHero
     badge="For 25-bed hospitals"
     title={'Next month\'s schedule <span class="text-sage">in minutes, not weekends</span>'}
-    subtitle="A fair schedule every cycle. When your own nurses can't cover a shift, it turns to per diem and agency, not the same few nurses. The AI builds your schedule, 23 automated rule checks (14 safety, 9 fairness) validate every draft, you approve. Runs in the browser, nothing to install."
+    subtitle="A fair schedule every cycle. Per diem and agency fill the gaps."
     actions={[
       { text: 'Try the interactive demo', href: '/simulator', variant: 'primary' },
       { text: 'Book a call with our team', href: ctaLink, variant: 'secondary' },
     ]}
   >
     <p class="text-sm text-ivory/50">The demo runs in your browser. No signup, no sales call first.</p>
+    <div class="mx-auto max-w-5xl pt-4">
+      <StoryVideo
+        id="product-video"
+        tone="dark"
+        src="/videos/ssai-product-v4f.mp4"
+        poster="/videos/ssai-product-v4f-poster.jpg"
+        width={1600}
+        height={900}
+        soundLabel="Play with sound"
+        cta={{
+          href: '/simulator',
+          label: 'Try the interactive demo',
+          from: 80.4,
+          left: 34.8,
+          top: 59.5,
+          width: 30.3,
+          height: 9.3,
+        }}
+        label="Product video with captions: a nurse calls out at 5:12 a.m. The app builds next month with every shift covered and nobody in overtime, offers a cheaper option, checks 23 rules, and ranks who to call, agency last. The manager assigns the first nurse."
+      />
+      <p class="mt-3 text-sm text-ivory/60">The app at work, in 85 seconds. Sample names and hours.</p>
+    </div>
   </DarkHero>
 
   <!-- Trust row: pre-launch credibility via what it plugs into and what it checks -->
@@ -155,207 +179,23 @@ const softwareAppSchema = {
   <!-- System flow widget: how the product works end to end -->
   <ProductFlow />
 
-  <!-- See it work: four product frames, sample data -->
+  <!-- See it work: rules set once, then three screens for every schedule, on sample data -->
   <section class="bg-page">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">The screens</p>
-        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Four screens run your week</h2>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+          Set your rules once. Three screens do the rest.
+        </h2>
+        <p class="mt-4 text-lg text-muted">Pick a screen to see it work.</p>
       </div>
-
-      <div class="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2" data-reveal-group>
-        {/* Frame 1: draft picker */}
-        <div class="flex flex-col">
-          <div
-            class="rounded-xl border border-hairline bg-white shadow-[0_14px_40px_-28px_rgb(26_35_50/0.22)] overflow-hidden flex-1 flex flex-col"
-          >
-            <div class="bg-primary px-4 py-3">
-              <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Schedule options</p>
-              <p class="text-sm font-bold text-white mt-0.5">Jul 13 to 19 · Fairness is your draft</p>
-            </div>
-            <div class="p-4 space-y-3 flex-1">
-              <div class="rounded-lg border-2 border-primary bg-primary/5 p-3">
-                <div class="flex items-center justify-between">
-                  <p class="text-sm font-semibold">Fairness Optimized</p>
-                  <span class="rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-700">Your draft</span
-                  >
-                </div>
-                <p class="mt-1 text-xs text-muted">All shifts staffed · 1 overtime shift · 3 preferences not met</p>
-              </div>
-              <div class="rounded-lg border border-hairline p-3">
-                <p class="text-sm font-semibold">Cost Optimized</p>
-                <p class="mt-1 text-xs text-muted">Same coverage · $420 lower estimated labor cost</p>
-                <p class="mt-1 text-xs text-amber-700">
-                  Dan B. would drop from 36h to 24h. Applying it needs a reason.
-                </p>
-              </div>
-            </div>
-            <div class="border-t border-hairline px-4 py-2.5 bg-ivory">
-              <span class="text-xs text-muted"
-                >A Cost option appears only if it saves at least $50 with no less coverage.</span
-              >
-            </div>
-          </div>
-          <p class="mt-3 text-center text-xs text-muted">A Fairness draft, plus a Cost option when it saves money.</p>
-        </div>
-
-        {/* Frame 2: rule check scan */}
-        <div class="flex flex-col">
-          <div
-            class="rounded-xl border border-hairline bg-white shadow-[0_14px_40px_-28px_rgb(26_35_50/0.22)] overflow-hidden flex-1 flex flex-col"
-          >
-            <div class="bg-primary px-4 py-3 flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Rule checks</p>
-                <p class="text-sm font-bold text-white mt-0.5">Draft check</p>
-              </div>
-              <span class="rounded-full bg-white/20 border border-white/30 px-2.5 py-1 text-xs font-semibold text-white"
-                >23 rules</span
-              >
-            </div>
-            <div class="p-4 space-y-2.5 text-xs flex-1">
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >Charge nurse on shifts that require one</span
-                >
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >Skill mix flagged if a shift is all one level</span
-                >
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >No more than 60 hours in any 7 days</span
-                >
-              </div>
-              <div class="rounded-lg bg-amber-50 border border-amber-200 p-2.5">
-                <p class="font-semibold text-amber-800">Flagged for your review</p>
-                <p class="mt-0.5 text-amber-700">
-                  Emma C. is at 48h, 8 hours over the 40-hour weekly FLSA overtime threshold.
-                </p>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >10 hours of rest between shifts</span
-                >
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>18 more rules checked</span>
-              </div>
-            </div>
-            <div class="border-t border-hairline px-4 py-2.5 bg-ivory">
-              <span class="text-xs text-muted">Each flag says which rule and why.</span>
-            </div>
-          </div>
-          <p class="mt-3 text-center text-xs text-muted">23 automated rule checks: 14 safety, 9 fairness.</p>
-        </div>
-
-        {/* Frame 3: callout shortlist */}
-        <div class="flex flex-col">
-          <div
-            class="rounded-xl border border-hairline bg-white shadow-[0_14px_40px_-28px_rgb(26_35_50/0.22)] overflow-hidden flex-1 flex flex-col"
-          >
-            <div class="bg-primary px-5 py-4 flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Callout logged · Night shift</p>
-                <p class="text-sm font-bold text-white mt-0.5">Tue 02:14 AM · Replacement shortlist</p>
-              </div>
-              <span class="rounded-full bg-white/20 border border-white/30 px-3 py-1 text-xs font-semibold text-white"
-                >3 eligible</span
-              >
-            </div>
-
-            <div class="divide-y divide-gray-100 px-5 flex-1">
-              <div class="py-4">
-                <div class="flex items-center justify-between">
-                  <p class="font-semibold text-sm">1. Jessica R. <span class="text-muted font-normal">RN</span></p>
-                  <span class="rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-700">Best fit</span>
-                </div>
-                <p class="mt-1 text-xs text-muted">Night-qualified · 24h this week · no overtime</p>
-              </div>
-              <div class="py-4">
-                <div class="flex items-center justify-between">
-                  <p class="font-semibold text-sm">2. Michael B. <span class="text-muted font-normal">RN</span></p>
-                  <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">Overtime</span>
-                </div>
-                <p class="mt-1 text-xs text-muted">
-                  Night-qualified · 34h this week, this shift adds overtime · can take charge
-                </p>
-              </div>
-              <div class="py-4">
-                <div class="flex items-center justify-between">
-                  <p class="font-semibold text-sm">3. Agency nurse <span class="text-muted font-normal">RN</span></p>
-                  <span class="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold text-gray-600">Agency</span>
-                </div>
-                <p class="mt-1 text-xs text-muted">Qualified for the unit · agency is always listed last</p>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between border-t border-hairline px-5 py-3 bg-ivory">
-              <div class="flex items-center gap-1.5">
-                <span class="h-2 w-2 rounded-full bg-green-500"></span>
-                <span class="text-xs text-muted">You make the call. The app never calls or texts.</span>
-              </div>
-              <span class="text-xs font-medium text-primary">With reasons</span>
-            </div>
-          </div>
-
-          <p class="mt-3 text-center text-xs text-muted">A 2 AM callout returns a ranked shortlist with reasons.</p>
-        </div>
-
-        {/* Frame 4: swap approval */}
-        <div class="flex flex-col">
-          <div
-            class="rounded-xl border border-hairline bg-white shadow-[0_14px_40px_-28px_rgb(26_35_50/0.22)] overflow-hidden flex-1 flex flex-col"
-          >
-            <div class="bg-primary px-4 py-3 flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Swap request</p>
-                <p class="text-sm font-bold text-white mt-0.5">Fri night · Awaiting your call</p>
-              </div>
-              <span class="rounded-full bg-white/20 border border-white/30 px-2.5 py-1 text-xs font-semibold text-white"
-                >Checked</span
-              >
-            </div>
-            <div class="p-4 space-y-2.5 text-xs flex-1">
-              <div class="rounded-lg border border-hairline p-2.5">
-                <p class="text-sm font-semibold">
-                  Sarah C. gives away <span class="text-muted font-normal">Fri 19:00 to 07:00</span>
-                </p>
-                <p class="mt-0.5 text-muted">Requested from a phone, Tue 8:52 PM</p>
-              </div>
-              <div class="rounded-lg border border-hairline p-2.5">
-                <p class="text-sm font-semibold">
-                  Emily D. takes it <span class="text-muted font-normal">RN, night-qualified</span>
-                </p>
-                <p class="mt-0.5 text-muted">Accepted Wed 6:15 AM</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span
-                  >Charge and ICU/ER skill rules hold</span
-                >
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>Approved leave respected</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-green-500 shrink-0"></span><span>Rest and 60-hour limits hold</span
-                >
-              </div>
-            </div>
-            <div class="border-t border-hairline px-4 py-2.5 bg-ivory">
-              <span class="text-xs text-muted">The other nurse accepts, then you approve.</span>
-            </div>
-          </div>
-          <p class="mt-3 text-center text-xs text-muted">Swaps are checked against safety rules before approval.</p>
-        </div>
+      <div class="mt-8">
+        <ScreenTour client:visible />
       </div>
-
-      <p class="mt-8 text-center text-xs text-muted" data-reveal>
-        Illustrative screens with sample data. The <a href="/simulator" class="text-primary underline"
-          >interactive demo</a
-        > runs a simplified engine.
+      <p class="mt-8 text-center text-sm text-muted">
+        Simplified screens. The schedule, hours and ranking come from the app, run on a sample ICU roster. The <a
+          href="/simulator"
+          class="text-primary underline">interactive demo</a
+        > runs a simpler engine.
       </p>
     </div>
   </section>
