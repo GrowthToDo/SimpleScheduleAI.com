@@ -288,7 +288,7 @@ The tradeoff is that Deputy is a general workforce scheduling tool rather than a
 **Key limitations:**
 
 - Deputy's healthcare page does not specifically describe HIPAA, BAA, or CMS §485.635 audit-trail support in the documented page content; hospitals with active CMS or HIPAA obligations should confirm directly with Deputy sales which capabilities are covered in their tier and contract
-- Credential tracking and clinical compliance documentation are not described as core features on Deputy's healthcare page; verify current capabilities directly with the vendor
+- Deputy's [help center](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) documents training records with expiry dates, and a manager can require a training for a work area; ask Deputy how those checks would work on a nursing unit
 - Documented industry focus skews toward retail, hospitality, and food service rather than acute hospital nursing
 - **App Performance and Onboarding.** A hospital nurse flagged speed issues and unclear features.
 
@@ -306,7 +306,7 @@ The tradeoff is that Deputy is a general workforce scheduling tool rather than a
 
 **Ratings:** Capterra: 4.6/5 (765 reviews).
 
-**Cost:** $4.50 per user per month.
+**Cost:** $5, $6.50 or $9 per user per month by plan ([deputy.com/pricing](https://www.deputy.com/pricing)).
 
 ## 5. [When I Work](https://wheniwork.com)
 
@@ -570,7 +570,7 @@ symplr positions Smart Square as AI-driven workforce optimization for health sys
 
 **What is the cheapest Smart Square alternative for a small hospital?**
 
-Among the options reviewed, the general workforce tools have the most transparent low pricing. When I Work runs $2.50 to $4.00 per user per month with a free tier for small teams, and Deputy is $4.50 per user per month. Those tools are simpler and cheaper but are general workforce products, not hospital-nursing or enterprise clinical platforms, so confirm compliance capabilities with the vendor before relying on them at a hospital. Our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers where those free and low-cost tiers stop.
+Among the options reviewed, the general workforce tools have the most transparent low pricing. When I Work runs $2.50 to $4.00 per user per month with a free tier for small teams, and Deputy is $5 to $9 per user per month. Those tools are simpler and cheaper but are general workforce products, not hospital-nursing or enterprise clinical platforms, so confirm compliance capabilities with the vendor before relying on them at a hospital. Our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers where those free and low-cost tiers stop.
 
 **How long does an enterprise scheduling platform take to implement at a small hospital?**
 

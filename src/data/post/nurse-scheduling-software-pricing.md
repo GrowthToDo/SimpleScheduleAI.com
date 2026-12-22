@@ -1,7 +1,7 @@
 ---
 draft: false
 publishDate: 2026-06-14T00:00:00Z
-updateDate: 2026-09-22T00:00:00Z
+updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Nurse Scheduling Software Pricing: 2026 Cost Guide'
 excerpt: >
@@ -24,7 +24,7 @@ metadata:
 
 - **We checked every vendor pricing page on September 22, 2026.** Six publish no price: M7 Health, In-House Health, OnShift, QGenda, SmartLinx and [ShiftWizard](/blog/shiftwizard-alternatives)
 - **Four publish one.** [NurseGrid](https://nursegrid.com/) states "$5 per month, per staff member". [Deputy](https://www.deputy.com/pricing) lists $5, $6.50 and $9 per user per month by tier. ScheduleAnywhere shows from $25 per user per month on [Capterra](https://www.capterra.com/). SimpleScheduleAI charges $1,000 or $1,500 a month, flat
-- A published per-user rate is not the cost. Implementation, training and support tiers are billed separately, and for a 25-nurse hospital they routinely add more than the license itself
+- A published per-user rate may not be the whole cost. Ask each vendor whether setup, training and support are included, and count the hours your nurse manager will still spend on the schedule
 - The question that decides a purchase is the all-in first-year figure, set against the overtime the tool actually removes. The sticker price rarely settles it
 - Two pricing pages, Aladtec and UKG, refused our check rather than showing a missing page. A refusal tells us nothing about whether a price exists, so neither vendor is counted
 
@@ -112,19 +112,21 @@ That matters for a nurse manager with a budget conversation in two weeks, becaus
 
 For 25 nurses, a published per-user rate puts the license between $125 and $625 a month depending on which vendor and tier you land on. That span is wide because the published rates run from $5 to $25 per user.
 
-The license is not the number that hurts. Implementation is billed separately by most platforms, and for a small hospital it frequently exceeds the first year of licensing. General workforce tools are cheaper per seat and are not built for nursing: they do not track unit competency, charge coverage or [FLSA overtime thresholds](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) without manual work.
+The license is only part of the first-year cost. Ask whether setup, training and support are included in the rate. General workforce tools can cost less per seat, but they are not built around nursing rules. Ask each vendor how its tool handles unit competency, charge coverage and [FLSA overtime thresholds](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime).
 
 The cheapest option by list price is rarely the cheapest by total cost. Configuration time has a real cost even when nobody invoices it, which is the same trap that makes [moving off a spreadsheet](/blog/switching-from-excel-to-nurse-scheduling-software) look cheaper than it is.
 
 ## What Are the Hidden Costs Vendors Do Not Advertise?
 
-**Implementation and onboarding.** A one-time fee to configure your shift rules, load your roster and train staff. SaaS pricing rarely includes it.
+**Implementation and onboarding.** Setting up your shift rules, loading your roster and training staff can be a separate one-time fee. Ask whether the quoted rate includes it.
 
 **EHR or payroll integration.** Connecting to your EHR usually needs your EHR vendor involved, with its own fee and timeline. Smaller systems may make it impossible or not worth it.
 
 **Training time.** Budget manager hours for internal training regardless of what the vendor includes. Those hours are the same scarce resource as [the cost of replacing a nurse who leaves](/blog/cost-of-losing-a-nurse-rural-hospital).
 
-**Support tiers.** Base contracts often mean email support with a 48-hour response. For a manager covering a callout at 2am, that is not support.
+**Weekly scheduling work.** The license pays for the tool. Someone at your hospital still sets the rules, reviews each schedule and handles the changes. Ask who does each job, and count the hours it takes.
+
+**Support tiers.** Ask what support the base contract includes and how fast the vendor answers. An email reply two days later does not help a manager covering a callout at 2am.
 
 **Contract exit.** Multi-year terms with automatic renewal and early-termination penalties. Read the exit clause before you sign, because a platform that is wrong for your hospital costs far more to leave than to join.
 
@@ -137,7 +139,7 @@ The cheapest option by list price is rarely the cheapest by total cost. Configur
     </div>
     <div class="flex items-center justify-between rounded-md bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 px-4 py-2">
       <span class="text-sm font-medium text-amber-800 dark:text-amber-300">Implementation and setup</span>
-      <span class="text-sm font-semibold text-amber-800 dark:text-amber-300">billed separately</span>
+      <span class="text-sm font-semibold text-amber-800 dark:text-amber-300">ask if it is included</span>
     </div>
     <div class="flex items-center justify-between rounded-md bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 px-4 py-2">
       <span class="text-sm font-medium text-rose-800 dark:text-rose-300">Manager hours to configure and train</span>
@@ -170,7 +172,7 @@ We are not going to pretend we can size those three for your hospital. We cannot
 
 ## How Is SimpleScheduleAI Priced?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas. Pricing is flat by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. You know the full annual cost on day one.
+SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas. Pricing is flat by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. You know the full annual cost on day one. Our team builds and checks each schedule, and your nurse manager's review is designed to take 1 to 2 hours a week.
 
 Onboarding takes 3 to 5 business days from an Excel roster upload, and your first schedule lands inside two weeks. It includes [AI nurse scheduling](/ai-nurse-scheduling) that builds the draft, ranked callout shortlists, and an audit trail. See [how it works](/how-it-works) for the build-and-approve flow.
 
@@ -216,7 +218,7 @@ If you are weighing us against the field, the [comparison guide](/blog/best-nurs
 
 **Q: How much does nurse scheduling software cost?**
 
-Among vendors that publish a rate, per-user pricing runs from $5 to $25 per user per month. For 25 nurses that is $125 to $625 a month for the license alone. Most vendors publish nothing, and implementation is billed on top, so the license is not the first-year cost.
+Among vendors that publish a rate, per-user pricing runs from $5 to $25 per user per month. For 25 nurses that is $125 to $625 a month for the license alone. Most vendors publish nothing. Setup and training may be billed on top, so ask for the full first-year cost.
 
 **Q: Which nurse scheduling vendors publish their pricing?**
 

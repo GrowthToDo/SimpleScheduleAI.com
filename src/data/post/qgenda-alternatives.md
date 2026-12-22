@@ -318,7 +318,7 @@ NurseGrid Manager holds 4.2/5 on Capterra (13 reviews; small sample).[4] NurseGr
 
 **Verdict:** Appropriate as a staff communication layer, not as a QGenda replacement for hospitals with active compliance requirements. If the primary unmet need is nurse-facing schedule visibility, NurseGrid is worth evaluating alongside a separate managed service for the compliance layer. See our deeper [NurseGrid alternatives guide for Critical Access Hospitals](/blog/nursegrid-alternatives).
 
-**Cost:** Approximately $150-300 per month. Pricing requires a quote.
+**Cost:** $5 per staff member per month ([nursegrid.com](https://nursegrid.com/for-organizations/nursegrid-manager)).
 
 ## When to Stay with QGenda?
 

@@ -27,7 +27,7 @@ metadata:
 - The word "app" hides two different purchases: a staff-facing app nurses use to view and swap shifts, and a full scheduling engine that happens to have a mobile layer. Decide which one you are buying before comparing anything
 - Three of the eight publish pricing. NurseGrid Manager charges $5 per staff member per month and Deputy $5 to $9 per user per month. SimpleScheduleAI charges a flat $1,000 to $1,500 per month by roster size. When we checked in September 2026, the other five either had no pricing page or blocked the check
 - For staff-facing use at a small hospital, NurseGrid is the strongest nurse-built app, with one reviewer-flagged caveat: manager-side schedule edits now require a desktop login
-- A polished general app like Deputy still leaves credential checks, healthcare overtime logic, and survey documentation on the manager's desk. Enterprise suites like UKG bury a 25-nurse department in configuration instead
+- A polished general app like Deputy can flag a missing training, but the pages we read do not describe charge nurse checks or survey documentation. Those stay on the manager's desk. Enterprise suites like UKG bury a 25-nurse department in configuration instead
 - SimpleScheduleAI takes the no-app route: an AI-native nurse scheduling service that sends each schedule as a PDF and an Excel file for the manager to approve, with nothing to install or log in to
 - For a nurse tracking their own shifts, free personal calendar apps such as the [NurseGrid app](https://nursegrid.com/for-nurses/nursegrid-app/) and [MYDUTY](https://apps.apple.com/us/app/myduty-nurse-calendar/id990247742) do the job; they do not build a hospital's schedule
 
@@ -338,7 +338,7 @@ Deputy is a general workforce scheduling platform with one of the most polished 
 
 **Key limitations:**
 
-- Its healthcare page does not describe credential tracking or CMS audit-trail features as core capabilities; a hospital should verify both directly with Deputy before relying on them
+- Its [help center](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) documents training records with expiry dates, but the pages we read do not describe a charge nurse check on every shift or CMS audit-trail features; ask Deputy about both
 - Overtime configuration for healthcare setups, including the optional 8-and-80 system, should be confirmed with the vendor
 
 **Verdict:** Possibly the best general-purpose scheduling app, and the weakest fit on this list for licensed clinical scheduling. See [Deputy alternatives for healthcare](/blog/deputy-alternatives-healthcare).
@@ -407,7 +407,7 @@ A great app that knows nothing about nursing moves the coordination problem to y
 
 **Q: Is NurseGrid Manager or Deputy better for a small hospital?**
 
-For nursing, NurseGrid. It was designed for nurses, and its defaults reflect nursing workflows. Deputy has the more polished general app, but its healthcare page does not describe credential tracking as a core capability, and treating all staff in a role as interchangeable does not fit a unit where credentials decide shift eligibility. Deputy fits non-clinical hospital staff well.
+For nursing, NurseGrid. It was designed for nurses, and its defaults reflect nursing workflows. Deputy has the more polished general app, and it lets a manager require a training for a work area. The Deputy pages we read do not describe a charge nurse check on every shift. Deputy fits non-clinical hospital staff well.
 
 **Q: Can a free nurse scheduling app work for a small hospital?**
 

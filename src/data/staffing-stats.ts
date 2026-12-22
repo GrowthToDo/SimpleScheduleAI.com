@@ -196,21 +196,13 @@ export const sections = [
         source: 'Texas DSHS 2024 Hospital Nurse Staffing Study, Highlights factsheet',
         url: 'https://www.dshs.texas.gov/sites/default/files/chs/cnws/HNSS/2024/2024_HNSS_Highlights_accessible.pdf',
       },
-      {
-        anchor: 'texas-statewide-turnover',
-        value: '23.2%',
-        label: 'Texas statewide RN median facility turnover (2024)',
-        context: 'Down from 28.3% in 2022.',
-        source: 'Texas DSHS 2024 Hospital Nurse Staffing Study, Highlights factsheet',
-        url: 'https://www.dshs.texas.gov/sites/default/files/chs/cnws/HNSS/2024/2024_HNSS_Highlights_accessible.pdf',
-      },
     ],
   },
 ];
 
 // Single source of truth for the freshness stamp: update BOTH values whenever a
 // figure is re-verified. Wired to the visible "Updated" line and schema dateModified.
-export const lastUpdated = 'August 11, 2026';
-export const lastUpdatedISO = '2026-08-11';
+export const lastUpdated = 'December 22, 2026';
+export const lastUpdatedISO = '2026-12-22';
 
 export const allStats = sections.flatMap((s) => s.stats);

@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-07-25T00:00:00Z
+updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Nurse Staffing in Texas: The 2026 Numbers Every Critical Access Hospital Should Know'
 excerpt: >
@@ -49,7 +50,7 @@ Texas has [92 critical access hospitals](https://www.ruralhealthinfo.org/states/
 
 The study surveyed a frame of 86 critical access hospitals across 78 counties, of which 50 responded. That 86 was how many the study started with back then, not how many Texas has now. Its vacancy and turnover rates come from the 50 that answered. The current statewide count is 92.
 
-The DSHS study splits results into three groups, critical access hospitals, other rural hospitals, and non-rural hospitals, so you can see where small facilities land rather than reading one statewide average. Statewide, RN vacancy was 16.4% in 2024 (down from 17.6% in 2022) and RN median facility turnover was 23.2% (down from 28.3% in 2022). Those figures improved, but the small-hospital picture underneath is not uniform.
+The DSHS study splits results into three groups, critical access hospitals, other rural hospitals, and non-rural hospitals, so you can see where small facilities land rather than reading one statewide average. Statewide, RN vacancy was 16.4% in 2024 (down from 17.6% in 2022). The statewide figure improved, but the small-hospital picture underneath is not uniform.
 
 ## How Do Vacancy and Turnover at Texas Critical Access Hospitals Compare?
 
@@ -165,7 +166,7 @@ CMS Conditions of Participation require that a registered nurse, clinical nurse 
 
 1. Rural Health Information Hub, [Texas State Guide](https://www.ruralhealthinfo.org/states/texas) (Texas critical access hospital count, 92).
 2. Texas DSHS 2024 Hospital Nurse Staffing Study, Rural/CAH factsheet, [dshs.texas.gov](https://www.dshs.texas.gov/sites/default/files/chs/cnws/HNSS/2024/2024_HNSS_RuralCAH_accessible.pdf) (vacancy 11.6%, turnover 18.2%, staff mix 61.0% RN / 16.4% LVN, group comparisons).
-3. Texas DSHS 2024 Hospital Nurse Staffing Study, Highlights factsheet, [dshs.texas.gov](https://www.dshs.texas.gov/sites/default/files/chs/cnws/HNSS/2024/2024_HNSS_Highlights_accessible.pdf) (statewide RN vacancy 16.4%, statewide RN median turnover 23.2%).
+3. Texas DSHS 2024 Hospital Nurse Staffing Study, Highlights factsheet, [dshs.texas.gov](https://www.dshs.texas.gov/sites/default/files/chs/cnws/HNSS/2024/2024_HNSS_Highlights_accessible.pdf) (statewide RN vacancy 16.4%).
 4. 2026 NSI National Health Care Retention & RN Staffing Report, [nsinursingsolutions.com](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf) (cost per bedside RN turnover $60,090, 78 days to fill an RN vacancy, 17.6% average hospital RN turnover).
 5. 42 CFR §485.631, Conditions of Participation for critical access hospitals, [ecfr.gov](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) (licensed nurse on duty whenever the hospital has inpatients).
 6. U.S. Department of Labor, [Fact Sheet #54, dol.gov](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) (FLSA healthcare overtime thresholds).

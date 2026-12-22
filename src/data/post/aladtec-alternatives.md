@@ -365,7 +365,7 @@ A representative review from a hospital nursing user:
 **Key limitations:**
 
 - Deputy's healthcare page (deputy.com/industry/healthcare) does not specifically describe HIPAA, BAA, or CMS §485.635 audit-trail support in the documented page content. Hospitals with active CMS or HIPAA obligations should confirm directly with Deputy sales which compliance capabilities are covered in their tier and contract.
-- Credential tracking and clinical compliance documentation are not described as core features on Deputy's healthcare page. Hospitals leaving Aladtec specifically because they need stronger compliance automation should verify Deputy's current capabilities directly with the vendor before deciding.
+- Deputy's [help center](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) documents training records with expiry dates, and a manager can require a training for a work area. A manager can also override the warning. Hospitals leaving Aladtec for stronger compliance automation should ask Deputy how those checks would work on a nursing unit.
 - Some healthcare users report app performance issues during schedule loading.
 
   > "Sometimes the app can be a bit slow or glitchy, especially when trying to load shifts."
@@ -374,7 +374,7 @@ A representative review from a hospital nursing user:
 
 **Verdict:** Strong general workforce scheduling tool. Aladtec users leaving primarily because of configuration burden may find Deputy a simpler alternative; users leaving because they need stronger clinical compliance automation should verify Deputy's current healthcare-tier capabilities directly with the vendor. See our deeper [Deputy alternatives guide for healthcare](/blog/deputy-alternatives-healthcare).
 
-**Cost:** $4.50 per user per month.
+**Cost:** $5, $6.50 or $9 per user per month by plan ([deputy.com/pricing](https://www.deputy.com/pricing)).
 
 ## When to Stay with Aladtec?
 
@@ -548,7 +548,7 @@ Yes. TCP Software owns both Aladtec and TCP Scheduling. For hospitals that want 
 
 **What does Aladtec cost compared to its alternatives?**
 
-Aladtec's price is not published; TCP quotes on request, so compare it once TCP gives you a figure. Deputy lists $4.50 per user per month (roughly $90-110/month for a 20-25 nurse roster). [NurseGrid](/blog/nursegrid-alternatives) Manager runs $150-300/month. SmartLinx and [QGenda](/blog/qgenda-alternatives) also require quotes. SimpleScheduleAI uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees.
+Aladtec's price is not published; TCP quotes on request, so compare it once TCP gives you a figure. Deputy starts at $5 per user per month, and [NurseGrid](/blog/nursegrid-alternatives) Manager lists $5 per staff member per month. Either one is $100 to $125 a month for a 20 to 25 nurse roster. SmartLinx and [QGenda](/blog/qgenda-alternatives) also require quotes. SimpleScheduleAI uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees.
 
 **Is Aladtec HIPAA compliant?**
 

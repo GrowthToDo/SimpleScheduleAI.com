@@ -27,7 +27,7 @@ metadata:
 - An availability calendar that each per diem nurse fills in works poorly when the call-in decision is last-minute and the calendar is out of date.
 - The highest-value feature for per diem scheduling is a replacement call list that checks each nurse's availability against their overtime hours this week. Test every tool for it in the demo.
 - SimpleScheduleAI treats per diem availability as a hard rule and ranks callout replacements by overtime risk, with every change recorded in the audit trail delivered with each schedule. It was built for a critical access hospital that leans on per diem staff.
-- [Aladtec](/blog/aladtec-alternatives) handles per diem tracking well for self-serve environments. [NurseGrid](/blog/nursegrid-alternatives) Manager excels at per diem communication but does not build schedules. [Deputy](/blog/deputy-alternatives-healthcare) has the lowest published price here but lacks healthcare compliance features.
+- [Aladtec](/blog/aladtec-alternatives) handles per diem tracking well for self-serve environments. [NurseGrid](/blog/nursegrid-alternatives) Manager excels at per diem communication but does not build schedules. [Deputy](/blog/deputy-alternatives-healthcare) and NurseGrid Manager share the lowest published price here, $5 per person per month. Deputy is a general workforce tool, so ask how it handles nursing rules.
 
 For a broader comparison of scheduling platforms, see our [nurse scheduling software guide](/nurse-scheduling-software).
 
@@ -104,7 +104,7 @@ Here is how all 8 platforms compare before we go deeper:
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Communication layer only</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, nurse app</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No, broadcast only</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">~$150-300</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">$5/user</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SmartLinx</td>
@@ -132,7 +132,7 @@ Here is how all 8 platforms compare before we go deeper:
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Generic, no compliance</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, availability blocks</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No, broadcast</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">$4.50/user</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">$5 to $9/user</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">UKG</td>
@@ -307,7 +307,7 @@ NurseGrid Manager is a nurse communication platform with a strong mobile app tha
 
 **Verdict:** NurseGrid Manager solves the communication layer of per diem scheduling. It does not solve schedule construction, overtime management, or compliance documentation. Hospitals with a strong existing scheduling process that just need faster callout response will find it valuable.
 
-**Cost:** Approximately $150-300 per month for the manager tier. Pricing requires contact.
+**Cost:** $5 per staff member per month ([nursegrid.com](https://nursegrid.com/for-organizations/nursegrid-manager)).
 
 ### 4. [SmartLinx](https://www.smartlinx.com)
 
@@ -423,7 +423,7 @@ Deputy's per diem model relies on availability blocks set by the nurse and open-
 
 **Verdict:** Deputy is adequate for a hospital that needs to track per diem availability and broadcast open shifts at minimal cost. It is not suitable for hospitals with active CMS compliance obligations or overtime management requirements.
 
-**Cost:** $4.50 per user per month. At 20 per diem nurses, approximately $90/month.
+**Cost:** $5, $6.50 or $9 per user per month by plan ([deputy.com/pricing](https://www.deputy.com/pricing)). At 20 per diem nurses, the $5 plan is $100 a month.
 
 ### 8. [UKG (formerly Kronos)](https://www.ukg.com)
 
@@ -600,7 +600,7 @@ The FLSA 8-and-80 rule allows healthcare employers to pay overtime only when a n
 
 **What is the cheapest per diem scheduling software for a small hospital?**
 
-Of the tools here that publish a price, Deputy at $4.50 per user per month is the lowest-cost option. At a 15-nurse per diem pool, it costs approximately $67.50 per month. NurseGrid Manager runs approximately $150-300 per month and adds communication features. Aladtec provides more complete scheduling and availability management, but TCP does not publish its price, so get a quote before comparing. None of these include healthcare compliance features as defaults. For hospitals where FLSA tracking and CMS documentation are requirements, a higher-cost tool that includes those features as defaults often costs less in total labor than the cheapest subscription plus manual compliance work.
+Of the tools here that publish a price, Deputy and NurseGrid Manager are the lowest, both starting at $5 per person per month. For a 15-nurse per diem pool, that is $75 a month. Aladtec provides more complete scheduling and availability management, but TCP does not publish its price, so get a quote before comparing. None of these include healthcare compliance features as defaults. For hospitals where FLSA tracking and CMS documentation are requirements, a higher-cost tool that includes those features as defaults often costs less in total labor than the cheapest subscription plus manual compliance work.
 
 **What is the difference between per diem scheduling software and a managed scheduling service for per diem nurses?**
 

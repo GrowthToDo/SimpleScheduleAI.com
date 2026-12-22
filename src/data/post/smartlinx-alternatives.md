@@ -159,7 +159,7 @@ SmartLinx competes in a different tier than most small hospital alternatives. Th
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Basic schedule visibility</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Days</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Not marketed</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">$4.50/user</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">$5 to $9/user</td>
       </tr>
     </tbody>
   </table>
@@ -286,7 +286,7 @@ NurseGrid Manager includes schedule building and credential tracking. CMS compli
 
 **Verdict:** NurseGrid Manager can replace the communication portion of SmartLinx for hospitals that discover that is the primary usage pattern. All other SmartLinx functions require a separate tool if NurseGrid Manager is the replacement. See our deeper [NurseGrid alternatives guide for Critical Access Hospitals](/blog/nursegrid-alternatives).
 
-**Cost:** Approximately $150-300 per month. Pricing requires contact.
+**Cost:** $5 per staff member per month ([nursegrid.com](https://nursegrid.com/for-organizations/nursegrid-manager)).
 
 ## 5. [Deputy](https://www.deputy.com)
 
@@ -294,18 +294,18 @@ NurseGrid Manager includes schedule building and credential tracking. CMS compli
 
 Deputy is a significant simplification from SmartLinx. If the reason for leaving SmartLinx is that the feature depth is not being used and the cost is not justified, Deputy eliminates the complexity and most of the cost simultaneously. The tradeoff is losing every healthcare-specific feature SmartLinx provided.
 
-**Best for:** Hospitals that discover they were using SmartLinx primarily for shift assignment and schedule visibility, and that have no active CMS compliance obligations, no overtime tracking requirements, and no credential enforcement needs.
+**Best for:** Hospitals that discover they were using SmartLinx primarily for shift assignment and schedule visibility, and that have no active CMS compliance obligations.
 
 **Key advantages:**
 
 - Dramatically simpler to use and maintain than SmartLinx
-- Lowest published price in this list
+- Published pricing that starts at $5 per user per month
 - Fast deployment; a small team is operational within days
 - Strong mobile app for shift visibility and basic scheduling
 
 **Key limitations:**
 
-**Healthcare compliance tooling.** Deputy is a general workforce scheduling platform and does not market healthcare-specific compliance features. Verify what compliance documentation capabilities exist before evaluating as a SmartLinx replacement.
+**Healthcare compliance tooling.** Deputy is a general workforce scheduling platform. It has a healthcare page, but the pages we read do not describe CMS documentation support. Ask Deputy what it offers before evaluating it as a SmartLinx replacement.
 
 **App performance.** For hospitals relying on Deputy to communicate shift coverage, app reliability matters.
 
@@ -313,11 +313,11 @@ Deputy is a significant simplification from SmartLinx. If the reason for leaving
 >
 > Portia A., Nurse, Hospital & Health Care, April 8, 2026, Capterra
 
-**Healthcare feature scope.** Deputy does not market healthcare-specific compliance documentation or nurse credentialing features. Confirm current capability scope with Deputy directly before evaluating as a SmartLinx replacement.
+**Healthcare feature scope.** Deputy's [help center](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) documents training records with expiry dates, and a manager can require a training for a work area. A manager can also override the warning. Ask Deputy how those checks would work on a nursing unit.
 
 **Verdict:** Deputy is the right move from SmartLinx only for organizations that audited their actual SmartLinx usage and found that compliance features were going unused and the primary value was schedule publishing. For any hospital with active CMS obligations, the compliance gap is disqualifying. See our deeper [Deputy alternatives guide for healthcare](/blog/deputy-alternatives-healthcare).
 
-**Cost:** $4.50 per user per month.
+**Cost:** $5, $6.50 or $9 per user per month by plan ([deputy.com/pricing](https://www.deputy.com/pricing)).
 
 ## When to Stay with SmartLinx?
 
@@ -457,7 +457,7 @@ No. Aladtec is a leaner scheduling tool. What it lacks compared to SmartLinx: in
 
 **What does SmartLinx cost compared to its alternatives?**
 
-SmartLinx does not publish pricing and requires a quote. Industry comparisons suggest pricing in the $300-600+ per month range for small hospital rosters, exclusive of implementation costs. Aladtec's price is not published; TCP quotes on request. Its implementation is faster than SmartLinx's. Deputy is $4.50 per user per month with minimal implementation cost. QGenda is $500+ per month. SimpleScheduleAI uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees.
+SmartLinx does not publish pricing and requires a quote. Industry comparisons suggest pricing in the $300-600+ per month range for small hospital rosters, exclusive of implementation costs. Aladtec's price is not published; TCP quotes on request. Its implementation is faster than SmartLinx's. Deputy publishes $5, $6.50 and $9 per user per month by plan. QGenda is $500+ per month. SimpleScheduleAI uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees.
 
 **Is SmartLinx HIPAA compliant?**
 

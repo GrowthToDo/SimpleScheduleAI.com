@@ -326,7 +326,7 @@ For a CAH leaving NurseGrid because the manager workflow is now desktop-only, De
 
 **Ratings:** G2: 4.6/5 (1,400+ reviews). Capterra: 4.6/5 (765 reviews).
 
-**Cost:** $4.50 per user per month.
+**Cost:** $5, $6.50 or $9 per user per month by plan ([deputy.com/pricing](https://www.deputy.com/pricing)).
 
 ## 5. [Homebase](https://joinhomebase.com)
 

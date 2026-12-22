@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-08-25T00:00:00Z
+updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Best Charge Nurse Scheduling Software: A 2026 Guide'
 excerpt: >
@@ -102,9 +103,9 @@ Four capabilities separate a tool that manages charge coverage from one that mer
 
 ## How Do the Eight Platforms Compare?
 
-The table below reports what each vendor documents on its own website, checked in August 2026. It does not report what each product can do, and the difference matters. Product pages change, so treat this as a starting point for the demo call rather than a permanent scorecard.
+The table below reports what each vendor documents on its own website, checked in August 2026. We read Deputy's help center in December 2026. It does not report what each product can do, and the difference matters. Product pages change, so treat this as a starting point for the demo call rather than a permanent scorecard.
 
-**Read the "not documented" cells carefully.** NurseGrid and UKG publish public product documentation. QGenda's sits behind a login, and we found none for SmartLinx, Aladtec, OnShift, or Deputy. So "not documented" means we searched the vendor's own pages and found nothing on that question. It is not proof the product cannot do it, and any vendor may be able to show you the feature on a demo call. Ask.
+**Read the "not documented" cells carefully.** NurseGrid, UKG, and Deputy publish public product documentation. QGenda's sits behind a login, and we found none for SmartLinx, Aladtec, or OnShift. So "not documented" means we searched the vendor's own pages and found nothing on that question. It is not proof the product cannot do it, and any vendor may be able to show you the feature on a demo call. Ask.
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="min-w-full table-fixed break-words align-top text-sm border border-slate-200 dark:border-slate-700">
@@ -156,7 +157,7 @@ The table below reports what each vendor documents on its own website, checked i
       <tr>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">Deputy</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">General workforce across retail, hospitality, healthcare and others</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Qualifications are a scheduling constraint; a charge or role requirement is not documented</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">A manager can require a training for a work area. Staff without it are flagged but can still be scheduled. A charge nurse check on each shift is not documented</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Serves up "suitable employees who are available, qualified, and cost-efficient" to offer the shift to</td>
       </tr>
       <tr>
@@ -336,13 +337,14 @@ Deputy is a general workforce scheduling platform used across retail, hospitalit
 **Key advantages:**
 
 - Qualifications and certifications are documented as scheduling constraints: the product page names "break compliance, qualifications, fatigue limits, and even pay rules" as guardrails managers work inside.
+- A manager can require a training for a work area. Deputy's [help center](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) says staff without that training are not recommended for the area, and a manager who schedules one anyway sees a flag on the schedule.
 - Replacement offers go to filtered candidates: the app will "serve up suitable employees who are available, qualified, and cost-efficient".
 - Auto-scheduling can optimize for "equal spread of hours", which is genuine fairness logic even though it works on hours rather than shift type.
 - Reviewers find it easy. Portia A., a nurse, wrote, "Deputy makes scheduling very easy and organised." (Hospital and Health Care, April 8, 2026, Capterra)
 
 **Key limitations:**
 
-- A charge or role requirement on a shift is not documented, and neither is a coverage warning before publishing. Their "know the cost before you publish" line refers to labor cost, not coverage.
+- The training requirement checks the person being scheduled. The Deputy pages we read do not describe a check that every shift has a charge nurse, or a coverage warning before publishing. Their "know the cost before you publish" line refers to labor cost, not coverage.
 - Their healthcare page does not document HIPAA, a business associate agreement, CMS audit-trail support, or the FLSA overtime handling a hospital needs. Confirm all of it with the vendor.
 - Contract terms have drawn complaints. A reviewer named Paul described being charged in a way that "presents exactly like a normal monthly subscription", with no clear point where a fixed 12 month commitment was made obvious. (Australia, April 8, 2026, Trustpilot)
 - The same nurse quoted above also reported performance trouble: "Sometimes the app can be a bit slow or glitchy, especially when trying to load shifts." (Portia A., April 8, 2026, Capterra)
@@ -432,7 +434,7 @@ Deputy is the one to approach most carefully for clinical use. It schedules peop
 
 [7] OnShift company and scheduling pages. [onshift.com](https://www.onshift.com/company/about-us). ShiftKey integration announcement, July 12, 2023. [shiftkey.com](https://www.shiftkey.com/resources/news/shiftkey-fully-integrates-onshift). Verified 2026-08-25.
 
-[8] Deputy scheduling, shift swapping, and healthcare pages. [deputy.com](https://www.deputy.com/features/scheduling-software). Verified 2026-08-25.
+[8] Deputy scheduling, shift swapping, and healthcare pages. [deputy.com](https://www.deputy.com/features/scheduling-software). Verified 2026-08-25. Deputy help center, [Managing training requirements](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements). Verified 2026-12-22.
 
 [9] UKG healthcare, scheduling, and clinical scheduling pages, plus UKG Pro WFM documentation. [ukg.com](https://www.ukg.com/industry-solutions/healthcare) and [library.ukg.com](https://library.ukg.com). Verified 2026-08-25.
 
@@ -449,7 +451,7 @@ No federal regulation does. The critical access hospital rules require a registe
 NurseGrid Manager publishes the lowest entry price of the platforms here, at $5 per staff member per month, which is $125 a month for a 25-nurse roster. Most others do not publish pricing at all. Compare on total cost rather than headline rate, including who configures the rules and who maintains them after go-live.
 
 **Q: Can a general scheduling tool handle charge nurse coverage?**
-It can record it. Whether it enforces it is the question to ask on the demo. General tools like Deputy document qualifications as a constraint, but none of the general platforms we reviewed documents a charge-specific requirement on a shift, and none documents a warning before you publish a schedule with a charge gap.
+A general scheduling tool can cover part of it. Deputy, for example, lets a manager require a training for a work area and flags anyone who does not have it. A hospital could set up its own charge training that way, but the manager can still schedule a nurse without it. None of the general platforms we reviewed documents a check that every shift has a charge nurse, or a warning before you publish a schedule with a charge gap.
 
 **Q: How do I stop the same two nurses taking every charge shift?**
 Count it, then act on the count. None of the eight platforms here, SimpleScheduleAI included, documents charge-hour tracking per nurse across cycles, so this is a manual review most hospitals have to run themselves. Pull charge shifts by nurse for the last four weeks each cycle. If two people carry most of them, the fix is either widening the qualified group or capping how often the same names get asked.

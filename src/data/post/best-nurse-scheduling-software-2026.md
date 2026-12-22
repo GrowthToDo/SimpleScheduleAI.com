@@ -466,7 +466,7 @@ Deputy is a general workforce scheduling platform used across retail, hospitalit
 **Key limitations:**
 
 - Deputy's healthcare page (deputy.com/industry/healthcare) describes shift scheduling, time tracking, and labor law compliance, but does not specifically mention HIPAA compliance, BAA terms, or CMS audit-trail features. Buyers who require HIPAA, BAA, or CMS §485.635 audit-trail support should confirm tier and contract coverage directly with Deputy sales.
-- Credential tracking and clinical compliance documentation are not described as core features on the healthcare page. CAHs evaluating Deputy for a licensed clinical environment should ask the vendor about these capabilities and request reference customers at similar scale.
+- Deputy's [help center](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) documents training records with expiry dates, and a manager can require a training for a work area. A manager can also override the warning. CAHs evaluating Deputy should ask how those checks would work on a nursing unit, and request reference customers at similar scale.
 
 **Verdict:** Strongly rated as a general workforce scheduling tool. CAHs evaluating Deputy as a primary scheduling system in a licensed clinical environment should specifically verify HIPAA, BAA, credential-tracking, and CMS audit-trail capabilities directly with the vendor before deciding. See our [Deputy alternatives for healthcare](/blog/deputy-alternatives-healthcare).
 
@@ -622,7 +622,7 @@ For hospitals under 50 beds, Aladtec has the lower implementation burden and sto
 
 **Q: Does Deputy work for hospital nurse scheduling?**
 
-Not for a licensed acute care facility. Deputy handles basic shift scheduling and overtime tracking but has no credential verification, no clinical compliance logic, and does not produce the staffing documentation CMS surveyors require. Hospitals that use it typically run into compliance gaps within the first year.
+Deputy can handle shift scheduling at a hospital, but it is built for general workforces rather than nursing units. Its [help center](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) documents training records with expiry dates, and a manager can require a training for a work area. The Deputy pages we read do not describe a charge nurse check on every shift, HIPAA support, or a business associate agreement. Ask Deputy about each of those before you rely on it for a nursing unit.
 
 **Q: How long does UKG take to implement for a small hospital?**
 
@@ -630,7 +630,7 @@ Typically 6-18 months for a full deployment, including configuration, training, 
 
 **Q: What is the cheapest nurse scheduling software for a 25-bed hospital?**
 
-Deputy lists $5, $6.50 or $9 per user per month by tier, but it lacks the compliance features hospitals need. NurseGrid Manager is published at "$5 per month, per staff member", but it is a shift coordination layer rather than a full scheduling engine. Aladtec's pricing page refused our check, so ask TCP for a quote. Our [nurse scheduling software pricing](/blog/nurse-scheduling-software-pricing) guide lists which vendors publish a price at all. If you are weighing the no-cost route first, our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers where the truly free tools stop. SimpleScheduleAI uses flat monthly pricing by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses, with no per-nurse fees and no setup fees.
+Deputy lists $5, $6.50 or $9 per user per month by tier, but it is a general workforce tool, so ask how it handles nursing rules before you buy. NurseGrid Manager is published at "$5 per month, per staff member", but it is a shift coordination layer rather than a full scheduling engine. Aladtec's pricing page refused our check, so ask TCP for a quote. Our [nurse scheduling software pricing](/blog/nurse-scheduling-software-pricing) guide lists which vendors publish a price at all. If you are weighing the no-cost route first, our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers where the truly free tools stop. SimpleScheduleAI uses flat monthly pricing by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses, with no per-nurse fees and no setup fees.
 
 **Q: What is the difference between scheduling software and a managed scheduling service?**
 

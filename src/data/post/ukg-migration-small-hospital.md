@@ -1,13 +1,13 @@
 ---
 draft: false
 publishDate: 2026-05-07T00:00:00Z
-updateDate: 2026-11-09T00:00:00Z
+updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'UKG Migration Guide for Critical Access Hospitals'
 excerpt: >
-  Support for on-premises Kronos Workforce Central, UKG's older timekeeping and scheduling system, ends
-  March 31, 2027. Before you choose what comes next, find out what happens to your schedule and
-  staff data.
+  Kronos Workforce Central, UKG's older timekeeping and scheduling system, reaches end of life on
+  March 31, 2027 if it runs on your own servers. A signed extension buys only limited support. Before
+  you choose what comes next, find out what happens to your schedule and staff data.
 image: https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
 category: Healthcare Operations
 postType: mofu
@@ -21,7 +21,8 @@ metadata:
 
 ## Key Takeaways
 
-- On-premises Kronos Workforce Central loses support on March 31, 2027, according to UKG partners [Healthcare IT Leaders](https://healthcareitleaders.com/blog/ukg-workforce-central-wfc-end-of-life) and [RSM US](https://www.rsmus.com/insights/technology/ukg/ukg-workforce-central-support-is-ending-do-you-have-a-plan). Plan to move before then, either onto UKG Pro Workforce Management or off UKG
+- Kronos Workforce Central on a hospital's own servers reaches end of life on March 31, 2027, says [UKG's notice to customers](https://email.www.ukg.com/CC-202505-5013-LJ-EP-Global-WFC-On-Premise-EOL-Reminder-4-versions-en). Plan to move by that date, onto UKG Pro Workforce Management or off UKG
+- UKG offers limited support after that date only to hospitals that sign a contract extension and upgrade to its latest Workforce Central release. The extension leaves out regular updates and maintenance, so treat it as extra time to move
 - UKG partner Healthcare IT Leaders says timecard and schedule history do not migrate to UKG Pro Workforce Management, so the old database is archived for reporting
 - [UKG's own page](https://www.ukg.com/ukg-workforce-central-historical-data-options) ties your options for using that history after your agreement ends to a copy requested within 30 days of termination
 - If Workforce Central also runs your time clock or sends hours to payroll, those jobs need a new home too, even if you move nurse scheduling somewhere else
@@ -30,6 +31,7 @@ metadata:
 ## Table of Contents
 
 - [Why Is Your Hospital Facing a UKG Migration Now?](#why-is-your-hospital-facing-a-ukg-migration-now)
+- [Can a Hospital Extend UKG Workforce Central Support After March 31, 2027?](#can-a-hospital-extend-ukg-workforce-central-support-after-march-31-2027)
 - [Should a Small Hospital Move to UKG Pro Workforce Management or Leave UKG?](#should-a-small-hospital-move-to-ukg-pro-workforce-management-or-leave-ukg)
 - [What Happens to Your Schedule and Staff Data When You Leave Workforce Central?](#what-happens-to-your-schedule-and-staff-data-when-you-leave-workforce-central)
 - [What Should You Check in Your UKG Contract Before Giving Notice?](#what-should-you-check-in-your-ukg-contract-before-giving-notice)
@@ -42,13 +44,26 @@ metadata:
 
 ## Why Is Your Hospital Facing a UKG Migration Now?
 
-UKG is retiring Kronos Workforce Central, its older system for timekeeping, scheduling, and payroll. Two UKG partners report that support for copies running on a hospital's own servers ends March 31, 2027. A hospital still on Workforce Central should plan to move before then, either to UKG's newer product or to another vendor.
+UKG is retiring Kronos Workforce Central, its older system for timekeeping, scheduling, and payroll. [UKG's notice to customers](https://email.www.ukg.com/CC-202505-5013-LJ-EP-Global-WFC-On-Premise-EOL-Reminder-4-versions-en) says copies running on a hospital's own servers reach end of life on March 31, 2027. A hospital still on Workforce Central should plan to move before then, either to UKG's newer product or to another vendor.
 
 [Healthcare IT Leaders](https://healthcareitleaders.com/blog/ukg-workforce-central-wfc-end-of-life), a UKG implementation partner, reported the retirement in October 2022. It says customers who run Workforce Central on their own servers "will have support through March 31, 2027". It says customers on the Kronos Private Cloud, a hosting option run by UKG, would "lose access to their cloud-hosted instance of WFC on December 31, 2025." WFC is short for Workforce Central. Another partner, [RSM US](https://www.rsmus.com/insights/technology/ukg/ukg-workforce-central-support-is-ending-do-you-have-a-plan), gives the same March 31, 2027 date and notes that "UKG Pro Workforce Management provides a migration path from the legacy solution."
 
 UKG Pro Workforce Management is UKG's newer workforce management product. UKG says [the UKG Dimensions name is now UKG Pro Workforce Management](https://www.ukg.com/ukg-dimensions-now-ukg-pro-workforce-management), so older articles call it Dimensions. If you are not sure which UKG product your hospital runs, or where it runs, your IT contact or UKG account team can tell you.
 
 A [Critical Access Hospital](/critical-access-hospital-scheduling) can end up on Workforce Central without choosing it. A health system or rural network may have standardized on Kronos for every member hospital, or an administrator may have brought it from a larger hospital. The end of support turns an old question about fit into a deadline.
+
+## Can a Hospital Extend UKG Workforce Central Support After March 31, 2027?
+
+A hospital can get limited support after March 31, 2027 if it signs a contract extension with UKG. [UKG's notice](https://email.www.ukg.com/CC-202505-5013-LJ-EP-Global-WFC-On-Premise-EOL-Reminder-4-versions-en) says the hospital must also upgrade to the latest Workforce Central release available when the extension starts. The notice gives no price and does not say how long an extension lasts. Ask your UKG representative for both in writing.
+
+The extension covers what UKG calls the core product. The core product includes the scheduling, timekeeping, attendance, leave, and accruals modules. Phone support for those modules stays the same. UKG says the extension does not include "maintenance, updates, upgrades, enhancements, security services". UKG may still fix a critical security problem, but the extension does not require it to.
+
+Two details are worth checking now:
+
+- **Your current release.** UKG says you must be on Service Release 8.1.23 to receive security support up to March 31, 2027. Ask your IT contact which release your hospital runs.
+- **Mobile access.** The mobile app is not on UKG's list of covered modules, and UKG recommends that hospitals stop using Workforce Mobile. If your nurses check their shifts on it, plan another way to share the schedule.
+
+An extension helps if your move will not finish by March 31, 2027. Your hospital still needs a replacement for Workforce Central.
 
 ## Should a Small Hospital Move to UKG Pro Workforce Management or Leave UKG?
 
@@ -85,7 +100,7 @@ Workforce Central can do more than scheduling. Healthcare IT Leaders describes i
   </table>
 </div>
 
-If you leave UKG for nurse scheduling only, the time clock and the payroll feed still need a home, by March 31, 2027 if Workforce Central runs on your own servers. The payroll feed is the set of hours that flows from the time clock into payroll. RSM lists time and attendance among the UKG Pro Workforce Management modules but does not name payroll. Ask UKG which product covers each job, or move them to another vendor. For more on why enterprise platforms strain a small hospital, see our guide to [UKG being too complex for a small hospital](/blog/ukg-too-complex-small-hospital).
+If you leave UKG for nurse scheduling only, the time clock and the payroll feed still need a home. The deadline is March 31, 2027 if Workforce Central runs on your own servers and you have not signed an extension. The payroll feed is the set of hours that flows from the time clock into payroll. RSM lists time and attendance among the UKG Pro Workforce Management modules but does not name payroll. Ask UKG which product covers each job, or move them to another vendor. For more on why enterprise platforms strain a small hospital, see our guide to [UKG being too complex for a small hospital](/blog/ukg-too-complex-small-hospital).
 
 ## What Happens to Your Schedule and Staff Data When You Leave Workforce Central?
 
@@ -111,7 +126,7 @@ Answer three questions from the contract itself. First, when does the current te
 
 ## How Long Does It Take to Move a Small Hospital Off UKG Scheduling?
 
-Plan on about eight weeks to switch to a smaller nurse scheduling tool. Spend four weeks choosing the tool and setting it up. Run both schedules side by side for two weeks. Then post from the new system for two weeks while the old one stays open for reference. To finish by March 31, 2027, start by early February 2027.
+Plan on about eight weeks to switch to a smaller nurse scheduling tool. Spend four weeks choosing the tool and setting it up. Run both schedules side by side for two weeks. Then post from the new system for two weeks while the old one stays open for reference. To finish by March 31, 2027, start by early February 2027. If you cannot start by then, ask UKG about a contract extension now.
 
 This plan assumes you are leaving UKG for nurse scheduling. If your health system is moving you to UKG Pro Workforce Management, its project plan sets the dates, but the data, roster, and side-by-side steps still apply. The plan below is our suggestion, not a UKG requirement. Count the weeks back from your cutover day, the first day the old system is no longer used.
 
@@ -179,7 +194,7 @@ SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) servic
 
 On the six checks: onboarding takes 3 to 5 business days, and your first schedule arrives inside two weeks. You send us your staff list in Excel, and an export from UKG can be the starting point. Each nurse's scheduled hours are tracked against the 40-hour weekly FLSA overtime threshold. When a nurse calls out, you get a ranked replacement shortlist. Nothing connects to your EHR, and your roster and schedules come back to you as Excel files.
 
-On the sixth check, the answer is no. SimpleScheduleAI works with scheduled hours, not clocked hours, and it does not send hours to payroll. Your time clock and payroll keep doing that job, so they need their own plan, by March 31, 2027 if Workforce Central runs on your own servers. See the full process on our [how it works](/how-it-works) page.
+On the sixth check, the answer is no. SimpleScheduleAI works with scheduled hours, not clocked hours, and it does not send hours to payroll. Your time clock and payroll keep doing that job, so they need their own plan. The deadline is March 31, 2027 if Workforce Central runs on your own servers and you have not signed an extension. See the full process on our [how it works](/how-it-works) page.
 
 SimpleScheduleAI is not the right fit for a hospital that wants one vendor for scheduling, timekeeping, and payroll, or for a hospital outside our Texas Critical Access focus.
 
@@ -190,7 +205,7 @@ SimpleScheduleAI is not the right fit for a hospital that wants one vendor for s
 
 ## What to Do This Week
 
-1. **Find out which UKG product you run.** Ask your IT contact or UKG account team whether you are on Workforce Central or UKG Pro Workforce Management. Also ask whether it runs on your own servers or on UKG's.
+1. **Find out which UKG product you run.** Ask your IT contact or UKG account team whether you are on Workforce Central or UKG Pro Workforce Management. Also ask whether it runs on your own servers or on UKG's, and which service release you are on.
 2. **Get the contract dates.** Ask your administrator or finance office for the term end date, the renewal terms, the notice period, and any data-return clause, on one page.
 3. **List what UKG does for you.** Scheduling, time clock, payroll feed, HR records. Each item needs a home after the move.
 4. **Export the nurse roster now.** Ask whoever runs UKG reports at your hospital to export it, then check it for every per-diem nurse and every unit.
@@ -218,7 +233,7 @@ SimpleScheduleAI is not the right fit for a hospital that wants one vendor for s
 
 **Q: When does Kronos Workforce Central support end?**
 
-UKG partners Healthcare IT Leaders and RSM US report that support for Workforce Central running on a hospital's own servers ends March 31, 2027. Customers on the Kronos Private Cloud, a hosting option run by UKG, were to lose access on December 31, 2025. Confirm the date for your installation with your UKG account team.
+UKG says Workforce Central running on a hospital's own servers reaches end of life on March 31, 2027. After that date, UKG gives limited support only to hospitals with a signed contract extension. Customers on the Kronos Private Cloud, a hosting option run by UKG, were to lose access on December 31, 2025. Confirm the date for your installation with your UKG account team.
 
 **Q: Will I lose my schedule history if I move to UKG Pro Workforce Management?**
 
@@ -244,7 +259,8 @@ It can replace the nurse scheduling part for a Texas Critical Access Hospital. I
 4. HRchitect, [Migrating to UKG Pro WFM From UKG (Kronos) Workforce Central](https://hrchitect.com/migrating-to-ukg-pro-wfm/)
 5. Healthcare IT Leaders, [UKG Dimensions Migration: What Customers Should Know](https://www.healthcareitleaders.com/blog/ukg-dimensions-migration-what-customers-should-know/)
 6. UKG, [Options for Continued Use of Historical Workforce Central Data](https://www.ukg.com/ukg-workforce-central-historical-data-options)
-7. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Calculating Overtime Pay](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
+7. UKG, [Limited Workforce Central support after March 31, 2027](https://email.www.ukg.com/CC-202505-5013-LJ-EP-Global-WFC-On-Premise-EOL-Reminder-4-versions-en), notice to customers. Read December 22, 2026
+8. U.S. Department of Labor, [Fact Sheet #54: The Health Care Industry and Calculating Overtime Pay](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
 
 ---
 
