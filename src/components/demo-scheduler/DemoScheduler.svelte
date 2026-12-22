@@ -155,8 +155,8 @@
     if (coverageGaps.some((x) => x.rule === 'chargeCoverage'))
       return `${where} still needs a charge nurse: only a charge-qualified RN can cover the charge seat.`;
     if (coverageGaps.some((x) => x.rule === 'rnCoverage'))
-      return `${where} still needs another registered nurse: an LPN or CNA can't fill a registered nurse seat.`;
-    return `${where} still needs a support aide (an LPN or CNA).`;
+      return `${where} still needs another registered nurse: an LVN or CNA can't fill a registered nurse seat.`;
+    return `${where} still needs a support aide (an LVN or CNA).`;
   });
 
   const nurseById = (id: string): Nurse => NURSES.find((n) => n.id === id)!;
@@ -164,11 +164,11 @@
   const dayShort = (d: number) => (DAY_NAMES[d] ?? '').slice(0, 3);
   const seatLabel = (k: SlotKind) => (k === 'charge' ? 'charge nurse' : k === 'rn' ? 'registered nurse' : 'support aide');
 
-  // Chip tone by role: charge RN (green + shield), staff RN, LPN, CNA — so the
+  // Chip tone by role: charge RN (green + shield), staff RN, LVN, CNA — so the
   // skill mix reads at a glance. (No clinical ladder — see designation() in the engine.)
   function roleTone(nurse: Nurse): string {
     if (nurse.chargeQualified) return 'tone-charge';
-    if (nurse.role === 'LPN') return 'tone-lpn';
+    if (nurse.role === 'LVN') return 'tone-lpn';
     if (nurse.role === 'CNA') return 'tone-cna';
     return 'tone-rn';
   }
@@ -302,7 +302,7 @@
     picker = { day, type, mode: 'callout', kind: 'charge', calledOut: victim.nurseId };
   }
 
-  // A support aide (LPN/CNA) calls out → the picker offers aides (RNs are reserved
+  // A support aide (LVN/CNA) calls out → the picker offers aides (RNs are reserved
   // for nursing seats). Shows that the product schedules the whole team, not just RNs.
   function aideCallOut() {
     const day: DayIndex = 4; // Friday
@@ -334,7 +334,7 @@
       const stillNeeds = neededSlotKind(schedule, def, DATASET);
       if (stillNeeds) {
         const label =
-          stillNeeds === 'charge' ? 'a charge-qualified RN' : stillNeeds === 'rn' ? 'another RN' : 'a support aide (LPN/CNA)';
+          stillNeeds === 'charge' ? 'a charge-qualified RN' : stillNeeds === 'rn' ? 'another RN' : 'a support aide (LVN/CNA)';
         track('demo_callout_resolved', { nurse: c.nurse.name, stillNeeds });
         flash(`${c.nurse.name} fills the seat, but the shift still needs ${label}.`);
       } else {
@@ -439,7 +439,7 @@
     <span class="ssa-badge"><span aria-hidden="true">●</span> Demo data, not a real hospital</span>
     <h2 id="ssa-demo-title">Build an ICU week in under a minute.</h2>
     <p class="ssa-sub">
-      One unit, one week, 17 fictional staff: RNs, LPNs and CNAs. This small demo checks a few safety rules and says why it flags something. The full scheduler checks 23 rules: 14 safety and 9 fairness.
+      One unit, one week, 17 fictional staff: RNs, LVNs and CNAs. This small demo checks a few safety rules and says why it flags something. The full scheduler checks 23 rules: 14 safety and 9 fairness.
     </p>
   </header>
 
@@ -449,10 +449,10 @@
       <h3>{phase === 'ready' ? 'Team this week' : 'The team available this week'}</h3>
       {#if phase === 'ready'}
         <span class="ssa-fair">
-          Hours: {fairness.min} to {fairness.max}h each · weekends across {fairness.weekendNurses} people{fairness.max <= 60 ? ' · nobody over 60h' : ''}
+          Hours: {fairness.min} to {fairness.max}h each · weekends across {fairness.weekendNurses} people{fairness.max <= 40 ? ' · nobody over 40h, so no overtime' : fairness.max <= 60 ? ' · nobody over 60h' : ''}
         </span>
       {:else}
-        <span class="ssa-fair">17 staff: 12 RNs, 2 LPNs, 3 CNAs · each shift has its own staffing by role</span>
+        <span class="ssa-fair">17 staff: 12 RNs, 2 LVNs, 3 CNAs · each shift has its own staffing by role</span>
       {/if}
     </div>
     <ul class="ssa-roster">
@@ -465,7 +465,7 @@
           </span>
           <span class="ssa-rbadges">
             {#if r.nurse.chargeQualified}<span class="ssa-badge2 charge">charge</span>{/if}
-            {#if r.nurse.role === 'LPN'}<span class="ssa-badge2 lpn">LPN</span>{/if}
+            {#if r.nurse.role === 'LVN'}<span class="ssa-badge2 lpn">LVN</span>{/if}
             {#if r.nurse.role === 'CNA'}<span class="ssa-badge2 cna">CNA</span>{/if}
             {#if r.nurse.employment === 'PRN'}<span class="ssa-badge2 prn">PRN · weekends</span>{/if}
             {#if r.nurse.leaveDays}<span class="ssa-badge2 leave">on leave {(r.nurse.leaveDays ?? []).map(dayShort).join(' and ')}</span>{/if}
@@ -686,7 +686,7 @@
     {:else if p.kind === 'rn'}
       <p class="ssa-tip">This is a registered-nurse seat. Aides are reserved for support seats.</p>
     {:else}
-      <p class="ssa-tip">This is a support-aide seat, for an LPN or CNA.</p>
+      <p class="ssa-tip">This is a support-aide seat, for an LVN or CNA.</p>
     {/if}
 
     <ul class="ssa-cands">

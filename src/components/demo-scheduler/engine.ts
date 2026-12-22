@@ -3,7 +3,7 @@
  *
  * Pure, dependency-free, deterministic. No DOM, no network, no randomness beyond
  * a fixed seed. Role-aware: every shift is staffed with the right SKILL MIX —
- * a charge nurse, registered nurses, and support aides (LPN/CNA) — mirroring how
+ * a charge nurse, registered nurses, and support aides (LVN/CNA) — mirroring how
  * a real Critical Access Hospital actually staffs a unit (see README for the
  * mapping to the production rules + intentional simplifications).
  */
@@ -17,7 +17,7 @@ export type ShiftType = 'day' | 'night';
 /** 0 = Monday … 6 = Sunday */
 export type DayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export type Employment = 'full-time' | 'PRN';
-export type Role = 'RN' | 'LPN' | 'CNA';
+export type Role = 'RN' | 'LVN' | 'CNA';
 /** The kind of seat on a shift: a charge nurse, a staff RN, or a support aide. */
 export type SlotKind = 'charge' | 'rn' | 'support';
 
@@ -25,7 +25,7 @@ export interface Nurse {
   id: string;
   name: string;
   role: Role;
-  /** clinical competency 1–5. Drives RN rules (charge ≥ 4, ICU ≥ 2). Nominal for LPN/CNA. */
+  /** clinical competency 1–5. Drives RN rules (charge ≥ 4, ICU ≥ 2). Nominal for LVN/CNA. */
   level: Level;
   /** charge-qualified RNs only — the sole staff who may cover the charge seat */
   chargeQualified: boolean;
@@ -43,7 +43,7 @@ export interface ShiftDef {
   charge: number;
   /** additional staff-RN seats */
   rn: number;
-  /** support aide (LPN/CNA) seats */
+  /** support aide (LVN/CNA) seats */
   support: number;
   /** total headcount = charge + rn + support */
   required: number;
@@ -116,18 +116,18 @@ function rnStaff(
 ): Nurse {
   return { id, name, role: 'RN', level, chargeQualified: chargeable(level), employment, ...extra };
 }
-function support(id: string, name: string, role: 'LPN' | 'CNA'): Nurse {
+function support(id: string, name: string, role: 'LVN' | 'CNA'): Nurse {
   // Support aides have a nominal competency level; their rules are role-based, not level-based.
-  return { id, name, role, level: role === 'LPN' ? 3 : 2, chargeQualified: false, employment: 'full-time' };
+  return { id, name, role, level: role === 'LVN' ? 3 : 2, chargeQualified: false, employment: 'full-time' };
 }
 
 export const NURSES: Nurse[] = [
-  // Registered nurses (12) — 4 charge-qualified, the rest staff RNs
+  // Registered nurses (12): 5 charge-qualified, the rest staff RNs
   rnStaff('n1', 'Alicia Reyes', 5),
   rnStaff('n2', 'Grace Okoro', 5),
   rnStaff('n3', 'James Carter', 4),
   rnStaff('n4', 'Maria Santos', 4),
-  rnStaff('n5', 'Sarah Mills', 3),
+  rnStaff('n5', 'Sarah Mills', 4),
   rnStaff('n6', 'Tom Becker', 3),
   rnStaff('n7', 'Priya Nair', 3),
   rnStaff('n8', 'Sofia Lin', 3),
@@ -136,8 +136,8 @@ export const NURSES: Nurse[] = [
   rnStaff('n11', 'Olivia Park', 3, 'PRN', { prnAvailableDays: [5, 6] }), // PRN: weekends only
   rnStaff('n12', 'Ethan Ross', 3, 'full-time', { leaveDays: [2, 3] }), // on approved leave Wed–Thu
   // Licensed practical nurses (2)
-  support('l1', 'Dana Cruz', 'LPN'),
-  support('l2', 'Rosa Mehta', 'LPN'),
+  support('l1', 'Dana Cruz', 'LVN'),
+  support('l2', 'Rosa Mehta', 'LVN'),
   // Certified nursing assistants (3)
   support('c1', 'Kevin Boyd', 'CNA'),
   support('c2', 'Tina Alvarez', 'CNA'),
@@ -161,7 +161,7 @@ export const SHIFTS: ShiftDef[] = ([0, 1, 2, 3, 4, 5, 6] as DayIndex[]).flatMap(
 
 export const DATASET: Dataset = { nurses: NURSES, shifts: SHIFTS };
 
-/** Display credential — the staff role. CAHs use RN / LPN / CNA, not a clinical ladder. */
+/** Display credential — the staff role. CAHs use RN / LVN / CNA, not a clinical ladder. */
 export function designation(nurse: Nurse): string {
   return nurse.role;
 }
@@ -224,7 +224,7 @@ function maxRolling7Hours(workedDays: number[], pivotDay: number): number {
 export function roleFits(nurse: Nurse, kind: SlotKind): boolean {
   if (kind === 'charge') return nurse.role === 'RN' && nurse.chargeQualified;
   if (kind === 'rn') return nurse.role === 'RN';
-  return nurse.role === 'LPN' || nurse.role === 'CNA';
+  return nurse.role === 'LVN' || nurse.role === 'CNA';
 }
 
 /** The plain-English "wrong seat" reason, or null if the role fits. */
@@ -248,7 +248,7 @@ function roleFitViolation(nurse: Nurse, kind: SlotKind, day: DayIndex, type: Shi
   return {
     rule: 'supportCoverage',
     ...at,
-    message: `${nurse.name} is an RN. This seat is for a support aide (LPN/CNA).`,
+    message: `${nurse.name} is an RN. This seat is for a support aide (LVN/CNA).`,
   };
 }
 
@@ -395,7 +395,7 @@ export function checkSchedule(schedule: Schedule, ds: Dataset = DATASET): Violat
         rule: 'supportCoverage',
         day: shift.day,
         type: shift.type,
-        message: `${where} needs a support aide (LPN/CNA).`,
+        message: `${where} needs a support aide (LVN/CNA).`,
       });
     }
   }
@@ -436,7 +436,8 @@ const isWeekendDay = (d: number): boolean => d === 5 || d === 6;
 /** Higher = better fit. Encodes the soft preferences; eligibility is decided separately by the hard rules. */
 function scoreFor(nurse: Nurse, schedule: Schedule, slot: { day: DayIndex; type: ShiftType }, seed: number): number {
   const hours = nurseHoursInWeek(schedule, nurse.id);
-  let s = 1000 - hours * 5; // keep staff roughly even (≈36–48h), spread the load
+  let s = 1000 - hours * 5; // keep staff roughly even, spread the load
+  if (hours + SHIFT_HOURS > 40) s -= 500; // as in the app: nurses who stay under 40 hours come first
   const worksDay = (d: number) => schedule.some((a) => a.nurseId === nurse.id && a.day === d);
   if (worksDay(slot.day - 1) || worksDay(slot.day + 1)) s -= 8; // avoid clustering consecutive days
   if (isWeekendDay(slot.day) && schedule.some((a) => a.nurseId === nurse.id && isWeekendDay(a.day))) s -= 15; // weekend fairness
@@ -522,7 +523,10 @@ export function generateSchedule(seed: number = SEED, ds: Dataset = DATASET): Sc
         );
         if (kind === 'rn') {
           // Prefer non-charge RNs for staff seats to preserve scarce charge capacity.
+          // Staying under 40 hours still comes first, as in the app.
+          const ot = (cd: Candidate) => (nurseHoursInWeek(schedule, cd.nurse.id) + SHIFT_HOURS > 40 ? 1 : 0);
           cands = cands.sort((x, y) => {
+            if (ot(x) !== ot(y)) return ot(x) - ot(y);
             const cx = x.nurse.chargeQualified ? 1 : 0;
             const cy = y.nurse.chargeQualified ? 1 : 0;
             if (cx !== cy) return cx - cy;
