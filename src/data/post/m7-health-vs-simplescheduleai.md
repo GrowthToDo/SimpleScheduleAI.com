@@ -118,7 +118,7 @@ Callout coverage is where the model difference becomes most concrete. A nurse ca
 
 With a scheduling platform the hospital operates itself, the workflow is: log in, find available qualified nurses for that shift, contact them in sequence until someone agrees, log the schedule change, and update the documentation trail. M7's platform references shift-filling and AI-assisted gap coverage. At a large system with a central staffing office, a coordinator handles this function at any hour. At a standalone CAH with no central staffing, the nurse manager running this query at 5:30 a.m. is often also the person going on shift at 7:00 a.m.
 
-With SimpleScheduleAI, the nurse manager contacts the service and receives a ranked replacement list with available, qualified nurses in under two minutes. Staff nurses not trained for the unit are left off the list. The documentation, including who was scheduled, who called out, and who replaced them, is handled by the service. You can watch the AI build a compliant schedule and rank that callout shortlist live in the [interactive simulator](/simulator).
+With SimpleScheduleAI, the nurse manager contacts the service and receives a ranked replacement list with available, qualified nurses in under two minutes. Staff nurses not trained for the unit are left off the list. The documentation, including who was scheduled, who called out, and who replaced them, is handled by the service. [Try the scheduling demo](/simulator).
 
 This matters because [42 CFR §485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires Critical Access Hospitals to have a registered nurse, clinical nurse specialist, or licensed practical nurse on duty whenever the CAH has one or more inpatients. Callout replacements must be documented with credentials at the time of substitution, not reconstructed after the fact. A replacement whose qualifications are not confirmed in the record is a documentation gap surveyors flag. The difference between logging it yourself in a platform at 5:30 a.m. and having it logged for you is real in those conditions.
 
@@ -265,7 +265,7 @@ Write the answers down before any demo. A demo shows what the software can do. T
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Built for one Critical Access Hospital, not a 47-hospital system</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, maintains CMS documentation, and delivers callout replacement lists in under 2 minutes. No IT, no configuration, no enterprise rollout.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, logs every schedule change, and delivers callout replacement lists in under 2 minutes. No IT, no configuration, no enterprise rollout.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

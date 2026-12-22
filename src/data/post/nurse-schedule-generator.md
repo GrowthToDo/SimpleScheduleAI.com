@@ -162,7 +162,7 @@ That is the honest decision point. If someone at your facility has the hours to 
 
 ## How Does SimpleScheduleAI Handle Schedule Generation?
 
-SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. Each cycle the AI generates three scored draft options, balanced, fairness-optimized, and cost-optimized, applying coverage requirements, skill matching, rest rules, and the 40-hour weekly FLSA overtime threshold to every draft. Our scheduling team resolves the flagged items before your manager sees the schedule.
+SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. Each cycle the AI generates a scored Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, applying coverage requirements, skill matching, rest rules, and the 40-hour weekly FLSA overtime threshold to both. Our scheduling team works through the flagged items before your manager sees the schedule, and any shift that cannot be filled is named.
 
 When a nurse calls out, the service produces a replacement shortlist ranked by skill match, competency for the unit, charge coverage, and overtime risk, with straight-time nurses first. A person at the hospital still places the call and confirms the replacement, because the on-call charge nurse knows context the data does not. Every schedule change is logged with a timestamp.
 

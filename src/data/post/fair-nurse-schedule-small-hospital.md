@@ -212,7 +212,7 @@ A question about the same pattern over several cycles may be accurate, and the c
 
 ## How Does SimpleScheduleAI Keep a Nurse Schedule Fair?
 
-SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) for Texas Critical Access Hospitals. Each cycle the AI builds three scored draft options: Balanced, Fairness Optimized and Cost Optimized. Each draft is scored on fairness alongside coverage, cost, preferences and skill mix. Our scheduling team checks every draft, and the nurse manager approves before anything posts.
+SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) for Texas Critical Access Hospitals. Each cycle the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Each is scored on fairness alongside coverage, cost, preferences and skill mix. Our scheduling team checks every draft, and the nurse manager approves before anything posts.
 
 The fairness rules are configured at onboarding. The unit has a weekend quota for each cycle, and weekend counts carry over from the last period. A nurse who worked extra weekends last time is steered toward fewer this time. Drafts are also steered away from giving a nurse more weekends in a row than the cap set for the unit.
 
@@ -236,7 +236,7 @@ Some honest limitations. The scheduler does not balance night shifts when it bui
 5. **Friday: post the count sheet.** Put the one-page sheet next to the current schedule, and tell your nurses it will be updated every cycle.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Every shift covered, without leaning on the same few nurses.</p>
+  <p class="text-lg font-semibold text-default mb-2">A fair schedule every cycle, without leaning on the same few nurses.</p>
   <p class="text-muted text-sm mb-6">AI builds your schedule, our scheduling team checks it, you approve. No IT.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

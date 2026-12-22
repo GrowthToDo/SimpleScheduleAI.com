@@ -174,14 +174,14 @@ The four strongest QGenda alternatives for a Critical Access Hospital are Simple
 
 SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [healthcare staff scheduling](/nurse-scheduling-software) service built specifically for Critical Access Hospitals in Texas. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a specialist handles setup from an Excel roster upload (3 to 5 business days), checks each draft, and maintains the system as the roster changes.
 
-Texas compliance is built in as the default: the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) and [CMS CoP §485.635](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals) documentation are part of the standard service rather than configuration the nurse manager has to maintain. See the AI build a schedule and the compliance checks run live in the [interactive simulator](/simulator).
+Texas compliance is built in as the default: the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) and a log of every schedule change are part of the standard service rather than configuration the nurse manager has to maintain. The service does not produce [CMS CoP §485.635](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals) reports. See the AI build a schedule and the compliance checks run live in the [interactive simulator](/simulator).
 
 **Best for:** CAHs where the nurse manager is already stretched and cannot absorb another implementation project, or where the core issue is scheduling labor rather than just platform cost.
 
 **Key advantages:**
 
 - Setup in 3 to 5 business days from Excel roster upload; no IT involvement or implementation project
-- CMS §485.635 documentation is automatic, not a configured module the manager maintains
+- Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout replacement list is ranked by overtime risk and filtered by unit competency before it reaches the manager
 - FLSA overtime threshold tracking and CMS CAH requirements are defaults, not configuration options
 - Service maintains scheduling rules as staff and policies change; no manager-side configuration burden
@@ -358,7 +358,7 @@ QGenda is worth keeping in four situations. If any of these describes your hospi
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">CMS §485.635 documentation</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Yes, configured module</td>
-        <td class="py-3 text-primary">Yes, automatic default</td>
+        <td class="py-3 text-primary">No CMS report; change log kept</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Callout replacement ranking</td>
@@ -410,7 +410,7 @@ QGenda is worth keeping in four situations. If any of these describes your hospi
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Done Paying Enterprise Prices for a System Built for a 500-Bed Hospital?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built specifically for critical access hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA, Texas Labor Code, and CMS documentation are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built specifically for critical access hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA overtime tracking and a schedule change log are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

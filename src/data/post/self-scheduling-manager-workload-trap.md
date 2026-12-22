@@ -186,7 +186,7 @@ For more context on the specific structural fixes that make self-scheduling work
 
 ## How Does SimpleScheduleAI Build the Schedule Instead of Self-Scheduling?
 
-SimpleScheduleAI is one way to run [AI nurse scheduling](/ai-nurse-scheduling) on the review-and-approve model. It generates three schedule versions each cycle, Balanced, Fairness Optimized, and Cost Optimized, built from the roster, coverage rules, and fairness history before the manager ever opens the schedule. The manager reviews whichever version fits the cycle, overrides whatever needs changing by hand, and approves it. Watch the AI build a compliant week live, in under a minute, in the [interactive demo](/simulator).
+SimpleScheduleAI is one way to run [AI nurse scheduling](/ai-nurse-scheduling) on the review-and-approve model. Each cycle it generates a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, built from the roster, coverage rules, and fairness history before the manager ever opens the schedule. The manager reviews whichever one fits the cycle, overrides whatever needs changing by hand, and approves it. [Try the scheduling demo](/simulator).
 
 Stating plainly how our own flow works: a nurse's shift preferences and per-diem availability are entered by the manager during setup, not submitted by the nurse through a self-service claiming window. A nurse who wants a preference honored still tells her manager, who records it before the next cycle's draft runs. That is a deliberate tradeoff, not an oversight. Because nothing is claimed by nurses directly, there is no open window for the coverage gap and fairness problems this article describes to form in the first place.
 
@@ -209,7 +209,7 @@ Run your own roster through the [scheduling cost calculator](/roi) to see what c
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">A complete draft that meets coverage requirements, before the manager reviews it.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds three schedule versions per cycle: Balanced, Fairness Optimized, and Cost Optimized. Review, adjust, approve.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds a Fairness Optimized schedule each cycle, plus a Cost Optimized one when it saves money without losing coverage. Review, adjust, approve.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

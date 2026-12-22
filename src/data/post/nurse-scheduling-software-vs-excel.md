@@ -171,7 +171,7 @@ For more context on [nurse scheduling software](/nurse-scheduling-software) opti
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Done rebuilding the schedule every cycle?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI delivers a compliant, post-ready schedule every Thursday 3 PM Central. Your nurse manager reviews and approves.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI delivers a post-ready schedule every Thursday 3 PM Central. Your nurse manager reviews and approves.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

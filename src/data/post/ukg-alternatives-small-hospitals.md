@@ -162,7 +162,7 @@ The three best UKG alternatives for a Critical Access Hospital are SimpleSchedul
 
 <img src="/images/blog/ukg-alternatives-small-hospitals/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Critical Access Hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it, and it is delivered inside two weeks, after 3 to 5 business days of onboarding. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking, CMS §485.635 documentation, and charge nurse designation enforcement are built-in defaults, not configuration options.
+SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Critical Access Hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it, and it is delivered inside two weeks, after 3 to 5 business days of onboarding. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking, a log of every schedule change, and charge nurse designation enforcement are built-in defaults, not configuration options.
 
 The nurse manager reviews and approves schedules and handles callout coverage using the automated ranked replacement list. Weekly scheduling time drops to 1-2 hours. No IT involvement. No implementation project. For a CAH coming off UKG, a managed service is typically the fastest path to operational simplicity.
 
@@ -171,7 +171,7 @@ The nurse manager reviews and approves schedules and handles callout coverage us
 **Key advantages:**
 
 - First schedule inside two weeks from Excel roster upload, after 3 to 5 business days of onboarding; no IT involvement or implementation project
-- CMS §485.635 documentation is automatic, eliminating manual survey prep
+- Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout replacement list is ranked by overtime risk and filtered by unit competency before it reaches the manager
 - FLSA overtime threshold tracking and CMS CAH requirements are built-in defaults
 - Service maintains scheduling rules as staff and policies change; no ongoing configuration burden
@@ -182,7 +182,7 @@ The nurse manager reviews and approves schedules and handles callout coverage us
 - No staff-facing mobile app; if nurse self-service shift pickup is a priority, a hybrid approach is worth evaluating
 - Not designed for the enterprise-scale workforce analytics that UKG provides
 
-**Verdict:** The most direct path from UKG to operational simplicity for a 25-bed CAH. Where UKG requires IT infrastructure and HRIS staff to function correctly, SimpleScheduleAI requires only a current roster file and manager review time. Watch the AI build a compliant schedule and rank a callout shortlist live in the [interactive simulator](/simulator), or [see how it works](/how-it-works).
+**Verdict:** The most direct path from UKG to operational simplicity for a 25-bed CAH. Where UKG requires IT infrastructure and HRIS staff to function correctly, SimpleScheduleAI requires only a current roster file and manager review time. [Try the scheduling demo](/simulator), or [see how it works](/how-it-works).
 
 **Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
 
@@ -316,7 +316,7 @@ If none of these conditions apply, a 25-bed CAH cannot run UKG correctly, and th
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">CMS §485.635 documentation</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">Yes, if configured correctly</td>
-        <td class="py-3 text-primary align-top">Yes, automatic default</td>
+        <td class="py-3 text-primary align-top">No CMS report; change log kept</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">FLSA overtime threshold tracking</td>
@@ -368,7 +368,7 @@ If none of these conditions apply, a 25-bed CAH cannot run UKG correctly, and th
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Replace UKG with Something That Actually Fits a 25-Bed Hospital</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI onboards in 3 to 5 business days and delivers your first schedule inside two weeks, with zero IT involvement. FLSA overtime tracking and CMS documentation are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI onboards in 3 to 5 business days and delivers your first schedule inside two weeks, with zero IT involvement. FLSA overtime tracking and a schedule change log are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

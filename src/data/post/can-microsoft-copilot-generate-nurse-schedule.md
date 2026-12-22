@@ -118,7 +118,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the sch
 
 For Texas critical access hospitals, each draft tracks every nurse's running hours against the 40-hour weekly FLSA overtime threshold, so a late change does not quietly push someone over. When a nurse calls out, the replacement shortlist is generated from staff who are available, competency-matched for the assignment, and inside their hours limits, not from whoever is easiest to reach. Every schedule change is logged with a timestamp, which is the audit trail a survey response depends on and the piece a general assistant simply does not keep. You can watch it build a schedule and rank callout replacements in the [interactive simulator](/simulator). You can read the full process on our [nurse scheduling software](/nurse-scheduling-software) page, our [critical access hospital scheduling](/critical-access-hospital-scheduling) hub, or [how the scheduling process works](/how-it-works) step by step.
 
-One honest limitation: if you need a quick one-off grid and are comfortable checking coverage and hours yourself, Copilot or a spreadsheet may be all you need. We are built for hospitals producing a compliant schedule every cycle that want those rules enforced for them, not for a manager who wants a fast draft to hand-verify once.
+One honest limitation: if you need a quick one-off grid and are comfortable checking coverage and hours yourself, Copilot or a spreadsheet may be all you need. We are built for hospitals producing a schedule every cycle that want those rules checked for them, not for a manager who wants a fast draft to hand-verify once.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -131,14 +131,14 @@ One honest limitation: if you need a quick one-off grid and are comfortable chec
 2. Write down the checks the draft cannot do for itself: minimum coverage per shift, running hours against overtime, credential-to-shift matching, callout replacement, and a logged record. That list is the actual job.
 3. Time how long the manual verification takes on one schedule. At a $50/hr loaded rate, 6 hours a week of building and checking schedules is about $300 a week, roughly $15,600 a year. Six hours is the build-and-check share of the [8 to 12 hours a week](/blog/nurse-manager-scheduling-time-breakdown) a CAH nurse manager typically spends on the schedule. This is an illustrative figure at the stated rate, not a customer result. Our [ROI calculator](/roi) runs the same math on your own numbers.
 4. Confirm your process produces an audit trail. If the record is a saved spreadsheet with no history of changes, that is a survey gap to close.
-5. Book a call with our team to see how a draft that already enforces coverage, hours, and skill mix would look for your roster.
+5. Book a call with our team to see how a draft that already checks coverage, hours, and skill mix would look for your roster.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI turns a schedule draft into a compliant, postable one, with coverage, hours, and skill-mix rules enforced before you approve it. We build the schedule, you approve it.
+    See how SimpleScheduleAI turns a schedule draft into a postable one, with coverage, hours, and skill-mix rules checked before you approve it. We build the schedule, you approve it.
   </p>
   <a
     href="/how-it-works"

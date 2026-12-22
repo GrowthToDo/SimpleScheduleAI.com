@@ -33,7 +33,7 @@ This guide separates the genuine workflow changes from the marketing claims, wri
 - AI scheduling, whether delivered as software or as a managed service, applies overtime, credential, and coverage rules automatically, generates constraint-aware schedule options, and produces callout replacement lists without manual calculation.
 - The real AI advantage is not abstract "optimization." It is three concrete capabilities: consistent constraint enforcement, overtime-aware callout ranking, and continuous fairness tracking across the rotation.
 - AI scheduling does not replace clinical judgment. It removes the computational rule-checking so the manager spends her time on decisions that actually require nursing knowledge.
-- SimpleScheduleAI pairs constraint-aware AI scheduling with a managed service model, delivering three schedule options for a Critical Access Hospital inside two weeks of roster submission, with no software for the nurse manager to install or configure.
+- SimpleScheduleAI pairs constraint-aware AI scheduling with a managed service model, delivering a finished schedule for a Critical Access Hospital inside two weeks of roster submission, with no software for the nurse manager to install or configure.
 - The switch pays back fastest at hospitals where the nurse manager also takes clinical shifts and has little or no protected administrative time each week.
 
 ## Table of Contents
@@ -102,11 +102,11 @@ What does not change is everything that depends on context the system cannot see
       <p class="text-sm font-bold text-blue-900 dark:text-blue-200 mb-3">AI handles (computation)</p>
       <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc list-inside">
         <li>Overtime threshold tracking (FLSA)</li>
-        <li>Credential and certification verification</li>
+        <li>Competency level and unit training checks</li>
         <li>Minimum coverage enforcement per shift</li>
         <li>Callout replacement ranking</li>
         <li>Weekend and overnight fairness logging</li>
-        <li>CMS staffing documentation trail</li>
+        <li>Schedule change log</li>
       </ul>
     </div>
     <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 p-4">
@@ -125,7 +125,7 @@ What does not change is everything that depends on context the system cannot see
 
 ## Where Does AI Scheduling Have the Biggest Impact?
 
-The largest impact is not schedule construction. It is callout replacement, where AI scheduling turns a 20 to 30 minute manual scramble into a 2-minute ranked-list review. Consistent overtime enforcement and reduced construction time follow close behind. Fairness tracking and credential enforcement deliver steady but lower-magnitude gains because they prevent problems rather than recover visible hours.
+The largest impact is not schedule construction. It is callout replacement, where AI scheduling turns a 20 to 30 minute manual scramble into a 2-minute ranked-list review. Consistent overtime enforcement and reduced construction time follow close behind. Fairness tracking and competency checks deliver steady but lower-magnitude gains because they prevent problems rather than recover visible hours.
 
 <div class="not-prose my-8 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6">
   <p class="text-center text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">Where AI Scheduling Helps Most, in Priority Order</p>
@@ -135,12 +135,12 @@ The largest impact is not schedule construction. It is callout replacement, wher
     <li><span class="font-semibold text-slate-900 dark:text-slate-100">Consistent overtime enforcement</span>, flags thresholds before the schedule is posted.</li>
     <li><span class="font-semibold text-slate-900 dark:text-slate-100">Schedule construction time</span>, drops because rule-checking is automated.</li>
     <li><span class="font-semibold text-slate-900 dark:text-slate-100">Weekend and holiday fairness tracking</span>, prevents repeat unfair rotations.</li>
-    <li><span class="font-semibold text-slate-900 dark:text-slate-100">Credential enforcement</span>, blocks ineligible assignments before they post.</li>
-    <li><span class="font-semibold text-slate-900 dark:text-slate-100">Automatic CMS staffing documentation</span>, removes manual survey preparation.</li>
+    <li><span class="font-semibold text-slate-900 dark:text-slate-100">Competency and unit checks</span>, flags nurses who are not cleared for a shift.</li>
+    <li><span class="font-semibold text-slate-900 dark:text-slate-100">Schedule change log</span>, shows what changed and when, on request.</li>
   </ol>
 </div>
 
-**Callout replacement ranking.** When a nurse calls out, an AI system generates a ranked list of available replacements cross-referenced against overtime thresholds and credential requirements in under two minutes. The manual equivalent forces the nurse manager to check hours for each available nurse, verify credentials, and mentally rank the list while managing a patient floor. At a 25-bed CAH with multiple callout events most weeks, this is the single largest time recovery in the manager's week.
+**Callout replacement ranking.** When a nurse calls out, an AI system generates a ranked list of available replacements cross-referenced against overtime thresholds and competency levels in under two minutes. The manual equivalent forces the nurse manager to check hours for each available nurse, verify credentials, and mentally rank the list while managing a patient floor. At a 25-bed CAH with multiple callout events most weeks, this is the single largest time recovery in the manager's week.
 
 **Consistent overtime enforcement.** Traditional scheduling produces overtime surprises because no one can reliably track cumulative hours across a 14-day pay period while also building the grid. AI scheduling treats the [applicable FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) as a hard constraint in every schedule generation and every callout ranking, so the threshold is checked before an assignment is ever offered.
 
@@ -196,7 +196,7 @@ At a 25-bed hospital, traditional Excel scheduling costs the manager 8 to 12 hou
       <ol class="m-0 p-0 list-none space-y-2">
         <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="w-5 h-5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center shrink-0">1</span><span>Upload roster (Excel, one-time setup)</span></li>
         <li class="text-center text-slate-400 dark:text-slate-500 text-base leading-none">↓</li>
-        <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="w-5 h-5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center shrink-0">2</span><span>AI generates 3 drafts (balanced / fair / cost)</span></li>
+        <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="w-5 h-5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center shrink-0">2</span><span>AI builds the schedule, plus a lower-cost option when it saves</span></li>
         <li class="text-center text-slate-400 dark:text-slate-500 text-base leading-none">↓</li>
         <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="w-5 h-5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center shrink-0">3</span><span>Manager reviews + approves + posts</span></li>
         <li class="text-center text-slate-500 text-xs leading-none mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 italic">Callouts: ranked shortlist surfaces in seconds</li>
@@ -233,7 +233,7 @@ At a 25-bed hospital, traditional Excel scheduling costs the manager 8 to 12 hou
         <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">CMS survey prep</td>
         <td class="py-3 pr-3 text-slate-600 dark:text-slate-400">4 to 8 hrs</td>
         <td class="py-3 pr-3 text-slate-600 dark:text-slate-400">2 to 4 hrs</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">30 min</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Change log on request</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">Overtime accuracy</td>
@@ -251,7 +251,7 @@ At a 25-bed hospital, traditional Excel scheduling costs the manager 8 to 12 hou
         <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">Credential enforcement</td>
         <td class="py-3 pr-3 text-slate-600 dark:text-slate-400">Manual per assignment</td>
         <td class="py-3 pr-3 text-slate-600 dark:text-slate-400">Varies by platform</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">Built in</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Competency levels and unit training checked</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">System maintenance</td>
@@ -291,11 +291,11 @@ At a 25-bed CAH it usually does not, because the nurse manager has no protected 
 
 ## How Does SimpleScheduleAI Use AI for Critical Access Hospital Scheduling?
 
-SimpleScheduleAI applies constraint-aware AI scheduling to the specific operating reality of a 25-bed Critical Access Hospital, then delivers it as a managed service so the nurse manager never has to operate the system. Constraints are drawn from the hospital's own roster, CMS requirements for CAHs, and the 40-hour weekly FLSA overtime threshold. The output is three schedule options, not one hidden "optimal" answer.
+SimpleScheduleAI applies constraint-aware AI scheduling to the specific operating reality of a 25-bed Critical Access Hospital, then delivers it as a managed service so the nurse manager never has to operate the system. Constraints are drawn from the hospital's own roster and rules, and the 40-hour weekly FLSA overtime threshold. The output is a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, not one hidden "optimal" answer.
 
-The system does not produce a single optimal schedule, because the right tradeoff changes week to week. It generates three variants, balanced, fair-rotation, and overtime-minimized, so the manager can choose based on the week's priority. Some weeks the priority is holding down overtime cost. Other weeks it is distributing weekend shifts more evenly after a stretch of imbalance. Three explicit options make that choice visible instead of burying it inside one objective function.
+The system does not produce a single optimal schedule, because the right tradeoff changes week to week. It builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, so the manager can choose based on the week's priority. Some weeks the priority is holding down overtime cost. Other weeks it is distributing weekend shifts more evenly after a stretch of imbalance. Showing the cost option beside the fair one makes that choice visible instead of burying it inside one objective function.
 
-The callout module applies the same constraint logic in real time. When a nurse calls out, the algorithm generates a ranked replacement list that satisfies every active constraint, credentials, the 40-hour weekly FLSA overtime threshold, availability windows, and orders it by lowest disruption to the schedule's overtime balance. One honest limitation: SimpleScheduleAI is a nursing scheduling service and does not extend to physician or mid-level provider scheduling, so hospitals that need unified provider scheduling should evaluate a multi-discipline platform instead. For the full workflow from roster upload to published schedule, see [how it works](/how-it-works). For category context, see our guides on [nurse scheduling software](/nurse-scheduling-software) options for small hospitals, how [AI nurse scheduling](/ai-nurse-scheduling) works as a managed service, and the operational requirements that define [critical access hospital scheduling](/critical-access-hospital-scheduling). See the AI generate three drafts and rank a callout replacement list in the [interactive simulator](/simulator).
+The callout module applies the same constraint logic in real time. When a nurse calls out, the algorithm generates a ranked replacement list that takes competency level, the 40-hour weekly FLSA overtime threshold, and availability into account, with nurses who would stay under overtime ahead of those who would not. One honest limitation: SimpleScheduleAI is a nursing scheduling service and does not extend to physician or mid-level provider scheduling, so hospitals that need unified provider scheduling should evaluate a multi-discipline platform instead. For the full workflow from roster upload to published schedule, see [how it works](/how-it-works). For category context, see our guides on [nurse scheduling software](/nurse-scheduling-software) options for small hospitals, how [AI nurse scheduling](/ai-nurse-scheduling) works as a managed service, and the operational requirements that define [critical access hospital scheduling](/critical-access-hospital-scheduling). See the AI build a schedule and rank a callout replacement list in the [interactive simulator](/simulator).
 
 One honest limitation: a managed AI scheduling service is not the right fit for hospitals over 50 beds, facilities with dedicated scheduling administrators, or organizations that specifically want to operate AI software under their own control rather than approve outputs. A larger team set on running its own platform is the buyer profile in our [In-House Health vs. SimpleScheduleAI comparison](/blog/inhouse-health-vs-simplescheduleai), where the trade-off between operating a tool and approving a finished schedule is laid out in full.
 
@@ -321,7 +321,7 @@ One honest limitation: a managed AI scheduling service is not the right fit for 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">AI scheduling built for Critical Access Hospitals</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI applies constraint-aware scheduling to CAH nursing rosters, delivering three schedule options inside two weeks and ranked callout replacements in under 2 minutes. Built to remove the computational scheduling burden from nurse managers who also take clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI applies constraint-aware scheduling to CAH nursing rosters, delivering a finished schedule inside two weeks and ranked callout replacements in under 2 minutes. Built to remove the computational scheduling burden from nurse managers who also take clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary px-6 py-3 text-white font-semibold transition-colors dark:bg-primary dark:hover:bg-primary/50">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

@@ -29,7 +29,7 @@ This guide compares 6 OnShift alternatives for a CAH that runs acute inpatient n
 
 - OnShift, a ShiftKey brand, was designed for long-term care and senior living workforce scheduling, and says so in its own words: "100% dedicated to the long-term post-acute care and senior living industry." Its caregiver engagement and shift-pickup model fits stable long-term care census patterns, which is a different operational model than acute care hospital nursing.
 - Before keeping OnShift, a Critical Access Hospital should ask three operational questions. How fast can a qualified replacement be confirmed during a callout? Does the schedule check hospital nursing rules, such as a charge nurse on every shift? And do those rules block a bad assignment, or only warn about it?
-- SimpleScheduleAI is the strongest alternative for a Texas Critical Access Hospital that wants the scheduling done for it. Every draft must pass 13 safety rules, including charge coverage and ICU and ER competency, and callouts get a ranked shortlist in under two minutes with overtime risk shown.
+- SimpleScheduleAI is the strongest alternative for a Texas Critical Access Hospital that wants the scheduling done for it. Every draft is checked against 14 safety rules, including charge coverage and ICU and ER competency, and callouts get a ranked shortlist in under two minutes with overtime risk shown.
 - For hospitals that want self-serve software, Aladtec fills open shifts by seniority and hours worked, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. SmartLinx, like OnShift, sells to senior care, and fits a hospital that also runs skilled nursing or assisted living beds.
 - QGenda is the right choice when the actual problem is consolidating physician and nursing scheduling onto one platform. UKG is the enterprise-tier option only when a parent health system mandates it and supplies the implementation resources.
 - General workforce tools such as [Deputy](/blog/deputy-alternatives-healthcare) and nurse-facing apps such as NurseGrid Manager solve narrower problems. Before relying on either as the primary scheduling system, ask each vendor to show how it handles charge coverage and skill mix.
@@ -167,7 +167,7 @@ SimpleScheduleAI runs on a different operating model from OnShift, a self-serve 
 **Key advantages:**
 
 - Callout shortlist in under two minutes, ranked so nurses who stay under 40 hours come first, with each nurse's competency level shown against the nurse who called out
-- Charge coverage, ICU and ER competency, and minimum rest are among the 13 safety rules every draft must pass before it reaches the nurse manager
+- Charge coverage, ICU and ER competency, and minimum rest are among the 14 safety rules checked on every draft before it reaches the nurse manager
 - Each nurse's running hours are tracked against the 40-hour weekly FLSA overtime threshold while the draft is built
 - Every schedule change is logged with what changed and when, and the record is available on request
 - No software to install: onboarding takes 3 to 5 business days, and the first schedule lands inside two weeks

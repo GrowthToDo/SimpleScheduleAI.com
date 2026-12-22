@@ -173,7 +173,7 @@ SimpleScheduleAI is nurse scheduling software we build and operate ourselves, de
 **Key advantages:**
 
 - Removes the weekly schedule build from the nurse manager entirely, with no IT department required and no configuration to maintain. Goes live inside two weeks.
-- CMS §485.635 staffing documentation produced by default, formatted for a surveyor, with FLSA overtime threshold tracking built into the build.
+- A log of every schedule change by default (no CMS reports or PBJ files), with FLSA overtime threshold tracking built into the build.
 
 **Key limitations:**
 
@@ -552,7 +552,7 @@ For a Critical Access Hospital, the decision comes down to one question before b
 
 ## How Does SimpleScheduleAI Fit for a Critical Access Hospital?
 
-SimpleScheduleAI is built for Texas Critical Access Hospitals under 50 beds and does not compete with the enterprise platforms in this guide. Our [AI nurse scheduling](/ai-nurse-scheduling) applies your fairness, FLSA overtime threshold, and CMS §485.635 documentation rules to the weekly build. For a fuller picture of the operating model, see [how it works](/how-it-works); to model the time-cost in dollars, run the [ROI calculator](/roi); and to watch the §485.635 checklist tick off as the AI builds a schedule, try the [live scheduling simulator](/simulator).
+SimpleScheduleAI is built for Texas Critical Access Hospitals under 50 beds and does not compete with the enterprise platforms in this guide. Our [AI nurse scheduling](/ai-nurse-scheduling) applies your fairness rules and the FLSA overtime threshold to the weekly build, and logs every schedule change. For a fuller picture of the operating model, see [how it works](/how-it-works); to model the time-cost in dollars, run the [ROI calculator](/roi); and to see a schedule being built, try the [live scheduling simulator](/simulator).
 
 One honest limitation: SimpleScheduleAI is not the right fit for large multi-hospital systems, for facilities that want self-serve configuration control, or for hospitals outside Texas. If that describes you, one of the platforms above will serve you better, and we would rather tell you that up front.
 

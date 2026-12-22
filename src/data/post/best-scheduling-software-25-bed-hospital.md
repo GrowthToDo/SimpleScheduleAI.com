@@ -31,7 +31,7 @@ This guide compares 5 scheduling platforms specifically on fit for the 25-bed ro
 - A 25-bed hospital may run on a roster of 15 to 25 nurses across all units. Most enterprise scheduling software is engineered for rosters of 100-plus, which means the configuration burden does not scale down proportionally. How vendors signal those size floors is covered in [nurse scheduling software employee minimums](/blog/nurse-scheduling-software-minimum-employees).
 - The nurse manager at a 25-bed hospital may also take clinical shifts in addition to managing schedules. A tool that demands 8 to 12 hours per week of administrative scheduling time is not viable. That range is our own estimate from [more than 30 nurse manager interviews](/blog/nurse-manager-scheduling-time-breakdown).
 - Callout coverage is the highest-stakes daily task. With a pool of 15-25 nurses, a single callout can leave a shift without a charge-qualified nurse or short of the staff it needs. A ranked shortlist generated in under two minutes saves the manager from working down the roster by phone.
-- SimpleScheduleAI is purpose-built for 25-bed Critical Access Hospitals (CAHs). It handles three-option draft scheduling, a ranked replacement list within two minutes of a callout, and a record of every schedule change as default behavior.
+- SimpleScheduleAI is purpose-built for 25-bed Critical Access Hospitals (CAHs). It handles draft scheduling, a ranked replacement list within two minutes of a callout, and a record of every schedule change as default behavior.
 - For hospitals that prefer self-serve software, NurseGrid Manager is a self-serve scheduler for small teams, and its own pages name critical access hospitals. Aladtec is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. When I Work and Homebase are lower-cost general scheduling apps. Both document overtime warnings while you schedule, but neither documents hospital nursing rules such as a charge nurse on every shift.
 
 ## Table of Contents
@@ -179,13 +179,13 @@ A 25-bed hospital has structurally different scheduling problems from a 200-bed 
 
 <img src="/images/blog/best-scheduling-software-25-bed-hospital/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling dashboard for 25-bed critical access hospital" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service designed from the start for 25-bed Critical Access Hospitals. The nurse manager sends the roster in Excel with preferences and constraints. The AI builds three complete schedule drafts, our team checks them, and the first schedule arrives inside two weeks. The manager picks one and approves it before it posts. Under the service, the manager's weekly scheduling work is 1 to 2 hours of review.
+SimpleScheduleAI is an AI-native nurse scheduling service designed from the start for 25-bed Critical Access Hospitals. The nurse manager sends the roster in Excel with preferences and constraints. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the first schedule arrives inside two weeks. The manager approves one before it posts. Under the service, the manager's weekly scheduling work is 1 to 2 hours of review.
 
 **Best for:** Critical Access Hospitals at or below 25 beds with a nurse manager who also takes clinical shifts and cannot afford 8+ hours per week on scheduling overhead.
 
 **Key advantages:**
 
-- Three-option draft delivery (Balanced, Fairness Optimized, Cost Optimized) so the manager can choose based on the week's priorities rather than building from scratch
+- Finished draft delivery: a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, so the manager reviews rather than building from scratch
 - Ranked replacement list: when a nurse calls out, the manager gets a shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out
 - Every schedule change is logged with what changed and when, and we can send you that record on request
 - Each nurse's hours are tracked against the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) by default
@@ -469,9 +469,9 @@ The decision comes down to two operational questions: does the nurse manager als
 
 Most scheduling software solves for roster size. SimpleScheduleAI solves for the specific operating reality of a 25-bed Critical Access Hospital (CAH): a dual-role nurse manager, a thin callout pool, and staffing rules that do not scale down with the hospital's size. The full delivery workflow is documented on [how it works](/how-it-works).
 
-The service model is the structural difference. Rather than configuring software and maintaining it, the nurse manager at a 25-bed CAH sends a roster and preferences. The AI builds three draft schedules, our team checks them, and the manager picks one and approves it. In our [interviews with more than 30 nurse managers](/blog/nurse-manager-scheduling-time-breakdown), scheduling took 8 to 12 hours a week. Under the service, the manager's part is 1 to 2 hours a week of review.
+The service model is the structural difference. Rather than configuring software and maintaining it, the nurse manager at a 25-bed CAH sends a roster and preferences. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the manager approves one. In our [interviews with more than 30 nurse managers](/blog/nurse-manager-scheduling-time-breakdown), scheduling took 8 to 12 hours a week. Under the service, the manager's part is 1 to 2 hours a week of review.
 
-When a nurse calls out, the manager gets a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. The shortlist does not remove a nurse whose level is too low, so the final check stays with the person making the call. You can watch the AI build a compliant schedule and rank a callout shortlist live in the [interactive simulator](/simulator).
+When a nurse calls out, the manager gets a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. The shortlist does not remove a nurse whose level is too low, so the final check stays with the person making the call. [Try the scheduling demo](/simulator).
 
 Every schedule change is logged with what changed and when, and we can send you that record on request. The service does not produce CMS reports or PBJ files.
 
@@ -492,7 +492,7 @@ Some honest limitations. SimpleScheduleAI is not the right fit for hospitals ove
 
 2. **Identify your highest-cost scheduling problem.** Is it schedule construction time, callout coverage gaps, checking charge coverage by hand, or overtime accumulation? The answer determines which tool solves the right problem.
 
-3. **See how SimpleScheduleAI works for your facility.** Describe your current scheduling workflow and ask specifically how the three-draft model, replacement list, and change record work for a roster your size. Compare the time it would take against your week-one baseline. Use the [ROI calculator](/roi) to model the dollar value first. Start at [how it works](/how-it-works).
+3. **See how SimpleScheduleAI works for your facility.** Describe your current scheduling workflow and ask specifically how the draft options, replacement list, and change record work for a roster your size. Compare the time it would take against your week-one baseline. Use the [ROI calculator](/roi) to model the dollar value first. Start at [how it works](/how-it-works).
 
 4. **If you want to self-evaluate Aladtec, request a trial.** First ask TCP whether it would sell and support Aladtec for hospital nursing. Aladtec offers a trial period. Configure one week of your actual roster and measure how long initial setup takes. That time cost is the real onboarding cost, not the vendor's stated implementation timeline.
 

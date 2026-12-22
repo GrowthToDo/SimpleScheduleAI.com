@@ -24,9 +24,9 @@ metadata:
 - An AI scheduler needs three inputs before it can do anything useful: the roster of who works on the unit, each nurse's availability and qualifications, and the hospital's rules. Most hospitals just hand over the Excel file they already keep.
 - The engine sorts every rule into two piles. Compliance rules can never break: coverage minimums, a licensed nurse on duty, hour limits. Fairness rules are the preferences it tries to honor: spreading weekends and holidays evenly, granting specific requests.
 - The optimizer searches many possible schedules, discards the ones that break a compliance rule, and scores the rest. It is closer to solving a very large seating chart than to guessing.
-- There is no single best schedule, so a well-built system returns options. SimpleScheduleAI produces three: balanced, fairness-optimized, and cost-optimized.
+- There is no single best schedule, so a well-built system can offer options. SimpleScheduleAI makes a Fairness Optimized draft, and adds a Cost Optimized option only when it is at least $50 cheaper with no less coverage.
 - Nothing posts on its own. The AI proposes, a person reviews, and the hospital approves. When a nurse calls out, the AI does not rebuild the whole schedule; it hands back a ranked list of qualified replacements for that one open shift.
-- Every input, suggestion, and decision is logged, so weeks later you can show exactly why any nurse was on any shift.
+- Schedule decisions and changes are logged, so weeks later you can show what changed, when, and the reason wherever one was required.
 
 ## Table of Contents
 
@@ -123,7 +123,7 @@ Independent research bears that out. A [2024 study of nurse rostering](https://p
   </div>
   <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
     <div class="bg-[#1A2332] dark:bg-[#1A2332] px-3 py-2"><p class="font-bold text-white text-xs m-0">4. Options</p></div>
-    <p class="px-3 py-3 text-xs text-slate-600 dark:text-slate-400 m-0">Return the strongest valid schedules as options to weigh</p>
+    <p class="px-3 py-3 text-xs text-slate-600 dark:text-slate-400 m-0">Return the strongest valid schedule, plus another option when there is a real trade-off</p>
   </div>
   <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
     <div class="bg-green-700 dark:bg-green-800 px-3 py-2"><p class="font-bold text-white text-xs m-0">5. Human review</p></div>
@@ -139,9 +139,11 @@ Independent research bears that out. A [2024 study of nurse rostering](https://p
 
 There is no single best schedule, because best depends on what a hospital is optimizing for. A schedule that keeps overtime cost lowest may lean on the same three flexible nurses week after week. A schedule that spreads shifts most fairly may cost a little more. A good system hands the manager options and lets them choose the trade-off, rather than deciding it quietly and hiding the choice.
 
-SimpleScheduleAI, for example, produces three drafts of every schedule. The balanced draft is the sensible middle: reasonable coverage, reasonable fairness, reasonable cost. The fairness-optimized draft distributes weekends and holidays as evenly as the roster allows, and balances total load per nurse, which protects your most reliable nurses from quietly absorbing the worst shifts. The cost-optimized draft holds overtime down.
+SimpleScheduleAI, for example, builds five schedules behind the scenes and shows the manager no more than two. The Fairness Optimized schedule becomes the draft. It first tries to keep overtime down, then looks at unmet nurse preferences, and then at weekends, which are counted as Saturday and Sunday pairs.
 
-The point is that these are trade-offs, not a right answer and two wrong ones. A cycle with a holiday in it might call for the fairness draft. A tight budget month might call for the cost draft. The manager sees all three, sees what each one costs the others, and picks the one that fits this cycle. That decision stays with a person who knows the unit.
+A Cost Optimized option appears only when it is at least $50 cheaper and fills no fewer staff spots, charge shifts, or ICU and ER supervisor shifts. It is never as fair as the Fairness Optimized draft. If the cheaper schedule would cut hours from a nurse under contract, it names that nurse, and applying it requires a typed reason. When no cheaper option qualifies, the manager sees one schedule and a line explaining why.
+
+The point is that a second option is a trade-off, not a free saving. A tight budget month might justify the Cost Optimized schedule. A month when many nurses have asked for particular days off might not. The manager sees what the saving is and who it affects, and the decision stays with a person who knows the unit.
 
 ## Who Approves the Schedule, the AI or a Person?
 
@@ -161,21 +163,23 @@ The system still does not make the phone call, though. It removes the guesswork 
 
 ## How Does the AI Scheduler Log Every Assignment Change?
 
-Every input, every AI suggestion, and every human decision is written to a log. That record answers a simple but important question weeks later: why was this nurse on this shift? For a hospital facing a CMS survey or a staffing complaint, a documented reason for each assignment is the difference between a clean answer and a scramble through old spreadsheets.
+SimpleScheduleAI keeps a change log. It records events such as schedule generation, publishing, edits, leave, swaps, callouts, open shifts, and rule changes. Each entry shows what happened and when, and it carries a reason wherever the system requires one.
 
-The audit trail captures the chain. It shows what data went in, which draft was chosen, what the manager changed, and when each callout replacement was made. Because reasons are attached to assignments, a surveyor or an administrator can trace any single shift back to the rule and the decision that produced it. That capability earns its keep during a survey, when a small hospital has to stand behind its schedule under scrutiny.
+The log has limits you should know. Manager actions are recorded under the manager role, not a named person, and an ordinary assignment in the generated draft does not come with its own written reason. What the log does give a small hospital is a dated record of what changed after the draft, which helps when an administrator or a surveyor asks about the schedule.
 
 ## How Does SimpleScheduleAI Build the Schedule?
 
-SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. The steps above are exactly what happens under the hood. You send your roster and rules in Excel. The engine sorts compliance rules from fairness rules, searches for valid schedules, and produces the three drafts. Our team reviews each draft before you ever see it, and your manager gives the final sign-off. Callouts trigger a ranked replacement list, and every change lands in the audit trail.
+SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. You send your roster and rules in Excel. The engine checks 23 rules, 14 safety rules and 9 fairness rules, and makes the Fairness Optimized draft, plus a Cost Optimized option when one qualifies. Our team reviews the schedule before you see it, and your manager gives the final sign-off. A callout brings back up to three eligible replacements with reasons, with agency listed last. Schedule changes go into the change log.
 
-One honest limitation: SimpleScheduleAI does not track credential or license-expiry dates. If your unit needs automatic alerts when a nurse's license or certification is about to lapse, keep your current tracker for that piece. We handle the schedule, the coverage math, and the compliance documentation around assignments, not credential expiry.
+Two details differ from the general picture above. Overtime past 40 hours is something SimpleScheduleAI weighs and flags, while the hard limit is 60 hours in any 7 days. A schedule can also post with open shifts, but only when they are named and a reason is recorded. Open shifts can be gaps in minimum staff, charge nurse, patient ratio, or ICU or ER supervision. Any other safety rule break blocks posting.
 
-If you run a small facility with limited IT, the service model is the difference between owning a tool and having the schedule handled. For the broader operational picture at CAH scale, see our guide to [critical access hospital scheduling](/critical-access-hospital-scheduling), and for the specific fairness problem the three drafts solve, see [self-scheduling problems at a Critical Access Hospital](/blog/self-scheduling-problems-critical-access-hospital). Or watch the AI sort the rules and produce three drafts live in the [interactive simulator](/simulator).
+One honest limitation: SimpleScheduleAI does not track credential or license-expiry dates. If your unit needs automatic alerts when a nurse's license or certification is about to lapse, keep your current tracker for that piece. We handle the schedule, the coverage math, and the change log, not credential expiry.
+
+If you run a small facility with limited IT, the service model is the difference between owning a tool and having the schedule handled. For the broader operational picture at CAH scale, see our guide to [critical access hospital scheduling](/critical-access-hospital-scheduling). For the fairness problem a fairness-first draft is meant to address, see [self-scheduling problems at a Critical Access Hospital](/blog/self-scheduling-problems-critical-access-hospital). You can also try a demo in the [interactive simulator](/simulator).
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
-  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">What makes an AI schedule safe to post is the split into compliance and fairness rules, plus a human who approves before anything goes live. The machine building the schedule is the ordinary part. A vendor that lets a schedule auto-publish is handing the risk to the hospital. So the question worth asking any AI scheduling tool is where the human sign-off sits, and whether a manager can see why every nurse landed on every shift.</p>
+  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">What makes an AI schedule safe to post is the split into compliance and fairness rules, plus a human who approves before anything goes live. The machine building the schedule is the ordinary part. A vendor that lets a schedule auto-publish is handing the risk to the hospital. So the question worth asking any AI scheduling tool is where the human sign-off sits, and whether a manager can see what is still open, what changed after the draft, and why.</p>
 </div>
 
 ## What to Do This Week
@@ -184,11 +188,11 @@ If you run a small facility with limited IT, the service model is the difference
 2. **List your fairness rules and rank them.** Fair distribution, specific requests, overtime cost. Decide which one matters most this cycle, because that is the trade-off a scheduler will ask you to make.
 3. **Get your roster into one clean Excel file.** Roles, competencies, contracted hours, and approved leave in a single sheet. That file is all any AI scheduler needs to start, ours or anyone else's.
 4. **Ask any vendor to show you the audit trail and the approval step.** If a schedule can post without a person signing off, treat that as a red flag for a hospital, not a convenience.
-5. **If you run a Texas Critical Access Hospital, see how SimpleScheduleAI turns that Excel file into three drafts,** and book a call to walk through your rules with our team.
+5. **If you run a Texas Critical Access Hospital, see how SimpleScheduleAI turns that Excel file into a fairness-first draft,** and book a call to walk through your rules with our team.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">See it run on your own roster</p>
-  <p class="text-muted text-sm mb-6">Send us the Excel file you already keep. The AI builds three drafts, our team checks each one, and your manager approves before anything posts. Built for Texas Critical Access Hospitals.</p>
+  <p class="text-muted text-sm mb-6">Send us the Excel file you already keep. The AI builds a fairness-first draft, plus a cheaper option when one qualifies. Our team checks it, and your manager approves before anything posts. Built for Texas Critical Access Hospitals.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>
@@ -209,7 +213,7 @@ No. It removes the hours of manual schedule building and the callout phone-tree 
 
 **Q: Can the AI post a schedule without anyone approving it?**
 
-Not in a system built for a hospital. In SimpleScheduleAI, the AI proposes drafts, our scheduling team checks them, and your manager gives the final sign-off before staff see anything. Auto-publishing a schedule with no human review adds risk exactly where coverage and compliance are at stake.
+Not in a system built for a hospital. In SimpleScheduleAI, the AI proposes a draft, our scheduling team checks it, and your manager gives the final sign-off before staff see anything. Auto-publishing a schedule with no human review adds risk exactly where coverage and compliance are at stake.
 
 **Q: How does the AI handle a nurse calling out?**
 

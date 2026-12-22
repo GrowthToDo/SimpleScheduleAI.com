@@ -155,7 +155,7 @@ For a Texas administrator evaluating scheduling tools, the compliance question s
 
 ## What SimpleScheduleAI Is Building for the Texas Critical Access Hospital Market
 
-SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) built specifically for the Texas critical access hospital context. Texas HHSC and FLSA overtime compliance is the default, not an add-on configuration. CMS CoP documentation requirements are addressed through the audit trail the service maintains automatically.
+SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) built specifically for the Texas critical access hospital context. FLSA overtime tracking is the default, not an add-on configuration. The service keeps a log of every schedule change automatically. It does not produce CMS reports or PBJ files.
 
 The service is designed for the operating reality documented across rural facilities of this size: a nurse manager with a dual clinical and administrative role, and a scheduling problem that needs to be solved without a six-month implementation project or a large software budget. You can [see how it works](/how-it-works) end to end before you commit.
 
@@ -191,7 +191,7 @@ For more on what Texas-specific requirements apply to CAH nurse scheduling, see 
 
 **Q: Are there any scheduling tools specifically designed for Texas rural hospitals?**
 
-SimpleScheduleAI is the only AI-native nurse scheduling service we are aware of that was designed specifically for the Texas critical access hospital context, with Texas HHSC compliance and CMS CoP documentation built in by default. Most general scheduling platforms can be configured for Texas compliance requirements, but the configuration requires someone with the relevant compliance knowledge to set it up correctly. For a small rural hospital with no IT or compliance staff, a service that builds this in by default reduces implementation risk.
+SimpleScheduleAI is the only AI-native nurse scheduling service we are aware of that was designed specifically for the Texas critical access hospital context, with FLSA overtime tracking and a schedule change log built in by default. Most general scheduling platforms can be configured for Texas compliance requirements, but the configuration requires someone with the relevant compliance knowledge to set it up correctly. For a small rural hospital with no IT or compliance staff, a service that builds this in by default reduces implementation risk.
 
 **Q: How do Texas rural hospital administrators find scheduling software?**
 

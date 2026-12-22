@@ -117,7 +117,7 @@ That last sentence is the most useful thing here for anyone buying software. A f
 
 SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas hospitals of 25 beds or fewer. The AI builds each cycle's schedule, our scheduling team checks it, and the nurse manager approves it.
 
-The approach matches that trade rather than pretending to escape it. Coverage and safety rules are hard constraints a draft satisfies before anyone sees it; fairness measures like weekend and holiday distribution are optimized rather than guaranteed. Each cycle produces **three scored options** rather than one answer presented as correct, which follows directly from what Choy and Cheong describe: when a fast method can occasionally return a poor result, seeing several candidates is how you catch it.
+The approach matches that trade rather than pretending to escape it. Coverage and safety rules are hard constraints a draft is built against, and any shift it cannot fill is named; fairness measures like weekend and holiday distribution are optimized rather than guaranteed. Each cycle produces a **scored Fairness Optimized schedule** and, when it saves money without losing coverage, a Cost Optimized one, rather than one answer presented as correct, which follows directly from what Choy and Cheong describe: when a fast method can occasionally return a poor result, seeing several candidates is how you catch it.
 
 Two boundaries. We do not claim mathematical optimality, because at this problem size the literature says nobody credibly can. And we are a scheduling service, not an operations research consultancy, so we will not model your ward or prove anything about your constraint set. For the step-by-step of a build, [how AI actually builds a nurse schedule](/blog/how-ai-builds-a-nurse-schedule) walks through it; [a full cycle](/how-it-works) and the [nurse scheduling software](/nurse-scheduling-software) overview cover the rest.
 
@@ -137,8 +137,8 @@ Two boundaries. We do not claim mathematical optimality, because at this problem
 5. Count how long your last schedule took to build and how many times it was rebuilt after a callout. Rebuilding is the same problem again under time pressure, and it is where [callout coverage](/blog/after-hours-callout-coverage-small-hospitals) breaks down.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Three scored options, not one answer</p>
-  <p class="text-muted text-sm mb-6">Coverage and safety rules satisfied before you see a draft, fairness measured across cycles. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
+  <p class="text-lg font-semibold text-default mb-2">A scored schedule you can check</p>
+  <p class="text-muted text-sm mb-6">Coverage and safety rules checked before you see a draft, fairness measured across cycles. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

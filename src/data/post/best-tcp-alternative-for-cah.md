@@ -294,7 +294,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve plat
 
 - Onboarding in 3 to 5 business days from your staff roster, first schedule inside two weeks
 - Weekly scheduling time drops to 1-2 hours of reviewing and approving
-- The 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold and CMS §485.635 audit trail included by default
+- The 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold and a schedule change log included by default
 - Callout coverage shortlists delivered pre-ranked with competency and overtime constraints applied
 
 **Key limitations:**
@@ -303,7 +303,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve plat
 - Less direct platform control than self-serve tools; the nurse manager approves but does not build
 - Not appropriate if staff self-service features are a hard requirement
 
-**Verdict:** Right choice if scheduling labor is the primary burden. Wrong choice if nurses using an app to view schedules or submit availability is a priority. Watch the AI build a compliant schedule and rank a callout shortlist live in the [interactive simulator](/simulator), or [see how the managed service works](/how-it-works).
+**Verdict:** Right choice if scheduling labor is the primary burden. Wrong choice if nurses using an app to view schedules or submit availability is a priority. [Try the scheduling demo](/simulator), or [see how the managed service works](/how-it-works).
 
 **Cost:** Starting pricing available at [how it works](/how-it-works).
 
@@ -367,7 +367,7 @@ Four questions separate the platforms that will actually improve a CAH nurse man
 2. **Request a full data export from your current TCP product.** Roster with credentials, 12 months of schedule history, callout records, overtime calculations, and any custom rule configurations. The export format requires cleaning regardless of which alternative you choose.
 3. **Score three alternatives against your specific TCP gap.** Setup time in weeks, not months. FLSA overtime and CMS §485.635 built in by default. Callout shortlist generated automatically. No IT integration required. Willingness to pilot before contract.
 4. **Calculate total cost of ownership, not just license fee.** Subscription plus implementation labor plus ongoing maintenance labor plus the nurse manager's weekly scheduling hours at their loaded rate. Most TCP buyers underestimate the labor side. Use the [SimpleScheduleAI ROI calculator](/roi) to model the comparison.
-5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The managed service delivers a compliant schedule each cycle without configuration, IT setup, or TCP-style implementation overhead. Start at [how it works](/how-it-works).
+5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The managed service delivers a schedule each cycle without configuration, IT setup, or TCP-style implementation overhead. Start at [how it works](/how-it-works).
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Switching off TCP at CAH scale</p>

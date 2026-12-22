@@ -220,7 +220,7 @@ Best for: Hospitals (50-200 beds) with an IT team available to configure and mai
 
 SimpleScheduleAI is an AI-native nurse scheduling service built specifically for critical access hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it and delivers it inside two weeks, and ongoing configuration maintenance is handled by the service team.
 
-FLSA overtime threshold tracking, CMS §485.635 documentation, and charge nurse designation enforcement are built-in defaults. The nurse manager reviews and approves schedules. Weekly scheduling time drops to 1-2 hours.
+FLSA overtime threshold tracking, a log of every schedule change, and charge nurse designation enforcement are built-in defaults. The nurse manager reviews and approves schedules. Weekly scheduling time drops to 1-2 hours.
 
 For a CAH coming off UKG, a managed service is typically the fastest path to operational simplicity. There is no implementation project, no configuration learning curve, and no ongoing IT maintenance burden. Watch the compliance checks tick off as the AI builds a schedule in the [interactive simulator](/simulator).
 

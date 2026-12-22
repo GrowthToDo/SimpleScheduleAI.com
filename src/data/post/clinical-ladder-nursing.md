@@ -202,7 +202,7 @@ Each nurse has a competency level from 1 to 5 for scheduling, based on what they
 The schedule follows these rules:
 
 - **A new nurse always works a shift with an expert.** A Level 1 nurse is scheduled only on shifts where a Level 5 nurse is also working. The default minimum preceptor level is 5, so one of your most experienced nurses is always on the shift, and each hospital can change it at onboarding.
-- **ICU and emergency shifts get a senior nurse.** Every ICU or emergency department shift gets a Level 4 or 5 nurse when one is available. If none is, the draft says so. A Level 2 nurse on those shifts needs a Level 4 or 5 nurse working too, and a nurse below Level 2 is not placed there.
+- **ICU and emergency shifts get a senior nurse.** Every ICU or emergency department shift gets a Level 4 or 5 RN when one is available. If none is, the draft says so. A Level 2 nurse on those shifts needs a Level 4 or 5 RN working too, and a nurse below Level 2 is not placed there.
 - **Charge needs a qualified senior nurse.** A charge slot goes only to a nurse marked charge-qualified at Level 4 or 5.
 - **Ladder days come off the schedule.** Tell us about paid project or education days off the unit, and our team enters them as approved time off. The schedule then does not place that nurse on those days.
 

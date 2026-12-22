@@ -157,7 +157,7 @@ Keep each cycle's sheet with that cycle's posted schedule. The sheet and the sch
 
 ## What Can SimpleScheduleAI Send You for This Review?
 
-SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) for Texas [Critical Access Hospitals](/critical-access-hospital-scheduling). The AI builds three draft schedules each cycle, our scheduling team checks them, and the nurse manager approves before anything posts.
+SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) for Texas [Critical Access Hospitals](/critical-access-hospital-scheduling). Each cycle the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our scheduling team checks them, and the nurse manager approves before anything posts.
 
 For any schedule we built, the record behind it holds who worked each weekend, holiday, day and night shift. We can send those per-nurse counts for any period, on request. Those counts give you the weekend, holiday and night counts for the shifts we scheduled; extra shifts picked up still come from your callout notes. Weekend counts carry into the next cycle, so a nurse who worked extra weekends is steered toward fewer the next time.
 
@@ -168,7 +168,7 @@ Some honest limitations:
 - The scheduler does not balance night shifts when it builds the schedule, so the night column still needs your eye.
 - The scheduler does not keep a running count of charge shifts per nurse.
 - SimpleScheduleAI works from scheduled hours only. It has no time clock and no payroll link, so the overtime column still comes from your payroll export.
-- SimpleScheduleAI does not report costs in dollars.
+- SimpleScheduleAI shows cost in dollars only as an estimated labor cost, when you give us pay rates.
 - No report creates a nurse you do not have. If only four nurses can work nights, the sheet makes that risk precise but cannot fix it.
 
 See [how it works](/how-it-works) and [pricing](/pricing). If you are comparing tools, see our guide to [nurse scheduling software for critical access hospitals](/nurse-scheduling-software).
@@ -187,7 +187,7 @@ See [how it works](/how-it-works) and [pricing](/pricing). If you are comparing 
 5. **Friday: pick one change.** Write down the one thing the sheet points to, and the number you will check at the end of next cycle.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Every shift covered, without leaning on the same few nurses.</p>
+  <p class="text-lg font-semibold text-default mb-2">A fair schedule every cycle, without leaning on the same few nurses.</p>
   <p class="text-muted text-sm mb-6">AI builds your schedule, our scheduling team checks it, you approve. No IT.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

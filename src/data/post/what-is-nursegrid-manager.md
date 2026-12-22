@@ -264,7 +264,7 @@ Five questions settle whether NurseGrid Manager can be the hospital's only sched
 
 SimpleScheduleAI is AI-native nurse scheduling software, delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. In practice that means the hospital sends its roster and rules once, and a finished schedule comes back each cycle for the manager to approve by email. It is built for Texas critical access hospitals. The difference from NurseGrid Manager is who builds the schedule. With NurseGrid Manager the nurse manager builds it and the tool shows her where it is short. With SimpleScheduleAI the schedule arrives built, and the manager's weekly job is 1 to 2 hours of review.
 
-Put the five demo questions above to SimpleScheduleAI and the answers are these. Charge coverage is a rule configured at onboarding, and a draft that leaves a shift without a charge nurse is fixed before it is sent. The callout shortlist is ranked, straight-time first. Per-nurse weekend, night and holiday counts are sent on request, counted from the schedules the service built. A draft that breaks a rule is not the one delivered. Nothing is edited on a phone, because the manager approves by email and the service makes the change.
+Put the five demo questions above to SimpleScheduleAI and the answers are these. Charge coverage is a rule configured at onboarding, and a charge shift that cannot be filled is named before the schedule posts. The callout shortlist is ranked, straight-time first. Per-nurse weekend, night and holiday counts are sent on request, counted from the schedules the service built. Nothing is edited on a phone, because the manager approves by email and the service makes the change.
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -279,7 +279,7 @@ Put the five demo questions above to SimpleScheduleAI and the answers are these.
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Who builds the schedule</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">The nurse manager, in the tool</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">The AI builds three drafts, each scored on coverage, fairness and cost; the scheduling team checks them; the manager approves</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">The AI builds the schedule, scored on coverage, fairness and cost; the scheduling team checks it; the manager approves</td>
       </tr>
       <tr class="bg-slate-50">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Coverage gap before publish</td>
@@ -369,7 +369,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for a hospital whos
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">The schedule, built and checked, before Thursday</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds three drafts against your rules, checks them, and sends you the one to approve. Charge coverage and overtime handled before you see it. Built for Texas Critical Access Hospitals.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds your schedule against your rules, checks it, and sends it to you to approve. Charge coverage and overtime checked before you see it. Built for Texas Critical Access Hospitals.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

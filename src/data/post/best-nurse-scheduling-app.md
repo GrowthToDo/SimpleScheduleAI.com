@@ -197,7 +197,7 @@ SimpleScheduleAI is not a traditional app, and the distinction is deliberate. It
 
 - Nothing to configure or maintain: rules are set up with you at onboarding, and your first schedule arrives inside two weeks
 - When a nurse calls out, a ranked shortlist of qualified replacements arrives with the reasons visible: skills, role, charge coverage, and overtime risk
-- Every schedule change lands in a timestamped audit trail, formatted for CMS survey readiness
+- Every schedule change lands in a timestamped log. The service does not produce CMS reports
 - The [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) is checked before an assignment is proposed, not after
 
 **Key limitations:**
@@ -386,7 +386,7 @@ A great app that knows nothing about nursing moves the coordination problem to y
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 border-l-4 border-amber-500 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 mb-2">Our Take</p>
-  <p class="text-sm text-slate-800 leading-relaxed m-0">The app question is usually the wrong first question. Decide who should be doing the scheduling work: a manager building schedules in an app she must also configure and audit, or a service that delivers a compliant draft for her to approve from wherever she is. Pick the operating model first. The app, or the absence of one, follows from that choice.</p>
+  <p class="text-sm text-slate-800 leading-relaxed m-0">The app question is usually the wrong first question. Decide who should be doing the scheduling work: a manager building schedules in an app she must also configure and audit, or a service that delivers a draft for her to approve from wherever she is. Pick the operating model first. The app, or the absence of one, follows from that choice.</p>
 </div>
 
 ## What to Do This Week
@@ -398,7 +398,7 @@ A great app that knows nothing about nursing moves the coordination problem to y
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">All four layers handled. No app to run.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds compliant, fair schedules for your manager to approve from any device. Flat pricing, first schedule inside two weeks.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds fair schedules for your manager to approve from any device. Flat pricing, first schedule inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

@@ -26,7 +26,7 @@ metadata:
 - Texas has 92 Critical Access Hospitals (CAHs), among the most of any state, concentrated in rural west Texas, the Panhandle, and south Texas border communities where rural isolation amplifies every scheduling challenge.
 - Texas has no separate state overtime law; the federal [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) governs, including the healthcare "8-and-80" option many hospitals elect. The scheduling question that matters is whether a tool tracks that 8-and-80 calculation, not a Texas-specific overtime layer, because there isn't one.
 - A nurse manager at a Texas CAH can lose a meaningful slice of the week to scheduling, on the order of 8 to 12 hours by our own directional estimate (not a published figure). That time cost is the baseline any tool needs to beat before it provides positive ROI.
-- SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. FLSA overtime threshold tracking, CMS §485.635 audit documentation, and charge nurse coverage logic are defaults, not configuration options.
+- SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. FLSA overtime threshold tracking, a log of every schedule change, and charge nurse coverage logic are defaults, not configuration options.
 - For larger Texas hospitals (50-200 beds), SmartLinx is the strongest self-serve option. Aladtec is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. For small community hospitals needing physician scheduling, QGenda enters the picture.
 
 ## Table of Contents
@@ -178,7 +178,7 @@ Texas Critical Access Hospitals are surveyed by [Texas HHSC](https://www.hhs.tex
 
 <img src="/images/blog/best-nurse-scheduling-software-texas/SimpleScheduleAI.webp" alt="SimpleScheduleAI scheduling service for Texas hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. It is a new service without public G2 or Capterra reviews yet. FLSA overtime threshold tracking, charge nurse coverage logic, and CMS §485.635 audit documentation are built into the scheduling logic, not configuration options. [AI nurse scheduling](/ai-nurse-scheduling) drafts the weekly schedule from your Excel roster, a scheduling specialist checks it, and the nurse manager reviews and approves.
+SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. It is a new service without public G2 or Capterra reviews yet. FLSA overtime threshold tracking, charge nurse coverage logic, and a log of every schedule change are built in, not configuration options. The service does not produce CMS reports or PBJ files. [AI nurse scheduling](/ai-nurse-scheduling) drafts the weekly schedule from your Excel roster, a scheduling specialist checks it, and the nurse manager reviews and approves.
 
 Setup is 100% remote and takes 3 to 5 business days. No IT involvement, no configuration burden, no training period at the facility. For a Texas Critical Access Hospital in a rural county, the fully remote model eliminates the need for on-site vendor support entirely.
 
@@ -538,7 +538,7 @@ Evaluate OnShift for the LTC unit alongside one of the above for the acute unit.
 
 SimpleScheduleAI was built specifically for Texas Critical Access Hospitals, not adapted from a general scheduling platform. The founders' background in hospital operations, including Apollo Hospitals, informed a product designed around what a 25-bed Texas CAH actually needs, not what a 300-bed suburban hospital needs.
 
-FLSA overtime threshold tracking, CMS §485.635 audit documentation, charge nurse coverage logic for the rural Texas nursing workforce, and 100% remote implementation are defaults, not features you configure. The AI-native, done-for-you service model was chosen specifically because Texas rural nurse managers cannot realistically maintain a self-serve platform on top of clinical duties.
+FLSA overtime threshold tracking, a log of every schedule change, charge nurse coverage logic for the rural Texas nursing workforce, and 100% remote implementation are defaults, not features you configure. The AI-native, done-for-you service model was chosen specifically because Texas rural nurse managers cannot realistically maintain a self-serve platform on top of clinical duties.
 
 Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule to you.
 
@@ -547,7 +547,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
   <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">
-    Most Texas hospital buying processes start with a feature list, but the number that actually decides fit is your bed count. A 25-bed Critical Access Hospital in the Panhandle and a 200-bed regional system do not belong on the same shortlist. For a CAH where the nurse manager also covers clinical shifts, the win is not the longest feature list, it is FLSA overtime and CMS §485.635 documentation handled without a configuration project she has no time to run. The enterprise suites are real platforms for the systems they were built for, and a poor scale fit below 75 beds. Choose for the hospital you actually run on a normal Tuesday, and verify every compliance claim against your own surveyor before you sign.
+    Most Texas hospital buying processes start with a feature list, but the number that actually decides fit is your bed count. A 25-bed Critical Access Hospital in the Panhandle and a 200-bed regional system do not belong on the same shortlist. For a CAH where the nurse manager also covers clinical shifts, the win is not the longest feature list, it is FLSA overtime tracking and a schedule change log handled without a configuration project she has no time to run. The enterprise suites are real platforms for the systems they were built for, and a poor scale fit below 75 beds. Choose for the hospital you actually run on a normal Tuesday, and verify every compliance claim against your own surveyor before you sign.
   </p>
 </div>
 
@@ -570,7 +570,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 
 **Q: Is Aladtec or SimpleScheduleAI better for a Texas Critical Access Hospital?**
 
-It depends on whether your nurse manager can own a scheduling platform. Aladtec is the self-serve option to check, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. It sets up fully remotely. Ask TCP to show how it handles the healthcare 8-and-80 calculation, because its pages do not mention it. SimpleScheduleAI handles the 40-hour weekly FLSA overtime threshold and CMS §485.635 documentation automatically with no configuration at the facility, the better fit when the nurse manager is clinically active and cannot maintain a software platform.
+It depends on whether your nurse manager can own a scheduling platform. Aladtec is the self-serve option to check, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. It sets up fully remotely. Ask TCP to show how it handles the healthcare 8-and-80 calculation, because its pages do not mention it. SimpleScheduleAI tracks the 40-hour weekly FLSA overtime threshold and logs every schedule change with no configuration at the facility, the better fit when the nurse manager is clinically active and cannot maintain a software platform.
 
 **Q: Is there a separate Texas state overtime law scheduling software has to handle?**
 

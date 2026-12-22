@@ -35,7 +35,7 @@ This guide compares four Schedule360 alternatives for a Critical Access Hospital
 - Public reviews are thin: Capterra shows one review[3], and SelectHub reports two from two review sites[4]. Schedule360 won [Best in KLAS](https://klasresearch.com/best-in-klas-ranking/scheduling-nurse-and-staff/2021/29) for nurse and staff scheduling in 2021, and the product won again from 2022 to 2024 as QGenda Nurse & Staff Scheduling. In 2025, symplr's Smart Square won and QGenda scored 79.5. The KLAS results are the strongest independent signal available for a CAH evaluator.[2]
 - In a Schedule360 demo, ask how CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) documentation is produced and whether overtime is checked against the 40-hour [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) workweek before the schedule publishes. Also ask how much configuration work falls on a single nurse manager.
 - The main CAH-appropriate alternatives include ShiftWizard (self-serve, hospital nursing focus), TCP/Aladtec (self-serve, marketed to public safety agencies), and NurseGrid Manager (nurse-facing communication layer). A managed service is a fourth option for facilities where the nurse manager cannot sustain platform administration alongside clinical duties.
-- For a CAH that needs the scheduling work done, not better tools to do it themselves, SimpleScheduleAI handles the schedule build, the callout coverage, and the CMS audit trail as part of a managed service for Texas Critical Access Hospitals.
+- For a CAH that needs the scheduling work done, not better tools to do it themselves, SimpleScheduleAI handles the schedule build, the callout coverage, and a schedule change log as part of a managed service for Texas Critical Access Hospitals.
 
 ## Table of Contents
 
@@ -211,14 +211,14 @@ We make SimpleScheduleAI, so weigh this entry with that in mind. SimpleScheduleA
 
 SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [nurse scheduling software](/nurse-scheduling-software) service built specifically for Texas Critical Access Hospitals. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a specialist handles setup from an Excel roster upload (3 to 5 business days), checks each draft, and maintains the system as the roster and policies change. For the broader category framing, see our comparison of [managed service vs. scheduling software](/blog/managed-service-vs-scheduling-software).
 
-[FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking and [CMS CoP §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) documentation are built into the default service rather than configuration the nurse manager has to maintain. See [how it works](/how-it-works) for the weekly cadence. See the AI build a schedule and the compliance checks run live in the [interactive simulator](/simulator).
+[FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking and a log of every schedule change are built into the default service rather than configuration the nurse manager has to maintain. The service does not produce [CMS CoP §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports. See [how it works](/how-it-works) for the weekly cadence. See the AI build a schedule and the compliance checks run live in the [interactive simulator](/simulator).
 
 **Best for:** Texas CAHs where the nurse manager is already stretched and cannot absorb another implementation project, or where the core issue is scheduling labor rather than just platform cost or platform design.
 
 **Key advantages:**
 
 - Setup in 3 to 5 business days from an Excel roster upload; no IT involvement or implementation project
-- CMS §485.635 documentation is automatic, not a configured module the nurse manager maintains
+- Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout replacement list is ranked by overtime risk and filtered by unit competency before it reaches the manager's phone
 - FLSA overtime threshold tracking and CAH-specific CMS requirements are defaults, not configuration options
 - Service maintains scheduling rules as staff and policies change; no manager-side configuration burden between releases
@@ -400,7 +400,7 @@ Schedule360 is worth keeping if:
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">CMS §485.635 documentation</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Not documented in public sources; confirm with vendor</td>
-        <td class="py-3 text-primary">Automatic default; included in weekly service</td>
+        <td class="py-3 text-primary">No CMS report; change log kept</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">FLSA overtime threshold tracking</td>
@@ -447,7 +447,7 @@ Schedule360 is worth keeping if:
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Need a Scheduling System Built for a 25-Bed Hospital?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built specifically for Texas Critical Access Hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA overtime threshold tracking and CMS §485.635 documentation are included by default. See how it works to understand how the transition works for your facility.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built specifically for Texas Critical Access Hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA overtime threshold tracking and a schedule change log are included by default. See how it works to understand how the transition works for your facility.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a> or <a href="/roi" class="text-primary underline">work out what scheduling costs you now →</a></p>
 </div>

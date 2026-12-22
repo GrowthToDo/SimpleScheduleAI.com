@@ -59,7 +59,7 @@ AI scheduling addresses four specific problems that manual scheduling handles po
 
 **Multi-constraint optimization.** A nurse manager building a schedule manually optimizes for one or two constraints at a time: first coverage, then overtime, then fairness, making adjustments one variable at a time. AI evaluates all constraints simultaneously, generating solutions that are balanced across coverage, overtime, fairness, and cost. This produces better schedules faster.
 
-**Multiple draft options.** Manual scheduling produces one schedule, the one the manager built. AI scheduling produces multiple options representing different optimization priorities: a cost-optimized schedule (lowest overtime), a fairness-optimized schedule (most equitable distribution of undesirable shifts), and a balanced schedule (reasonable trade-offs across both). The nurse manager chooses based on the current cycle's priorities.
+**Multiple draft options.** Manual scheduling produces one schedule, the one the manager built. Some AI scheduling tools produce more than one option, and they differ in what they offer. SimpleScheduleAI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The nurse manager chooses based on the current cycle's priorities.
 
 **Ranked callout replacement.** When a nurse calls out, finding the best available replacement by hand means checking each nurse's availability, skills, unit competency, charge qualification, and overtime hours. By our estimate from nurse manager interviews, the whole callout takes 45 minutes at best, from that search to phoning until someone agrees. A callout takes 2 to 3 hours when four or five nurses have to be called. AI ranking applies those checks at once and removes the search, surfacing a ranked list in seconds.
 
@@ -104,7 +104,7 @@ Being honest about AI limitations matters. CAH administrators need accurate expe
           <td class="border border-slate-300 px-4 py-2 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100 align-top">Draft options</td>
           <td class="border border-slate-300 px-4 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300 align-top">1 (what the manager built)</td>
           <td class="border border-slate-300 px-4 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300 align-top">1 (built faster)</td>
-          <td class="border border-slate-300 px-4 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300 align-top">3 (Balanced, Fairness Optimized, Cost Optimized)</td>
+          <td class="border border-slate-300 px-4 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300 align-top">Fairness Optimized, plus Cost Optimized when it saves</td>
         </tr>
         <tr class="align-top">
           <td class="border border-slate-300 px-4 py-2 font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100 align-top">Callout response time</td>
@@ -143,11 +143,11 @@ Being honest about AI limitations matters. CAH administrators need accurate expe
 
 ## How Does SimpleScheduleAI Use AI for Hospital Roster Management?
 
-SimpleScheduleAI uses AI to generate three draft schedule options per cycle (Balanced, Fairness Optimized, and Cost Optimized) for Texas Critical Access Hospitals. The drafts account for the 40-hour weekly FLSA overtime threshold, unit competency and charge qualification, per-diem availability, and fairness distribution metrics. If the terms feel interchangeable, our explainer on [nurse rostering versus scheduling software](/blog/nurse-rostering-vs-scheduling-software) sorts out where building the roster ends and producing the weekly schedule begins.
+SimpleScheduleAI uses AI to generate, each cycle, a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one for Texas Critical Access Hospitals. The drafts account for the 40-hour weekly FLSA overtime threshold, unit competency and charge qualification, per-diem availability, and fairness distribution metrics. If the terms feel interchangeable, our explainer on [nurse rostering versus scheduling software](/blog/nurse-rostering-vs-scheduling-software) sorts out where building the roster ends and producing the weekly schedule begins.
 
-Critically, SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve AI tool. A scheduling specialist handles the initial configuration and any later rule changes; the nurse manager does not interact with the AI directly. The output is three human-readable draft schedules delivered for review, not an AI interface the manager has to learn.
+Critically, SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve AI tool. A scheduling specialist handles the initial configuration and any later rule changes; the nurse manager does not interact with the AI directly. The output is human-readable draft schedules delivered for review, not an AI interface the manager has to learn.
 
-When a nurse calls out, the AI ranking system produces a replacement list within seconds. The nurse manager reviews the top-ranked candidates and makes the contact. The decision remains human; the research is automated. See the AI build the three drafts and rank a callout shortlist live in the [interactive simulator](/simulator).
+When a nurse calls out, the AI ranking system produces a replacement list within seconds. The nurse manager reviews the top-ranked candidates and makes the contact. The decision remains human; the research is automated. See the AI build the schedule and rank a callout shortlist live in the [interactive simulator](/simulator).
 
 One honest limitation: the scheduling engine does not learn your facility on its own. It follows the rules set up with you at onboarding, so the first few cycles can surface a rule that needs adjusting, and our scheduling team makes that change. We say this upfront rather than after you have signed on.
 
@@ -172,7 +172,7 @@ This is not the right fit for every hospital. If your CAH already has a scheduli
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">AI builds three draft schedules. Your nurse manager picks the best one. Flat monthly pricing, no IT setup.</p>
+  <p class="text-muted text-sm mb-6">AI builds your schedule. Your nurse manager reviews and approves it. Flat monthly pricing, no IT setup.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

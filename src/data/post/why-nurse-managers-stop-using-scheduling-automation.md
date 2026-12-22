@@ -179,7 +179,7 @@ Three parts of the model target the failure this post describes.
 
 **We configure the rules before your first cycle, and we keep configuring them.** Charge nurse requirements, skill mix ratios, on-call limits: all mapped to your unit. Changes take effect the next cycle, and rule changes are included in the monthly price rather than billed as a change request. Rules drift out of date at most hospitals because updating them costs someone time they do not have. Here it costs an email.
 
-**Every cycle produces three schedule options, not one.** SimpleScheduleAI generates a balanced draft, a fairness-optimized draft, and a cost-optimized draft. The manager chooses between real alternatives instead of accepting or overriding a single answer. Each draft also names the shifts it could not fill and why, so a review takes minutes rather than a line-by-line audit.
+**The cost tradeoff is shown, not buried.** SimpleScheduleAI generates a Fairness Optimized draft and, when it saves money without losing coverage, a Cost Optimized one. When both appear, the manager chooses between real alternatives instead of accepting or overriding a single answer. Each draft also names the shifts it could not fill and why, so a review takes minutes rather than a line-by-line audit.
 
 **Your staff never touch software.** You get a post-ready PDF and Excel file each cycle, so adoption cannot fail on the nurse side. Onboarding takes 3 to 5 business days. First schedule inside two weeks.
 

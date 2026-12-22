@@ -216,7 +216,7 @@ A managed service is the right model when:
 - **Your nurse manager is also a charge nurse, department head, or other clinical role.** Time on the floor cannot be substituted with platform time; the scheduling work needs to come off her calendar entirely, not be made faster.
 - **Your facility has no dedicated IT capacity.** Implementation that assumes IT support, for integrations, configuration, or troubleshooting, fails at facilities where the IT person is one part-time role.
 - **Time-to-operational matters more than mobile self-service.** When a current scheduling situation is unsustainable, a 3-5 day setup timeline matters more than a staff app that the previous platform also had.
-- **Compliance documentation is a survey-relevant concern.** Managed services typically deliver auto-logged audit trails for CMS §485.635 as part of the service, rather than requiring the nurse manager to maintain documentation through configuration.
+- **Compliance documentation is a survey-relevant concern.** A managed service can keep a log of schedule changes for you, so ask what it records and whether it produces any CMS §485.635 report.
 
 ## Which Model Fits Your Critical Access Hospital?
 
@@ -233,7 +233,7 @@ The honest answer for many CAHs is "items 1, 3, and 4 favor a managed service; i
 
 ## How SimpleScheduleAI Fits If You Need the Managed Service Model?
 
-SimpleScheduleAI is an AI-native nurse scheduling service built for Critical Access Hospitals in Texas where the nurse manager takes clinical shifts and cannot sustain weekly scheduling construction. Setup takes 3 to 5 business days from an Excel roster upload. CMS §485.635 documentation is automatic. Callout replacement lists are pre-ranked by skill match and overtime status. The AI builds the schedule and our scheduling team checks it, so the nurse manager approves rather than builds. There is no staff-facing mobile app. See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
+SimpleScheduleAI is an AI-native nurse scheduling service built for Critical Access Hospitals in Texas where the nurse manager takes clinical shifts and cannot sustain weekly scheduling construction. Setup takes 3 to 5 business days from an Excel roster upload. Every schedule change is logged; the service does not produce CMS reports. Callout replacement lists are pre-ranked by skill match and overtime status. The AI builds the schedule and our scheduling team checks it, so the nurse manager approves rather than builds. There is no staff-facing mobile app. See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
 
 <img src="/images/blog/shiftwizard-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
@@ -243,7 +243,7 @@ SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. Wh
 
 - **Evaluation on real delivered schedules, not demos.** We build a real schedule against your roster so you judge the output, not a sales pitch.
 - **Founder-led service.** Pradeep Pandey, founder, has direct operations experience at Apollo Hospitals (Deputy GM, Operations) and an MBA from IIM Trichy. Service decisions go through him, not through a tier-3 support queue.
-- **CAH-specific design.** Excel roster onboarding, no IT integration required, 3-5 day go-live, FLSA overtime compliance built in, CMS §485.635 audit trail logged automatically.
+- **CAH-specific design.** Excel roster onboarding, no IT integration required, 3-5 day go-live, FLSA overtime compliance built in, every schedule change logged automatically (no CMS reports).
 
 SimpleScheduleAI is the right choice for a CAH where the nurse manager has concluded that the self-serve scheduling model takes more weekly time than her role can absorb, and where seeing a real schedule built on her own roster matters more than aggregate vendor reviews.
 

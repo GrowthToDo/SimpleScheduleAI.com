@@ -124,7 +124,7 @@ Enterprise staffing software typically requires: IT department involvement for i
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top font-semibold text-primary">AI-native scheduling service (SimpleScheduleAI)</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">3 to 5 business days</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">No</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">Yes, 22 rules on every draft</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">Yes, 23 rules on every draft</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">Yes</td>
       </tr>
     </tbody>

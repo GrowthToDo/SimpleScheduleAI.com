@@ -264,7 +264,7 @@ Where the honest answer is no, the section above on who should not buy this says
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">The schedule, built and checked, before Thursday</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds three drafts against your rules, a scheduling team checks them, and you approve the one to post. Built for Texas Critical Access Hospitals with 25 beds or fewer.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds your schedule against your rules, a scheduling team checks it, and you approve it before it posts. Built for Texas Critical Access Hospitals with 25 beds or fewer.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>
@@ -293,7 +293,7 @@ Both QGenda and ShiftWizard are built for hospitals and both keep schedule recor
 
 **How does each handle overtime before the schedule posts?**
 
-SimpleScheduleAI checks each nurse's scheduled hours against the 40-hour federal overtime line ([FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)) in every draft, and a draft that breaks a rest, hours or charge rule is corrected before the manager sees it. Ask QGenda and ShiftWizard to demonstrate the same check on a draft schedule during the demo.
+SimpleScheduleAI checks each nurse's scheduled hours against the 40-hour federal overtime line ([FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)) in every draft, and a rest or hours break is corrected, and any charge shift that cannot be filled is named, before the manager sees it. Ask QGenda and ShiftWizard to demonstrate the same check on a draft schedule during the demo.
 
 **What if we want the enterprise tool and cannot staff it?**
 

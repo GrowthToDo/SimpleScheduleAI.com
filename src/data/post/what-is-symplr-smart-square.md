@@ -312,7 +312,7 @@ Eight questions cover what symplr's public pages leave open. Ask to see each one
 
 SimpleScheduleAI is AI-native nurse scheduling software, delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Texas Critical Access Hospitals. The main difference from Smart Square is who does the scheduling work. Smart Square is software the hospital runs, with staff choosing and trading shifts in it. With SimpleScheduleAI, the schedule arrives built.
 
-The hospital sends its staff list and shift structure by Excel, and the team configures the rules before the first cycle. Each cycle, the AI builds three draft options to choose from. The scheduling team checks them, and the nurse manager approves by email or another agreed channel. When a nurse calls out, the hospital tells the scheduling team through the channel agreed at onboarding. The system then ranks replacements with reasons, nurses under 40 hours first, each shown with their competency level.
+The hospital sends its staff list and shift structure by Excel, and the team configures the rules before the first cycle. Each cycle, the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The scheduling team checks them, and the nurse manager approves by email or another agreed channel. When a nurse calls out, the hospital tells the scheduling team through the channel agreed at onboarding. The system then ranks replacements with reasons, nurses under 40 hours first, each shown with their competency level.
 
 SimpleScheduleAI is not the right fit for every hospital that looks at Smart Square:
 
@@ -345,7 +345,7 @@ For a side-by-side table of Smart Square against SimpleScheduleAI and four other
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">The schedule, built and checked, before Thursday</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds three drafts against your rules, checks them, and sends you the options to approve. Charge coverage checked before you see it. Built for Texas Critical Access Hospitals.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds your schedule against your rules, checks it, and sends it to you to approve. Charge coverage checked before you see it. Built for Texas Critical Access Hospitals.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

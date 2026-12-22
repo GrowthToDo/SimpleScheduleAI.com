@@ -156,14 +156,14 @@ Which one to shortlist depends on the constraint you are actually under, rather 
 
 SimpleScheduleAI is an AI-native [nurse scheduling service](/how-it-works) built specifically for Critical Access Hospitals in Texas. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
-The service is a new offering, without public G2 or Capterra reviews yet. CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) staffing documentation is logged automatically throughout each scheduling cycle. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold. FLSA overtime threshold tracking is built in as a default.
+The service is a new offering, without public G2 or Capterra reviews yet. Every schedule change is logged with what changed and when. The service does not produce CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold. FLSA overtime threshold tracking is built in as a default.
 
 **Best for:** Critical Access Hospitals leaving ShiftWizard because the weekly scheduling administration load exceeds what one nurse manager can absorb while also taking clinical shifts.
 
 **Key advantages:**
 
 - Eliminates configuration maintenance: the service maintains scheduling rules as staff and policies change
-- CMS §485.635 documentation is automatic, not a manual export before each survey
+- Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout shortlist is ranked by overtime risk without manual calculation from the manager
 - Excel-based roster upload means no IT involvement during transition
 - Flat monthly pricing with no IT setup; our AI builds the schedule, our scheduling team checks it, you approve it
@@ -174,7 +174,7 @@ The service is a new offering, without public G2 or Capterra reviews yet. CMS [�
 - No staff-facing mobile app; nurses do not view schedules or submit shift trades directly through the system
 - Not designed for hospitals with complex multi-department or physician scheduling needs beyond nursing
 
-**Verdict:** The strongest alternative for a CAH nurse manager who leaves ShiftWizard primarily because the scheduling administration burden has exceeded what one person can manage while covering clinical shifts. SimpleScheduleAI eliminates that specific constraint by design. Watch the AI build a compliant schedule and rank a callout shortlist live in the [interactive simulator](/simulator), or [see how it works](/how-it-works).
+**Verdict:** The strongest alternative for a CAH nurse manager who leaves ShiftWizard primarily because the scheduling administration burden has exceeded what one person can manage while covering clinical shifts. SimpleScheduleAI eliminates that specific constraint by design. [Try the scheduling demo](/simulator), or [see how it works](/how-it-works).
 
 **Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
 
@@ -346,12 +346,12 @@ If all of these conditions apply, the switch cost and learning curve of an alter
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Schedule construction</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Manager builds, platform assists</td>
-        <td class="py-3 text-primary">3 drafts: AI builds, specialist-verified, in 48 hrs</td>
+        <td class="py-3 text-primary">AI builds, specialist-verified, in 48 hrs</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">CMS §485.635 documentation</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Platform-assisted, manager-driven export</td>
-        <td class="py-3 text-primary">Automatic, always current</td>
+        <td class="py-3 text-primary">No CMS report; change log kept</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Callout overtime ranking</td>
@@ -404,7 +404,7 @@ For a nurse manager at a 25-bed CAH who also takes clinical shifts, the self-ser
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 dark:border-blue-900 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Leaving ShiftWizard? Built for what a CAH actually needs.</p>
-    <p class="text-muted dark:text-blue-300 mt-1">SimpleScheduleAI eliminates the configuration burden, automates CMS §485.635 documentation, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts.</p>
+    <p class="text-muted dark:text-blue-300 mt-1">SimpleScheduleAI eliminates the configuration burden, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

@@ -209,7 +209,7 @@ The [AI nurse scheduling](/ai-nurse-scheduling) engine handles the constraint ma
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI builds a compliant 12-hour schedule, with coverage, fairness, and overtime guards already applied. We build it, you approve it.
+    See how SimpleScheduleAI builds a 12-hour schedule, with coverage, fairness, and overtime guards already applied. We build it, you approve it.
   </p>
   <a
     href="/how-it-works"

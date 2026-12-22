@@ -207,15 +207,15 @@ SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-soft
 **Key advantages:**
 
 - Every nurse on your roster carries a competency level from 1 to 5, set by your hospital. Level 1 is an orientee who needs a preceptor. Level 5 is an expert who can precept and take charge. The levels use the names of [Patricia Benner's novice-to-expert stages](https://pubmed.ncbi.nlm.nih.gov/6917683/).
-- Three of the 13 safety rules shape every ICU shift before a draft reaches you. Every ICU shift gets a Level 4 or 5 nurse, placed before the other slots are filled. If none is available, the draft says so instead of filling the shift without one. A Level 1 nurse is never placed on an ICU shift, and a Level 1 nurse on any unit always works beside a Level 5 preceptor.
+- Three of the 14 safety rules shape every ICU shift before a draft reaches you. Every ICU shift gets a Level 4 or 5 RN, placed before the other non-charge slots are filled. If none is available, the draft names that gap. A Level 1 nurse is never placed on an ICU shift, and a Level 1 nurse on any other unit works beside a Level 5 preceptor.
 - The same rules cover any unit that has ICU, ER, ED or Emergency as a word in its name, so your emergency department gets the same checks.
-- A charge slot goes only to a nurse your roster lists as charge-qualified and at Level 4 or above. ICU charge shifts are filled first, weekend charge before weekday charge. Filling them last would leave the charge nurses with most of their weekly hours already used.
+- A charge slot goes only to an RN your roster lists as charge-qualified and at Level 4 or above. ICU charge shifts are filled first, weekend charge before weekday charge. Filling them last would leave the charge nurses with most of their weekly hours already used.
 - Census ranges, set with you at onboarding, say how many RNs the unit needs at each patient count, such as two RNs for three or four patients. Each shift also carries a census level, from Blue to Red, and a busier level raises the number of nurses the draft must place.
 - When a nurse calls out, you get a ranked shortlist. Nurses who would stay under 40 hours this week, and so avoid overtime, come first, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible, and if nobody qualifies the shortlist says so.
 
 **Key limitations:**
 
-- The callout shortlist does not drop a nurse whose level is too low, and it does not check whether the shift still has a Level 4 or 5 nurse after the callout. It shows each nurse's level next to the level of the nurse who called out. In the 5 p.m. example above, every free nurse would show as below the nurse who called out, and the choice stays with you.
+- The callout shortlist does not drop a nurse whose level is too low, and it does not check whether the shift still has a Level 4 or 5 RN after the callout. It shows each nurse's level next to the level of the nurse who called out. In the 5 p.m. example above, every free nurse would show as below the nurse who called out, and the choice stays with you.
 - The rules follow the unit's name. A unit called CCU or Special Care is not covered unless its name includes ICU.
 - Each schedule is built ahead of time from the census level on each shift. It does not read a live census from your EHR.
 - Competency levels are your hospital's judgment. No rule reads certifications such as CCRN or ACLS, and nothing tracks expiry dates. Keep those in your credentialing system.
@@ -485,7 +485,7 @@ A general scheduling app such as Deputy costs $5 to $9 per user per month and do
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Experience checked on every ICU shift, before you see the draft</p>
-  <p class="text-muted text-sm mb-6">Competency pairing and charge coverage are among the 13 safety rules every draft must satisfy. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
+  <p class="text-muted text-sm mb-6">Competency pairing and charge coverage are among the 14 safety rules every draft is checked against. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>
@@ -499,7 +499,7 @@ No federal rule sets one, and Texas sets none, as of November 2026. California r
 Some platforms say they factor in licensure, and UKG says an add-on enforces licensure requirements. SimpleScheduleAI does not read certifications such as CCRN in any rule. It uses the competency level your hospital gives each nurse. AACN describes CCRN as a specialty certification, and no federal Condition of Participation requires it to work in an ICU.
 
 **Q: Can scheduling software stop two new nurses from working the same ICU night?**
-SimpleScheduleAI does by rule. Every ICU shift gets a Level 4 or 5 nurse, and if none is available the draft says so. A Level 1 nurse is never placed there. None of the other seven platforms here documents a pairing rule like that on the pages we read. Ask each one to show you on a demo.
+SimpleScheduleAI does by rule. Every ICU shift gets a Level 4 or 5 RN, and if none is available the draft says so. A Level 1 nurse is never placed there. None of the other seven platforms here documents a pairing rule like that on the pages we read. Ask each one to show you on a demo.
 
 **Q: What is the cheapest ICU nurse scheduling software for a small hospital?**
 NurseGrid Manager publishes the lowest price here, $5 per staff member per month, which is $125 a month for 25 staff. SimpleScheduleAI is $1,000 a month for up to 20 nurses, with the schedule built and checked for you. The other six do not publish prices.

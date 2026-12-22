@@ -180,7 +180,7 @@ SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) servic
 
 Every nurse on your roster is recorded with their role, employment type, contracted hours as a full-time equivalent (FTE), competency level, what they are cross-trained for, and whether you have approved them to take charge. You tell us those last two. They are your judgment about your own staff, not ours.
 
-The scheduler then works from them. For each scheduling period it builds three complete draft schedules rather than one, rates each on coverage, fairness, cost, preference match and skill mix, and your nurse manager picks which one to run. Three drafts means those trade-offs get weighed rather than buried in a single answer, because the fairest draft and the cheapest draft are rarely the same schedule.
+The scheduler then works from them. For each scheduling period it builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, rates each on coverage, fairness, cost, preference match and skill mix, and your nurse manager picks which one to run. Showing the cost option beside the fair one means that trade-off gets weighed rather than buried in a single answer.
 
 Charge coverage is handled the same way. If a nurse who was holding charge calls out and nobody available is approved for charge, you are told there is no charge-qualified cover rather than handed a name who cannot hold it.
 

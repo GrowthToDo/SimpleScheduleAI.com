@@ -162,17 +162,17 @@ The six strongest Smart Square alternatives for a Critical Access Hospital are S
 
 SimpleScheduleAI is a new service, without public Capterra or G2 reviews yet. It is a managed [nurse scheduling service](/how-it-works) built specifically for Critical Access Hospitals in Texas. Where Smart Square is a self-serve enterprise platform configured and maintained by labor-management staff, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
-The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. CMS §485.635 staffing documentation is logged automatically throughout each scheduling cycle. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold. The [AI nurse scheduling](/ai-nurse-scheduling) engine produces three draft options each cycle: balanced, fairness-optimized, and cost-optimized. Watch the AI fill a weekly grid and rank callout replacements in the [live simulator](/simulator).
+The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. Every schedule change is logged with what changed and when. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold. The [AI nurse scheduling](/ai-nurse-scheduling) engine produces a Fairness Optimized schedule each cycle and, when it saves money without losing coverage, a Cost Optimized one. Watch the AI fill a weekly grid and rank callout replacements in the [live simulator](/simulator).
 
 **Best for:** Critical Access Hospitals that hit Smart Square, found it sized for health systems rather than a single 25-bed facility, and want the scheduling handled rather than a more powerful tool to run themselves.
 
 **Key advantages:**
 
 - Sized to a single Critical Access Hospital roster rather than a multi-facility health system, with no labor-management analyst required
-- CMS §485.635 documentation is automatic, not a manual export process before each survey
+- Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout shortlist is ranked by overtime risk without any manual calculation from the manager
 - Excel-based roster upload means the transition does not require an IT department or HRIS team
-- FLSA overtime threshold tracking and CMS Critical Access Hospital requirements are built in as defaults
+- FLSA overtime threshold tracking is built in as a default
 
 **Key limitations:**
 
@@ -458,7 +458,7 @@ The core difference is scale and operating model. Smart Square is a self-serve e
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">CMS §485.635 documentation</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Confirm CAH workflow with vendor</td>
-        <td class="py-3 text-primary">Automatic, always current</td>
+        <td class="py-3 text-primary">No CMS report; change log kept</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Callout overtime ranking</td>
@@ -488,7 +488,7 @@ The core difference is scale and operating model. Smart Square is a self-serve e
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Pricing model</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Enterprise quote-based, not public</td>
-        <td class="py-3 text-primary">Not listed, contact for quote</td>
+        <td class="py-3 text-primary">$1,000 to $1,500 a month per hospital, by roster size</td>
       </tr>
     </tbody>
   </table>
@@ -520,7 +520,7 @@ For a nurse manager at a 25-bed CAH who also takes clinical shifts, an enterpris
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Smart Square sized for a health system? Built for a single Critical Access Hospital.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI is an AI-native nurse scheduling service for one 25-bed Critical Access Hospital. No labor-management analyst, no configuration burden, automatic CMS §485.635 documentation, and callout shortlists ranked by overtime risk. Built for CAH nurse managers who also take clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI is an AI-native nurse scheduling service for one 25-bed Critical Access Hospital. No labor-management analyst, no configuration burden, a log of every schedule change, and callout shortlists ranked by overtime risk. Built for CAH nurse managers who also take clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

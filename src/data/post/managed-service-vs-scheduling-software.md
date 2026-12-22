@@ -60,7 +60,7 @@ Scheduling software gives the nurse manager a tool she uses to build and manage 
 
 **Scheduling software** is a tool that gives the nurse manager capabilities she uses to build and manage the schedule herself. She inputs the roster, defines rules, configures compliance settings, builds or approves shift assignments, handles callout replacements in real time, and maintains the system as staff and policies change. The software reduces the time and error rate of these tasks but does not perform them.
 
-**A managed scheduling service** performs the scheduling function for the nurse manager. The hospital provides staff information and scheduling preferences. The service builds the schedule, delivers it for review and approval, handles callout replacement workflows, maintains compliance documentation, and updates configuration as the hospital's needs change. The manager's role shifts from builder to reviewer and approver.
+**A managed scheduling service** performs the scheduling function for the nurse manager. The hospital provides staff information and scheduling preferences. The service builds the schedule, delivers it for review and approval, handles callout replacement workflows, keeps a log of schedule changes, and updates configuration as the hospital's needs change. The manager's role shifts from builder to reviewer and approver.
 
 The distinction is not about quality of output. Both models can produce high-quality schedules. The distinction is about who does the work.
 
@@ -111,7 +111,7 @@ The [NSI National Health Care Retention Report](https://www.nsinursingsolutions.
 
 **With scheduling software:** The time investment drops to approximately 4-6 hours per week. The software automates parts of the schedule construction process, displays availability more clearly, and reduces some manual calculation. The manager still builds the schedule, still runs the overtime check manually during callouts, and still assembles CMS documentation.
 
-**With a managed scheduling service:** The time investment drops to approximately 1-2 hours per week. The service builds three schedule options. The manager reviews them and selects one in under 30 minutes. During callout events, the service delivers a ranked replacement list in under two minutes. CMS documentation is maintained automatically. The manager's scheduling time is limited to decision-making.
+**With a managed scheduling service:** The time investment drops to approximately 1-2 hours per week. The service builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The manager reviews and approves one in under 30 minutes. During callout events, the service delivers a ranked replacement list in under two minutes. The posted schedule and change log are kept for you. The manager's scheduling time is limited to decision-making.
 
 <div class="not-prose my-8 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6">
   <p class="text-center text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">Nurse Manager Weekly Scheduling Hours by Model</p>
@@ -152,7 +152,7 @@ The key differences between scheduling software and a managed service are who bu
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100 align-top">Schedule construction</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400 align-top">Manager builds using tool</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400 align-top">Service delivers 3 drafts</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400 align-top">Service delivers finished drafts</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100 align-top">Compliance configuration</td>
@@ -294,7 +294,7 @@ A managed scheduling service is the better fit when:
 
 **The hospital has limited IT support.** Scheduling software requires IT to install, configure, and troubleshoot. A managed service with Excel-based roster submission requires only a spreadsheet and an email address.
 
-**CMS compliance documentation is a recurring manual burden.** If the nurse manager spends 4-8 hours before each survey manually assembling staffing records, a managed service that maintains that documentation automatically delivers a direct, measurable time return.
+**CMS compliance documentation is a recurring manual burden.** If the nurse manager spends 4-8 hours before each survey manually assembling staffing records, a managed service that keeps the posted schedules and a change log for you can cut part of that time. Ask what it records.
 
 ## What Can a Managed Service Not Do?
 
@@ -310,7 +310,7 @@ The managed service model has real limitations that are important to understand 
 
 ## How Does SimpleScheduleAI Work as a Managed Service?
 
-SimpleScheduleAI delivers nurse schedules as a managed service for Critical Access Hospitals in Texas. The nurse manager submits a staff roster in Excel; the AI builds three complete schedule drafts, our team checks them, and she receives them inside two weeks. She selects one, the service handles CMS documentation automatically, and callout coverage generates a ranked replacement list in under two minutes. The total weekly time commitment for review and approval is 1-2 hours. See [how the full process works](/how-it-works). See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
+SimpleScheduleAI delivers nurse schedules as a managed service for Critical Access Hospitals in Texas. The nurse manager submits a staff roster in Excel; the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our team checks them, and she receives them inside two weeks. She approves one, the service keeps the posted schedule and change log, and callout coverage generates a ranked replacement list in under two minutes. The total weekly time commitment for review and approval is 1-2 hours. See [how the full process works](/how-it-works). See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
 
 SimpleScheduleAI is the scheduling service built specifically for Critical Access Hospitals where the nurse manager takes clinical shifts and cannot spend 8-12 hours per week on scheduling. For the broader category context on how AI-built schedules differ from traditional methods, see [AI nurse scheduling vs. traditional](/blog/ai-nurse-scheduling-vs-traditional).
 
@@ -318,9 +318,9 @@ The workflow has four steps:
 
 1. **Roster submission.** The nurse manager submits the current nursing roster in Excel with scheduling preferences, constraints, and availability windows. This is a one-time setup process that updates incrementally as staff changes.
 
-2. **Draft delivery.** Inside two weeks, the AI builds three complete schedule drafts and our team checks them: one balanced, one fair-rotation, and one overtime-minimized. The manager reviews them and selects one.
+2. **Draft delivery.** Inside two weeks, the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, and our team checks them. The manager reviews and approves one.
 
-3. **Callout management.** When a nurse calls out, the manager uses the callout module to generate a ranked replacement list in under two minutes. The list is filtered by unit competency requirements and sorted by overtime risk. The manager confirms the replacement.
+3. **Callout management.** When a nurse calls out, the manager uses the callout module to generate a ranked replacement list in under two minutes. The list is filtered to nurses trained for the unit and sorted by overtime risk. The manager confirms the replacement.
 
 4. **Documentation maintenance.** The posted schedule and a change log of every substitution are kept automatically through each scheduling cycle, ready when a [CMS surveyor reviews staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf).
 
@@ -348,7 +348,7 @@ The total nurse manager time investment per scheduling cycle is under two hours.
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Scheduling as a service for Critical Access Hospitals</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, maintains CMS documentation, and delivers callout replacement lists in under 2 minutes. Designed for CAH nurse managers who also take clinical shifts and cannot afford 8-12 hours per week on scheduling administration.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, logs every schedule change, and delivers callout replacement lists in under 2 minutes. Designed for CAH nurse managers who also take clinical shifts and cannot afford 8-12 hours per week on scheduling administration.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
@@ -372,7 +372,7 @@ The nurse manager retains decision authority in both models. She reviews and app
 
 **How does a managed scheduling service handle urgent callout replacements?**
 
-With SimpleScheduleAI, the nurse manager uses the callout module to generate a ranked replacement list in under two minutes. The list is pre-filtered by unit competency requirements and sorted by overtime risk. The manager reviews the list, selects the best option, and makes the call. The service handles the preparation; the manager makes the confirmation decision. How fast the shift is filled depends on how quickly the first nurse answers.
+With SimpleScheduleAI, the nurse manager uses the callout module to generate a ranked replacement list in under two minutes. The list is pre-filtered to nurses trained for the unit and sorted by overtime risk. The manager reviews the list, selects the best option, and makes the call. The service handles the preparation; the manager makes the confirmation decision. How fast the shift is filled depends on how quickly the first nurse answers.
 
 **Is a managed scheduling service more expensive than scheduling software?**
 

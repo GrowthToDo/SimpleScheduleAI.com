@@ -166,13 +166,13 @@ The data to build this system already exists in every hospital's timesheets. The
 
 ## How Does SimpleScheduleAI Address Self-Scheduling Inequity?
 
-SimpleScheduleAI generates three schedule versions each cycle: balanced, overtime-minimized, and fair-rotation. The fair-rotation version distributes weekend and holiday load equitably across the unit based on each nurse's accumulated load from prior cycles. The manager reviews a fairness score for each version and selects the one that fits the current cycle. The construction is done before any individual preference negotiation begins. See the AI build the three drafts and distribute weekend and holiday load live in the [interactive simulator](/simulator).
+Each cycle SimpleScheduleAI generates a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The Fairness Optimized schedule shares out weekend and holiday load across the unit, and recent weekends are taken into account. The manager reviews the fairness score and approves the schedule that fits the current cycle. The construction is done before any individual preference negotiation begins. See the AI build the schedule and distribute weekend and holiday load live in the [interactive simulator](/simulator).
 
 One honest limitation: nurses do not submit preferences directly into a self-service portal. The nurse manager collects preferences and inputs them during setup. If nurse self-service portal access is a hard requirement for your unit, a hybrid approach, using a communication tool for preference collection alongside managed scheduling for schedule generation, handles both without losing compliance coverage.
 
 For [critical access hospital scheduling](/critical-access-hospital-scheduling) at CAH scale, the managed service model addresses the enforcement problem that makes self-scheduling hard to sustain: the fairness rules are applied by the system before the manager reviews the schedule, not after she has already fielded three complaints from staff. For the broader treatment of how AI-built nurse schedules work, see [AI nurse scheduling](/ai-nurse-scheduling).
 
-For a full look at what CAH-appropriate [nurse scheduling software](/nurse-scheduling-software) needs to handle beyond fairness, that guide covers the complete feature checklist. For more detail on the three-draft scoring model, see [how SimpleScheduleAI works](/how-it-works).
+For a full look at what CAH-appropriate [nurse scheduling software](/nurse-scheduling-software) needs to handle beyond fairness, that guide covers the complete feature checklist. For more detail on the draft scoring model, see [how SimpleScheduleAI works](/how-it-works).
 
 One honest limitation: constraint-aware fairness assignment is not the right fit for hospitals with stable senior rosters where weekend and holiday distribution has been worked out informally and is mutually agreed, or for facilities where self-scheduling already produces acceptable fairness without intervention.
 
@@ -191,11 +191,11 @@ Related operational guides: [How Small Rural Hospitals Without an IT Department 
 2. **Set a hard cap on undesirable-shift volume per nurse per cycle.** No more than 2 weekend shifts per 14-day period. No more than 4 night shifts per 28-day block. Cap first, then let self-scheduling fill the rest. Caps prevent selfishness; preferences fill the remainder.
 3. **Move weekend and holiday assignment to manager-set rotation, not self-pick.** Self-scheduling works for weekday day shifts where preferences vary. It fails for weekends and holidays where most nurses prefer the same outcome. Assign those before opening the rest.
 4. **Audit the cost of self-scheduling silence.** Track which nurses absorb voluntary overtime each cycle. They are the retention risk most CAHs lose to burnout, the concentration mechanism we detail in [nurse burnout and the CAH schedule](/blog/nurse-burnout-scheduling-cah). Reliable nurses leaving is more expensive than fairness friction.
-5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The managed service applies constraint-aware fairness rules before nurses self-pick, so the system distributes the unwanted shifts evenly before anyone has the chance to avoid them. Start at [how it works](/how-it-works).
+5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The managed service applies constraint-aware fairness rules when it builds the schedule, so unwanted shifts are shared out before anyone has the chance to avoid them. Start at [how it works](/how-it-works).
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">End selfish scheduling without losing self-service</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI distributes weekends and holidays before nurses self-pick, then opens the rest. Reliable nurses stop carrying the load. Built for Texas CAHs.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI shares out weekends and holidays when it builds the schedule. Reliable nurses stop carrying the load. Built for Texas CAHs.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

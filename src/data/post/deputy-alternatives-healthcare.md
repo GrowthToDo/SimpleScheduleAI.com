@@ -29,7 +29,7 @@ This guide compares 5 Deputy alternatives for a Critical Access Hospital where g
 
 - Deputy is a well-designed general workforce scheduling tool. Its help center documents training tags, overtime warnings (in beta) and a shift change history on its Analytics+ add-on. Hospital nursing rules, such as a charge nurse on every shift, and a ranked list of callout replacements are not documented. Verify current capabilities with Deputy before evaluating it for a clinical unit.
 - A hospital may adopt Deputy for nurse scheduling because it needed a tool quickly and Deputy was easy to deploy. The gaps show up as manual work: someone checks charge coverage and skill mix by hand, and that time never appears in the scheduling software budget.
-- SimpleScheduleAI is the strongest alternative for Critical Access Hospitals (CAHs) in Texas. It is AI-native nurse scheduling software, delivered as a service, and every draft must pass 13 safety rules, including charge coverage and ICU and ER competency. It tracks each nurse's hours against the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime).
+- SimpleScheduleAI is the strongest alternative for Critical Access Hospitals (CAHs) in Texas. It is AI-native nurse scheduling software, delivered as a service, and every draft is checked against 14 safety rules, including charge coverage and ICU and ER competency. It tracks each nurse's hours against the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime).
 - For hospitals that want to stay on self-serve software, Aladtec offers certification and coverage tracking. It is worth evaluating only if TCP confirms it would sell and support it for hospital nursing.
 - When I Work, Connecteam, and Homebase are similar in simplicity to Deputy. Each documents some overtime and qualification features, and none documents hospital nursing rules. These three apps fit outpatient or non-clinical settings best.
 - Deputy is appropriate for non-clinical or outpatient settings. A hospital scheduling inpatient nurses on it should make sure charge coverage and skill mix are checked somewhere, by a tool or by a person.
@@ -106,7 +106,7 @@ SimpleScheduleAI is built for hospital nurse scheduling. Aladtec is a public saf
         <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Texas hospitals of 25 beds or fewer</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Checked on every draft: 13 safety rules</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Checked on every draft: 14 safety rules</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$1,000 to $1,500 flat</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
@@ -161,13 +161,13 @@ Which one to shortlist depends on why you are leaving Deputy in the first place.
 
 SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-software), delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It checks the hospital nursing rules that Deputy does not document, and it is built for Texas hospitals of 25 beds or fewer.
 
-The hospital installs nothing. The nurse manager sends the roster in Excel. The AI builds three schedule drafts (Balanced, Fairness Optimized and Cost Optimized), our scheduling team checks each one, and the nurse manager picks one. When a nurse calls out, the manager gets a ranked shortlist of replacements. See [how it works](/how-it-works) for the full service model, or watch the AI build a schedule in the [interactive simulator](/simulator).
+The hospital installs nothing. The nurse manager sends the roster in Excel. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our scheduling team checks them, and the nurse manager approves one. When a nurse calls out, the manager gets a ranked shortlist of replacements. See [how it works](/how-it-works) for the full service model, or watch the AI build a schedule in the [interactive simulator](/simulator).
 
 **Best for:** Critical Access Hospitals that deployed Deputy as a quick scheduling solution and now check charge coverage and skill mix by hand.
 
 **Key advantages:**
 
-- Charge coverage, ICU and ER competency, and minimum rest are among the 13 safety rules every draft must pass before it reaches the nurse manager.
+- Charge coverage, ICU and ER competency, and minimum rest are among the 14 safety rules checked on every draft before it reaches the nurse manager.
 - Callouts get a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible.
 - Each nurse's running hours are tracked against the 40-hour weekly FLSA overtime threshold while the draft is built.
 - Every schedule change is logged with what changed and when, and the record is available on request.
@@ -347,7 +347,7 @@ In all four cases, the hospital must be certain that the clinical nursing schedu
 
 ## How SimpleScheduleAI Compares to Deputy?
 
-SimpleScheduleAI is purpose-built for clinical nurse scheduling, and Deputy is a general workforce tool. The core differences are the hospital nursing rules each draft must pass, a ranked callout shortlist, and who does the scheduling work.
+SimpleScheduleAI is purpose-built for clinical nurse scheduling, and Deputy is a general workforce tool. The core differences are the hospital nursing rules each draft is checked against, a ranked callout shortlist, and who does the scheduling work.
 
 <div class="not-prose my-6">
   <p class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">Deputy vs. SimpleScheduleAI: Hospital Nurse Scheduling</p>
@@ -363,12 +363,12 @@ SimpleScheduleAI is purpose-built for clinical nurse scheduling, and Deputy is a
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Training or competency on a shift</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Training tags; swaps check training requirements</td>
-        <td class="py-3 text-primary">Competency level per nurse; ICU and ER shifts are given a Level 4 or 5 nurse when one is eligible, or reported short with the reason</td>
+        <td class="py-3 text-primary">Competency level per nurse; ICU and ER shifts are given a Level 4 or 5 RN when one is eligible, or reported short with the reason</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Charge nurse on every shift</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Not documented</td>
-        <td class="py-3 text-primary">Safety rule: a charge-qualified nurse at Level 4 or above</td>
+        <td class="py-3 text-primary">Safety rule: a charge-qualified RN at Level 4 or above</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Overtime</td>

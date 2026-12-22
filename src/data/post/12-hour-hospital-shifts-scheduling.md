@@ -289,8 +289,8 @@ period? If yes, revise before posting.
 
 SimpleScheduleAI is an AI-native nurse scheduling service. Our AI builds your 12-hour
 schedules, applying coverage minimums, weekend rules, fatigue constraints and FLSA
-overtime logic at once. The AI produces three drafts (Balanced, Fairness Optimized, Cost
-Optimized), and our scheduling team checks each one before it reaches you. The
+overtime logic at once. The AI produces a Fairness Optimized schedule and, when it saves money
+without losing coverage, a Cost Optimized one, and our scheduling team checks them before they reach you. The
 [AI nurse scheduling](/ai-nurse-scheduling) engine handles the constraint math;
 the nurse manager keeps the judgment calls.
 
@@ -298,7 +298,7 @@ The fatigue rules are hard rules in the scheduling logic. By default no draft gi
 nurse more than 5 consecutive days, less than 10 hours of rest between shifts, or more
 than 60 hours in any 7 days. The 60-hour limit is fixed. The 10-hour rest default can be
 raised for a hospital whose policy is longer, and our team checks each draft against it. The
-consecutive-day cap is set per nurse at onboarding, so a stricter policy, such as 3
+consecutive-day cap is set at onboarding, so a stricter policy, such as 3
 consecutive 12-hour shifts, can be applied before you ever see a draft. The manager keeps final say on every draft, which is the
 distinction that decides whether nurses trust the output, covered in
 [can nurses trust an AI-generated schedule](/blog/can-nurses-trust-ai-generated-schedule).
@@ -325,7 +325,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for hospitals runni
 2. **Pull your last 14-day schedule and check weekend distribution.** Count how many weekend shifts each full-time nurse worked. If the spread is wider than 2 to 1 (most-loaded vs least-loaded nurse), weekend fairness needs a hard rule in the next cycle.
 3. **Document your current FLSA model in writing.** Decide which method applies to each nurse: the standard 40-hour workweek or the 8-and-80 healthcare alternative. For any nurse on 8-and-80, confirm with your CFO and HR that the agreement is on file, either in writing or as a dated record of its terms.
 4. **Set a consecutive-shift cap as a hard rule.** No nurse works more than 3 consecutive 12-hour shifts without a day off. Add this to your scheduling policy and apply it before posting, not after.
-5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The service delivers a compliant 12-hour shift schedule each cycle with the fairness, fatigue, and overtime guards already applied. Start at [how it works](/how-it-works).
+5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The service delivers a 12-hour shift schedule each cycle with the fairness, fatigue, and overtime guards already applied. Start at [how it works](/how-it-works).
 
 <div class="not-prose my-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>

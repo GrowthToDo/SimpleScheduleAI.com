@@ -98,7 +98,7 @@ One honest boundary: SimpleScheduleAI does not do labor relations, and it is not
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">See the staffing gap before it becomes the violation.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI enforces your coverage and skill-mix rules on every shift, tracks fairness, and turns callouts into a ranked shortlist.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI checks your coverage and skill-mix rules on every shift, names any open coverage gap with a reason before posting, tracks fairness, and turns callouts into a ranked shortlist.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

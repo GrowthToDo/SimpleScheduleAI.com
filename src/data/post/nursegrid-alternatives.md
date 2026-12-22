@@ -174,14 +174,14 @@ The six strongest NurseGrid alternatives for a Critical Access Hospital are Simp
 
 SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [nurse scheduling software](/nurse-scheduling-software) service built specifically for Critical Access Hospitals in Texas. Unlike a nurse-facing app, the work is on the manager side: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
-Where NurseGrid serves the nurse communication layer, SimpleScheduleAI covers the manager-side scheduling and compliance layer that a CAH cannot leave uncovered. The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. CMS §485.635 staffing documentation is logged automatically throughout each scheduling cycle, and callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/flsa) overtime threshold. See [how the managed service works](/how-it-works) and how [AI nurse scheduling](/ai-nurse-scheduling) is applied at CAH scale. Watch the AI fill a weekly grid and rank callout replacements in the [live simulator](/simulator).
+Where NurseGrid serves the nurse communication layer, SimpleScheduleAI covers the manager-side scheduling and compliance layer that a CAH cannot leave uncovered. The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. Every schedule change is logged with what changed and when. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/flsa) overtime threshold. See [how the managed service works](/how-it-works) and how [AI nurse scheduling](/ai-nurse-scheduling) is applied at CAH scale. Watch the AI fill a weekly grid and rank callout replacements in the [live simulator](/simulator).
 
-**Best for:** Critical Access Hospitals leaving NurseGrid because the manager-side workflow, compliance documentation, and callout overtime checks are not covered by a nurse-facing app.
+**Best for:** Critical Access Hospitals leaving NurseGrid because the manager-side workflow, a record of schedule changes, and callout overtime checks are not covered by a nurse-facing app.
 
 **Key advantages:**
 
 - Manager-side scheduling is delivered as drafts, not built by the nurse manager, which removes the construction time entirely
-- CMS §485.635 documentation is automatic, not a manual export process before each survey
+- Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout shortlist is ranked by overtime risk and filtered by unit competency requirements without any manual calculation
 - Excel-based roster upload means the transition from NurseGrid does not require IT involvement
 - FLSA overtime threshold tracking and CMS CAH requirements are built in as defaults
@@ -448,7 +448,7 @@ If all four conditions hold, the switch cost and staff retraining of an alternat
 
 ## How SimpleScheduleAI Compares to NurseGrid?
 
-The core difference is scope and operating model. NurseGrid is a self-serve, nurse-facing app for the communication layer. SimpleScheduleAI is an AI-native nurse scheduling service where a specialist handles manager-side setup, rule maintenance, draft generation, and compliance documentation. The table below maps that difference across the requirements a 25-bed CAH cares about.
+The core difference is scope and operating model. NurseGrid is a self-serve, nurse-facing app for the communication layer. SimpleScheduleAI is an AI-native nurse scheduling service where a specialist handles manager-side setup, rule maintenance, draft generation, and the schedule change log. The table below maps that difference across the requirements a 25-bed CAH cares about.
 
 <div class="not-prose">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -468,12 +468,12 @@ The core difference is scope and operating model. NurseGrid is a self-serve, nur
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Schedule construction</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Manager builds (desktop login)</td>
-        <td class="py-3 text-primary">Three scored drafts delivered every cycle</td>
+        <td class="py-3 text-primary">Scored drafts delivered every cycle</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">CMS §485.635 documentation</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Not documented on product page</td>
-        <td class="py-3 text-primary">Automatic, always current</td>
+        <td class="py-3 text-primary">No CMS report; change log kept</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">FLSA overtime tracking</td>
@@ -535,7 +535,7 @@ For a nurse manager at a 25-bed CAH who takes clinical shifts, the manager-side 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Leaving NurseGrid? Built for the manager side NurseGrid doesn't cover.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, automates CMS §485.635 documentation, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts. Setup takes 3 to 5 business days from your Excel roster.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts. Setup takes 3 to 5 business days from your Excel roster.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

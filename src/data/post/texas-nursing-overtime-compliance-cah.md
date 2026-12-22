@@ -249,7 +249,7 @@ was licensed.
 ## How does SimpleScheduleAI help with compliance?
 
 SimpleScheduleAI is an AI-native nurse scheduling service built on our own
-[nurse scheduling software](/nurse-scheduling-software), with built-in compliance documentation. Every schedule change is
+[nurse scheduling software](/nurse-scheduling-software), with a built-in log of schedule changes. Every schedule change is
 logged automatically: original assignment, substitution, who covered, and timestamps.
 This audit trail is maintained as part of the service and available for export if a surveyor or a wage
 claim calls for it.
@@ -258,7 +258,7 @@ We build the 40-hour weekly FLSA overtime threshold into the [AI nurse schedulin
 approaching the FLSA overtime threshold before shifts are assigned, not after the
 payroll run. Competency level and role are held on each nurse's profile. The service
 does not track license or certification expiry; keep those records in HR or your
-credentialing system. See the AI build a compliant schedule and flag overtime risk live in the [interactive simulator](/simulator).
+credentialing system. [Try the scheduling demo](/simulator).
 
 One honest limitation: we document what happens within the scheduling system. If
 callout events are handled outside the system, managed by text or verbal
@@ -285,7 +285,7 @@ be complete.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI keeps the compliance audit trail automatically: every change logged with a timestamp. Flat monthly pricing, no IT setup.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI keeps a schedule change log automatically: every change logged with a timestamp. Flat monthly pricing, no IT setup.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

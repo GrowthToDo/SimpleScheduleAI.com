@@ -216,7 +216,7 @@ Update the roster too: new hires once orientation is signed off, changed availab
 
 ## How Does SimpleScheduleAI Build a Nurse Schedule?
 
-SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) for Texas Critical Access Hospitals. AI builds your schedule, our scheduling team checks it, you approve. No IT. Each cycle the AI builds three scored draft options: Balanced, Fairness Optimized and Cost Optimized. Each draft is checked against 22 compliance and fairness rules configured at onboarding.
+SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) for Texas Critical Access Hospitals. AI builds your schedule, our scheduling team checks it, you approve. No IT. Each cycle the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Each draft is checked against 23 compliance and fairness rules configured at onboarding.
 
 The AI fills the hardest shifts first, and night shifts come before day shifts because they are harder to cover. It spreads charge-qualified nurses across shifts. It counts weekends and holidays per nurse and carries weekend counts over from the last period. A per diem nurse is never scheduled on a date they did not offer. Any shift the roster cannot cover comes back marked, with the reason.
 
@@ -240,7 +240,7 @@ Some honest limitations. Overtime is checked against the FLSA 40-hour workweek o
 5. **Friday: fix the calendar.** For the next three cycles, set the time-off request deadline, the week you build the schedule, and the posting date. Then tell your nurses.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Every shift covered, without leaning on the same few nurses.</p>
+  <p class="text-lg font-semibold text-default mb-2">A fair schedule every cycle, without leaning on the same few nurses.</p>
   <p class="text-muted text-sm mb-6">Our AI builds your schedule. Our scheduling team checks every draft. Your manager approves.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

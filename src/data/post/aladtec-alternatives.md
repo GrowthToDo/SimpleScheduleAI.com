@@ -179,17 +179,17 @@ The six strongest Aladtec alternatives for a Critical Access Hospital are Simple
 
 SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [nurse scheduling service](/how-it-works) built specifically for Critical Access Hospitals in Texas. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
-The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. CMS §485.635 staffing documentation is logged automatically throughout each scheduling cycle. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold.
+The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. Every schedule change is logged with what changed and when. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold.
 
-**Best for:** Critical Access Hospitals that are leaving Aladtec because of configuration maintenance burden, CMS documentation prep time, or manual callout overtime calculations.
+**Best for:** Critical Access Hospitals that are leaving Aladtec because of configuration maintenance burden or manual callout overtime calculations.
 
 **Key advantages:**
 
 - Eliminates configuration maintenance burden: the service maintains scheduling rules as staff and policies change
-- CMS §485.635 documentation is automatic, not a manual export process before each survey
+- Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout shortlist is ranked by overtime risk without any manual calculation from the manager
 - Excel-based roster upload means the transition from Aladtec does not require IT involvement
-- FLSA overtime threshold tracking and CMS CAH requirements are built in as defaults
+- FLSA overtime threshold tracking is built in as a default
 
 **Key limitations:**
 
@@ -197,7 +197,7 @@ The service implements the hospital's rules, maintains them as staff changes occ
 - No staff-facing mobile app; nurses do not view schedules or submit shift trades directly through SimpleScheduleAI. If nurse-facing mobile self-scheduling is a priority, evaluate a self-serve platform or pair SimpleScheduleAI with a separate staff communication tool
 - Not designed for hospitals with complex multi-department or physician scheduling needs beyond nursing
 
-**Verdict:** The strongest alternative for a CAH nurse manager who leaves Aladtec primarily because the configuration and compliance burden has exceeded what one person can manage while also taking clinical shifts. SimpleScheduleAI eliminates those specific pain points by design. See the AI build a compliant schedule and rank a callout shortlist live in the [interactive simulator](/simulator), or [see how it works](/how-it-works) for CAHs that want to test before committing.
+**Verdict:** The strongest alternative for a CAH nurse manager who leaves Aladtec primarily because the configuration and compliance burden has exceeded what one person can manage while also taking clinical shifts. SimpleScheduleAI eliminates those specific pain points by design. [Try the scheduling demo](/simulator), or [see how it works](/how-it-works) for CAHs that want to test before committing.
 
 **Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
 
@@ -435,12 +435,12 @@ The core difference is the operating model. Aladtec is a self-serve platform whe
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Schedule construction</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Manager builds, tool assists</td>
-        <td class="py-3 text-primary">3 drafts delivered in 48 hrs</td>
+        <td class="py-3 text-primary">Finished drafts delivered in 48 hrs</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">CMS §485.635 documentation</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Manual export required</td>
-        <td class="py-3 text-primary">Automatic, always current</td>
+        <td class="py-3 text-primary">No CMS report; change log kept</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Callout overtime ranking</td>
@@ -502,7 +502,7 @@ For a nurse manager at a 25-bed CAH who takes clinical shifts, the overhead mode
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Leaving Aladtec? Built for what Aladtec doesn't cover.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI eliminates the configuration burden, automates CMS §485.635 documentation, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot afford to maintain a scheduling system while also taking clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI eliminates the configuration burden, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot afford to maintain a scheduling system while also taking clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
@@ -536,7 +536,7 @@ For a nurse manager at a 25-bed CAH who takes clinical shifts, the overhead mode
 
 **Is SimpleScheduleAI better than Aladtec for a Critical Access Hospital?**
 
-For CAHs specifically, SimpleScheduleAI addresses the two gaps in Aladtec that are most operationally significant for small hospitals: CMS compliance documentation and automated overtime ranking during callouts. Aladtec requires manual work for both. SimpleScheduleAI automates both as defaults. The tradeoff is that SimpleScheduleAI is an AI-native nurse scheduling service with less direct manager control than Aladtec's self-serve model. For a nurse manager who also takes clinical shifts, the managed service model typically produces a better time outcome than the self-serve model even at the cost of some control.
+For CAHs specifically, SimpleScheduleAI addresses an operationally significant gap in Aladtec for small hospitals: automated overtime ranking during callouts. Aladtec requires manual work for it. SimpleScheduleAI does it by default. The tradeoff is that SimpleScheduleAI is an AI-native nurse scheduling service with less direct manager control than Aladtec's self-serve model. For a nurse manager who also takes clinical shifts, the managed service model typically produces a better time outcome than the self-serve model even at the cost of some control.
 
 **How hard is it to migrate from Aladtec to a new platform?**
 

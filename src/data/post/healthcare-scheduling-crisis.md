@@ -256,8 +256,8 @@ The $26,000 shadow salary does not disappear when you add software to the proces
 
 SimpleScheduleAI is an AI-native, human-verified scheduling service built for Critical
 Access Hospitals. You keep your Excel roster; our AI handles the scheduling logic. The
-AI generates three draft schedule options (balanced, overtime-minimized, and
-fair-rotation), builds a replacement call list when a nurse is unavailable, and maintains
+AI generates a Fairness Optimized schedule and, when it saves money without losing
+coverage, a Cost Optimized one, builds a replacement call list when a nurse is unavailable, and maintains
 a full audit trail for every schedule change - so you have documentation if a surveyor
 asks.
 
