@@ -190,9 +190,7 @@ export class FakeElement {
     return this.children.filter((c) => typeof c === 'object').at(-1) ?? null;
   }
   get isConnected() {
-    let n = this;
-    while (n.parent) n = n.parent;
-    return Boolean(doc) && n === doc.documentElement;
+    return Boolean(doc) && selfAndAncestors(this).at(-1) === doc.documentElement;
   }
   get textContent() {
     return textOf(this);
@@ -211,8 +209,7 @@ export class FakeElement {
     return parseSelector(selector).some((chain) => matchesChain(this, chain));
   }
   closest(selector) {
-    for (let n = this; n; n = n.parent) if (n.matches(selector)) return n;
-    return null;
+    return selfAndAncestors(this).find((n) => n.matches(selector)) ?? null;
   }
   querySelectorAll(selector) {
     const chains = parseSelector(selector);
@@ -263,6 +260,13 @@ for (const name of REFLECTED) {
 }
 
 // ---------------------------------------------------------------- selectors
+
+// The element itself, then its parent, up to the top of the tree.
+function selfAndAncestors(el) {
+  const line = [];
+  for (let n = el; n; n = n.parent) line.push(n);
+  return line;
+}
 
 // Enough of CSS for the desk: comma lists, descendant chains, and compound parts made of a tag,
 // .classes, [attr], [attr=value] or [attr="value"], and :last-child.

@@ -113,17 +113,17 @@ const external = cta ? /^https?:\/\//.test(cta.href) : false;
   (function () {
     document.querySelectorAll('[data-story-video]:not([data-ready])').forEach(function (wrap) {
       wrap.setAttribute('data-ready', '');
-      var v = wrap.querySelector('video');
-      var controls = wrap.querySelector('[data-video-controls]');
-      var toggle = wrap.querySelector('[data-video-toggle]');
-      var toggleText = wrap.querySelector('[data-video-toggle-text]');
-      var iconPause = wrap.querySelector('[data-icon-pause]');
-      var iconPlay = wrap.querySelector('[data-icon-play]');
-      var full = wrap.querySelector('[data-video-full]');
-      var sound = wrap.querySelector('[data-video-sound]');
-      var cta = wrap.querySelector('[data-video-cta]');
-      var holdAt = parseFloat(wrap.getAttribute('data-hold-at'));
-      var holdMs = parseFloat(wrap.getAttribute('data-hold-ms')) || 0;
+      const v = wrap.querySelector('video');
+      const controls = wrap.querySelector('[data-video-controls]');
+      const toggle = wrap.querySelector('[data-video-toggle]');
+      const toggleText = wrap.querySelector('[data-video-toggle-text]');
+      const iconPause = wrap.querySelector('[data-icon-pause]');
+      const iconPlay = wrap.querySelector('[data-icon-play]');
+      const full = wrap.querySelector('[data-video-full]');
+      const sound = wrap.querySelector('[data-video-sound]');
+      const cta = wrap.querySelector('[data-video-cta]');
+      const holdAt = parseFloat(wrap.getAttribute('data-hold-at'));
+      const holdMs = parseFloat(wrap.getAttribute('data-hold-ms')) || 0;
       if (!v || !controls) return;
 
       // The page's own buttons replace the browser's controls once the script runs.
@@ -131,13 +131,13 @@ const external = cta ? /^https?:\/\//.test(cta.href) : false;
       controls.classList.remove('hidden');
       controls.classList.add('flex');
 
-      var userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var withSound = false;
-      var inView = false;
-      var holding = null;
+      let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let withSound = false;
+      let inView = false;
+      let holding = null;
 
       function play() {
-        var p = v.play();
+        const p = v.play();
         if (p && p.catch) p.catch(function () {});
       }
       function endHold() {
@@ -150,7 +150,7 @@ const external = cta ? /^https?:\/\//.test(cta.href) : false;
         return v.paused && !holding;
       }
       function sync() {
-        var s = stopped();
+        const s = stopped();
         toggleText.textContent = s ? 'Play' : 'Pause';
         iconPause.classList.toggle('hidden', s);
         iconPlay.classList.toggle('hidden', !s);
@@ -194,10 +194,10 @@ const external = cta ? /^https?:\/\//.test(cta.href) : false;
       }
 
       v.addEventListener('timeupdate', function () {
-        var t = v.currentTime;
+        const t = v.currentTime;
         if (cta) {
-          var from = parseFloat(cta.getAttribute('data-from'));
-          var to = parseFloat(cta.getAttribute('data-to'));
+          const from = parseFloat(cta.getAttribute('data-from'));
+          const to = parseFloat(cta.getAttribute('data-to'));
           cta.classList.toggle('hidden', !(t >= from && (isNaN(to) || t <= to)));
         }
         // Hold the closing frame long enough to read it, then start the loop again.

@@ -1,331 +1,230 @@
 {
- "source": "cah-scheduler 1.28.0 (f8bb91f), its own Excel export route on a scratch copy of the sample ICU schedule in sample-month.json. Dashes in cells become 'to' or a line break.",
- "grid": [
-  {
-   "date": "2026-06-29",
-   "dow": "Mon",
-   "day": {
-    "names": [
-     {
-      "name": "Priya Nair",
-      "charge": true
-     },
-     {
-      "name": "Shannon Pruitt",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   },
-   "night": {
-    "names": [
-     {
-      "name": "Andre Castillo",
-      "charge": true
-     },
-     {
-      "name": "Owen Gallagher",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   }
-  },
-  {
-   "date": "2026-06-30",
-   "dow": "Tue",
-   "day": {
-    "names": [
-     {
-      "name": "Megan Foley",
-      "charge": true
-     },
-     {
-      "name": "Leah Hartman",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   },
-   "night": {
-    "names": [
-     {
-      "name": "Samuel Okafor",
-      "charge": true
-     },
-     {
-      "name": "Carlos Mendez",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   }
-  },
-  {
-   "date": "2026-07-01",
-   "dow": "Wed",
-   "day": {
-    "names": [
-     {
-      "name": "Vincent Alvarez",
-      "charge": true
-     },
-     {
-      "name": "Shannon Pruitt",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   },
-   "night": {
-    "names": [
-     {
-      "name": "Megan Foley",
-      "charge": true
-     },
-     {
-      "name": "Dominic Rhodes",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   }
-  },
-  {
-   "date": "2026-07-02",
-   "dow": "Thu",
-   "day": {
-    "names": [
-     {
-      "name": "Vincent Alvarez",
-      "charge": true
-     },
-     {
-      "name": "Teresa Holloway",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   },
-   "night": {
-    "names": [
-     {
-      "name": "Andre Castillo",
-      "charge": true
-     },
-     {
-      "name": "Owen Gallagher",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   }
-  },
-  {
-   "date": "2026-07-03",
-   "dow": "Fri",
-   "day": {
-    "names": [
-     {
-      "name": "Teresa Holloway",
-      "charge": true
-     },
-     {
-      "name": "Vincent Alvarez",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   },
-   "night": {
-    "names": [
-     {
-      "name": "Andre Castillo",
-      "charge": true
-     },
-     {
-      "name": "Carlos Mendez",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   }
-  },
-  {
-   "date": "2026-07-04",
-   "dow": "Sat",
-   "day": {
-    "names": [
-     {
-      "name": "Priya Nair",
-      "charge": true
-     },
-     {
-      "name": "Leah Hartman",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   },
-   "night": {
-    "names": [
-     {
-      "name": "Samuel Okafor",
-      "charge": true
-     },
-     {
-      "name": "Dominic Rhodes",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   }
-  },
-  {
-   "date": "2026-07-05",
-   "dow": "Sun",
-   "day": {
-    "names": [
-     {
-      "name": "Priya Nair",
-      "charge": true
-     },
-     {
-      "name": "Leah Hartman",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   },
-   "night": {
-    "names": [
-     {
-      "name": "Samuel Okafor",
-      "charge": true
-     },
-     {
-      "name": "Dominic Rhodes",
-      "charge": false
-     }
-    ],
-    "coverage": "RN 2/2"
-   }
-  }
- ],
- "leave": [
-  [
-   "Type",
-   "Staff Name",
-   "Role",
-   "Date / Period",
-   "Reason",
-   "Status"
+  "source": "cah-scheduler 1.28.0 (f8bb91f), its own Excel export route on a scratch copy of the sample ICU schedule in sample-month.json. Dashes in cells become 'to' or a line break.",
+  "grid": [
+    {
+      "date": "2026-06-29",
+      "dow": "Mon",
+      "day": {
+        "names": [
+          {
+            "name": "Priya Nair",
+            "charge": true
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      },
+      "night": {
+        "names": [
+          {
+            "name": "Andre Castillo",
+            "charge": true
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "dow": "Tue",
+      "day": {
+        "names": [
+          {
+            "name": "Megan Foley",
+            "charge": true
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      },
+      "night": {
+        "names": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      }
+    },
+    {
+      "date": "2026-07-01",
+      "dow": "Wed",
+      "day": {
+        "names": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      },
+      "night": {
+        "names": [
+          {
+            "name": "Megan Foley",
+            "charge": true
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      }
+    },
+    {
+      "date": "2026-07-02",
+      "dow": "Thu",
+      "day": {
+        "names": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      },
+      "night": {
+        "names": [
+          {
+            "name": "Andre Castillo",
+            "charge": true
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      }
+    },
+    {
+      "date": "2026-07-03",
+      "dow": "Fri",
+      "day": {
+        "names": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true
+          },
+          {
+            "name": "Vincent Alvarez",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      },
+      "night": {
+        "names": [
+          {
+            "name": "Andre Castillo",
+            "charge": true
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      }
+    },
+    {
+      "date": "2026-07-04",
+      "dow": "Sat",
+      "day": {
+        "names": [
+          {
+            "name": "Priya Nair",
+            "charge": true
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      },
+      "night": {
+        "names": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      }
+    },
+    {
+      "date": "2026-07-05",
+      "dow": "Sun",
+      "day": {
+        "names": [
+          {
+            "name": "Priya Nair",
+            "charge": true
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      },
+      "night": {
+        "names": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false
+          }
+        ],
+        "coverage": "RN 2/2"
+      }
+    }
   ],
-  [
-   "Leave",
-   "Owen Gallagher",
-   "RN",
-   "2026-07-06 to 2026-07-19",
-   "vacation",
-   "approved"
+  "leave": [
+    ["Type", "Staff Name", "Role", "Date / Period", "Reason", "Status"],
+    ["Leave", "Owen Gallagher", "RN", "2026-07-06 to 2026-07-19", "vacation", "approved"],
+    ["Leave", "Vincent Alvarez", "RN", "2026-07-13 to 2026-07-26", "vacation", "approved"]
   ],
-  [
-   "Leave",
-   "Vincent Alvarez",
-   "RN",
-   "2026-07-13 to 2026-07-26",
-   "vacation",
-   "approved"
+  "staff": [
+    ["Staff Name", "Role", "Date", "Day", "Shift", "Start", "End", "Charge Nurse", "Overtime"],
+    ["Abigail Owens", "RN", "2026-07-17", "Fri", "Day Shift", "07:00", "19:00", "Yes", ""],
+    ["Andre Castillo", "RN", "2026-06-29", "Mon", "Night Shift", "19:00", "07:00", "Yes", ""],
+    ["Andre Castillo", "RN", "2026-07-02", "Thu", "Night Shift", "19:00", "07:00", "Yes", ""],
+    ["Andre Castillo", "RN", "2026-07-03", "Fri", "Night Shift", "19:00", "07:00", "Yes", ""],
+    ["Andre Castillo", "RN", "2026-07-06", "Mon", "Night Shift", "19:00", "07:00", "Yes", ""],
+    ["Andre Castillo", "RN", "2026-07-09", "Thu", "Night Shift", "19:00", "07:00", "Yes", ""],
+    ["Andre Castillo", "RN", "2026-07-10", "Fri", "Night Shift", "19:00", "07:00", "Yes", ""]
   ]
- ],
- "staff": [
-  [
-   "Staff Name",
-   "Role",
-   "Date",
-   "Day",
-   "Shift",
-   "Start",
-   "End",
-   "Charge Nurse",
-   "Overtime"
-  ],
-  [
-   "Abigail Owens",
-   "RN",
-   "2026-07-17",
-   "Fri",
-   "Day Shift",
-   "07:00",
-   "19:00",
-   "Yes",
-   ""
-  ],
-  [
-   "Andre Castillo",
-   "RN",
-   "2026-06-29",
-   "Mon",
-   "Night Shift",
-   "19:00",
-   "07:00",
-   "Yes",
-   ""
-  ],
-  [
-   "Andre Castillo",
-   "RN",
-   "2026-07-02",
-   "Thu",
-   "Night Shift",
-   "19:00",
-   "07:00",
-   "Yes",
-   ""
-  ],
-  [
-   "Andre Castillo",
-   "RN",
-   "2026-07-03",
-   "Fri",
-   "Night Shift",
-   "19:00",
-   "07:00",
-   "Yes",
-   ""
-  ],
-  [
-   "Andre Castillo",
-   "RN",
-   "2026-07-06",
-   "Mon",
-   "Night Shift",
-   "19:00",
-   "07:00",
-   "Yes",
-   ""
-  ],
-  [
-   "Andre Castillo",
-   "RN",
-   "2026-07-09",
-   "Thu",
-   "Night Shift",
-   "19:00",
-   "07:00",
-   "Yes",
-   ""
-  ],
-  [
-   "Andre Castillo",
-   "RN",
-   "2026-07-10",
-   "Fri",
-   "Night Shift",
-   "19:00",
-   "07:00",
-   "Yes",
-   ""
-  ]
- ]
 }
