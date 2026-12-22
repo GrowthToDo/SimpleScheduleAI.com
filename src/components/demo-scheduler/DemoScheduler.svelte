@@ -79,6 +79,7 @@
   let ticked = $state(0);
   let scene = $state<Scene | null>(null);
   let panel: HTMLElement;
+  let ask = $state<HTMLElement>();
   let run = 0; // cancels timers from an earlier step
 
   let email = $state('');
@@ -155,7 +156,7 @@
     if (swap && swap.swap.ok && !swap.decision) return 'approve';
     if (swap?.decision && !sawBadSwap) return 'badSwap';
     if (scene?.kind === 'rules') return 'rule';
-    return nextTry;
+    return nextTry ?? (sent ? null : 'form');
   });
 
   const team = $derived(NURSES.map((nurse) => ({ nurse, hours: nurseHoursInWeek(now, nurse.id) })));
@@ -212,6 +213,17 @@
       if (hidden > 0) panel.scrollTop += hidden;
     });
   });
+
+  /** From the panel to the work email form under the week. */
+  function goToForm() {
+    track('demo_form_open', { tried: tried.length });
+    if (!ask) return;
+    window.scrollTo({
+      top: ask.getBoundingClientRect().top + window.scrollY - 100,
+      behavior: still() ? 'auto' : 'smooth',
+    });
+    ask.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true });
+  }
 
   function build() {
     track('demo_generate');
@@ -353,6 +365,9 @@
 
 {#snippet menu(title: string)}
   <h3>{nextTry ? title : 'You have tried all five'}</h3>
+  {#if !nextTry && !sent}
+    <button class="ssa-btn ssa-btn-primary big" onclick={goToForm}>Show me for my hospital{@render dot('form')}</button>
+  {/if}
   <div class="next column">
     {#each menuOrder as t (t.id)}
       <button class="ssa-btn try" onclick={() => goTry(t)}
@@ -363,6 +378,9 @@
   <p class="quiet">
     {scene ? 'Each try starts again from the original week.' : 'Or click any name in the week to have that person call out.'}
   </p>
+  {#if nextTry && tried.length && !sent}
+    <button class="back" onclick={goToForm}>See this for your hospital</button>
+  {/if}
 {/snippet}
 
 <div class="ssa-root">
@@ -604,7 +622,7 @@
   </div>
 
   {#if phase === 'ready'}
-    <div class="ssa-convert">
+    <div class="ssa-convert" bind:this={ask}>
       <h3>That was one unit and one week. Your hospital is harder, and that's the point.</h3>
         <p>
           Leave your work email and we'll walk you through what next week's schedule would look like at your
@@ -822,6 +840,7 @@
     }
   }
   .back {
+    display: block;
     margin-top: 1rem;
     font-size: 0.9rem;
     font-weight: 600;
@@ -1089,7 +1108,7 @@
     color: var(--green);
     font-weight: 600;
   }
-  .ssa-email-error {
+  .ssa-convert .ssa-email-error {
     margin-top: 0.6rem;
     color: #b91c1c;
     font-size: 0.88rem;
