@@ -41,13 +41,20 @@ unreachable; never required (check-blog WARNs only). Existing dark: code may rem
 - **Page hero:** `DarkHero` widget (ink band, sage badge chip, ivory Fraunces H1).
   Homepage's custom `Hero` + station backdrop is a sanctioned exception (conversion
   redesign 2026-07-12).
-- **Eyebrow:** none on the homepage (founder 2026-12-22): the heading stands alone, and labels
-  inside cards and tables are sentence case. Other pages may keep the uppercase
+- **Eyebrow:** none on the homepage, `/how-it-works` or `/product` (founder 2026-12-22): the heading
+  stands alone, and labels inside cards and tables are sentence case. Other pages may keep the uppercase
   `tracking-[0.18em] text-primary` eyebrow (tracking-widest tolerated) until they are revisited.
+- **Section bands:** those three pages alternate the ivory page with a soft green band, `bg-sage/15`,
+  with `py-12 md:py-16`. Cards on a band are white. (`bg-primary/5` renders nothing: opacity modifiers
+  work on `ink`, `ivory` and `sage` only.)
+- **Homepage:** short copy beside real app screens (`ServiceFlow`), then what changes by role
+  (`RoleTabs.svelte`). Say each thing once; detail belongs on `/how-it-works`.
 - **Homepage motion:** the video under the headline (`StoryVideo`, silent until asked) and one moving
-  piece below it, `HoursShift.svelte`. That one runs once, can be replayed, and holds still with
-  reduced motion. No looping motion elsewhere on the page. No left accent
-  stripes and no 01/02/03 numerals on lists whose order does not matter.
+  piece below it, `HoursShift.svelte`, in the nurse manager tab. That one runs once, can be replayed, and
+  holds still with reduced motion. The four sample files (`HomeFiles.svelte`)
+  change every 4 seconds (founder 2026-12-22), wait under the pointer, and have a Pause button. No other
+  looping motion on these pages. No left accent stripes and no
+  01/02/03 numerals on lists whose order does not matter.
 - **Step animations:** `/product` uses `ScreenTour.svelte` and `/how-it-works` uses `WeekFlow.svelte`.
   Both share `widgets/tour/` (player, sample month, rules, callout list): each screen runs once, waits
   while off screen, stops when a visitor picks a step, and shows its finished state with reduced motion.

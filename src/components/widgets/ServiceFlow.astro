@@ -1,81 +1,73 @@
 ---
 /**
- * ServiceFlow — system-flow widget for the landing page (SERVICE mode).
- * Same visual system as ProductFlow.astro, service copy: the AI builds, our
- * scheduling team checks, the manager approves, Thursday delivery.
- * No looping motion: it fades in once with the rest of the page.
+ * ServiceFlow: what the service sends back, shown with the app's own screens (SERVICE mode).
+ * The screens are static here: no client directive, so they render finished.
  */
+import SampleMonth from './tour/SampleMonth.svelte';
+import CalloutList from './tour/CalloutList.svelte';
+
+const checks = [
+  '10 hours of rest between shifts',
+  'A charge nurse where one is needed',
+  'Approved leave stays off',
+  'Weekends shared, with a limit',
+];
+const card = 'overflow-hidden rounded-2xl border border-hairline bg-white';
 ---
 
-<section class="bg-page">
-  <div class="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-10">
-    <div class="max-w-2xl" data-reveal>
-      <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-        You send the roster, we send back a checked schedule
-      </h2>
+<section class="bg-sage/15">
+  <div class="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16">
+    <h2 class="max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl" data-reveal>
+      You send the roster, we send back a checked schedule
+    </h2>
+
+    <div class={`mt-10 ${card}`} data-reveal>
+      <div class="px-4 pt-6 sm:px-6">
+        <h3 class="font-heading text-2xl font-semibold">Next month, filled fairly</h3>
+        <p class="mt-2 max-w-2xl text-lg text-muted">
+          Your own nurses first, with hours and weekends shared. Float and agency fill what is left.
+        </p>
+      </div>
+      <SampleMonth title="ICU, four weeks" />
     </div>
 
-    <div class="mt-10 grid gap-4 lg:grid-cols-[1fr_auto_1.7fr_auto_1fr] lg:items-center" data-reveal>
-      <!-- Inputs -->
-      <div class="space-y-3">
-        <div class="rounded-xl border border-hairline bg-white p-4 text-center">
-          <p class="font-semibold">Your roster</p>
-          <p class="mt-1 text-sm text-muted">The staff Excel you already keep</p>
-        </div>
-        <div class="rounded-xl border border-hairline bg-white p-4 text-center">
-          <p class="font-semibold">Your rules</p>
-          <p class="mt-1 text-sm text-muted">Staff by role, charge coverage, on-call limits. We map them once</p>
-        </div>
-        <div class="rounded-xl border border-hairline bg-white p-4 text-center">
-          <p class="font-semibold">Your callouts</p>
-          <p class="mt-1 text-sm text-muted">Log it with us. Get a short list back</p>
-        </div>
+    <div class="mt-6 grid gap-6 lg:grid-cols-2" data-reveal>
+      <div class={`${card} p-4 sm:p-6`}>
+        <h3 class="font-heading text-2xl font-semibold">A short list when someone calls out</h3>
+        <p class="mt-2 text-lg text-muted">Up to 3 eligible nurses in under two minutes. Agency is always last.</p>
+        <div class="mt-5"><CalloutList compact action={['Choose', 'Your pick']} /></div>
       </div>
-
-      <div class="justify-self-center text-2xl leading-none text-primary" aria-hidden="true">
-        <span class="hidden lg:inline">&rarr;</span>
-        <span class="lg:hidden">&darr;</span>
-      </div>
-
-      <!-- Engine + team -->
-      <div class="rounded-2xl border-2 border-[rgb(45_90_74/0.4)] bg-white p-5">
-        <p class="text-center font-heading text-lg font-semibold text-primary">What we do with it</p>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2">
-          <div class="bg-ink/[0.03] rounded-lg border border-[rgb(45_90_74/0.2)] p-3 text-center">
-            <p class="font-semibold">Draft builder</p>
-            <p class="mt-1 text-sm text-muted">A fair draft, plus a cheaper option when it is worth offering</p>
-          </div>
-          <div class="bg-ink/[0.03] rounded-lg border border-[rgb(45_90_74/0.2)] p-3 text-center">
-            <p class="font-semibold">Rule checks</p>
-            <p class="mt-1 text-sm text-muted">23 rules: 14 for safety, 9 for fairness</p>
-          </div>
-          <div class="bg-ink/[0.03] rounded-lg border border-[rgb(45_90_74/0.2)] p-3 text-center">
-            <p class="font-semibold">Callout ranker</p>
-            <p class="mt-1 text-sm text-muted">Up to 3 replacements, with reasons, agency last</p>
-          </div>
-          <div class="bg-ink/[0.03] rounded-lg border border-[rgb(45_90_74/0.2)] p-3 text-center">
-            <p class="font-semibold">Our scheduling team</p>
-            <p class="mt-1 text-sm text-muted">A human checks every draft before it reaches you</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="justify-self-center text-2xl leading-none text-primary" aria-hidden="true">
-        <span class="hidden lg:inline">&rarr;</span>
-        <span class="lg:hidden">&darr;</span>
-      </div>
-
-      <!-- Outputs -->
-      <div class="space-y-3">
-        <div class="rounded-xl border-2 border-primary bg-[rgb(45_90_74/0.05)] p-4 text-center">
-          <p class="font-semibold">You approve</p>
-          <p class="mt-1 text-sm text-muted">Nothing posts without your sign-off</p>
-        </div>
-        <div class="rounded-xl border border-hairline bg-white p-4 text-center">
-          <p class="font-semibold">Thursday delivery</p>
-          <p class="mt-1 text-sm text-muted">Post-ready PDF and Excel workbook, every cycle</p>
-        </div>
+      <div class={`${card} flex flex-col p-4 sm:p-6`}>
+        <h3 class="font-heading text-2xl font-semibold">Checked twice before you see it</h3>
+        <p class="mt-2 text-lg text-muted">First against 23 rules, then by a person on our scheduling team.</p>
+        <ul class="mt-5 divide-y divide-[rgb(26_35_50/0.12)] border-y border-hairline">
+          {
+            checks.map((c) => (
+              <li class="flex items-center gap-3 py-3">
+                <span class="grid h-5 w-5 shrink-0 place-items-center rounded bg-primary text-white" aria-hidden="true">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                </span>
+                {c}
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/how-it-works#compliance-rules" class="mt-4 font-semibold text-primary underline underline-offset-4"
+          >See all 23 rules</a
+        >
       </div>
     </div>
+    <p class="mt-6 text-center text-sm text-muted">Sample unit, names and hours. Nothing posts until you approve it.</p>
   </div>
 </section>

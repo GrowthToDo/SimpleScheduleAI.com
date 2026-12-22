@@ -138,43 +138,47 @@ const softwareAppSchema = {
   <section class="bg-page border-b border-hairline">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">The spreadsheet you replace</p>
-        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">The grid was never the hard part</h2>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+          Where the hours go in a spreadsheet
+        </h2>
       </div>
       <div class="mt-8 grid gap-6 sm:grid-cols-3" data-reveal-group>
         <div class="rounded-xl border border-hairline bg-white p-5">
           <h3 class="font-bold">Version drift</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 leading-relaxed text-muted">
             The board, the file, and the printout disagree by Wednesday, and nobody knows which one is real.
           </p>
         </div>
         <div class="rounded-xl border border-hairline bg-white p-5">
           <h3 class="font-bold">The hours recount</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 leading-relaxed text-muted">
             Every edit means re-checking someone&rsquo;s week by hand, or finding the overtime on the payroll report.
           </p>
         </div>
         <div class="rounded-xl border border-hairline bg-white p-5">
           <h3 class="font-bold">The ripple rebuild</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          <p class="mt-1.5 leading-relaxed text-muted">
             One PTO request reopens the whole month: swaps, fairness, coverage, all re-balanced cell by cell.
           </p>
         </div>
       </div>
       <p class="mt-8 max-w-2xl leading-relaxed text-default/90" data-reveal>
-        The fix is not a better grid. It is not filling the grid at all: watch the engine do it below.
+        The app fills the grid and does these checks for you. Watch it below.
       </p>
     </div>
   </section>
 
   <!-- Solve: interactive demo moved up — on a self-serve page, the demo IS the argument -->
   <SchedulerDemoSection
-    tagline="Try it yourself"
-    title="Watch it fill a week."
+    tagline=""
+    title="Watch it fill a week"
     subtitle="A sample week fills under safety rules, right in your browser. No signup."
     ctaText="Try the interactive demo"
     ctaHref="/simulator"
-  />
+    classes={{ container: 'pt-12 md:pt-16 pb-12 md:pb-16' }}
+  >
+    <div slot="bg" class="absolute inset-0 bg-sage/15"></div>
+  </SchedulerDemoSection>
 
   <!-- System flow widget: how the product works end to end -->
   <ProductFlow />
@@ -201,10 +205,9 @@ const softwareAppSchema = {
   </section>
 
   <!-- Nurse portal and manager screen: a leave request becomes an open shift -->
-  <section class="bg-page">
+  <section class="bg-sage/15">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Your nurses and you</p>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
           How does a leave request turn into a covered shift?
         </h2>
@@ -216,7 +219,7 @@ const softwareAppSchema = {
       <div class="mt-10">
         <PortalFlow client:visible />
       </div>
-      <p class="mx-auto mt-8 max-w-3xl text-center text-xs text-muted">
+      <p class="mx-auto mt-8 max-w-3xl text-center text-sm text-muted">
         Illustration with sample names. Nurses hear about open shifts inside the portal; the app never sends texts or
         calls. Leave that starts soon (within 7 days, a setting you can change) becomes a callout instead, and you get a
         ranked list of up to 3 eligible nurses to call.
@@ -228,68 +231,59 @@ const softwareAppSchema = {
   <section class="bg-page">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Guided setup</p>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-          Four weeks to go-live. Most of it is ours.
+          Live in four weeks, and we do most of the work
         </h2>
       </div>
 
       {/* Mobile/tablet: the four weeks stack vertically. Copy must mirror the desktop grid below. */}
       <div class="mt-10 space-y-4 lg:hidden" data-reveal>
         <div class="rounded-2xl border border-hairline bg-white overflow-hidden">
-          <div
-            class="border-b border-hairline bg-ivory px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted"
-          >
-            Week 1
-          </div>
+          <div class="border-b border-hairline bg-ivory px-4 py-3 text-sm font-semibold text-muted">Week 1</div>
           <div class="px-4 py-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted">We do</p>
+            <p class="text-sm font-semibold text-muted">We do</p>
             <p class="mt-1 text-sm">Set up your hospital's workspace, import the roster</p>
-            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">You do</p>
-            <p class="mt-1.5 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <p class="mt-4 text-sm font-semibold text-primary">You do</p>
+            <p
+              class="mt-1.5 inline-block rounded-full bg-[rgb(45_90_74/0.1)] px-3 py-1 text-sm font-medium text-primary"
+            >
               Send the staff Excel you already keep
             </p>
           </div>
         </div>
         <div class="rounded-2xl border border-hairline bg-white overflow-hidden">
-          <div
-            class="border-b border-hairline bg-ivory px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted"
-          >
-            Week 2
-          </div>
+          <div class="border-b border-hairline bg-ivory px-4 py-3 text-sm font-semibold text-muted">Week 2</div>
           <div class="px-4 py-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted">We do</p>
+            <p class="text-sm font-semibold text-muted">We do</p>
             <p class="mt-1 text-sm">Map your units and rules with you: charge coverage, skill mix, on-call limits</p>
-            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">You do</p>
-            <p class="mt-1.5 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <p class="mt-4 text-sm font-semibold text-primary">You do</p>
+            <p
+              class="mt-1.5 inline-block rounded-full bg-[rgb(45_90_74/0.1)] px-3 py-1 text-sm font-medium text-primary"
+            >
               One rules session
             </p>
           </div>
         </div>
         <div class="rounded-2xl border border-hairline bg-white overflow-hidden">
-          <div
-            class="border-b border-hairline bg-ivory px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted"
-          >
-            Week 3
-          </div>
+          <div class="border-b border-hairline bg-ivory px-4 py-3 text-sm font-semibold text-muted">Week 3</div>
           <div class="px-4 py-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted">We do</p>
+            <p class="text-sm font-semibold text-muted">We do</p>
             <p class="mt-1 text-sm">Run test cycles against your real roster until the drafts fit your unit</p>
-            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">You do</p>
-            <p class="mt-1 text-xs text-muted italic">Nothing. We are testing.</p>
+            <p class="mt-4 text-sm font-semibold text-primary">You do</p>
+            <p class="mt-1 text-sm text-muted">Nothing. We are testing.</p>
           </div>
         </div>
-        <div class="rounded-2xl border border-primary/40 bg-white overflow-hidden">
-          <div
-            class="border-b border-hairline bg-ivory px-4 py-3 text-xs font-semibold uppercase tracking-wider text-primary"
-          >
-            Week 4 · Go live
+        <div class="rounded-2xl border border-primary bg-white overflow-hidden">
+          <div class="border-b border-hairline bg-ivory px-4 py-3 text-sm font-semibold text-primary">
+            Week 4: go live
           </div>
           <div class="px-4 py-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted">We do</p>
+            <p class="text-sm font-semibold text-muted">We do</p>
             <p class="mt-1 text-sm">Train your Director of Nursing on a full live cycle</p>
-            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">You do</p>
-            <p class="mt-1.5 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <p class="mt-4 text-sm font-semibold text-primary">You do</p>
+            <p
+              class="mt-1.5 inline-block rounded-full bg-[rgb(45_90_74/0.1)] px-3 py-1 text-sm font-medium text-primary"
+            >
               One training session, then approve your first schedule
             </p>
           </div>
@@ -302,18 +296,10 @@ const softwareAppSchema = {
           {/* Week rail */}
           <div class="grid grid-cols-[7rem_repeat(4,1fr)] border-b border-hairline bg-ivory">
             <div class="px-4 py-3"></div>
-            <div class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted border-l border-hairline">
-              Week 1
-            </div>
-            <div class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted border-l border-hairline">
-              Week 2
-            </div>
-            <div class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted border-l border-hairline">
-              Week 3
-            </div>
-            <div class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-primary border-l border-hairline">
-              Week 4 · Go live
-            </div>
+            <div class="px-4 py-3 text-sm font-semibold text-muted border-l border-hairline">Week 1</div>
+            <div class="px-4 py-3 text-sm font-semibold text-muted border-l border-hairline">Week 2</div>
+            <div class="px-4 py-3 text-sm font-semibold text-muted border-l border-hairline">Week 3</div>
+            <div class="px-4 py-3 text-sm font-semibold text-primary border-l border-hairline">Week 4: go live</div>
           </div>
 
           {/* Our lane: dense */}
@@ -337,20 +323,20 @@ const softwareAppSchema = {
           <div class="grid grid-cols-[7rem_repeat(4,1fr)]">
             <div class="px-4 py-5 text-sm font-semibold text-primary">You do</div>
             <div class="px-4 py-5 border-l border-hairline">
-              <p class="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+              <p class="inline-block rounded-full bg-[rgb(45_90_74/0.1)] px-3 py-1 text-sm font-medium text-primary">
                 Send the staff Excel you already keep
               </p>
             </div>
             <div class="px-4 py-5 border-l border-hairline">
-              <p class="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+              <p class="inline-block rounded-full bg-[rgb(45_90_74/0.1)] px-3 py-1 text-sm font-medium text-primary">
                 One rules session
               </p>
             </div>
             <div class="px-4 py-5 border-l border-hairline">
-              <p class="text-xs text-muted italic">Nothing. We are testing.</p>
+              <p class="text-sm text-muted">Nothing. We are testing.</p>
             </div>
             <div class="px-4 py-5 border-l border-hairline">
-              <p class="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+              <p class="inline-block rounded-full bg-[rgb(45_90_74/0.1)] px-3 py-1 text-sm font-medium text-primary">
                 One training session, then approve your first schedule
               </p>
             </div>
@@ -369,10 +355,9 @@ const softwareAppSchema = {
   </section>
 
   <!-- Pricing -->
-  <section class="bg-page">
-    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <section class="bg-sage/15">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Pricing</p>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Simple per-user pricing</h2>
         <p class="mt-4 text-lg text-muted">
           $10 per user per month, or $100 per user per year. Every nurse and manager on the roster is a user. No setup
@@ -384,7 +369,7 @@ const softwareAppSchema = {
         {
           tiers.map((tier) => (
             <div
-              class={`rounded-2xl border p-8 ${tier.featured ? 'border-primary/50 bg-primary/5' : 'border-hairline bg-white dark:bg-slate-800'}`}
+              class={`rounded-2xl border p-8 ${tier.featured ? 'border-2 border-primary bg-white' : 'border-hairline bg-white'}`}
             >
               <h3 class="text-xl font-bold">{tier.name}</h3>
               <p class="mt-4 text-4xl font-bold">
@@ -409,7 +394,6 @@ const softwareAppSchema = {
   <!-- FAQ -->
   <FAQs
     title="Questions about the product"
-    tagline="Common questions"
     items={[
       {
         title: 'How long does it take to get started?',
@@ -432,9 +416,8 @@ const softwareAppSchema = {
 
   <!-- Call to Action -->
   <CallToAction
-    title="See the schedule build itself.<br/>$10 per user per month."
-    subtitle="Or $100 per user per year. Billed to the facility, cancel anytime. No setup fees."
-    tagline="Simple pricing"
+    title="See a schedule build itself"
+    subtitle="$10 per user per month, or $100 per user per year. Cancel anytime."
     actions={[
       { variant: 'primary', text: 'Try the interactive demo', href: '/simulator' },
       { variant: 'secondary', text: 'Book a call with our team', href: ctaLink },

@@ -1,7 +1,8 @@
 <script>
   // One callout on the sample roster, ranked by the app (release 1.28.0). `action` is the
   // button's word before and after the pick, because who presses it differs by page.
-  let { t = 99, action = ['Assign', 'Assigned'], doneAt = 6.5 } = $props();
+  // `compact` drops the heading and the "can't work" list, for use as a small picture.
+  let { t = 99, action = ['Assign', 'Assigned'], doneAt = 6.5, compact = false } = $props();
 
   const CAN = [
     { name: 'Priya Nair', why: 'Charge qualified, 24 h this week', tag: 'No overtime', tone: 'good' },
@@ -16,13 +17,13 @@
   let done = $derived(t >= doneAt);
 </script>
 
-<div class="flex flex-wrap items-baseline justify-between gap-2">
+{#if !compact}
   <div>
     <p class="font-heading text-xl font-semibold">Who to call first</p>
     <p class="mt-1 text-sm text-muted">Vincent Alvarez called out of Wed, Jul 8, day shift. That shift needs a charge nurse.</p>
   </div>
-</div>
-<ol class="mt-4 divide-y divide-[rgb(26_35_50/0.12)] border-y border-hairline">
+{/if}
+<ol class="divide-y divide-[rgb(26_35_50/0.12)] border-y border-hairline" class:mt-4={!compact}>
   {#each CAN as n, i (n.name)}
     {@const picked = i === 0 && done}
     <li
@@ -44,6 +45,7 @@
     </li>
   {/each}
 </ol>
+{#if !compact}
 <div class={`mt-4 rounded-lg bg-ink/5 px-4 py-3 transition-opacity duration-500 ${t >= 4.2 ? 'opacity-100' : 'opacity-0'}`}>
   <p class="text-sm font-semibold">Can't work this shift</p>
   <ul class="mt-1.5 grid gap-1 text-sm">
@@ -52,6 +54,7 @@
     {/each}
   </ul>
 </div>
+{/if}
 
 <style>
   .picked {

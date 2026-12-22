@@ -68,7 +68,7 @@
   <div class="grid items-start gap-6 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:gap-10">
     <!-- Phone: the nurse portal, in the browser -->
     <div class="mx-auto w-full max-w-[280px]">
-      <p class="mb-2 text-center text-xs font-semibold uppercase tracking-[0.14em] text-muted">Nurse's phone</p>
+      <p class="mb-2 text-center text-sm font-semibold text-muted">Nurse's phone</p>
       <div class="rounded-[2rem] border-[6px] border-slate-800 bg-white shadow-[0_14px_40px_-24px_rgb(26_35_50/0.35)]">
         <div class="flex items-center justify-between rounded-t-[1.5rem] bg-primary px-4 py-3">
           <span class="text-sm font-bold text-white">My schedule</span>
@@ -77,7 +77,7 @@
         <div class="min-h-[300px] space-y-3 p-4 text-sm">
           {#if step <= 2}
             <div class="rounded-lg border border-hairline p-3">
-              <p class="text-xs font-semibold uppercase tracking-wider text-muted">Time off request</p>
+              <p class="text-xs font-semibold text-muted">Time off request</p>
               <p class="mt-1 font-semibold text-slate-900">Jan 14 to 15</p>
               <p class="text-xs text-muted">Reason: family event</p>
               {#if step === 0}
@@ -99,8 +99,8 @@
               {#if step === 2}<span class="block pt-1 text-emerald-700">Jan 14 and 15 removed</span>{/if}
             </div>
           {:else}
-            <div class="rounded-lg border border-primary/40 bg-primary/5 p-3 {step === 3 ? 'pf-pop' : ''}">
-              <p class="text-xs font-semibold uppercase tracking-wider text-primary">New in your portal</p>
+            <div class="rounded-lg border border-[rgb(45_90_74/0.4)] bg-[rgb(45_90_74/0.05)] p-3 {step === 3 ? 'pf-pop' : ''}">
+              <p class="text-xs font-semibold text-primary">New in your portal</p>
               <p class="mt-1 font-semibold text-slate-900">Open shift: Jan 14, day, Med-Surg</p>
               <p class="text-xs text-muted">You can work this shift.</p>
               {#if step === 3}
@@ -124,7 +124,7 @@
 
     <!-- Manager screen -->
     <div class="w-full">
-      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted md:text-left text-center">
+      <p class="mb-2 text-sm font-semibold text-muted md:text-left text-center">
         Manager's screen
       </p>
       <div
@@ -179,7 +179,7 @@
                   <span class="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">Open</span>
                 {/if}
               </div>
-              <p class="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">Nurses who are interested</p>
+              <p class="mt-3 text-xs font-semibold text-muted">Nurses who are interested</p>
               <ul class="mt-2 space-y-2">
                 <li class="flex items-center justify-between gap-2 rounded-md bg-page px-3 py-2 {step === 3 ? 'pf-pop' : ''}">
                   <span class="text-slate-900">Kim T., RN</span>

@@ -1,74 +1,14 @@
 ---
+/** WeeklyPackage: the four files that arrive each cycle (SERVICE mode). The viewer is HomeFiles.svelte. */
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import Headline from '~/components/ui/Headline.astro';
-import BoardSheet from './tour/BoardSheet.svelte';
+import HomeFiles from './HomeFiles.svelte';
 import type { Widget } from '~/types';
 
 type Props = Widget;
 
 const { id, isDark = false, classes = {}, bg = await Astro.slots.render('bg') } = Astro.props;
-
-const title =
-  'Every Thursday: a <span class="whitespace-nowrap">post-ready</span> schedule, a cost check, and the change log';
-const subtitle = 'Delivered at 3pm (or your chosen cadence). Just post and hand off.';
-
-const deliverables = [
-  {
-    title: 'Post it the day it lands',
-    description: 'Schedule PDF, cleanly formatted for the unit board.',
-  },
-  {
-    title: 'Keep working in Excel',
-    description: "Workbook with the schedule grid, leave and callouts, and each nurse's shifts.",
-  },
-  {
-    title: 'Pick the trade-off, not the cells',
-    description:
-      'Your draft is the fairness option. A cheaper one is offered only when it saves at least $50 with no less coverage, and it names any nurse under contract who would lose hours.',
-  },
-  {
-    title: 'Walk into Monday briefed',
-    description:
-      'Manager summary: what we did this cycle (schedule built, callouts covered, changes applied), pending approvals, and budget impact.',
-  },
-  {
-    title: 'Answer the surveyor with a lookup',
-    description: 'Change log: what changed and when, with the reason where one is required.',
-  },
-];
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
-  <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-    <div class="relative" data-reveal>
-      <Headline
-        title={title}
-        subtitle={subtitle}
-        classes={{ title: 'text-3xl sm:text-4xl text-left', subtitle: 'text-lg text-left' }}
-      />
-
-      <div class="mt-10 space-y-6">
-        {
-          deliverables.map((item) => (
-            <div>
-              <h3 class="text-lg font-bold">{item.title}</h3>
-              <p class="mt-1 text-muted">{item.description}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
-    {/* The schedule PDF, from the same sample unit as /how-it-works#files */}
-    <div>
-      <div
-        class="overflow-hidden rounded-lg border border-hairline bg-white shadow-[0_14px_40px_-28px_rgb(26_35_50/0.35)]"
-      >
-        <BoardSheet />
-      </div>
-      <p class="mt-4 text-sm text-muted">
-        Sample unit. <a href="/how-it-works#files" class="font-semibold text-primary underline">See all four files</a>
-      </p>
-    </div>
-  </div>
+  <HomeFiles client:visible title="Every Thursday at 3pm, four files you can use as they are" />
 </WidgetWrapper>

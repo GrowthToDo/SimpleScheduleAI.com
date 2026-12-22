@@ -12,54 +12,15 @@ const title = 'Built for Critical Access Hospitals in Texas';
 const scenarios = [
   {
     title: 'One callout can break the unit',
-    description: 'At CAH staffing levels there is no slack. The replacement search has to be fast and right.',
+    description: 'There is no slack, so the search for cover has to be fast and right.',
   },
   {
     title: 'The ED must stay ready on a small bench',
-    description: 'It runs 24 hours a day, and you cover it from the same short roster.',
+    description: 'It runs 24 hours a day from the same short roster.',
   },
   {
     title: '"Just add staff" is not an option',
-    description: 'Distance makes hiring your way out unrealistic. We work with the roster you have.',
-  },
-];
-
-const situations = [
-  {
-    group: 'Someone is off',
-    rows: [
-      {
-        when: 'A callout at 7 PM',
-        then: 'You get up to 3 eligible replacements with reasons, agency last, ranked in under two minutes.',
-      },
-      { when: 'Leave is approved', then: 'The affected shifts come off and are listed to be filled.' },
-      { when: 'A PRN nurse has limited days', then: 'They are only scheduled on days they marked available.' },
-    ],
-  },
-  {
-    group: 'The unit changes',
-    rows: [
-      { when: 'Census goes up or down', then: 'RN, LVN and CNA numbers follow the census you give us.' },
-      { when: 'A nurse covers two units', then: 'Rest and hours are counted across both.' },
-      {
-        when: 'A newer nurse works ICU or ER',
-        then: 'A Level 2 nurse needs a Level 4 or higher RN on the same shift.',
-      },
-    ],
-  },
-  {
-    group: 'Someone asks why',
-    rows: [
-      {
-        when: 'Too many weekends',
-        then: 'Saturday and Sunday count as one weekend. The default limit is 3 in 6 weeks, and anyone over it is flagged.',
-      },
-      {
-        when: 'Whose turn is the holiday',
-        then: 'Holidays are counted across the year, and a nurse above the average is flagged.',
-      },
-      { when: 'What changed, and when', then: 'The change log shows it, with the reason where one is required.' },
-    ],
+    description: 'Few nurses live nearby. We work with the roster you have.',
   },
 ];
 ---
@@ -67,7 +28,7 @@ const situations = [
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
   <EditorialHeader title={title} />
 
-  <div class="mb-12 grid gap-10 md:grid-cols-3" data-reveal-group>
+  <div class="grid gap-10 md:grid-cols-3" data-reveal-group>
     {
       scenarios.map((scenario) => (
         <div class="border-t border-hairline pt-6">
@@ -76,26 +37,5 @@ const situations = [
         </div>
       ))
     }
-  </div>
-
-  <div class="pt-4" data-reveal>
-    <h3 class="font-heading text-2xl font-semibold leading-snug">Common situations, and what happens</h3>
-    <div class="mt-6">
-      {
-        situations.map((s) => (
-          <section class="grid gap-x-8 gap-y-3 border-t border-hairline py-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,3fr)]">
-            <h4 class="font-heading text-lg font-semibold text-primary">{s.group}</h4>
-            <dl class="space-y-4">
-              {s.rows.map((r) => (
-                <div class="grid gap-x-8 gap-y-0.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-                  <dt class="font-semibold">{r.when}</dt>
-                  <dd class="text-ink/75">{r.then}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        ))
-      }
-    </div>
   </div>
 </WidgetWrapper>

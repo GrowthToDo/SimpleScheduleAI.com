@@ -12,23 +12,6 @@ type Props = Widget;
 
 const { id, isDark = false, classes = {}, bg = await Astro.slots.render('bg') } = Astro.props;
 
-const pains = [
-  {
-    title: 'The Sunday-night rebuild',
-    description:
-      "The next cycle's schedule gets built after hours, cell by cell, around requests, skill mix, and on-call limits.",
-  },
-  {
-    title: 'The 5 AM phone tree',
-    description:
-      'A callout starts a phone list: who is rested, who is qualified, who picks up. One no at a time, before sunrise.',
-  },
-  {
-    title: 'The fairness argument',
-    description: 'Weekends, nights, and holidays are tracked from memory, then disputed at the nurses&rsquo; station.',
-  },
-];
-
 const weekMoments = [
   { when: 'Sunday, 9:40 PM', what: "Next cycle's draft, rebuilt at the kitchen table", tone: 'bad' },
   { when: 'Tuesday, 5:04 AM', what: 'Callout. Working the phone list, one no at a time', tone: 'bad' },
@@ -43,25 +26,11 @@ const weekMoments = [
       <h2 class="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
         Scheduling eats <span class="text-primary">8 to 12 hours</span> of a nurse manager&rsquo;s week
       </h2>
-      <p class="mt-4 text-lg leading-relaxed text-muted">
-        That range comes from our interviews with nurse managers, and the hours cluster in three places.
-      </p>
-
-      <div class="mt-8 space-y-6">
-        {
-          pains.map((pain) => (
-            <div class="border-t border-hairline pt-6">
-              <h3 class="text-lg font-bold">{pain.title}</h3>
-              <p class="mt-1.5 leading-relaxed text-muted" set:html={pain.description} />
-            </div>
-          ))
-        }
-      </div>
-
-      {/* Agitate: what the hours compound into when nothing changes (framing only, no stats) */}
-      <p class="mt-8 border-t border-hairline pt-6 text-lg leading-relaxed text-default">
-        The cost spreads past your evenings. The dependable nurse takes one more shift, weekend complaints turn into
-        resentment, and the schedule a surveyor would ask for exists in three versions that disagree.
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+        That is what 30+ nurse managers told us: <a
+          href="/blog/nurse-manager-scheduling-time-breakdown"
+          class="underline underline-offset-4">building the schedule and chasing cover</a
+        >. With us, our team does that work. You spend 1 to 2 hours a week checking the schedule and approving it.
       </p>
     </div>
 

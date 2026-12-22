@@ -10,7 +10,7 @@ import SoftwareVsService from '~/components/widgets/SoftwareVsService.astro';
 import OnboardingStrip from '~/components/widgets/OnboardingStrip.astro';
 import BuiltForCAHs from '~/components/widgets/BuiltForCAHs.astro';
 import WeeklyPackage from '~/components/widgets/WeeklyPackage.astro';
-import OutcomeStrip from '~/components/widgets/OutcomeStrip.astro';
+import RoleTabs from '~/components/widgets/RoleTabs.svelte';
 import FounderSection from '~/components/widgets/FounderSection.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -152,57 +152,39 @@ const faqSchema = {
           One week of nurse scheduling with SimpleScheduleAI, in 85 seconds. Sample names and hours.
         </p>
       </div>
-      <p class="mx-auto mt-8 max-w-3xl text-center text-sm text-muted">
-        From our interviews with 30+ nurse managers: <a
-          href="/blog/nurse-manager-scheduling-time-breakdown"
-          class="underline">8 to 12 hours a week</a
-        > building the schedule and chasing cover. Most of those hours go back to the floor. What's left is 1 to 2 hours
-        of review.
-      </p>
     </Fragment>
   </Hero>
 
   <!-- Pain: why this service exists -->
   <PainStrip />
 
-  <!-- Solve: how the service works end to end -->
+  <!-- Solve: what comes back, shown with the app's own screens -->
   <ServiceFlow />
 
-  <!-- Solve, part 2: the receipt — what actually lands each cycle (moved up to follow the promise) -->
-  <WeeklyPackage />
+  <!-- The files that arrive each cycle -->
+  <WeeklyPackage classes={{ container: 'py-12 md:py-16' }} />
 
-  <!-- Quiet inline CTA #1 (founder-approved: text links, no new banners) -->
-  <section class="bg-page">
-    <div class="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8 text-center">
-      <a href="/how-it-works" class="font-medium text-primary underline underline-offset-4"
-        >See how a full cycle runs, step by step →</a
-      >
+  <!-- What changes, by role -->
+  <section class="bg-sage/15">
+    <div class="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16">
+      <h2 class="mb-8 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">What changes for you?</h2>
+      <RoleTabs client:visible />
     </div>
   </section>
 
   <!-- Category clarity: software vs service comparison -->
-  <SoftwareVsService />
+  <SoftwareVsService classes={{ container: 'pt-12 md:pt-16' }} />
+
+  <!-- Getting started (objection: switching cost) -->
+  <OnboardingStrip classes={{ container: 'pb-12 md:pb-16' }} />
 
   <!-- Built for CAHs -->
-  <BuiltForCAHs />
-
-  <!-- Getting started: onboarding chapter (objection: switching cost) -->
-  <OnboardingStrip />
-
-  <!-- Strategic outcome: what the deliverables enable -->
-  <OutcomeStrip />
-
-  <!-- Quiet inline CTA #2 -->
-  <section class="bg-page">
-    <div class="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8 text-center">
-      <a href="https://cal.com/gautham-8bdvdx/30min" class="font-medium text-primary underline underline-offset-4"
-        >Talk it through with our team in 30 minutes →</a
-      >
-    </div>
-  </section>
+  <BuiltForCAHs classes={{ container: 'py-12 md:py-16' }}>
+    <div slot="bg" class="absolute inset-0 bg-sage/15"></div>
+  </BuiltForCAHs>
 
   <!-- Founder Section -->
-  <FounderSection />
+  <FounderSection classes={{ container: 'pt-12 md:pt-16' }} />
 
   <!-- FAQ -->
   <FAQs
@@ -258,27 +240,6 @@ const faqSchema = {
     ]}
   >
     <Fragment slot="content">
-      <ul class="mt-4 space-y-3 text-left">
-        <li class="flex items-start gap-3">
-          <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage"></span>
-          <span class="text-lg leading-relaxed text-ivory/85"
-            >Your Sunday nights back: the schedule arrives built and checked</span
-          >
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage"></span>
-          <span class="text-lg leading-relaxed text-ivory/85"
-            >A shorter 5 a.m. search: up to 3 eligible replacements, with reasons</span
-          >
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage"></span>
-          <span class="text-lg leading-relaxed text-ivory/85"
-            >Walk into Monday knowing what changed, the estimated cost, and what needs your sign-off</span
-          >
-        </li>
-      </ul>
-
       <p class="mt-6 text-pretty text-base leading-relaxed text-ivory/65">
         Month to month, flat by roster size. No long-term contract. If your team does not save real scheduling time, you
         walk away.

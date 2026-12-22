@@ -1,71 +1,38 @@
 ---
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import Headline from '~/components/ui/Headline.astro';
-import ShowcaseCalloutCoverage from './ShowcaseCalloutCoverage.svelte';
+import CalloutList from './tour/CalloutList.svelte';
 import type { Widget } from '~/types';
 
 type Props = Widget;
 
 const { id, isDark = false, classes = {}, bg = await Astro.slots.render('bg') } = Astro.props;
 
-const title = 'Call-outs become a workflow, not a fire drill';
-const subtitle =
-  "A nurse cancels at 9 PM. You're off the clock. Once the callout is logged, the system ranks up to 3 eligible replacements with reasons, in under two minutes. You decide who to ask, and a person makes the call.";
-
 const details = [
-  'Only eligible nurses make the list, with up to 3 replacements and the reasons shown',
-  'Nurses who would not go into overtime come before those who would, and agency is always last',
-  'The app does not call or text nurses. The pick is recorded in the change log for later review',
+  'Nurses who stay out of overtime come first, and agency is always last.',
+  'You choose who to ask, and a person makes the call. The app never calls or texts nurses.',
+  'Once someone accepts, we update the schedule and record it in the change log.',
 ];
-
-const logExample = {
-  title: 'Callout Record Example',
-  event: '9PM CALL-OUT (MS UNIT) - Emma C.',
-  eligibility: '2 CHARGE-QUALIFIED',
-  ranking: 'NO OVERTIME, AGENCY LAST',
-  decision: 'CAROL A. ACCEPTED BY PHONE, ASSIGNED',
-  reason: 'CHARGE QUALIFIED, NO OVERTIME',
-  note: 'Easy to explain in a huddle.',
-};
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
-  <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-    <!-- Left: text + bullets + log box -->
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
     <div data-reveal>
-      <Headline
-        title={title}
-        subtitle={subtitle}
-        classes={{ title: 'text-3xl sm:text-4xl text-left', subtitle: 'text-lg text-left' }}
-      />
-
-      <ul class="mt-8 space-y-4">
-        {
-          details.map((detail) => (
-            <li class="flex items-start gap-3">
-              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage" />
-              <span class="text-default/80">{detail}</span>
-            </li>
-          ))
-        }
+      <h2 class="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        What happens when a nurse calls out?
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted">
+        Log it with us, and you get up to 3 eligible replacements with reasons, ranked in under two minutes.
+      </p>
+      <ul class="mt-6 divide-y divide-[rgb(26_35_50/0.12)] border-y border-hairline">
+        {details.map((d) => <li class="py-3.5 leading-relaxed">{d}</li>)}
       </ul>
-
-      <div class="mt-10 rounded-xl bg-ink p-6 font-mono text-sm text-ivory">
-        <p class="font-bold">{logExample.title}</p>
-        <div class="mt-4 space-y-2">
-          <p><span class="text-sage">EVENT:</span> {logExample.event}</p>
-          <p><span class="text-sage">ELIGIBILITY CHECK:</span> {logExample.eligibility}</p>
-          <p><span class="text-sage">RANKING:</span> {logExample.ranking}</p>
-          <p><span class="text-sage">DECISION:</span> {logExample.decision}</p>
-          <p><span class="text-sage">REASON:</span> {logExample.reason}</p>
-        </div>
-        <p class="mt-4 text-xs italic text-ivory/60">{logExample.note}</p>
-      </div>
     </div>
 
-    <!-- Right: animated callout coverage widget -->
     <div data-reveal>
-      <ShowcaseCalloutCoverage client:visible />
+      <div class="rounded-2xl border border-hairline bg-white p-4 shadow-[0_14px_40px_-28px_rgb(26_35_50/0.35)] sm:p-6">
+        <CalloutList action={['Choose', 'Your pick']} />
+      </div>
+      <p class="mt-3 text-sm text-muted">Sample unit and names.</p>
     </div>
   </div>
 </WidgetWrapper>

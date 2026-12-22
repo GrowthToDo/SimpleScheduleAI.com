@@ -4,7 +4,6 @@ import SchemaOrg from '~/components/common/SchemaOrg.astro';
 import DarkHero from '~/components/widgets/DarkHero.astro';
 import DeliverableFiles from '~/components/widgets/DeliverableFiles.svelte';
 import WeekFlow from '~/components/widgets/WeekFlow.svelte';
-import QualityChecks from '~/components/widgets/QualityChecks.astro';
 import ComplianceRules from '~/components/widgets/ComplianceRules.astro';
 import CalloutDetail from '~/components/widgets/CalloutDetail.astro';
 import EscalationPromise from '~/components/widgets/EscalationPromise.astro';
@@ -91,7 +90,7 @@ const howItWorksBreadcrumbSchema = {
   </section>
 
   <!-- The files that arrive each cycle, on the same sample unit -->
-  <section class="bg-page" id="files">
+  <section class="bg-sage/15 scroll-mt-[72px]" id="files">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-3xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">What do you get every cycle?</h2>
@@ -113,7 +112,6 @@ const howItWorksBreadcrumbSchema = {
   <section class="bg-page">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-3xl" data-reveal>
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Getting started</p>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
           How long does setup take, and what does your team have to do?
         </h2>
@@ -125,7 +123,7 @@ const howItWorksBreadcrumbSchema = {
 
       <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-0" data-reveal-group>
         <div class="md:pr-12 lg:pr-16">
-          <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-primary">What your team does</h3>
+          <h3 class="mb-4 font-heading text-xl font-semibold text-primary">What your team does</h3>
           <ul class="divide-y divide-ink/10 border-t border-ink/10">
             <li class="py-3.5 leading-relaxed text-default">Sends the staff roster you already keep, in Excel</li>
             <li class="py-3.5 leading-relaxed text-default">
@@ -137,7 +135,7 @@ const howItWorksBreadcrumbSchema = {
         </div>
 
         <div class="md:border-l md:border-ink/10 md:pl-12 lg:pl-16">
-          <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-muted">What your team never does</h3>
+          <h3 class="mb-4 font-heading text-xl font-semibold">What your team never does</h3>
           <ul class="divide-y divide-ink/10 border-t border-ink/10">
             <li class="py-3.5 leading-relaxed text-default/80">Installs or maintains software</li>
             <li class="py-3.5 leading-relaxed text-default/80">Trains staff on a new system</li>
@@ -151,37 +149,25 @@ const howItWorksBreadcrumbSchema = {
     </div>
   </section>
 
-  <!-- 23 automated quality checks (dark band, leads into the full rule list) -->
-  <QualityChecks />
-
-  <!-- 14 + 9 Rules Detail -->
-  <ComplianceRules id="compliance-rules" />
+  <!-- The 23 rules, once -->
+  <ComplianceRules id="compliance-rules" classes={{ container: 'lg:px-8 py-12 md:py-16' }} />
 
   <!-- Callout workflow detail (the exception path) -->
-  <CalloutDetail />
+  <CalloutDetail classes={{ container: 'lg:px-8 py-12 md:py-16' }} />
 
   <!-- Escalation protocol: what happens when something goes wrong on our side -->
-  <EscalationPromise />
+  <EscalationPromise classes={{ container: 'lg:px-8 py-12 md:py-16' }}>
+    <div slot="bg" class="absolute inset-0 bg-sage/15"></div>
+  </EscalationPromise>
 
   <!-- FAQ -->
   <FAQs
     title="Questions about the process"
-    tagline="Common questions"
     items={[
-      {
-        title: 'How long does setup take, and what does our IT team have to do?',
-        description:
-          'Onboarding is three to five business days and your first schedule arrives inside two weeks. Your IT team has nothing to do: there is no installation, no integration to build, and no system for your staff to be trained on. You send a roster, answer rule questions once, and approve the first schedule.',
-      },
       {
         title: 'How do we get our data in?',
         description:
           'Excel upload. We load your roster at setup. A new import replaces everything, so after setup you tell us what changed and we make the changes in place. No new software for your staff.',
-      },
-      {
-        title: 'What happens when someone calls out?',
-        description:
-          'Log the callout with us and the system ranks up to 3 eligible replacements with reasons, agency last, checked by our scheduling team. You pick who to call, because the app does not text or phone nurses. Once someone accepts, we update the schedule and send the corrected copy.',
       },
       {
         title: 'How is fairness tracked?',
@@ -205,7 +191,6 @@ const howItWorksBreadcrumbSchema = {
   <CallToAction
     title="Ready to test this in your hospital?"
     subtitle="See if AI-built, human-checked scheduling reduces the workload on your team. Flat monthly pricing by roster size."
-    tagline="Simple pricing"
     actions={[
       { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
       { text: 'Try the interactive demo', href: '/simulator', variant: 'secondary' },
