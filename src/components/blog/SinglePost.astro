@@ -3,6 +3,7 @@ import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/blog/Tags.astro';
 import SocialShare from '~/components/common/SocialShare.astro';
 
+import { findImage } from '~/utils/images';
 import { getFormattedDate } from '~/utils/utils';
 
 import type { Post } from '~/types';
@@ -15,6 +16,17 @@ export interface Props {
 }
 
 const { post, url, linkTags = true } = Astro.props;
+
+// Heroes fill a 16:9 frame, which trims the sides of a wider picture. A website
+// screenshot has text near its edges, so it keeps its own shape instead.
+const heroWidth = 900;
+let heroHeight = 506;
+if (post.image && post.imageCredit?.startsWith('Screenshot')) {
+  const hero = await findImage(post.image);
+  if (hero && typeof hero === 'object' && 'width' in hero && hero.width && hero.height) {
+    heroHeight = Math.round((heroWidth * Number(hero.height)) / Number(hero.width));
+  }
+}
 ---
 
 <section class="py-8 sm:py-16 lg:py-20 mx-auto">
@@ -80,8 +92,8 @@ const { post, url, linkTags = true } = Astro.props;
               widths={[400, 900]}
               sizes="(max-width: 900px) 400px, 900px"
               alt={post?.excerpt || ''}
-              width={900}
-              height={506}
+              width={heroWidth}
+              height={heroHeight}
               loading="eager"
               fetchpriority="high"
               decoding="async"

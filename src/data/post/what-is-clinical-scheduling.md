@@ -7,7 +7,7 @@ title: 'What Is Clinical Scheduling? How It Differs From Nurse Scheduling'
 excerpt: >
   Clinical scheduling covers every licensed and allied health role a hospital has to staff,
   not just nursing. A small rural hospital runs five of these staffing streams at once, under
-  two federal rules that never pause, with no float pool to absorb a gap in any of them.
+  two federal rules that never pause, and may have no float pool to absorb a nursing gap.
 image: '~/assets/images/pool/team-huddle-02.webp'
 imageCredit: 'AI-generated illustration'
 category: Healthcare Operations
@@ -25,7 +25,7 @@ metadata:
 
 - Clinical scheduling is the whole job: assigning qualified clinical staff, nurses, providers, and allied health, to the shifts and on-call rotations that keep a hospital covered. Nurse scheduling is one part of it
 - The distinction is operational, not academic. Each staff category carries its own coverage rules, credential requirements, and on-call structure, so a tool built for one does not transfer to the others
-- A small rural hospital runs five scheduling streams at once with overlapping owners and no float pool, so a gap in one stream lands on someone already covering another
+- A small rural hospital runs five scheduling streams at once with overlapping owners and sometimes no float pool, so a gap in one stream can land on someone already covering another
 - Two federal requirements sit underneath the whole thing: a licensed nurse on duty whenever there is an inpatient, and emergency services available 24 hours a day
 - The workable sequence is to stabilize nursing first, then layer on provider and ancillary coordination. Trying to solve all five streams with one new system at once is how implementations fail
 
@@ -42,7 +42,7 @@ metadata:
 
 Clinical scheduling is the process of assigning qualified clinical staff to the shifts and on-call rotations that keep patient care covered. It spans nurses, providers, and allied health roles. Nurse scheduling is the part of that job covering nursing staff only.
 
-The distinction sounds academic until you sit at the desk where it lands. At a [critical access hospital](/critical-access-hospital-scheduling), the nurse manager owns the nursing grid and every nursing callout that follows it. Provider on-call usually belongs to the medical director or an administrator, and the ancillary departments have their own leads. What makes it hard is that the pools are small, the roles overlap, and no float pool exists to absorb a gap in any of them. A scheduling system bought for one stream does not automatically cover the other four.
+The distinction sounds academic until you sit at the desk where it lands. At a [critical access hospital](/critical-access-hospital-scheduling), the nurse manager owns the nursing grid and every nursing callout that follows it. Provider on-call usually belongs to the medical director or an administrator, and the ancillary departments have their own leads. What makes it hard is that the pools are small, the roles overlap, and there may be no float pool to absorb a gap. A scheduling system bought for one stream does not automatically cover the other four.
 
 ## What Is Clinical Scheduling?
 
@@ -72,7 +72,7 @@ The overlap is also where the hours go. When a nurse manager says scheduling tak
 
 ## What Scheduling Streams Does a Small Hospital Actually Run?
 
-Five, typically, and all at once. With no float pool from a parent system, every gap in any stream has to be solved locally through per diem staff, a swap, or an on-call activation.
+Five, typically, and all at once. Without a float pool from a parent system, every gap in any stream has to be solved locally through per diem staff, a swap, or an on-call activation.
 
 <div class="not-prose my-8 space-y-2">
   <div class="rounded-lg bg-blue-100 px-5 py-3">

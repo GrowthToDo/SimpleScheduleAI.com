@@ -22,7 +22,7 @@ metadata:
 ## Key Takeaways
 
 - Nurse burnout at a 25-bed hospital is driven less by wellness gaps than by how the schedule distributes night, weekend, and overtime load across a small roster of 15 to 20 nurses
-- With no float pool, the burden concentrates on the few night-and-weekend-eligible nurses, so one overloaded person quietly absorbing overtime is both the burnout mechanism and a turnover event the roster cannot survive
+- Without a float pool, the burden concentrates on the few night-and-weekend-eligible nurses, so one overloaded person quietly absorbing overtime is both the burnout mechanism and a turnover event the roster cannot survive
 - The [2026 NSI National Health Care Retention Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf) puts national RN turnover at 17.6% and the average cost to replace one staff RN at $60,090, so losing one overloaded nurse is a real budget event, not just a coverage gap
 - Four scheduling controls are inside a nurse manager's reach: predictable advance posting, capped consecutive shifts, equitable night and weekend distribution, and spotting overload months before the nurse resigns
 - Be honest about the ceiling: the schedule cannot raise pay, end the national shortage, or lower patient acuity, and pretending otherwise is how staff stop trusting the fix
@@ -38,7 +38,7 @@ metadata:
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-Nurse burnout is usually framed as a wellness problem, so the standard response is a resilience workshop, a meditation app, or a pizza in the break room. At a 25-bed Critical Access Hospital, that response misses the actual mechanism. Your nurses are not burning out because they lack coping skills. They are burning out because the same handful of people keep drawing the hard shifts, and there is no float pool to spread the load. The one lever a nurse manager reliably controls is the schedule, and this guide is about using it well.
+Nurse burnout is usually framed as a wellness problem, so the standard response is a resilience workshop, a meditation app, or a pizza in the break room. At a 25-bed Critical Access Hospital, that response misses the actual mechanism. Your nurses are not burning out because they lack coping skills. They are burning out because the same handful of people keep drawing the hard shifts, and there may be no float pool to spread the load. The one lever a nurse manager reliably controls is the schedule, and this guide is about using it well.
 
 ## What Actually Causes Nurse Burnout in a 25-Bed Hospital?
 
@@ -48,9 +48,9 @@ Burnout research ties chronic overload and unpredictable hours to exhaustion and
 
 ## Why Does Burnout Concentrate on So Few Nurses at a Small Hospital?
 
-At a 25-bed hospital, burnout concentrates because the roster is small and there is no float pool. A staff of 15 to 20 nurses, minus those who genuinely cannot work nights or weekends for health, family, or per-diem reasons, often leaves five to seven people carrying the hardest coverage. When two or three of them absorb most of it, the load is dangerously narrow.
+At a 25-bed hospital, burnout concentrates because the roster is small and there may be no float pool. A staff of 15 to 20 nurses, minus those who genuinely cannot work nights or weekends for health, family, or per-diem reasons, often leaves five to seven people carrying the hardest coverage. When two or three of them absorb most of it, the load is dangerously narrow.
 
-A large hospital spreads night and weekend burden across dozens of nurses and calls a [float pool](/blog/what-is-a-float-pool-nurse) when a gap opens. A Critical Access Hospital has neither cushion. The same names surface every time a weekend needs filling or a shift goes uncovered, and the manager, reaching for whoever reliably says yes, deepens the exact concentration that is burning that nurse out. This is the trap behind [after-hours callout coverage at small hospitals](/blog/after-hours-callout-coverage-small-hospitals): the callout gets filled tonight by the person already carrying the most, and the short-term save compounds the long-term risk.
+A large hospital spreads night and weekend burden across dozens of nurses and calls a [float pool](/blog/what-is-a-float-pool-nurse) when a gap opens. A Critical Access Hospital may have neither cushion. The same names surface every time a weekend needs filling or a shift goes uncovered, and the manager, reaching for whoever reliably says yes, deepens the exact concentration that is burning that nurse out. This is the trap behind [after-hours callout coverage at small hospitals](/blog/after-hours-callout-coverage-small-hospitals): the callout gets filled tonight by the person already carrying the most, and the short-term save compounds the long-term risk.
 
 The stakes are not only human. The [2026 NSI National Health Care Retention Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf) puts national RN turnover at 17.6% and the average cost to replace one staff RN at $60,090. We itemize what losing that nurse actually costs a 25-bed facility, well beyond the national average, in [the real cost of losing one nurse at a rural hospital](/blog/cost-of-losing-a-nurse-rural-hospital). For a roster of 18, one overloaded nurse quietly absorbing overtime until she resigns is both the burnout mechanism and a turnover event the schedule cannot easily recover from. The full playbook for keeping those nurses is in our [rural hospital nurse retention strategies](/blog/nurse-retention-strategies-rural-hospital) guide. Tracking overtime exposure for that small group is the same discipline as [Texas nursing overtime compliance](/blog/texas-nursing-overtime-compliance-cah): watch the running hours on the few, not the average across the many.
 
@@ -156,7 +156,7 @@ You can read the full process on our [nurse scheduling software](/nurse-scheduli
 
 **Q: What is the main cause of nurse burnout in a small hospital?**
 
-At a Critical Access Hospital, the main driver is uneven workload distribution across a small roster: the same few night-and-weekend-eligible nurses draw the hard shifts and unplanned overtime, with no float pool to spread the load. Predictable, fairly distributed scheduling addresses this more directly than a wellness program.
+At a Critical Access Hospital, the main driver is uneven workload distribution across a small roster: the same few night-and-weekend-eligible nurses draw the hard shifts and unplanned overtime, and there may be no float pool to spread the load. Predictable, fairly distributed scheduling addresses this more directly than a wellness program.
 
 **Q: How do you reduce nurse burnout with scheduling?**
 

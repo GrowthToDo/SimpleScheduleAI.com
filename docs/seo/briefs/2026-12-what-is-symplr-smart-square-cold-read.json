@@ -1,0 +1,115 @@
+{
+  "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+  "intent": "both",
+  "sections": [
+    {
+      "heading": "Key Takeaways",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Table of Contents",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Is Symplr Smart Square?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Who Owns Smart Square, and What Changed After symplr Bought It?",
+      "rereadCount": 1,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "How Does Smart Square Scheduling Work?",
+      "rereadCount": 1,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Is Smart Square Go, and Is Smart Square Free?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Is the Difference Between symplr Workforce and Smart Square?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Is Smart Square Different From SmartLinx?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Do Smart Square Reviews Say About Support and Onboarding?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "Which Hospitals and Industries Use Smart Square?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Does Smart Square Cover, and What Stays With the Nurse Manager?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Should You Ask symplr to Show in a Smart Square Demo?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does SimpleScheduleAI Differ From Smart Square?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "What to Do This Week",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Frequently Asked Questions",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "Sources",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    }
+  ],
+  "undefinedTerms": [
+    "AI-native"
+  ],
+  "mondayActions": [
+    "Ask health system staffing or IT office whether an existing contract covers the hospital",
+    "Write down the number of nurses who could pick up the hardest shift",
+    "Pull last month’s census to test the forecast against actual staffing changes",
+    "Send the vendor the eight demo questions and ask for written price, implementation plan and similar hospital reference",
+    "Time the next roster build including callout cover",
+    "Ask to see one real-sized roster built with charge coverage, staff requests, weekend fairness and an unfilled shift",
+    "Confirm which product the contract names after integration"
+  ],
+  "blockedActions": []
+}

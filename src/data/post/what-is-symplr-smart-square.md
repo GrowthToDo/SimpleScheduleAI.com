@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-10-06T00:00:00Z
 updateDate: 2026-11-03T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'What Is Symplr Smart Square? Owner, Go App and Fit for Small Hospitals (2026)'
+title: 'What Is Symplr Smart Square? Scheduling and Reviews'
 excerpt: >
   When a nearby health system runs its nurse schedule in Smart Square, your administrator may ask whether your hospital should too. This is what symplr documents, what it leaves unpublished, and what a 25-bed hospital should ask in a demo.
 image: ~/assets/images/blog/heroes/what-is-symplr-smart-square.webp
@@ -18,7 +18,7 @@ tags:
   - buyers-guide
 metadata:
   canonical: 'https://simplescheduleai.com/blog/what-is-symplr-smart-square'
-  description: 'What symplr Smart Square is, who owns it since AMN sold it in 2025, how its scheduling and Go app work, what symplr does not publish, and what a small hospital should ask in a demo.'
+  description: 'How symplr Smart Square schedules nurses, what reviews say about support, how it differs from symplr Workforce and SmartLinx, and what to ask about pricing.'
 ---
 
 ## Key Takeaways
@@ -27,7 +27,7 @@ metadata:
 - symplr owns it now. AMN Healthcare sold Smart Square to symplr, and [AMN's Q2 2025 earnings release](https://www.sec.gov/Archives/edgar/data/1142750/000114275025000051/amn-ex991x20250630xearning.htm), filed with the SEC, says the sale closed on July 1, 2025. In February 2026, symplr said it is integrating Smart Square and symplr Workforce into a single workforce management platform.
 - On scheduling, symplr claims Smart Square can forecast staffing needs "up to 120 days in advance with 96 percent accuracy". It also describes staff self-scheduling and open shifts that can carry extra pay to get them filled early.
 - Smart Square Go, the staff phone app, is free to download. Both app store listings say it "requires an active Smart Square account", so it only works for someone who already has a Smart Square account.
-- symplr does not publish a price, an implementation timeline, or a Critical Access Hospital reference customer for Smart Square. On [Capterra](https://www.capterra.com/p/275941/Smart-Square/reviews/) it holds 4.6/5 from 19 reviews, a small sample.
+- symplr does not publish a price, an implementation timeline, or a Critical Access Hospital reference customer for Smart Square. On November 3, 2026, [Capterra](https://www.capterra.com/p/275941/Smart-Square/reviews/) showed 4.5/5 from 19 reviews, a small sample.
 
 ## Table of Contents
 
@@ -123,9 +123,9 @@ A hospital does not need Workforce to run Smart Square, according to symplr. The
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">symplr's own product; its Capterra reviews from before 2020 describe an earlier GE version</td>
       </tr>
       <tr class="bg-slate-50">
-        <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Capterra rating, October 2026</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">4.6/5 (19 reviews; small sample)</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">4.1/5 (13 reviews; small sample)</td>
+        <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Capterra rating, November 3, 2026</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">4.5/5 (19 reviews; small sample)</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">3.9/5 (13 reviews; small sample)</td>
       </tr>
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Plan announced February 2026</td>
@@ -142,15 +142,15 @@ Read the Workforce rating with care. Its [Capterra listing](https://www.capterra
 
 The two are aimed at different care settings. symplr sells Smart Square to hospitals and health systems. SmartLinx aims its scheduling at senior care. Its scheduling page headline reads "Smarter Employee Scheduling Software for Senior Care Teams" ([smartlinx.com](https://www.smartlinx.com/solutions/scheduling/)).
 
-SmartLinx is explicit about the market it serves. Its [homepage](https://www.smartlinx.com/) says "Our platform is purpose-built for the senior care ecosystem." Its "Built for Your Operation" menu lists skilled nursing, assisted living, senior living and continuing care among its categories. SmartLinx holds 4.5/5 on Capterra from 6 reviews, a very small sample.
+SmartLinx is explicit about the market it serves. Its [homepage](https://www.smartlinx.com/) says "Our platform is purpose-built for the senior care ecosystem." Its "Built for Your Operation" menu lists skilled nursing, assisted living, senior living and continuing care among its categories. On September 25, 2026, [Capterra](https://www.capterra.com/p/154002/SmartLinx/reviews/) showed SmartLinx at 4.5/5 from 6 reviews, a very small sample.
 
 So the choice between them starts with the care setting. A hospital looking at SmartLinx should ask for a hospital reference customer. If SmartLinx is already on your list, the [SmartLinx alternatives](/blog/smartlinx-alternatives) guide covers where it fits and what to compare it against.
 
 ## What Do Smart Square Reviews Say About Support and Onboarding?
 
-On support, Smart Square's Customer Service sub-score on Capterra is 4.9 out of 5 from 18 reviewer ratings (checked October 2026). On onboarding, the reviews give no time frame. One hospital COO advises spending time up front on installation. The overall rating is 4.6, and 18 of the 19 reviews are dated November 2022.
+On support, Smart Square's Customer Service sub-score on Capterra is 4.9 out of 5 from 18 reviewer ratings (checked October 2026). On onboarding, the reviews give no time frame. One hospital COO advises spending time up front on installation. On November 3, 2026, the overall rating was 4.5 out of 5. Eighteen of the 19 reviews were dated November 2022.
 
-The reviewers' job titles include System Administrator, Labor Management Analyst, Director of Labor Management, and COO. Three work on the nursing side: an RN, a Director of Nursing, and a Clinical Float Pool Manager. None describes a critical access hospital or a hospital of 25 beds or fewer. The quotes below are verbatim, with the reviewer role and date as Capterra shows them.
+The reviewers' job titles include System Administrator, Labor Management Analyst, Director of Labor Management, and COO. Three work on the nursing side: an RN, a Director of Nursing, and a Clinical Float Pool Manager. None describes a critical access hospital or a hospital of 25 beds or fewer. The quotes below are verbatim. Reviewer details are from the October 6, 2026 check. The November 3 check confirmed the quotes were still posted, but the reviewer names and industries were no longer displayed.
 
 On setup, the COO gave this advice in the cons field of a 5-star review:
 
@@ -180,7 +180,7 @@ The newest review, from a hospital RN, flags connections to other tools:
 >
 > Hanna N., RN, Hospital & Health Care, July 15, 2024, Capterra
 
-Balancing staff across units is a multi-unit job. A hospital with one inpatient unit has less to balance, and it fills gaps from a small shared pool of nurses, as [float pool nursing at small hospitals](/blog/float-pool-nursing-small-hospitals) explains. For setup times across scheduling tools, including a Smart Square system administrator's view, see [nurse scheduling software implementation time](/blog/nurse-scheduling-software-implementation-time).
+Balancing staff across units is a multi-unit job. A hospital with one inpatient unit has less to balance, and it can fill gaps with per diem or cross-trained nurses, as [float pool nursing at small hospitals](/blog/float-pool-nursing-small-hospitals) explains. For setup times across scheduling tools, including a Smart Square system administrator's view, see [nurse scheduling software implementation time](/blog/nurse-scheduling-software-implementation-time).
 
 ## Which Hospitals and Industries Use Smart Square?
 
@@ -406,9 +406,9 @@ That cannot be compared from public data, because symplr does not publish Smart 
 
 [9] Smart Square Go listings. [App Store](https://apps.apple.com/us/app/smart-square-go/id6466659922) and [Google Play](https://play.google.com/store/apps/details?id=com.amn.smartsquare&hl=en_US&gl=US). Verified 2026-10-06.
 
-[10] Smart Square on Capterra, 4.6/5 across 19 reviews. [capterra.com/p/275941/Smart-Square/reviews](https://www.capterra.com/p/275941/Smart-Square/reviews/). Rating and quotes verified 2026-10-06.
+[10] Smart Square on Capterra, 4.5/5 across 19 reviews. [capterra.com/p/275941/Smart-Square/reviews](https://www.capterra.com/p/275941/Smart-Square/reviews/). Rating and quotes re-verified 2026-11-03; reviewer details captured 2026-10-06.
 
-[11] symplr Workforce on Capterra, 4.1/5 across 13 reviews. [capterra.com/p/241148/symplr-Workforce/reviews](https://www.capterra.com/p/241148/symplr-Workforce/reviews/). Verified 2026-10-06.
+[11] symplr Workforce on Capterra, 3.9/5 across 13 reviews. [capterra.com/p/241148/symplr-Workforce/reviews](https://www.capterra.com/p/241148/symplr-Workforce/reviews/). Re-verified 2026-11-03.
 
 [12] SmartLinx homepage and scheduling page. [smartlinx.com](https://www.smartlinx.com/) and [smartlinx.com/solutions/scheduling](https://www.smartlinx.com/solutions/scheduling/). Verified 2026-10-06.
 

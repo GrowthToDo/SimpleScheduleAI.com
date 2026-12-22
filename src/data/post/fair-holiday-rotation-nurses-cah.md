@@ -44,7 +44,7 @@ Every nurse manager at a Critical Access Hospital has had this conversation: a n
 
 The root cause is structural. When holidays are assigned through a mix of seniority priority, manager discretion and voluntary swaps, the nurses who ask early or are close to the manager can get the dates they want. Nurses who say nothing, or are new, end up with the unfilled shifts.
 
-At a 25-bed hospital, the problem is magnified because there is no float pool. The same roster covers every inpatient shift, and a holiday still needs a minimum crew on every shift. Every holiday, you need roughly the same number of bodies, which means the same distribution of sacrifice regardless of who is asking.
+At a 25-bed hospital without a float pool, the problem is magnified. The same roster covers every inpatient shift, and a holiday still needs a minimum crew on every shift. Every holiday, you need roughly the same number of bodies, which means the same distribution of sacrifice regardless of who is asking.
 
 <div class="not-prose my-8">
   <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Holiday scheduling without a rotation system</p>

@@ -23,7 +23,7 @@ metadata:
 
 ## Key Takeaways
 
-- A nurse calling out at 2 to 5 AM is one of the most disruptive scheduling events at a Critical Access Hospital, because there is no float pool and no staffing office awake to absorb it.
+- A nurse calling out at 2 to 5 AM is one of the most disruptive scheduling events at a Critical Access Hospital, because there may be no float pool or staffing office to absorb it.
 - A workable callout process has four written parts: a pre-ranked call list, a fixed escalation order, a standing per-diem bench, and a documentation step that satisfies [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
 - Ranking the call list by overtime exposure, credential match, and rotation fairness before the night shift starts converts a 40-minute phone tree into a 3-call sequence.
 - A per-diem bench of 4 to 6 cross-credentialed nurses, contacted on a fixed weekly cadence, is the difference between covering a 2 AM hole internally and paying agency premium rates.
@@ -45,9 +45,9 @@ A nurse calls in sick at 2:40 AM for a shift that starts at 6:45 AM. There is no
 
 ## Why Is an After-Hours Nurse Callout the Hardest Coverage Problem at a Critical Access Hospital?
 
-An after-hours callout is the hardest coverage problem at a small hospital because every buffer that a large facility relies on is absent. There is no float pool to pull from, no night staffing office, no internal agency desk, and often only one or two qualified replacements in the whole county, which is why a small hospital leans on [coverage models built for its size](/blog/float-pool-nursing-small-hospitals) rather than a float pool. The callout has to be solved by one tired person making phone calls.
+An after-hours callout is the hardest coverage problem at a small hospital because it may have none of the buffers a large facility relies on. There may be no float pool, no night staffing office, no internal agency desk, and only one or two qualified replacements in the whole county. A small hospital needs [coverage models built for its size](/blog/float-pool-nursing-small-hospitals). Otherwise the callout has to be solved by one tired person making phone calls.
 
-At a 200-bed hospital, a night callout routes to a staffing office that reassigns a float nurse in minutes. A Critical Access Hospital has none of that infrastructure. The [Flex Monitoring Team](https://www.flexmonitoring.org/) documents that CAHs operate with thin staffing margins by design, because they serve low-volume rural areas where a full float pool is not financially viable. When the one night nurse on a unit calls out, the replacement pool is a list of individual people who are asleep at home.
+At a 200-bed hospital, a night callout routes to a staffing office that reassigns a float nurse in minutes. A Critical Access Hospital may have neither, because a dedicated float role is harder to fund on a small roster. When the one night nurse on a unit calls out, the replacement pool is a list of individual people who are asleep at home.
 
 The problem compounds at night specifically. Daytime callouts have a deep bench of available staff and a manager at her desk. A 2 AM callout has the smallest possible candidate pool, the highest chance of [pushing someone into overtime](/blog/how-to-reduce-nurse-overtime), and the least decision support. This is why after-hours callout coverage, not schedule building, is the operational pain that CAH nurse managers report first.
 

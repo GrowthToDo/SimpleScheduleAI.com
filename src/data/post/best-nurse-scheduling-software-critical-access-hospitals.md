@@ -21,7 +21,7 @@ metadata:
   description: 'Ten nurse scheduling tools compared for a critical access hospital: which ones a nurse manager can run without an IT department, and what Capterra reviewers report.'
 ---
 
-Your CMS surveyor expects a clean staffing record that proves every shift met [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635). Your reality is a nurse manager who builds that record between her own clinical shifts, on a spreadsheet, with only limited IT behind her, often one person or a contracted service, and no float pool to pull from when someone calls in sick. Most scheduling software is sold to the surveyor's fantasy and handed to the manager's reality.
+Your CMS surveyor expects a clean staffing record that proves every shift met [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635). Your reality is a nurse manager who builds that record between her own clinical shifts, on a spreadsheet, with only limited IT behind her, often one person or a contracted service, and perhaps no float pool to pull from when someone calls in sick. Most scheduling software is sold to the surveyor's fantasy and handed to the manager's reality.
 
 This guide compares ten platforms on that exact test. For the broader market split by hospital size, see the [2026 best-of guide](/blog/best-nurse-scheduling-software-2026); for the math on a 25-bed roster, the [25-bed hospital guide](/blog/best-scheduling-software-25-bed-hospital); if your deciding constraint is having no IT department, [nurse scheduling at a rural hospital with no IT department](/blog/nurse-scheduling-no-it-department-rural-hospital); and if nurses sign up for their own shifts, why [self-scheduling needs structural guardrails at a CAH](/blog/self-scheduling-problems-critical-access-hospital).
 
@@ -68,7 +68,7 @@ Evaluating scheduling software for a CAH starts with three constraints a larger 
 
 **Does it produce CMS §485.635 documentation by default?** If you are new to the designation, start with [what a Critical Access Hospital is](/blog/what-is-a-critical-access-hospital). Critical Access Hospitals operate under [CMS Conditions of Participation §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), which require a written staffing plan and a record of who was scheduled and who actually worked, and [FLSA overtime rules for healthcare](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) apply on top of that. The question is whether that auditable record comes out of the system by default, formatted for a surveyor, rather than rebuilt by hand the week the survey notice arrives. For the full survey-documentation playbook, see [staying CMS compliant with nurse scheduling](/blog/how-to-stay-cms-compliant-nurse-scheduling).
 
-**Does it cover a callout without a float pool?** A large hospital absorbs a callout from a float pool or [per diem bench](/blog/best-per-diem-nurse-scheduling-software); a CAH with 15 to 25 nurses usually has neither, so a ranked replacement shortlist that respects FLSA overtime thresholds and credential requirements, surfaced in minutes, is the single most valuable daily feature for a CAH. Rural workforce shortages, documented by [HRSA](https://www.hrsa.gov), make that gap harder to fill the more remote the facility is. If you decide to build a small bench of your own, our guide to [setting up a PRN pool at a critical access hospital](/blog/prn-pool-critical-access-hospital) walks through it step by step.
+**Does it cover a callout without a float pool?** A large hospital absorbs a callout from a float pool or [per diem bench](/blog/best-per-diem-nurse-scheduling-software); a CAH with 15 to 25 nurses may have neither, so a ranked replacement shortlist that respects FLSA overtime thresholds and credential requirements, surfaced in minutes, is the single most valuable daily feature for a CAH. Rural workforce shortages, documented by [HRSA](https://www.hrsa.gov), make that gap harder to fill the more remote the facility is. If you decide to build a small bench of your own, our guide to [setting up a PRN pool at a critical access hospital](/blog/prn-pool-critical-access-hospital) walks through it step by step.
 
 ## How Do All 10 Tools Compare?
 
@@ -117,7 +117,7 @@ Here is how all 10 tools compare on CAH fit before we go deeper. This guide cove
       <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">symplr Smart Square</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Large health systems and multi-facility enterprises</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Capterra: 4.6/5 (19; small sample)</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Capterra: 4.5/5 (19; small sample)</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Months</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Not listed</td>
       </tr>
@@ -310,7 +310,7 @@ For a CAH weighing NurseGrid as a primary scheduling system, two reviewer-flagge
 
 <img src="/images/blog/best-nurse-scheduling-software-critical-access-hospitals/smart-square.webp" alt="symplr Smart Square nurse and staff scheduling platform" width="1200" height="563" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-[symplr Smart Square](/blog/what-is-symplr-smart-square), formerly Avantas Smart Square and acquired by symplr from AMN Healthcare in July 2025, holds 4.6/5 on Capterra (19 reviews; small sample). It is an AI-driven nurse and staff scheduling platform with predictive analytics and a two-time Best in KLAS win for Scheduling: Nurse and Staff (2025 and 2026), the strongest independent quality signal among the enterprise tools here.
+[symplr Smart Square](/blog/what-is-symplr-smart-square), formerly Avantas Smart Square and acquired by symplr from AMN Healthcare in July 2025, holds 4.5/5 on Capterra (19 reviews; small sample). It is an AI-driven nurse and staff scheduling platform with predictive analytics and a two-time Best in KLAS win for Scheduling: Nurse and Staff (2025 and 2026), the strongest independent quality signal among the enterprise tools here.
 
 The positioning points away from a CAH: symplr markets Smart Square as enterprise workforce optimization, and its reviewer base skews to large-system roles with no CAH, rural, or 25-bed-or-fewer reference reviews. The capability is real; it is built for a different scale. One system administrator captured the learning curve.
 
@@ -508,7 +508,7 @@ For a Critical Access Hospital, the decision comes down to one question before b
 <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
   <div class="rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950 p-5">
     <p class="font-bold text-blue-800 dark:text-blue-300 text-sm mb-1">Under 25 beds (CAH)</p>
-    <p class="text-xs text-blue-600 dark:text-blue-400 mb-3">Limited IT, dual-role manager, no float pool</p>
+    <p class="text-xs text-blue-600 dark:text-blue-400 mb-3">Limited IT, dual-role manager, small roster</p>
     <div class="space-y-2">
       <div class="rounded bg-blue-100 dark:bg-blue-900 border border-blue-300 dark:border-blue-700 px-3 py-2">
         <p class="font-semibold text-blue-800 dark:text-blue-300 text-xs">Want managed: SimpleScheduleAI</p>
@@ -565,7 +565,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for large multi-hos
 
 ## What to Do This Week
 
-1. Write down your three operating constraints: only limited IT, a dual-role nurse manager who is also clinical, and no float pool. Those three facts rule out the enterprise platforms here before you open a single demo.
+1. Write down which of these three constraints apply to you: only limited IT, a dual-role nurse manager who is also clinical, and no float pool. Having all three rules out the enterprise platforms here before you open a single demo.
 2. Pull your last CMS §485.635 staffing record and time how long it took to assemble. That number is the documentation burden any tool has to remove, and the baseline for the [ROI calculation](/roi).
 3. If you want to keep scheduling in-house, start with ShiftWizard, and ask TCP whether it would sell and support Aladtec for hospital nursing. Ask each for CAH-scale nursing references and a §485.635 documentation sample.
 4. Ask any vendor on your shortlist one direct question: when a nurse calls out and we have no float pool, what does your system do in the next five minutes?
@@ -613,7 +613,7 @@ Scheduling software is a tool your nurse manager logs into, configures, and runs
 5. Aladtec ratings: 4.5/5 on G2 (94 reviews), 4.6/5 on Capterra (17 reviews; small sample). Vendor: [tcpsoftware.com](https://www.tcpsoftware.com). Verified 2026-07-15.
 6. ShiftWizard ratings: 4.3/5 on G2, 4.4/5 on Capterra (723 reviews). Vendor: [healthstream.com](https://www.healthstream.com). Verified 2026-06-06.
 7. NurseGrid ratings: 4.2/5 on Capterra (13 reviews; small sample). Vendor: [nursegrid.com](https://www.nursegrid.com). Verified 2026-06-06.
-8. symplr Smart Square ratings: 4.6/5 on Capterra (19 reviews; small sample); two-time Best in KLAS (2025, 2026). Vendor: [symplr.com](https://www.symplr.com). Verified 2026-06-06.
+8. symplr Smart Square ratings: 4.5/5 on Capterra (19 reviews; small sample), verified 2026-11-03; two-time Best in KLAS (2025, 2026). Vendor: [symplr.com](https://www.symplr.com), verified 2026-06-06.
 9. QGenda ratings: 4.6/5 on G2 (164 reviews), 4.2/5 on Capterra (68 reviews). Vendor: [qgenda.com](https://www.qgenda.com). Verified 2026-06-06.
 10. ScheduleAnywhere ratings: 4.6/5 on Capterra (61 reviews). Vendor: [tcpsoftware.com](https://www.tcpsoftware.com). Verified 2026-06-06. Critical Access Hospital reference: "How Two Healthcare Facilities Improved Efficiency by Updating Their Scheduling Methods," a vendor-written case study published by AONL in April 2019, which describes Sarah D. Culbertson Memorial Hospital as "a 22-bed Critical Access Hospital." [aonl.org](https://www.aonl.org/system/files/media/file/2019/04/schedule-anywhere-casestudy.pdf). Verified 2026-09-22. TCP's own customer-story page for the hospital now redirects to its general resource library.
 11. M7 Health: [Capterra listing](https://www.capterra.com/p/10037829/M7-Health/) (product ID 10037829) with 0 reviews; no G2 listing found. Vendor: [m7health.com](https://www.m7health.com). The Amy Trainor statement is from an Ochsner Health news release, approximately February 2026, and is a partnership announcement rather than a product review.

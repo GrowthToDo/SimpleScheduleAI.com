@@ -28,7 +28,7 @@ This guide compares 6 Smart Square alternatives for a Critical Access Hospital, 
 ## Key Takeaways
 
 - symplr Smart Square, formerly Avantas Smart Square, is positioned for health systems and the enterprise, with no documented Critical Access Hospital, rural, or 25-bed-or-fewer reference customers. For a Critical Access Hospital, the right alternative is a tool sized to a single 25-bed facility rather than a multi-facility system, runnable without a labor-management analyst.
-- Smart Square holds 4.6/5 on Capterra (19 reviews; small sample).[1] The companion symplr Workforce time-and-attendance product holds 4.1/5 on Capterra (13 reviews; small sample).[2]
+- Smart Square holds 4.5/5 on Capterra (19 reviews; small sample).[1] The companion symplr Workforce time-and-attendance product holds 3.9/5 on Capterra (13 reviews; small sample).[2]
 - Smart Square has real strengths: it won Best in KLAS for Scheduling: Nurse and Staff in both 2025 and 2026, and its predictive-analytics depth is built for large multi-facility systems. Those strengths are aimed at health-system scale, not a single Critical Access Hospital.
 - For a Critical Access Hospital that needs the scheduling handled rather than a more powerful tool to do it itself, SimpleScheduleAI, AI-native nurse scheduling software delivered as a service, is the alternative that builds the schedule for you. For facilities that want self-serve software at a smaller scale, several options below fit a 25-bed roster better than an enterprise platform.
 - Whichever direction you go, ask any vendor for a current reference customer at Critical Access Hospital scale and confirm CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) documentation handling directly, because product pages rarely document single-CAH deployment fit.
@@ -67,7 +67,7 @@ Smart Square is built for large multi-facility health systems, and the documente
 
 <img src="/images/blog/smart-square-alternatives-small-rural-hospitals/SmartSquare.webp" alt="symplr Smart Square enterprise nurse and staff scheduling platform for health systems" width="1200" height="563" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-Smart Square holds 4.6/5 on Capterra (19 reviews; small sample).[1] The overall rating is strong, and the product won Best in KLAS for Scheduling: Nurse and Staff in both 2025 and 2026.[4] The fit question for a Critical Access Hospital is not whether the product is good. It is whether an enterprise platform sizes down to a single 25-bed facility without enterprise overhead, and the public reviewer base does not answer that.
+Smart Square holds 4.5/5 on Capterra (19 reviews; small sample).[1] The overall rating is strong, and the product won Best in KLAS for Scheduling: Nurse and Staff in both 2025 and 2026.[4] The fit question for a Critical Access Hospital is not whether the product is good. It is whether an enterprise platform sizes down to a single 25-bed facility without enterprise overhead, and the public reviewer base does not answer that.
 
 ### What Reviewers Report
 
@@ -93,7 +93,7 @@ The cross-unit visibility that Wanda C. describes is exactly what makes Smart Sq
 
 ## Quick Comparison: Smart Square vs. The Alternatives
 
-The table below covers customer focus, public ratings, and setup time across the six alternatives. Ratings are from Capterra at the time of writing (May 2026). For platforms without dedicated public listings, verify current ratings directly with the vendor. Methodology and verification dates are in the [A Note on Sources](#a-note-on-sources) section.
+The table below covers customer focus, public ratings, and setup time across the six alternatives. Ratings are from Capterra at the time of writing (May 2026), except the Smart Square rating, which was rechecked on November 3, 2026. For platforms without dedicated public listings, verify current ratings directly with the vendor. Methodology and verification dates are in the [A Note on Sources](#a-note-on-sources) section.
 
 <div class="not-prose">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -109,7 +109,7 @@ The table below covers customer focus, public ratings, and setup time across the
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">symplr Smart Square</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Health systems, enterprise multi-facility scheduling</td>
-        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Capterra: 4.6/5 (19 reviews; small sample)</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Capterra: 4.5/5 (19 reviews; small sample)</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
@@ -530,9 +530,9 @@ Related comparison posts: [QGenda alternatives for Critical Access Hospitals](/b
 
 ## Sources
 
-[1] symplr Smart Square Capterra listing: 4.6/5 (19 reviews; small sample). [capterra.com/p/275941](https://www.capterra.com/p/275941/Smart-Square/reviews/). Verified 2026-05-17.
+[1] symplr Smart Square Capterra listing: 4.5/5 (19 reviews; small sample). [capterra.com/p/275941](https://www.capterra.com/p/275941/Smart-Square/reviews/). Verified 2026-11-03.
 
-[2] symplr Workforce Capterra listing: 4.1/5 (13 reviews; small sample). [capterra.com/p/241148](https://www.capterra.com/p/241148/symplr-Workforce/reviews/). Verified 2026-05-17.
+[2] symplr Workforce Capterra listing: 3.9/5 (13 reviews; small sample). [capterra.com/p/241148](https://www.capterra.com/p/241148/symplr-Workforce/reviews/). Verified 2026-11-03.
 
 [3] symplr Smart Square vendor product page. [symplr.com](https://www.symplr.com). Verified 2026-05-17. No documented Critical Access Hospital, rural, or 25-bed-or-fewer reference customers on the product page.
 

@@ -124,7 +124,7 @@ Four criteria separate tools that work at 18 nurses from tools that merely insta
 
 **Healthcare compliance built in.** Hours tracked against the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) while the draft is built, not discovered at payroll. Coverage rules that respect the on-duty requirement for a Critical Access Hospital. A timestamped record of schedule changes.
 
-**Callout coverage from your real roster.** No float pool exists at this size, so the tool must rank replacements from the nurses you actually have, weighing qualifications and overtime exposure. A tool that only builds the grid leaves the 2 a.m. problem untouched, which is why we treat the callout question as the decisive one in [what a nurse schedule generator does and misses](/blog/nurse-schedule-generator).
+**Callout coverage from your real roster.** A hospital this size may have no float pool, so the tool must rank replacements from the nurses you actually have, weighing qualifications and overtime exposure. A tool that only builds the grid leaves the 2 a.m. problem untouched, which is why we treat the callout question as the decisive one in [what a nurse schedule generator does and misses](/blog/nurse-schedule-generator).
 
 Run every candidate through those four. Most of what appears in a general search will fail at least one. That is the market telling you who each product was built for.
 

@@ -145,7 +145,7 @@ No. The forces behind the Chartis findings are reimbursement, payer mix, and vol
 
 **Q: Why does labor cost matter so much at a small hospital?**
 
-Chartis puts human capital at 56% of healthcare costs. At a Critical Access Hospital there is no float pool or staffing office to absorb a gap, so open shifts route to overtime, agency, or the nurses already on the roster. The schedule is what makes that routing decision, which is why a cost conversation eventually reaches it.
+Chartis puts human capital at 56% of healthcare costs. A Critical Access Hospital may have no float pool or staffing office to absorb a gap. Open shifts then go to overtime, agency, or the nurses already on the roster. The schedule is what makes that routing decision, which is why a cost conversation eventually reaches it.
 
 ## Sources
 

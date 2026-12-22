@@ -47,9 +47,9 @@ This post does not cover who works which holiday in the first place. That is a s
 
 ## Why Are Holiday Callouts Harder to Cover at a Small Hospital?
 
-A holiday callout is harder to cover at a small hospital because the usual backup people are busy too. Per-diem nurses travel and see family over the same weeks as everyone else. Most small hospitals have no float pool, meaning a group of nurses who move between units to fill gaps. On a holiday night, the whole backup list may be three or four people, and each of them already has plans.
+A holiday callout is harder to cover at a small hospital because the usual backup people are busy too. Per-diem nurses travel and see family over the same weeks as everyone else. A small hospital may also have no float pool, meaning a group of nurses who move between units to fill gaps. On a holiday night, the whole backup list may be three or four people, and each of them already has plans.
 
-For most of the year, a callout at a [Critical Access Hospital](/critical-access-hospital-scheduling) gets covered by a per-diem nurse or by a full-time nurse taking an extra shift. Over the holidays, both groups shrink at once. A per-diem nurse who will work Christmas may also be on the call list at another hospital nearby. If that hospital calls first, or pays more, your call goes to voicemail. Our guide to [coverage options for hospitals too small for a float pool](/blog/float-pool-nursing-small-hospitals) covers the alternatives in more depth.
+For most of the year, a callout at a [Critical Access Hospital](/critical-access-hospital-scheduling) gets covered by a per-diem nurse or by a full-time nurse taking an extra shift. Over the holidays, both groups shrink at once. A per-diem nurse who will work Christmas may also be on the call list at another hospital nearby. If that hospital calls first, or pays more, your call goes to voicemail. Our guide to [coverage options for a 25-bed hospital](/blog/float-pool-nursing-small-hospitals) compares a float pool with the alternatives.
 
 The numbers are tight too. Say your holiday night shift runs with two licensed nurses and one calls out. You are down to one, with fewer people than usual to call.
 

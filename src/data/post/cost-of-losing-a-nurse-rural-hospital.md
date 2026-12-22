@@ -23,7 +23,7 @@ metadata:
 
 - The cost of nurse turnover is usually quoted as one national number, about $60,090 per bedside RN departure per the [2026 NSI report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf). That figure is only the floor at a small rural hospital.
 - One RN leaving a roughly 25-nurse rural hospital is about 4 percent of the whole nursing staff gone at once. The same departure at a 300-bed system is well under one percent.
-- The role does not fill overnight. It takes about [78 days to fill an RN vacancy](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf), and a Critical Access Hospital has no float pool to cover that gap, so the open shifts fall on overtime, agency rates, and the nurses still on the roster.
+- The role does not fill overnight. It takes about [78 days to fill an RN vacancy](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf), and a Critical Access Hospital may have no float pool to cover that gap. The open shifts then fall on overtime, agency rates, and the nurses still on the roster.
 - Texas Critical Access Hospitals carry the highest RN turnover of the state's three hospital groups, about [18.2 percent](/rural-hospital-nurse-staffing-statistics), so this recurs often enough to plan around as an annual line item.
 - Fair, predictable schedules are a documented retention lever, separate from recruiting. Distributing nights, weekends, and callouts evenly is one of the few turnover drivers a nurse manager can actually control.
 
@@ -37,15 +37,15 @@ metadata:
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-The cost of nurse turnover usually gets quoted as one national figure, somewhere around sixty thousand dollars per departure. That number is real, but it hides what a rural hospital actually lives through when one nurse leaves. At a 25-bed hospital, one RN is a far larger share of the nursing staff than at a 300-bed system, and there is no float pool to absorb the gap.
+The cost of nurse turnover usually gets quoted as one national figure, somewhere around sixty thousand dollars per departure. That number is real, but it hides what a rural hospital actually lives through when one nurse leaves. At a 25-bed hospital, one RN is a far larger share of the nursing staff than at a 300-bed system, and there may be no float pool to absorb the gap.
 
 The math below builds the cost of losing one nurse from the sourced national figure, then layers on the parts a small rural hospital feels most. Every number is either linked to a primary source or labeled as an illustrative estimate at a stated rate.
 
 ## Why Does Losing One Nurse Cost a Rural Hospital More Than a Large System?
 
-Losing one nurse costs a rural hospital more because a single RN is a much larger share of a small staff, and the facility has none of the buffers a large system uses to absorb a departure. At a roughly 25-nurse hospital, one resignation removes about 4 percent of the nursing workforce at once. At a 300-bed system, the same one nurse is well under one percent.
+Losing one nurse costs a rural hospital more because a single RN is a much larger share of a small staff, and the facility may have none of the buffers a large system uses to absorb a departure. At a roughly 25-nurse hospital, one resignation removes about 4 percent of the nursing workforce at once. At a 300-bed system, the same one nurse is well under one percent.
 
-The proportional hit is only half of it. A large hospital has a float pool, a staffing office, and a recruiting pipeline that keeps candidates warm. A Critical Access Hospital serving a low-volume rural area has thin staffing margins by design, which the [Flex Monitoring Team](https://www.flexmonitoring.org/) documents across the CAH program. When one nurse leaves, the replacement pool shrinks to a short list of individual people, and the open shifts get covered by the same nurses who are already on the schedule.
+The proportional hit is only half of it. A large hospital has a float pool, a staffing office, and a recruiting pipeline that keeps candidates warm. A Critical Access Hospital can find it hard to hire. In a 2022 survey by the [Flex Monitoring Team](https://www.flexmonitoring.org/sites/flexmonitoring.umn.edu/files/media/CAH_workforce_during_COVID_Barriers_and_facilitators_for_recruiting_and_retaining_staff_2025.pdf), 94% of the CEOs who answered said nursing staff were difficult to recruit. When one nurse leaves, the replacement pool shrinks to a short list of individual people, and the open shifts get covered by the same nurses who are already on the schedule.
 
 That pressure compounds where the finances are already tight, and Texas has more rural hospitals vulnerable to closure than any other state, as we break down in [the 2026 rural hospital loss data](/articles/rural-hospital-losses-nurse-staffing-cost). This is why turnover reads differently on a rural roster. Texas has [92 critical access hospitals](https://www.ruralhealthinfo.org/states/texas), and its CAHs carry the highest RN turnover of the state's three hospital groups at about [18.2 percent](/rural-hospital-nurse-staffing-statistics), drawn from the Texas DSHS 2024 Hospital Nurse Staffing Study. One departure a year on a small unit is the baseline to plan around.
 
@@ -55,7 +55,7 @@ That pressure compounds where the finances are already tight, and Texas has more
       <p class="text-xs font-bold text-white">25-bed rural hospital</p>
     </div>
     <div class="px-4 py-3">
-      <p class="text-xs text-slate-700 dark:text-slate-300">One RN out of roughly 25 nursing staff is about 4% of the workforce, with no float pool to cover the gap. Illustrative staff size.</p>
+      <p class="text-xs text-slate-700 dark:text-slate-300">One RN out of roughly 25 nursing staff is about 4% of the workforce, and there may be no float pool to cover the gap. Illustrative staff size.</p>
     </div>
   </div>
   <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 overflow-hidden">
@@ -112,7 +112,7 @@ One honest note on the math: the NSI $60,090 already includes some vacancy cover
 
 ## What Does the Open Role Cost While You Recruit?
 
-The open role costs a rural hospital in overtime and agency premiums for as long as it takes to hire, and that window is not short. It takes about [78 days to fill an RN vacancy](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf), roughly 11 weeks. With no float pool, every shift on that vacant line has to be covered by someone at a higher rate or by the staff already on the roster.
+The open role costs a rural hospital in overtime and agency premiums for as long as it takes to hire, and that window is not short. It takes about [78 days to fill an RN vacancy](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf), roughly 11 weeks. Without a float pool, every shift on that vacant line has to be covered by someone at a higher rate or by the staff already on the roster.
 
 Here is the math, with the assumptions stated. A full-time RN line runs about 36 hours a week, three 12-hour shifts. Over the roughly 11-week vacancy, that is about 400 shift-hours to backfill. At a $50 per hour loaded rate, covering those hours at straight time would run about $20,000. Covered on overtime or agency at a $75 per hour premium rate, it runs closer to $30,000. The premium, the extra cost of covering the gap instead of having a nurse in the seat, is about $10,000. This is an illustrative figure at the stated rates only.
 
@@ -166,7 +166,7 @@ The 2026 NSI National Health Care Retention & RN Staffing Report puts the averag
 
 **Q: Why does one nurse leaving hurt a small hospital more?**
 
-At a roughly 25-nurse rural hospital, one RN is about 4 percent of the nursing staff, versus well under one percent at a 300-bed system. A Critical Access Hospital also has no float pool or staffing office, so the nurses already on the roster absorb the open shifts themselves. The same departure lands proportionally harder.
+At a roughly 25-nurse rural hospital, one RN is about 4 percent of the nursing staff, versus well under one percent at a 300-bed system. A Critical Access Hospital may also have no float pool or staffing office. The nurses already on the roster then absorb the open shifts themselves. The same departure lands proportionally harder.
 
 ### Scheduling and Retention
 
@@ -188,7 +188,7 @@ No. SimpleScheduleAI does not recruit and it does not shorten the roughly 78-day
 
 [4] Nurse staffing as a retention factor. [American Nurses Association, Nurse Staffing](https://www.nursingworld.org/practice-policy/nurse-staffing/).
 
-[5] Thin rural staffing margins in the Critical Access Hospital program. [Flex Monitoring Team](https://www.flexmonitoring.org/).
+[5] Critical Access Hospital CEOs on nurse recruitment, 2022 survey (published 2023). [Flex Monitoring Team](https://www.flexmonitoring.org/sites/flexmonitoring.umn.edu/files/media/CAH_workforce_during_COVID_Barriers_and_facilitators_for_recruiting_and_retaining_staff_2025.pdf).
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling service built for Critical Access Hospitals in Texas. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy (Operations and Marketing). His work focuses on workforce optimization and scheduling operations for small and rural hospitals._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)

@@ -5,69 +5,69 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:05.811Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:04.124Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:07.222Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:04.407Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:09.487Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:05.618Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:09.523Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:05.637Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:09.523Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:05.637Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:09.524Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:05.637Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:09.525Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:05.639Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-10-06T12:46:09.526Z",
-      "contentHash": "569e876d40a768ba4170680ca9224c1edc77b7784f41027cfd119f7af98f4bac"
+      "checkedAt": "2026-12-22T16:58:05.640Z",
+      "contentHash": "c12f940594bd51e3dc93b44c3dfff5e3fd47ad21f22349984a472b55a739abe4"
     }
   },
   "recorded": {
     "proofread": {
       "value": "READY",
-      "setBy": "feature-dev:code-reviewer",
-      "setAt": "2026-10-06T12:46:01.240Z",
-      "contentHash": "0523352e5400529f01cdc99db59b29ec659f3e45d7af52434a3dbeed9719eb9c"
+      "setBy": "third_proofread",
+      "setAt": "2026-12-22T16:58:44.732Z",
+      "contentHash": "f0dba99de3ae0277f06611faaf95edda6dc69d89a43ad910ae06b00554fd871e"
     },
     "factCheck": {
       "value": "PASS",
-      "setBy": "general-purpose-factcheck",
-      "setAt": "2026-10-06T12:46:03.125Z",
-      "contentHash": "0523352e5400529f01cdc99db59b29ec659f3e45d7af52434a3dbeed9719eb9c"
+      "setBy": "third_factcheck",
+      "setAt": "2026-12-22T16:58:44.865Z",
+      "contentHash": "f0dba99de3ae0277f06611faaf95edda6dc69d89a43ad910ae06b00554fd871e"
     },
     "founderApproval": {
       "value": "YES",
       "setBy": "founder",
-      "setAt": "2026-10-06T12:46:04.449Z",
-      "contentHash": "0523352e5400529f01cdc99db59b29ec659f3e45d7af52434a3dbeed9719eb9c"
+      "setAt": "2026-12-22T17:12:46.761Z",
+      "contentHash": "f0dba99de3ae0277f06611faaf95edda6dc69d89a43ad910ae06b00554fd871e"
     },
     "imageEyeball": {
       "value": "OK",
       "setBy": "founder",
-      "setAt": "2026-10-07T17:12:16.718Z",
-      "contentHash": "0523352e5400529f01cdc99db59b29ec659f3e45d7af52434a3dbeed9719eb9c"
+      "setAt": "2026-12-22T17:12:46.708Z",
+      "contentHash": "f0dba99de3ae0277f06611faaf95edda6dc69d89a43ad910ae06b00554fd871e"
     },
     "indexNow": {
       "value": "DONE",
@@ -80,6 +80,12 @@
       "setBy": "main-session",
       "setAt": "2026-10-07T17:12:18.126Z",
       "contentHash": "0523352e5400529f01cdc99db59b29ec659f3e45d7af52434a3dbeed9719eb9c"
+    },
+    "founderQuestions": {
+      "value": "WAIVED",
+      "setBy": "founder",
+      "setAt": "2026-12-22T17:12:46.656Z",
+      "contentHash": "f0dba99de3ae0277f06611faaf95edda6dc69d89a43ad910ae06b00554fd871e"
     }
   },
   "overrides": [],
@@ -88,45 +94,49 @@
       "version": 1,
       "intent": "both",
       "parts": {
-        "comprehension": 80.8,
-        "headings": 84.6,
-        "actionability": 37.5,
-        "attention": 92.3
+        "comprehension": 96.9,
+        "headings": 100,
+        "actionability": 100,
+        "attention": 68.8
       },
-      "overall": 72,
+      "overall": 92.3,
       "counts": {
-        "sections": 13,
-        "rereads": 10,
-        "undefinedTerms": 5,
-        "headingsAnswered": 11,
-        "mondayActions": 3,
-        "blockedActions": 5,
-        "quitPoints": 1
+        "sections": 16,
+        "rereads": 2,
+        "undefinedTerms": 1,
+        "headingsAnswered": 16,
+        "mondayActions": 7,
+        "blockedActions": 0,
+        "quitPoints": 5
       },
       "icp": "DON at a 25-bed rural hospital, reading once on a phone",
       "publishDate": "2026-10-06T00:00:00Z",
       "postType": "comparison",
       "observations": {
-        "undefinedTerms": [
-          "GE-era predecessor (symplr Workforce table row and the paragraph under it)",
-          "single sign-on (SSO) and Active Directory (login FAQ)",
-          "\"what the patent covers\" (demo question 6)",
-          "Balanced / Fairness Optimized / Cost Optimized drafts",
-          "Fit labels \"Ask for a reference\" vs \"Test first\" vs \"Ask first\""
-        ],
+        "undefinedTerms": ["AI-native"],
         "mondayActions": [
-          "Write down how many nurses could actually take my hardest-to-fill shift",
-          "Pull last month's census and mark the nights two admissions changed staffing",
-          "Save the seven demo questions in case my administrator brings up Smart Square"
+          "Ask health system staffing or IT office whether an existing contract covers the hospital",
+          "Write down the number of nurses who could pick up the hardest shift",
+          "Pull last month’s census to test the forecast against actual staffing changes",
+          "Send the vendor the eight demo questions and ask for written price, implementation plan and similar hospital reference",
+          "Time the next roster build including callout cover",
+          "Ask to see one real-sized roster built with charge coverage, staff requests, weekend fairness and an unfilled shift",
+          "Confirm which product the contract names after integration"
         ],
-        "blockedActions": [
-          "Ask your staffing or scheduling office for the correct sign-in link: at a 25-bed hospital the scheduling office is me",
-          "Ask what the patent covers: the post does not say why the patent matters to my decision",
-          "Show symplr a month of census swings and ask how the forecast performs: no guidance on what a good or bad answer sounds like",
-          "Time one schedule build and compare against what each option leaves on your desk: no Smart Square time to compare against",
-          "Ask whether a health system you belong to licenses Smart Square: does not apply to a standalone hospital, and nothing replaces it for that case"
-        ],
+        "blockedActions": [],
         "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Table of Contents",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
           {
             "heading": "What Is Symplr Smart Square?",
             "rereadCount": 0,
@@ -137,12 +147,12 @@
             "heading": "Who Owns Smart Square, and What Changed After symplr Bought It?",
             "rereadCount": 1,
             "answeredItsQuestion": true,
-            "quitHere": false
+            "quitHere": true
           },
           {
             "heading": "How Does Smart Square Scheduling Work?",
             "rereadCount": 1,
-            "answeredItsQuestion": false,
+            "answeredItsQuestion": true,
             "quitHere": false
           },
           {
@@ -153,7 +163,7 @@
           },
           {
             "heading": "What Is the Difference Between symplr Workforce and Smart Square?",
-            "rereadCount": 2,
+            "rereadCount": 0,
             "answeredItsQuestion": true,
             "quitHere": false
           },
@@ -161,37 +171,37 @@
             "heading": "How Is Smart Square Different From SmartLinx?",
             "rereadCount": 0,
             "answeredItsQuestion": true,
-            "quitHere": true
-          },
-          {
-            "heading": "What Do Smart Square Reviews Say About Support and Onboarding?",
-            "rereadCount": 1,
-            "answeredItsQuestion": false,
             "quitHere": false
           },
           {
+            "heading": "What Do Smart Square Reviews Say About Support and Onboarding?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
             "heading": "Which Hospitals and Industries Use Smart Square?",
-            "rereadCount": 1,
+            "rereadCount": 0,
             "answeredItsQuestion": true,
             "quitHere": false
           },
           {
             "heading": "What Does Smart Square Cover, and What Stays With the Nurse Manager?",
-            "rereadCount": 1,
+            "rereadCount": 0,
             "answeredItsQuestion": true,
             "quitHere": false
           },
           {
             "heading": "What Should You Ask symplr to Show in a Smart Square Demo?",
-            "rereadCount": 1,
+            "rereadCount": 0,
             "answeredItsQuestion": true,
             "quitHere": false
           },
           {
             "heading": "How Does SimpleScheduleAI Differ From Smart Square?",
-            "rereadCount": 1,
+            "rereadCount": 0,
             "answeredItsQuestion": true,
-            "quitHere": false
+            "quitHere": true
           },
           {
             "heading": "What to Do This Week",
@@ -201,14 +211,20 @@
           },
           {
             "heading": "Frequently Asked Questions",
-            "rereadCount": 1,
+            "rereadCount": 0,
             "answeredItsQuestion": true,
-            "quitHere": false
+            "quitHere": true
+          },
+          {
+            "heading": "Sources",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
           }
         ]
       },
-      "scoredAt": "2026-10-06T10:00:30.190Z",
-      "contentHash": "eb1e100179ee2478ffd8656f2c3c1561c7a639ed43e21241c9ea2a59785b3af2"
+      "scoredAt": "2026-12-22T16:58:44.596Z",
+      "contentHash": "f0dba99de3ae0277f06611faaf95edda6dc69d89a43ad910ae06b00554fd871e"
     }
   }
 }
