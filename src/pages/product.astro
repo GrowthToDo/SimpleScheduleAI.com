@@ -4,6 +4,7 @@ import SchemaOrg from '~/components/common/SchemaOrg.astro';
 import DarkHero from '~/components/widgets/DarkHero.astro';
 import SchedulerDemoSection from '~/components/widgets/SchedulerDemoSection.astro';
 import ProductFlow from '~/components/widgets/ProductFlow.astro';
+import PortalFlow from '~/components/widgets/PortalFlow.svelte';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
@@ -355,6 +356,30 @@ const softwareAppSchema = {
         Illustrative screens with sample data. The <a href="/simulator" class="text-primary underline"
           >interactive demo</a
         > runs a simplified engine.
+      </p>
+    </div>
+  </section>
+
+  <!-- Nurse portal and manager screen: a leave request becomes an open shift -->
+  <section class="bg-page">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div class="max-w-2xl" data-reveal>
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Your nurses and you</p>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+          How does a leave request turn into a covered shift?
+        </h2>
+        <p class="mt-4 text-lg text-muted">
+          Nurses use a portal in their phone's browser. When you approve a leave request, the app opens up those shifts
+          and tells the nurses who can work them. You choose who takes each one.
+        </p>
+      </div>
+      <div class="mt-10">
+        <PortalFlow client:visible />
+      </div>
+      <p class="mx-auto mt-8 max-w-3xl text-center text-xs text-muted">
+        Illustration with sample names. Nurses hear about open shifts inside the portal; the app never sends texts or
+        calls. Leave that starts soon (within 7 days, a setting you can change) becomes a callout instead, and you get a
+        ranked list of up to 3 eligible nurses to call.
       </p>
     </div>
   </section>
