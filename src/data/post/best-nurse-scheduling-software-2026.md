@@ -234,13 +234,13 @@ The eight platforms worth evaluating for nurse scheduling in 2026 are SimpleSche
 
 <img src="/images/blog/best-nurse-scheduling-software-2026/SimpleScheduleAI.webp" alt="SimpleScheduleAI AI-native nurse scheduling interface" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is an AI-native nurse scheduling service rather than self-serve software: the AI builds the weekly schedule from your roster, a scheduling specialist checks it, and the nurse manager approves. FLSA overtime threshold tracking, a log of every schedule change, and charge nurse coverage rules are built into the scheduling logic, and when a nurse calls out the team surfaces a ranked shortlist of qualified, available, non-overtime staff within minutes.
+SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is an AI-native nurse scheduling service rather than self-serve software: the AI builds the weekly schedule from your roster, a scheduling specialist checks it, and the nurse manager approves. FLSA overtime threshold tracking, a log of every schedule change, and charge nurse coverage rules are built into the scheduling logic, and when a nurse calls out the team surfaces a ranked shortlist of qualified, available staff within minutes, those not into overtime first.
 
 **Best for:** Critical Access Hospitals where the nurse manager is also clinically active and scheduling is a weekly time drain.
 
 **Key advantages:**
 
-- Eliminates 8-12 hours per week of scheduling work from the nurse manager
+- Takes the schedule building off the nurse manager
 - No IT setup or configuration required - first schedule inside two weeks
 - A log of every schedule change. The service does not produce CMS reports
 
@@ -523,7 +523,7 @@ Hospital size determines the right scheduling platform more than any other varia
 
 ## How Does SimpleScheduleAI Fit in This Landscape?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas under 50 beds. It does not compete with UKG, QGenda, or the other enterprise platforms; it serves the specific segment where the nurse manager is also clinically active, scheduling consumes more weekly time than she can afford, and self-serve software has not solved the problem. You send us your roster via Excel. Our AI builds the weekly schedule using fairness, overtime, and compliance rules, our scheduling team checks it, and you approve. When a nurse calls out, you get a ranked shortlist of qualified, available, non-overtime staff within minutes instead of two hours of phone calls. If you're currently building schedules in a spreadsheet, our [nurse scheduling software vs. Excel breakdown](/blog/nurse-scheduling-software-vs-excel) walks through where Excel stops working at the CAH scale.
+SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas under 50 beds. It does not compete with UKG, QGenda, or the other enterprise platforms; it serves the specific segment where the nurse manager is also clinically active, scheduling consumes more weekly time than she can afford, and self-serve software has not solved the problem. You send us your roster via Excel. Our AI builds the weekly schedule using fairness, overtime, and compliance rules, our scheduling team checks it, and you approve. When a nurse calls out, you get a ranked shortlist of qualified, available staff, those not into overtime first, within minutes instead of two hours of phone calls. If you're currently building schedules in a spreadsheet, our [nurse scheduling software vs. Excel breakdown](/blog/nurse-scheduling-software-vs-excel) walks through where Excel stops working at the CAH scale.
 
 It is not the right fit for every hospital. If your facility has 75+ beds, a dedicated scheduling administrator, or needs deep EHR integration, one of the mid-market platforms will serve you better; if you are a small CAH in Texas where the nurse manager is also on the floor half the week, it is worth a conversation. [Try the scheduling demo](/simulator). For more on CAH compliance, Texas staffing rules, and callout coverage, see our [Critical Access Hospital Scheduling Guide](/critical-access-hospital-scheduling), and for a feature-by-feature evaluation framework across all platforms, our [nurse scheduling software hub](/nurse-scheduling-software).
 

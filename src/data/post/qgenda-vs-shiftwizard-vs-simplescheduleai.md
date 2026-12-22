@@ -165,7 +165,7 @@ Two needs come up in every conversation with a small-hospital nurse manager, and
 
 **A plan for the callout at 3 a.m.** Every product here will show you an open shift. The question at a small hospital is which of the four people who could cover it you should call first. That depends on who is near overtime, who is signed off for the unit, and who can take charge if the nurse who called out was holding it. Working that out by hand at 3 a.m., on a phone, is where the hours go. Our own interviews with more than 30 nurse managers put scheduling at 8 to 12 hours a week when built by hand, with covering callouts the largest single piece ([how that week breaks down](/blog/nurse-manager-scheduling-time-breakdown)).
 
-SimpleScheduleAI is built around both. The rules for each of your units are mapped at onboarding, and the engine counts a nurse working outside her home unit as a cost rather than treating each department as its own separate roster. And a callout produces a ranked shortlist of replacements with the reason for each name, ordered so nurses who are not yet into overtime come before those who are. Agency nurses are flagged as a last resort. The nurse manager still picks up the phone. What the shortlist takes away is the guesswork about who to try first.
+SimpleScheduleAI handles the second, not the first: a nurse is scheduled to one unit per shift. The rules for each of your units are mapped at onboarding, and the engine counts a nurse working outside her home unit as a cost. A callout produces a ranked shortlist of replacements with the reason for each name, ordered so nurses who are not yet into overtime come before those who are. Agency nurses are flagged as a last resort. The nurse manager still picks up the phone. What the shortlist takes away is the guesswork about who to try first.
 
 ## Who Should Not Buy SimpleScheduleAI?
 
@@ -239,7 +239,7 @@ Six questions separate these products faster than any feature list. Ask each ven
 Here are SimpleScheduleAI's answers to the same six, in the same order.
 
 1. A scheduling team outside the hospital builds it in week six and every week after.
-2. Cross-department cover is set up during onboarding as part of your rules.
+2. We cannot show it: a nurse is scheduled to one unit per shift. Cross-trained units are set up during onboarding.
 3. A callout returns a ranked shortlist with the reason for each name, and says plainly when nobody left can take charge.
 4. The price is flat and published, so first-year cost is that price plus 1 to 2 hours of review a week.
 5. Onboarding takes 3 to 5 business days, and the first schedule arrives inside two weeks.

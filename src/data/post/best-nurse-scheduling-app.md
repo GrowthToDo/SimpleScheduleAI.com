@@ -205,7 +205,7 @@ SimpleScheduleAI is not a traditional app, and the distinction is deliberate. It
 - Not a self-serve scheduling app. If your hospital wants to build and manage schedules internally, this is not the right fit
 - Designed for small facilities. Not built for large hospitals or multi-site systems
 
-**Verdict:** The strongest option for a small hospital that wants all four layers handled and minimal time in any scheduling tool. Walk the cycle on [how it works](/how-it-works).
+**Verdict:** The strongest option for a small hospital that wants the scheduling handled and minimal time in any scheduling tool. Walk the cycle on [how it works](/how-it-works).
 
 **Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees.
 
@@ -397,7 +397,7 @@ A great app that knows nothing about nursing moves the coordination problem to y
 4. **Ask three nurses to show you the app on their phones.** If they check schedules through screenshots someone texts them instead, adoption has already failed, whatever the feature list says.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">All four layers handled. No app to run.</p>
+  <p class="text-lg font-semibold text-default mb-2">Schedules built for you. No app to run.</p>
   <p class="text-muted text-sm mb-6">SimpleScheduleAI builds fair schedules for your manager to approve from any device. Flat pricing, first schedule inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

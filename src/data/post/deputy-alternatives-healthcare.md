@@ -168,7 +168,7 @@ The hospital installs nothing. The nurse manager sends the roster in Excel. The 
 **Key advantages:**
 
 - Charge coverage, ICU and ER competency, and minimum rest are among the 14 safety rules checked on every draft before it reaches the nurse manager.
-- Callouts get a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible.
+- Callouts get a ranked shortlist in under two minutes. Agency is listed last, nurses who would stay under 40 hours this week come before those who would not, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible.
 - Each nurse's running hours are tracked against the 40-hour weekly FLSA overtime threshold while the draft is built.
 - Every schedule change is logged with what changed and when, and the record is available on request.
 - No software to install or configure. Onboarding takes 3 to 5 business days, and the first schedule lands inside two weeks.
@@ -373,7 +373,7 @@ SimpleScheduleAI is purpose-built for clinical nurse scheduling, and Deputy is a
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Overtime</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Overtime warnings (beta), with a "Schedule anyway" option</td>
-        <td class="py-3 text-primary">Running hours against the 40-hour weekly FLSA threshold; straight-time nurses ranked first</td>
+        <td class="py-3 text-primary">Running hours against the 40-hour weekly FLSA threshold; straight-time nurses ranked before overtime, agency last</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Callout replacement</td>

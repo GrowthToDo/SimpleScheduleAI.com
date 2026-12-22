@@ -226,7 +226,7 @@ Per diem scheduling has specific requirements that differ from full-time nurse s
 
 <img src="/images/blog/best-per-diem-nurse-scheduling-software/SimpleScheduleAI.webp" alt="SimpleScheduleAI per diem nurse scheduling dashboard for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) designed for Critical Access Hospitals where per diem nurses are a structural component of the roster, not an exception. Per diem availability is tracked alongside full-time scheduling, including which PRN staff still owe their availability for the next cycle, and the system schedules and ranks against it. Replacement call lists cross-reference current-period hours against the 40-hour weekly FLSA overtime threshold before surfacing names. The nurse manager receives a list of available per diem nurses sorted by lowest overtime risk first.
+SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) designed for Critical Access Hospitals where per diem nurses are a structural component of the roster, not an exception. Per diem availability is tracked alongside full-time scheduling, including which PRN staff still owe their availability for the next cycle, and the system schedules and ranks against it. Replacement call lists cross-reference current-period hours against the 40-hour weekly FLSA overtime threshold before surfacing names. The nurse manager receives a list of available per diem nurses with nurses who would stay under overtime listed first.
 
 **Best for:** Critical Access Hospitals where per diem nurses fill a large share of weekly shift coverage and the nurse manager needs callout replacements identified in under two minutes with no manual overtime calculation.
 
@@ -554,7 +554,7 @@ At a 25-bed CAH, these three problems interact every time there is a callout eve
 
 A scheduling tool can treat per diem nurses as a secondary input, when at a small hospital they are a primary coverage mechanism. SimpleScheduleAI was built for CAHs where per diem staff are a large share of weekly coverage, which means the system treats per diem availability with the same reliability requirements as full-time scheduling.
 
-Per diem availability is maintained centrally alongside full-time scheduling. When a callout event occurs, the system generates a ranked shortlist that includes both full-time and per diem nurses, sorted by current-week hours against the FLSA overtime threshold. The nurse manager sees who is available and who represents the lowest overtime risk, in order, without running a manual calculation.
+Per diem availability is maintained centrally alongside full-time scheduling. When a callout event occurs, the system generates a ranked shortlist that includes both full-time and per diem nurses, with nurses who would stay under the FLSA overtime threshold listed first. The nurse manager sees who is available and who represents the lowest overtime risk, in order, without running a manual calculation.
 
 Every per diem shift filled through a callout is recorded in the audit trail alongside the scheduled shifts, and the audit trail comes with each cycle's schedule. There is no separate documentation step for per diem coverage.
 
@@ -573,7 +573,7 @@ Competency requirements for the unit are applied before a per diem nurse is offe
 
 3. **Calculate your per diem overtime spend last quarter.** Pull payroll data for per diem nurses and flag any shift that triggered overtime pay. If the pattern shows managers approving overtime without knowing the nurse was at risk, the callout process is the cause.
 
-4. **Request a demo of SimpleScheduleAI and ask specifically about per diem management.** Ask how the replacement list handles mixed full-time and per diem rosters, how overtime thresholds are tracked per nurse, and how per diem shifts are documented for CMS. See [how the service works](/how-it-works), or get in touch via the [contact page](/contact).
+4. **Request a demo of SimpleScheduleAI and ask specifically about per diem management.** Ask how the replacement list handles mixed full-time and per diem rosters, how overtime thresholds are tracked per nurse, and how per diem shifts are recorded. See [how the service works](/how-it-works), or get in touch via the [contact page](/contact).
 
 5. **If you want a self-serve tool, request an Aladtec trial.** Use your actual per diem roster of 5-15 nurses and configure the availability and open-shift notification settings. Measure whether your per diem nurses update their own availability often enough for the tool to be reliable.
 

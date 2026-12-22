@@ -49,7 +49,7 @@ Many critical access hospital nurse managers spend 8 to 12 hours a week on sched
 
 AI changes the workflow fundamentally. Instead of a tool the manager uses to build a schedule, [AI nurse scheduling](/ai-nurse-scheduling) generates the schedule itself, as a draft the manager reviews and approves.
 
-The practical difference: a nurse manager using traditional scheduling software still builds the draft by hand, enforces the constraints, and checks for overtime and coverage gaps, only in a faster interface. With AI-assisted scheduling, the manager reviews three AI-generated draft options and makes final adjustments.
+The practical difference: a nurse manager using traditional scheduling software still builds the draft by hand, enforces the constraints, and checks for overtime and coverage gaps, only in a faster interface. With AI-assisted scheduling, the manager reviews the AI-generated draft options and makes final adjustments.
 
 For [healthcare staff scheduling](/critical-access-hospital-scheduling) at a 25-bed critical access hospital with no dedicated scheduling staff, this difference (building by hand versus reviewing finished drafts) is the operational impact that matters.
 
@@ -153,7 +153,7 @@ One honest limitation: the scheduling engine does not learn your facility on its
 
 Pricing is flat by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. See [how it works](/how-it-works) for the full build-and-approve flow.
 
-This is not the right fit for every hospital. If your CAH already has a scheduling coordinator with software that works, or you are over 50 beds or outside Texas, an enterprise platform is the better path. We will tell you that on the first call.
+This is not the right fit for every hospital. If your CAH already has a scheduling coordinator with software that works, or you are over 25 beds or outside Texas, an enterprise platform is the better path. We will tell you that on the first call.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>

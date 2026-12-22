@@ -171,7 +171,7 @@ The core requirements are simpler than enterprise software suggests:
           Generic, configured by the buyer
         </td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-700 dark:text-slate-300">
-          FLSA thresholds and CMS §485.635 built in
+          FLSA 40-hour threshold and a change log built in
         </td>
       </tr>
     </tbody>
@@ -184,7 +184,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service designed specifically 
 
 Setup starts with an Excel upload of the existing nurse roster. No IT integration, no EHR connection, no custom configuration project. The service is operational in 3 to 5 business days. Every schedule cycle, the nurse manager receives [AI-drafted schedule options](/ai-nurse-scheduling), a Fairness Optimized one and, when it saves money without losing coverage, a Cost Optimized one, reviews and approves the one that fits, and publishes. When a nurse calls out, the system surfaces a ranked replacement shortlist ordered by overtime status, with competency level shown. For the full build-and-approve flow, see [how it works](/how-it-works). See the AI build a CAH-scale schedule and track overtime live in the [interactive simulator](/simulator).
 
-The 40-hour weekly FLSA overtime threshold is tracked automatically. Approaching-threshold alerts flag before a schedule is posted, not after the hours are worked. Every schedule change is logged automatically. The service does not produce CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports.
+The 40-hour weekly FLSA overtime threshold is tracked automatically. Hours past the threshold are flagged before a schedule is posted, not after the hours are worked. Every schedule change is logged automatically. The service does not produce CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports.
 
 The limitations are real and worth stating: SimpleScheduleAI is not built for hospitals over 50 beds, facilities with complex EHR integration requirements, or organizations that need deep payroll system integration. For those facilities, enterprise platforms designed for their scale are the right evaluation path. For a 20-bed CAH in rural Texas with a nurse manager doing double duty, the tool needs to fit the context, not the other way around.
 

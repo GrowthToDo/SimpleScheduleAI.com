@@ -91,7 +91,7 @@ This matters when you turn FTEs into people. In the example above, 4.79 FTEs of 
 
 One honest limitation: SimpleScheduleAI does not calculate a relief factor or set your FTE budget. That stays with the nurse manager and finance. SimpleScheduleAI is an AI-native nurse scheduling service for [critical access hospital scheduling](/critical-access-hospital-scheduling): AI builds your schedule, our scheduling team checks it, you approve.
 
-What it does is schedule the nurses you have. It never places a nurse on a day of approved leave. Any shift it cannot cover from your roster comes back marked, with the reason. If your relief factor is too low, those marked shifts are where it shows up. The full cycle is on [how it works](/how-it-works), and our guide to [AI nurse scheduling](/ai-nurse-scheduling) explains how the drafts are built.
+What it does is schedule the nurses you have. It never starts a nurse's shift on a day of approved leave. Any shift it cannot cover from your roster comes back marked, with the reason. If your relief factor is too low, those marked shifts are where it shows up. The full cycle is on [how it works](/how-it-works), and our guide to [AI nurse scheduling](/ai-nurse-scheduling) explains how the drafts are built.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -110,7 +110,7 @@ What it does is schedule the nurses you have. It never places a nurse on a day o
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">A schedule built from the nurses you actually have</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI never schedules a nurse on approved leave, and shows you any shift your roster cannot cover, with the reason.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI never starts a shift on a nurse's approved leave day, and shows you any shift your roster cannot cover, with the reason.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

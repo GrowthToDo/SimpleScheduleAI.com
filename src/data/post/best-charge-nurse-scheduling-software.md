@@ -120,7 +120,7 @@ The table below reports what each vendor documents on its own website, checked i
       <tr>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">SimpleScheduleAI</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Texas hospitals of 25 beds or fewer</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Charge qualification is one of 13 rules the schedule must satisfy before a draft reaches you</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Charge qualification is one of 14 safety rules every draft is checked against; a charge gap needs a stated reason before it posts</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Ranked, with charge qualification weighted in; says so plainly when nobody available qualifies, rather than offering an invalid name</td>
       </tr>
       <tr>
@@ -179,12 +179,12 @@ Reviewed below in the order a small hospital should consider them, starting with
 
 SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-software), delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Texas hospitals of 25 beds or fewer, which is why charge coverage is a rule in the engine rather than a configuration exercise.
 
-**Best for:** Nurse managers at small hospitals who want charge coverage settled on every draft without maintaining the rules themselves.
+**Best for:** Nurse managers at small hospitals who want charge coverage checked on every draft without maintaining the rules themselves.
 
 **Key advantages:**
 
-- Charge qualification is one of 13 rules a draft must satisfy, so a shift needing charge is never filled by a nurse the roster has not cleared for it.
-- The hardest charge shifts are built first. Weekend charge comes before weekday charge, and both come before nights and regular days, because leaving them until last is how gaps happen.
+- Charge qualification is one of 14 safety rules every draft is checked against, so a nurse the roster has not cleared is never counted as the charge nurse.
+- The ICU and ER charge shifts are built first. Weekend charge comes before weekday charge, and both come before nights and regular days, because leaving them until last is how gaps happen.
 - Charge-qualified nurses are spread across shifts rather than bunched onto the same one, so the small qualified group is not all working the same day.
 - When a callout removes the charge nurse and nobody available is charge-qualified, the system says exactly that instead of offering a name that will not work. Charge qualification is weighted into the replacement ranking, alongside overtime risk.
 
@@ -410,8 +410,8 @@ Deputy is the one to approach most carefully for clinical use. It schedules peop
 5. If the honest answer is that your charge coverage depends on one person remembering, that is the gap the SimpleScheduleAI [critical access hospital scheduling](/critical-access-hospital-scheduling) service is built to close, and the [AI nurse scheduling](/ai-nurse-scheduling) overview explains how each draft gets built before anyone reviews it.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Charge covered on every shift, before you see the draft</p>
-  <p class="text-muted text-sm mb-6">Charge qualification is one of 13 rules every draft has to satisfy. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
+  <p class="text-lg font-semibold text-default mb-2">Charge cover checked on every shift, before you see the draft</p>
+  <p class="text-muted text-sm mb-6">Charge qualification is one of 14 safety rules every draft is checked against. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

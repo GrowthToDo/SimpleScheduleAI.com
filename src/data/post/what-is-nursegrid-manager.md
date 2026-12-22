@@ -284,7 +284,7 @@ Put the five demo questions above to SimpleScheduleAI and the answers are these.
       <tr class="bg-slate-50">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Coverage gap before publish</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Red cell per position; publishing still allowed</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Every draft arrives with any short shift listed and the reason it is short. A draft that breaks a rest, hours or charge rule is fixed before the manager sees it</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Every draft arrives with any short shift listed and the reason it is short. A draft that breaks a rest or hours rule is fixed, and an unfilled charge shift is named, before the manager sees it</td>
       </tr>
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Charge nurse on every shift</td>
@@ -299,7 +299,7 @@ Put the five demo questions above to SimpleScheduleAI and the answers are these.
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Weekend and night fairness over time</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Not documented</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Weekend history carries across periods so the same nurses do not land every weekend; per-nurse counts sent on request</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">A weekend limit on each schedule, with last period's weekends used to break ties; per-nurse counts sent on request</td>
       </tr>
       <tr class="bg-slate-50">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Overtime before posting</td>

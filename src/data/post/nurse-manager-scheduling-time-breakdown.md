@@ -124,9 +124,9 @@ SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling
 
 **Schedule building:** The AI generates draft schedule options each cycle based on the facility's shift rules and compliance requirements, and our scheduling team checks every draft. The nurse manager's role becomes review and approval instead of a 4 to 6 hour construction session.
 
-**Securing cover:** When a nurse calls out, the system generates the top 3 replacement candidates with reasons, drawn from available, qualified nurses and filtered by overtime status. You call from a shortlist instead of working down the roster.
+**Securing cover:** When a nurse calls out, the system generates up to 3 replacement candidates with reasons, drawn from available, qualified nurses and ranked by overtime status. You call from a shortlist instead of working down the roster.
 
-**Entering and distributing:** The schedule your manager approves is the artifact you post: a post-ready PDF for the unit board and an Excel workbook, with no re-keying from worksheet to system to whiteboard.
+**Entering and distributing:** The schedule your manager approves is the artifact you post: a post-ready PDF for the unit board and an Excel workbook, with no re-keying from a worksheet to a whiteboard.
 
 **Overtime checking, throughout:** The system tracks each nurse's projected hours as the schedule is built and as callout replacements are selected. Overtime threshold alerts are visible before assignments are made, not after the hours are worked. You can walk the full weekly sequence on [how the scheduling process works](/how-it-works).
 

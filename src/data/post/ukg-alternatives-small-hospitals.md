@@ -162,7 +162,7 @@ The three best UKG alternatives for a Critical Access Hospital are SimpleSchedul
 
 <img src="/images/blog/ukg-alternatives-small-hospitals/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Critical Access Hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it, and it is delivered inside two weeks, after 3 to 5 business days of onboarding. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking, a log of every schedule change, and charge nurse designation enforcement are built-in defaults, not configuration options.
+SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Critical Access Hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it, and it is delivered inside two weeks, after 3 to 5 business days of onboarding. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking, a log of every schedule change, and charge nurse coverage checks are built-in defaults, not configuration options.
 
 The nurse manager reviews and approves schedules and handles callout coverage using the automated ranked replacement list. Weekly scheduling time drops to 1-2 hours. No IT involvement. No implementation project. For a CAH coming off UKG, a managed service is typically the fastest path to operational simplicity.
 
@@ -172,8 +172,8 @@ The nurse manager reviews and approves schedules and handles callout coverage us
 
 - First schedule inside two weeks from Excel roster upload, after 3 to 5 business days of onboarding; no IT involvement or implementation project
 - Schedule changes are logged as they happen. The service does not produce CMS reports
-- Callout replacement list is ranked by overtime risk and filtered by unit competency before it reaches the manager
-- FLSA overtime threshold tracking and CMS CAH requirements are built-in defaults
+- Callout replacement list is ranked by overtime risk and filtered by unit training before it reaches the manager
+- FLSA overtime threshold tracking and the schedule change log are built-in defaults
 - Service maintains scheduling rules as staff and policies change; no ongoing configuration burden
 
 **Key limitations:**

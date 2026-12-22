@@ -52,7 +52,7 @@ Four models are in use, and vendors frequently mix them.
 
 **Per-module.** Scheduling, time and attendance, overtime tracking, analytics and mobile access billed separately. The base module looks cheap until you add the modules you actually need.
 
-**Service pricing.** The model we use. The software and the people who run it are one price. Higher per unit than bare SaaS, lower in total because setup and support are not separate invoices.
+**Service pricing.** The model we use. The software and the people who run it are one price. Higher per unit than bare SaaS, but setup and support are not separate invoices.
 
 <figure class="not-prose my-8">
   <figcaption class="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3 text-center">What each model looks like at 25 nurses</figcaption>

@@ -204,7 +204,7 @@ The schedule follows these rules:
 - **A new nurse always works a shift with an expert.** A Level 1 nurse is scheduled only on shifts where a Level 5 nurse is also working. The default minimum preceptor level is 5, so one of your most experienced nurses is always on the shift, and each hospital can change it at onboarding.
 - **ICU and emergency shifts get a senior nurse.** Every ICU or emergency department shift gets a Level 4 or 5 RN when one is available. If none is, the draft says so. A Level 2 nurse on those shifts needs a Level 4 or 5 RN working too, and a nurse below Level 2 is not placed there.
 - **Charge needs a qualified senior nurse.** A charge slot goes only to a nurse marked charge-qualified at Level 4 or 5.
-- **Ladder days come off the schedule.** Tell us about paid project or education days off the unit, and our team enters them as approved time off. The schedule then does not place that nurse on those days.
+- **Ladder days come off the schedule.** Tell us about paid project or education days off the unit, and our team enters them as approved time off. The schedule then does not start a shift for that nurse on those days.
 
 The schedule puts a Level 5 nurse on every shift a new nurse works. It does not yet keep a new nurse on one named preceptor's shifts, so check that pairing when you review the draft. A Level 5 charge nurse can also count as the shift's expert, and no rule keeps those two jobs on different nurses. SimpleScheduleAI does not run a clinical ladder: it does not track ladder applications, points, pay steps or certifications.
 

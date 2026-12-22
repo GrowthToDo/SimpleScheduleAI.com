@@ -254,8 +254,8 @@ logged automatically: original assignment, substitution, who covered, and timest
 This audit trail is maintained as part of the service and available for export if a surveyor or a wage
 claim calls for it.
 
-We build the 40-hour weekly FLSA overtime threshold into the [AI nurse scheduling](/ai-nurse-scheduling) logic, flagging nurses who are
-approaching the FLSA overtime threshold before shifts are assigned, not after the
+We build the 40-hour weekly FLSA overtime threshold into the [AI nurse scheduling](/ai-nurse-scheduling) logic, flagging any shift that
+would take a nurse past that threshold before the schedule posts, not after the
 payroll run. Competency level and role are held on each nurse's profile. The service
 does not track license or certification expiry; keep those records in HR or your
 credentialing system. [Try the scheduling demo](/simulator).

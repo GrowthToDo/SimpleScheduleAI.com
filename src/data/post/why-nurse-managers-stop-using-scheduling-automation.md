@@ -183,7 +183,7 @@ Three parts of the model target the failure this post describes.
 
 **Your staff never touch software.** You get a post-ready PDF and Excel file each cycle, so adoption cannot fail on the nurse side. Onboarding takes 3 to 5 business days. First schedule inside two weeks.
 
-Honest limitations, because they matter more than the pitch here. We do not track credential or license expiry dates, so renewals remain the hospital's process. Night shifts are filled first because they are the hardest to cover, but we do not keep a running per-nurse night count. Weekend and holiday distribution is what we count, and we can send you that record on request. If your hospital already has a staffing coordinator who owns the configuration and keeps it current, the software route is a reasonable fit.
+Honest limitations, because they matter more than the pitch here. We do not track credential or license expiry dates, so renewals remain the hospital's process. Night shifts are filled before day shifts because they are harder to cover, but we do not keep a running per-nurse night count. Weekend and holiday distribution is what we count, and we can send you that record on request. If your hospital already has a staffing coordinator who owns the configuration and keeps it current, the software route is a reasonable fit.
 
 To see the mechanics, compare [nurse scheduling software](/nurse-scheduling-software) against the service approach and read how [AI nurse scheduling](/ai-nurse-scheduling) produces the draft. The operational requirements behind [critical access hospital scheduling](/critical-access-hospital-scheduling) are covered separately, and [how it works](/how-it-works) walks the cycle end to end.
 

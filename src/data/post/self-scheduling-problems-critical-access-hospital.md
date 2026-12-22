@@ -26,7 +26,7 @@ metadata:
 - The most common breakdown pattern: day shifts fill within the first hour of the scheduling window opening; nights and weekends sit empty for days.
 - Three structural fixes prevent selfish scheduling: a simultaneous submission window, a hard floor on undesirable shift load per nurse, and cross-cycle fairness tracking that carries equity metrics forward.
 - A 25-bed CAH is too small to absorb sustained inequity. With 15-20 nurses on a unit, two or three consistently over-burdened nurses are a turnover event waiting to happen.
-- Fairness-optimized scheduling distributes weekend and holiday load equitably before individual preferences are applied.
+- Fairness-optimized scheduling distributes weekend and holiday load equitably while individual preferences are weighed.
 
 ## Table of Contents
 
@@ -166,7 +166,7 @@ The data to build this system already exists in every hospital's timesheets. The
 
 ## How Does SimpleScheduleAI Address Self-Scheduling Inequity?
 
-Each cycle SimpleScheduleAI generates a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The Fairness Optimized schedule shares out weekend and holiday load across the unit, and recent weekends are taken into account. The manager reviews the fairness score and approves the schedule that fits the current cycle. The construction is done before any individual preference negotiation begins. See the AI build the schedule and distribute weekend and holiday load live in the [interactive simulator](/simulator).
+Each cycle SimpleScheduleAI generates a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The Fairness Optimized schedule shares out weekend and holiday load across the unit, and recent weekends are taken into account. The manager reviews each schedule's figures and approves the one that fits the current cycle. The construction is done before any individual preference negotiation begins. See the AI build the schedule and distribute weekend and holiday load live in the [interactive simulator](/simulator).
 
 One honest limitation: nurses do not submit preferences directly into a self-service portal. The nurse manager collects preferences and inputs them during setup. If nurse self-service portal access is a hard requirement for your unit, a hybrid approach, using a communication tool for preference collection alongside managed scheduling for schedule generation, handles both without losing compliance coverage.
 
@@ -194,8 +194,8 @@ Related operational guides: [How Small Rural Hospitals Without an IT Department 
 5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The managed service applies constraint-aware fairness rules when it builds the schedule, so unwanted shifts are shared out before anyone has the chance to avoid them. Start at [how it works](/how-it-works).
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">End selfish scheduling without losing self-service</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI shares out weekends and holidays when it builds the schedule. Reliable nurses stop carrying the load. Built for Texas CAHs.</p>
+  <p class="text-lg font-semibold text-default mb-2">End selfish scheduling without losing nurse input</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI shares out weekends and holidays when it builds the schedule. The aim is that the same reliable nurses do not carry the load. Built for Texas CAHs.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

@@ -214,9 +214,9 @@ A question about the same pattern over several cycles may be accurate, and the c
 
 SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) for Texas Critical Access Hospitals. Each cycle the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Each is scored on fairness alongside coverage, cost, preferences and skill mix. Our scheduling team checks every draft, and the nurse manager approves before anything posts.
 
-The fairness rules are configured at onboarding. The unit has a weekend quota for each cycle, and weekend counts carry over from the last period. A nurse who worked extra weekends last time is steered toward fewer this time. Drafts are also steered away from giving a nurse more weekends in a row than the cap set for the unit.
+The fairness rules are configured at onboarding. The unit has a weekend quota for each cycle, and the last period's weekends are used to break ties. Between otherwise equal nurses, the one who worked fewer weekends last time goes first. Drafts are also steered away from giving a nurse more weekends in a row than the cap set for the unit.
 
-Holidays are balanced against the team's average within each schedule. Holiday counts do not carry over from one schedule to the next, and there is no year-to-year holiday rotation, so keep the yearly holiday tally yourself. Charge-qualified nurses are spread across shifts rather than doubled up on one. A nurse marked as exempt from weekends is put on a weekend only as a last resort. If a nurse questions their count, the per-nurse weekend and holiday counts sit behind every schedule, and we can send you that record on request.
+Holidays are balanced against the team's average within each schedule. The schedule build does not carry holiday counts over, although the holiday check counts the year so far, and there is no year-to-year holiday rotation, so keep the yearly holiday tally yourself. Charge-qualified nurses are spread across shifts rather than doubled up on one. A nurse marked as exempt from weekends is put on a weekend only as a last resort. If a nurse questions their count, the per-nurse weekend and holiday counts sit behind every schedule, and we can send you that record on request.
 
 Onboarding takes 3 to 5 business days. First schedule inside two weeks. See [how it works](/how-it-works) and [pricing](/pricing).
 
@@ -262,7 +262,7 @@ It is fair if their agreement says so. Check what your PRN agreement asks of the
 
 **Q: Does SimpleScheduleAI use seniority when it builds a schedule?**
 
-The service has no seniority levels and does not read hire dates. It counts weekends and holidays per nurse, carries weekend counts from one period to the next, and spreads charge-qualified nurses across shifts. If your hospital uses seniority to decide whose request comes first, apply that rule to the requests you send.
+The service has no seniority levels and does not read hire dates. It counts weekends and holidays per nurse, uses last period's weekends to break ties, and spreads charge-qualified nurses across shifts. If your hospital uses seniority to decide whose request comes first, apply that rule to the requests you send.
 
 ## Sources
 

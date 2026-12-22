@@ -205,9 +205,7 @@ Add these columns to whatever schedule template you already use, and post the on
 
 ## How Does SimpleScheduleAI Handle On-Call Shifts?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. The AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. On-call can be one of the shift types on a unit, set up with you at onboarding, and the AI places on-call nights along with the regular shifts.
-
-The scheduler's on-call rule, one of its compliance rules, sets two limits, and each unit sets its own numbers. One caps on-call shifts per nurse per week. The other caps on-call weekends per nurse per month, where a Saturday and Sunday of the same weekend count as one weekend. Both start at one, a default we chose for rest and fairness. A schedule that would break either limit is not offered. By default, an on-call nurse is not counted among the nurses the unit needs on shift, so the schedule still places a nurse on duty.
+SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. The AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. It does not schedule on-call shifts. It builds 12-hour day and night shifts, so keep the on-call rotation yourself.
 
 SimpleScheduleAI does not keep a running count of each nurse's on-call nights from month to month, so keep that count yourself. It does not price standby or call-back pay, and it does not record whether an on-call nurse was called in. We left the pay and call-in records out on purpose. The hours a nurse works after a call-in belong in your timekeeping system, and payroll applies the overtime rules to them. SimpleScheduleAI is not right for a hospital that wants its scheduling system to calculate on-call pay.
 
@@ -229,8 +227,8 @@ SimpleScheduleAI is [nurse scheduling software](/nurse-scheduling-software) deli
 5. **Set the limits and start the count.** Pick a weekly limit and a monthly weekend limit, check that you have enough eligible nurses to meet them, and start each nurse's count from a set date.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Get on-call nights spread within the limits you set.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds your nurse schedule, on-call nights included, and our team checks it before you approve.</p>
+  <p class="text-lg font-semibold text-default mb-2">Get the day and night schedule built for you.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds your day and night nurse schedule, and our team checks it before you approve. On-call stays with you.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

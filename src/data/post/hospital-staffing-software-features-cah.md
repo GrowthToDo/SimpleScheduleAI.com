@@ -56,11 +56,11 @@ Here is the list, in rough priority order:
 
 **Feature 4: Fairness distribution controls.** Manual scheduling defaults to calling reliable nurses first. Without fairness controls, the same nurses accumulate overtime and the undesirable shifts until they leave. Software should balance weekend and holiday assignments per nurse and make each nurse's night count easy to get, so no one quietly carries the load.
 
-**Feature 5: Schedule change log.** No federal or Texas rule we found requires a log of schedule changes. CMS surveyors do review written staffing schedules. The surveyors check those schedules against the hospital's own staffing policies ([CMS State Operations Manual, Appendix W](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf)). Software should log every schedule change (who made it, what changed, when) automatically, so you can show how a shift came to be staffed without rebuilding the history by hand.
+**Feature 5: Schedule change log.** No federal or Texas rule we found requires a log of schedule changes. CMS surveyors do review written staffing schedules. The surveyors check those schedules against the hospital's own staffing policies ([CMS State Operations Manual, Appendix W](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf)). Software should log every schedule change (what changed, when, and the role that made it) automatically, so you can show how a shift came to be staffed without rebuilding the history by hand.
 
 **Feature 6: No-IT setup.** Implementation that requires IT vendor involvement, EHR API configuration, or network administration will fail at a 25-bed hospital. The setup process must work without IT: Excel upload, browser-based access, no software installation, no integration project.
 
-**Feature 7: Cost optimization options.** Building a schedule that meets coverage requirements but ignores overtime distribution is leaving money on the table. Software should generate multiple draft options (at minimum a balanced option and an overtime-minimized option) so the nurse manager can see the overtime implications of different coverage decisions before publishing.
+**Feature 7: Cost optimization options.** Building a schedule that meets coverage requirements but ignores overtime distribution is leaving money on the table. Software should generate multiple draft options (for example a fairness option and, when it saves money, a lower-cost one) so the nurse manager can see the overtime implications of different coverage decisions before publishing.
 
 ## Which Enterprise Features Do Critical Access Hospitals Not Need?
 
@@ -123,7 +123,7 @@ The evaluation process for CAHs must prioritize deployment speed and independenc
 <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium align-top">Fairness controls</td>
 <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">Distribute undesirable shifts</td>
 <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">Varies by platform and tier</td>
-<td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">Weekends balanced across periods</td>
+<td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">Weekends balanced within each schedule</td>
 </tr>
 <tr>
 <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium align-top">Schedule change log</td>
@@ -141,7 +141,7 @@ The evaluation process for CAHs must prioritize deployment speed and independenc
 <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium align-top">Cost optimization</td>
 <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">See OT cost before publishing</td>
 <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">Varies by platform and tier</td>
-<td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">Multiple draft options</td>
+<td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top">Fairness draft, plus a lower-cost option when it saves</td>
 </tr>
 </tbody>
 </table>
@@ -149,7 +149,7 @@ The evaluation process for CAHs must prioritize deployment speed and independenc
 
 ## How SimpleScheduleAI Handles Hospital Staffing
 
-SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) that delivers all seven features above with no IT involvement. Onboarding takes 3 to 5 business days via Excel upload. FLSA overtime threshold tracking, callout coverage shortlists, and a log of every schedule change are built in, not configured. On fairness, the scheduler balances weekends across periods. Holidays are balanced against the team's average within each schedule, and your hospital's holiday list is set at onboarding. The scheduler does not balance night shifts, but we can send a per-nurse night count for any period we built, on request.
+SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) that delivers all seven features above with no IT involvement. Onboarding takes 3 to 5 business days via Excel upload. FLSA overtime threshold tracking, callout coverage shortlists, and a log of every schedule change are built in, not configured. On fairness, the scheduler balances weekends within each schedule. Holidays are balanced against the team's average for the year, and your hospital's holiday list is set at onboarding. The scheduler does not balance night shifts, but we can send a per-nurse night count for any period we built, on request.
 
 The service model means a scheduling specialist handles setup and ongoing support, not the nurse manager. The nurse manager reviews and approves schedule drafts; they do not operate the software. [How it works](/how-it-works) walks through the weekly rhythm.
 

@@ -27,7 +27,7 @@ metadata:
 - A workable callout process has four written parts: a pre-ranked call list, a fixed escalation order, a standing per-diem bench, and a documentation step that satisfies [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
 - Ranking the call list by overtime exposure, credential match, and rotation fairness before the night shift starts converts a 40-minute phone tree into a 3-call sequence.
 - A per-diem bench of 4 to 6 cross-credentialed nurses, contacted on a fixed weekly cadence, is the difference between covering a 2 AM hole internally and paying agency premium rates.
-- A managed scheduling service removes the after-hours phone tree by maintaining the ranked list and the bench so the on-call charge nurse makes calls instead of building the list at 2 AM.
+- A managed scheduling service removes the after-hours phone tree by maintaining the ranked list and the bench availability dates so the on-call charge nurse makes calls instead of building the list at 2 AM.
 
 ## Table of Contents
 
@@ -186,9 +186,9 @@ A per-diem bench only works if it is actively maintained, not assembled in a cri
 
 ## How Does SimpleScheduleAI Help with After-Hours Callouts?
 
-SimpleScheduleAI is an AI-native, human-verified nurse scheduling service for Critical Access Hospitals in Texas. It removes the 2 AM phone tree because your roster is set up with us at onboarding, per diem availability is tracked as it comes in, and the AI ranks against both. When a nurse calls out, the on-call charge nurse receives a replacement shortlist the AI has already sorted by overtime exposure, skill match, and rotation fairness, and makes calls instead of building the list. The callout record is captured in the same step for [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) review. The pre-ranked shortlist pattern is the same one we cover in our broader piece on [AI nurse scheduling vs. traditional methods](/blog/ai-nurse-scheduling-vs-traditional).
+SimpleScheduleAI is an AI-native, human-verified nurse scheduling service for Critical Access Hospitals in Texas. It removes the 2 AM phone tree because your roster is set up with us at onboarding, per diem availability is tracked as it comes in, and the AI ranks against both. When a nurse calls out, the on-call charge nurse receives a replacement shortlist the AI has already sorted by overtime exposure, skill match, and rotation fairness, and makes calls instead of building the list. The callout and the replacement you pick are recorded in the same step; note who else you phoned yourself for [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) review. The pre-ranked shortlist pattern is the same one we cover in our broader piece on [AI nurse scheduling vs. traditional methods](/blog/ai-nurse-scheduling-vs-traditional).
 
-Honest limitation: the service prepares and ranks the list, but a human at the hospital still places the calls and confirms the replacement. SimpleScheduleAI does not auto-dial nurses or fill the shift without a person deciding. For a small hospital, that human confirmation step is intentional, because the on-call charge nurse knows context the data does not. What changes is that the thinking, ranking, and compliance logging are done before the phone rings, not at 2 AM.
+Honest limitation: the service prepares and ranks the list, but a human at the hospital still places the calls and confirms the replacement. SimpleScheduleAI does not auto-dial nurses or fill the shift without a person deciding. For a small hospital, that human confirmation step is intentional, because the on-call charge nurse knows context the data does not. What changes is that the thinking and ranking are done before you start dialing, not worked out from memory at 2 AM.
 
 To see the underlying scheduling model, compare [nurse scheduling software](/nurse-scheduling-software) options against the managed approach, review how [AI nurse scheduling](/ai-nurse-scheduling) produces the ranked shortlist, read the operational requirements behind [critical access hospital scheduling](/critical-access-hospital-scheduling), and see [how the managed service works](/how-it-works) end to end. Watch the AI build a schedule and generate a callout replacement shortlist in the [interactive simulator](/simulator).
 
@@ -236,7 +236,7 @@ Many CAHs are well served by 4 to 6 cross-credentialed per-diem nurses with roll
 
 **Can a managed scheduling service handle after-hours callouts for a small hospital?**
 
-A managed service does not place the calls, but it removes the hardest part of the after-hours callout: building and ranking the list under pressure. The service ranks the list from your roster and current availability, and captures the compliance record, so the on-call charge nurse spends the 2 AM window calling and confirming, not deciding who is eligible.
+A managed service does not place the calls, but it removes the hardest part of the after-hours callout: building and ranking the list under pressure. The service ranks the list from your roster and current availability, and records the callout and who covered, so the on-call charge nurse spends the 2 AM window calling and confirming, not deciding who is eligible.
 
 _Related: [8-hour vs 12-hour nursing shifts](/blog/8-hour-vs-12-hour-nursing-shifts) shows how shift length changes callout exposure._
 

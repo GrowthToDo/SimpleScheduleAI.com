@@ -141,7 +141,7 @@ The change log is kept for you rather than by you. Every schedule change is reco
 
 You can ask for any slice of it: one nurse, one type of change, one date range. It comes back as a spreadsheet file. Email it, print it, put it in a binder. The record is yours, not something that only exists inside our system.
 
-Callouts get the same treatment, including each escalation step attempted and its result, not just who ended up working. If a drop in patient numbers leaves a shift with more nurses than it needs, the entry says so in those words, so the record shows why somebody was taken off rather than just showing that they were.
+Callouts get the same treatment, including who called out, the reason, and who ended up covering. If a drop in patient numbers leaves a shift with more nurses than it needs, the entry says so in those words, so the record shows why somebody was taken off rather than just showing that they were.
 
 Two details exist because a question from a surveyor is not the same as a question from a nurse. The AI's latest draft is kept next to the posted version, so "what did the AI give us before anyone edited it" has an answer. If the draft is generated again, the new draft replaces the old one. And when the software leaves a shift short while staff were available, without a rule that explains it, that entry gets flagged instead of passing quietly. The awkward cases stay in the record.
 

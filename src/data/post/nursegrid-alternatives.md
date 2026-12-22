@@ -184,7 +184,7 @@ Where NurseGrid serves the nurse communication layer, SimpleScheduleAI covers th
 - Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout shortlist is ranked by overtime risk and filtered by unit competency requirements without any manual calculation
 - Excel-based roster upload means the transition from NurseGrid does not require IT involvement
-- FLSA overtime threshold tracking and CMS CAH requirements are built in as defaults
+- FLSA overtime threshold tracking and a schedule change log are built in as defaults
 
 **Key limitations:**
 

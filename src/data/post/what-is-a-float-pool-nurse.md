@@ -135,9 +135,9 @@ The consequence lands on the same few people. With no bench to absorb a short sh
 
 SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. We build the schedule, our scheduling team checks it, and your nurse manager approves it.
 
-Your roster tells us each nurse's employment type, the unit she normally works, and which other units she is signed off for. When we build the schedule, nurses stay on their own unit by default. If covering a shift means moving someone, the schedule looks first for a nurse already cross-trained for that unit, and treats moving anyone else as about three times worse. So people get moved only when there is no better answer.
+Your roster tells us each nurse's employment type, the unit she normally works, and which other units she is signed off for. When we build the schedule, nurses stay on their own unit by default. If covering a shift means moving someone, the schedule only moves a nurse who is already cross-trained for that unit. So people get moved only when there is no better answer.
 
-When a nurse calls out, the replacement shortlist puts every nurse who can work the shift at straight time above anyone who would cross into overtime. Within each group the shortlist weighs competency for the unit first, gives float and per diem nurses a preference, and flags agency nurses as a last resort. You get the top three names with the reason each one is there.
+When a nurse calls out, the replacement shortlist puts every non-agency nurse who can work the shift at straight time above anyone who would cross into overtime. Within each group the shortlist weighs competency for the unit first, gives float and per diem nurses a preference, and flags agency nurses as a last resort. You get the top three names with the reason each one is there.
 
 One boundary matters more than the rest here. **We are not right for a hospital that wants a vendor to judge who is safe to float.** We do not assess competency, run cross-training, or track certifications and their expiry dates. Your roster tells us who is signed off for which unit, so a cross-training list that has gone stale produces a confidently wrong schedule. We also cannot give a hospital a float pool it does not have the headcount to staff.
 

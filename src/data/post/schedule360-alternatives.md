@@ -219,15 +219,15 @@ SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It
 
 - Setup in 3 to 5 business days from an Excel roster upload; no IT involvement or implementation project
 - Schedule changes are logged as they happen. The service does not produce CMS reports
-- Callout replacement list is ranked by overtime risk and filtered by unit competency before it reaches the manager's phone
-- FLSA overtime threshold tracking and CAH-specific CMS requirements are defaults, not configuration options
+- Callout replacement list is ranked by overtime risk and filtered by unit training before it reaches the manager
+- FLSA overtime threshold tracking and the schedule change log are defaults, not configuration options
 - Service maintains scheduling rules as staff and policies change; no manager-side configuration burden between releases
 
 **Key limitations:**
 
 - Managed service model means the nurse manager receives draft schedules rather than building them directly; less real-time control than a self-serve platform like Schedule360
 - No staff-facing mobile app; if nurse self-service features are a priority, a hybrid approach with a separate communication tool is worth evaluating
-- Texas focus only; facilities outside Texas should expect a different timeline for state-specific labor rule coverage
+- Texas focus only; the service is built for Texas hospitals today
 - Not designed for the large health systems and pharmacy chains that Schedule360 served
 
 **Verdict:** The strongest alternative for a Texas Critical Access Hospital where the nurse manager is the only person managing scheduling and cannot sustain a platform configuration burden alongside clinical duties. SimpleScheduleAI eliminates both the implementation project and the ongoing configuration overhead that a broad healthcare-scheduling platform creates at small-hospital scale. See [how it works](/how-it-works).
@@ -410,7 +410,7 @@ Schedule360 is worth keeping if:
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Callout coverage logic</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
-        <td class="py-3 text-primary">Ranked replacement list filtered by competency and OT risk</td>
+        <td class="py-3 text-primary">Ranked replacement list filtered by unit training, with OT risk</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Ongoing configuration burden</td>

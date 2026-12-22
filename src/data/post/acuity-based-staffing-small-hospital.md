@@ -140,13 +140,13 @@ Acuity work is about being wrong less often in both directions. Anyone promising
 
 SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. We build the schedule, our scheduling team checks it, and your nurse manager approves it.
 
-On this problem, our scheduler uses the banded model described above, not per-patient scoring. Each unit gets its own census bands. A band takes a range of patient numbers and sets how many registered nurses, licensed vocational nurses, aides and charge nurses that range requires, plus a patient-to-licensed-staff ratio. Census Bands is one of the five sheets in the Excel onboarding template, so your bands go in during setup.
+On this problem, our scheduler uses the banded model described above, not per-patient scoring. Each unit gets its own census bands. A band takes a range of patient numbers and sets how many registered nurses, licensed vocational nurses, aides and charge nurses that range requires, plus a patients-per-RN ratio. Census Bands is one of the five sheets in the Excel onboarding template, so your bands go in during setup.
 
 When a shift needs a higher tier, you tell us and our scheduling team sets it against that date. The staffing requirement for that shift updates from the tier, and the generator honours the higher number as it builds and repairs the schedule. Nobody has to remember to enforce it.
 
 Two boundaries decide whether this fits your hospital. There is no per-patient acuity scoring. **We are not right for a hospital whose staffing plan depends on scoring each patient on a validated instrument and summing the result.** One-to-one sitters are also not handled. The field exists but no scheduling rule reads it, so sitter coverage stays a manual decision outside the tool.
 
-One detail in that ratio is easy to miss and it changes the numbers. Registered nurses and licensed vocational nurses both count as licensed staff. Aides do not. Check that this matches your own scope-of-practice policy before your bands go in.
+One detail in that ratio is easy to miss and it changes the numbers. Only registered nurses count toward that ratio. Licensed vocational nurses and aides do not. Check that this matches your own scope-of-practice policy before your bands go in.
 
 Watch the AI build a week against a census band in the [interactive simulator](/simulator), or see [how AI nurse scheduling works](/ai-nurse-scheduling) and our overview of [nurse scheduling software](/nurse-scheduling-software).
 

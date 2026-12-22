@@ -206,7 +206,7 @@ If the problem is that weekends land unfairly on the same few people, a weekend 
 
 SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas hospitals of 25 beds or fewer. The AI builds each cycle's schedule, our scheduling team checks it, and the nurse manager approves it.
 
-Weekend distribution is one of the things the engine tracks. Weekend counts carry forward between cycles rather than resetting, so a nurse who covered more weekends last cycle is weighted toward fewer in the next, and holidays are balanced against the team average. That matters here because a weekend program is one way to fix unfair weekend distribution, and a better rotation is another.
+Weekend distribution is one of the things the engine tracks. Each unit has a weekend limit per schedule, last cycle's weekends are used to break ties, and holidays are balanced against the team average. That matters here because a weekend program is one way to fix unfair weekend distribution, and a better rotation is another.
 
 Two things SimpleScheduleAI is not the right fit for are worth stating plainly. It does not calculate your overtime: the scheduler tracks the 40-hour weekly FLSA overtime threshold but does not implement the 8-and-80 method, so a hospital on that method should treat this article as background for a conversation with counsel rather than something software settles. And it does not tell you what a weekend program should pay: [the service](/how-it-works) builds and checks schedules, it does not set pay rates. Our [nurse scheduling software](/nurse-scheduling-software) overview covers where tooling helps.
 
@@ -227,7 +227,7 @@ Two things SimpleScheduleAI is not the right fit for are worth stating plainly. 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Weekends that do not land on the same three people</p>
-  <p class="text-muted text-sm mb-6">Weekend counts carry forward between cycles, holidays balance against the team average. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
+  <p class="text-muted text-sm mb-6">A weekend limit on every schedule, holidays balanced against the team average. Onboarding takes 3 to 5 business days and your first schedule lands inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

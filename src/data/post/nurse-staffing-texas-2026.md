@@ -109,11 +109,11 @@ That combination makes small-hospital scheduling more than a coverage exercise. 
 
 ## How SimpleScheduleAI Helps
 
-SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. It is built specifically for Texas critical access hospitals, so the constraints in this post, the LVN-heavy skill mix, the 40-hour weekly FLSA overtime threshold, and the CMS licensed-nurse-on-duty rule, are handled in the scheduling logic by default rather than configured by an administrator without a compliance background.
+SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. It is built specifically for Texas critical access hospitals, so the constraints in this post, the LVN-heavy skill mix, the 40-hour weekly FLSA overtime threshold, and the need for a licensed nurse on every shift, are handled in the scheduling logic, with your staffing numbers by role set up with you at onboarding rather than left to an administrator.
 
 The practical effect is that these numbers stop being your problem to hold in your head. You upload your roster from Excel, our [AI nurse scheduling](/ai-nurse-scheduling) drafts the weekly schedule with the coverage and overtime rules applied, and you review and approve it. When a nurse calls out, the system produces a ranked replacement shortlist that accounts for who is qualified and who is approaching an overtime threshold. You can [see how it works](/how-it-works) before committing. For what small Texas hospitals run today, see [what rural Texas hospitals are using for nurse scheduling](/blog/rural-texas-hospital-nurse-scheduling-2026), and for a platform-by-platform read, the [best nurse scheduling software for Texas hospitals](/blog/best-nurse-scheduling-software-texas).
 
-One honest limitation: SimpleScheduleAI is not the right fit for a large Texas health system that wants to self-administer an enterprise platform across dozens of departments, or for a hospital outside Texas that needs another state's compliance rules out of the box. If your facility already runs a well-supported enterprise scheduler with the IT staff to maintain it, a purpose-built Texas service is not what you need. The fit is a small Texas hospital that wants the scheduling and compliance work handled, not another tool.
+One honest limitation: SimpleScheduleAI is not the right fit for a large Texas health system that wants to self-administer an enterprise platform across dozens of departments, or for a hospital outside Texas that needs another state's compliance rules out of the box. If your facility already runs a well-supported enterprise scheduler with the IT staff to maintain it, a purpose-built Texas service is not what you need. The fit is a small Texas hospital that wants the scheduling work and rule checks handled, not another tool.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -126,11 +126,11 @@ One honest limitation: SimpleScheduleAI is not the right fit for a large Texas h
 2. Write down your actual skill mix: how many RNs, how many LVNs, and which shifts legally or practically require a specific RN present. That constraint list is what any schedule has to satisfy every cycle.
 3. Confirm your overtime baseline. Ask your payroll team how each nurse's hours are tracked against the FLSA threshold, and whether anyone catches an approaching threshold before the schedule posts rather than after payroll runs.
 4. Time one full scheduling cycle. Note how many hours your nurse manager spends building the schedule and rebuilding it around callouts, then multiply by their effective hourly rate. At a $50/hr loaded rate, 8 hours a week is about $400 a week, roughly $20,800 a year. This is an illustrative figure at the stated rate, not a customer result.
-5. Book a call with our team to see how a service built for the Texas critical access hospital context would handle your roster, skill mix, and compliance documentation.
+5. Book a call with our team to see how a service built for the Texas critical access hospital context would handle your roster, skill mix, and record of schedule changes.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Staffing a Texas critical access hospital against these numbers?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. Texas compliance built in. AI builds your schedule, our scheduling team checks it, you approve.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing. Built for Texas. AI builds your schedule, our scheduling team checks it, you approve.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

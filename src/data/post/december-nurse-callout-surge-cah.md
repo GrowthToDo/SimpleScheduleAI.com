@@ -171,7 +171,7 @@ Here is what each piece does.
 - **A ranked shortlist when someone calls out.** The list puts nurses who would not go into overtime pay ahead of those who would. It compares each nurse's skill level, which you set for each nurse at setup, with the nurse who called out. If the nurse who called out was your charge nurse and no one on the list can take charge, the list says so.
 - **A timestamped record of every schedule change.** When a holiday shift changes, the change and its time are logged.
 
-Here is what it does not do. The service does not know about your holiday volunteer list or the extra pay you agreed, so keep that list yourself. It does not track pay rates or dollar costs. It does not forecast your December census. It does not place the phone calls, and it does not record who you phoned or what they said. Your charge nurse still makes the calls and writes the short note.
+Here is what it does not do. The service does not know about your holiday volunteer list or the extra pay you agreed, so keep that list yourself. It does not calculate holiday pay. It does not forecast your December census. It does not place the phone calls, and it does not record who you phoned or what they said. Your charge nurse still makes the calls and writes the short note.
 
 SimpleScheduleAI is not the right fit if you need holiday pay calculated in the same system as the schedule. That belongs in your payroll system. See [how it works](/how-it-works) for the full cycle, or watch it build a schedule and rank a callout shortlist in the [interactive simulator](/simulator).
 

@@ -128,7 +128,7 @@ Once you strip the market down, a small hospital is really choosing between thre
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Excel roster upload; first schedule inside two weeks</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Ranked, overtime-aware replacement shortlist</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">The service builds it; your manager approves</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">FLSA threshold tracking and survey-ready staffing records by default</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">FLSA 40-hour threshold tracking and a schedule change log by default</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Flat published monthly price</td>
       </tr>
     </tbody>

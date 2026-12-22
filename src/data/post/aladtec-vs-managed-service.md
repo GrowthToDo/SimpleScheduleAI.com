@@ -190,7 +190,7 @@ For a CAH that has been managing on spreadsheets for years, the difference betwe
 
 ## What Weekly Time Does Each Model Cost the Nurse Manager?
 
-The ongoing weekly time difference is the most operationally significant comparison point for a Critical Access Hospital nurse manager who is also covering clinical shifts. Aladtec users typically spend 4-6 hours per week on scheduling tasks. SimpleScheduleAI users spend 1-2 hours per week on review and approval only. The 3-4 hour gap equals approximately 150-200 hours per year.
+The ongoing weekly time difference is the most operationally significant comparison point for a Critical Access Hospital nurse manager who is also covering clinical shifts. Aladtec users typically spend 4-6 hours per week on scheduling tasks. With SimpleScheduleAI, we estimate a nurse manager spends 1-2 hours per week on review and approval only. The 3-4 hour gap equals approximately 150-200 hours per year.
 
 A nurse manager using Aladtec to schedule a 20-25 nurse department through a 4-week rotation cycle will typically spend:
 
@@ -243,7 +243,7 @@ Callout handling is the most time-sensitive scheduling task. When a nurse calls 
 
 With Aladtec, the nurse manager reviews the staff roster, identifies who is available and who has the right credentials, mentally calculates who is at risk of hitting overtime, and starts calling. Aladtec provides the scheduling calendar as a reference, but the OT calculation and credential check are the nurse manager's responsibility.
 
-With SimpleScheduleAI, the nurse manager opens the callout dashboard and sees a ranked list. The top candidates are sorted by: skill match, hours worked this pay period (to avoid triggering the FLSA overtime threshold), and historical response rate. The nurse manager calls from the top of the list.
+With SimpleScheduleAI, the nurse manager opens the callout dashboard and sees a ranked list. The top candidates are sorted by: hours worked this week (to avoid triggering the FLSA overtime threshold), skill match, and recent extra shifts, with agency staff always last. The nurse manager calls from the top of the list.
 
 The difference is about 20-30 minutes per callout event. For a CAH that averages 2-3 callouts per week, that is an hour per week, 50 hours per year.
 

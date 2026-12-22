@@ -93,7 +93,7 @@ TCP TimeClock+ is a time and attendance platform made by TCP Software. It combin
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">Callout coverage</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Nurse manager checks platform and calls manually; advanced backfill requires Humanity Schedule add-on</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Pre-ranked shortlist with credentials and overtime status applied</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Pre-ranked shortlist with skills and overtime status applied</td>
       </tr>
       <tr class="bg-slate-50 dark:bg-slate-800/50 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">IT involvement</td>
@@ -147,11 +147,11 @@ A managed scheduling service removes the scheduling function from the nurse mana
 With SimpleScheduleAI:
 
 - A scheduling specialist completes initial setup from your staff roster within 3 to 5 business days
-- The AI builds draft schedules each cycle; a specialist checks the 40-hour weekly FLSA overtime threshold and credential requirements before presenting drafts
+- The AI builds draft schedules each cycle; a specialist checks the 40-hour weekly FLSA overtime threshold and skill requirements before presenting drafts
 - The nurse manager reviews the proposed schedule, approves it or requests adjustments, and it goes to staff
-- Callout coverage shortlists come pre-ranked by certification, overtime status, and availability
+- Callout coverage shortlists come pre-ranked by skill match, overtime status, and availability
 - Every schedule change is logged with what changed and when
-- The specialist maintains the roster as staff join, leave, or change credentials
+- The specialist maintains the roster as staff join, leave, or change skills
 
 The nurse manager's role shifts from operator to approver. The manager keeps final authority over every scheduling decision, and the work before that is handled for them. For a full walkthrough of how SimpleScheduleAI delivers scheduling as a service, see [how it works](/how-it-works). Try building a schedule in the [interactive simulator](/simulator).
 
@@ -167,7 +167,7 @@ With TCP TimeClock+, the nurse manager uses the platform for both time tracking 
 
 ## How Does Each Model Handle After-Hours Callouts?
 
-With TCP TimeClock+, the nurse manager reviews availability in the platform and makes replacement calls manually. The platform shows who is available. The manager then checks each name for overtime and credentials by hand. For hospitals that need automated callout backfill, TCP's advanced feature for this is in Humanity Schedule, not TimeClock+. With a managed service, the replacement list is pre-ranked by skill match, overtime exposure, and historical availability before the nurse manager sees it.
+With TCP TimeClock+, the nurse manager reviews availability in the platform and makes replacement calls manually. The platform shows who is available. The manager then checks each name for overtime and credentials by hand. For hospitals that need automated callout backfill, TCP's advanced feature for this is in Humanity Schedule, not TimeClock+. With a managed service, the replacement list is pre-ranked by skill match, overtime exposure, and recent extra shifts before the nurse manager sees it.
 
 ## How Does Each Model Keep Staffing Records for a CMS Survey?
 
@@ -189,7 +189,7 @@ TCP TimeClock+ is the stronger choice when a hospital needs time and attendance,
 
 A managed service focuses entirely on scheduling. For a nurse manager already stretched between clinical shifts and administrative responsibilities, the distinction between a time tracking platform with scheduling and a service that actually handles the scheduling work is significant.
 
-**Scheduling is the primary function.** TCP TimeClock+ is designed around time and attendance; scheduling is a secondary feature. A managed service is built entirely around nurse scheduling for Critical Access Hospitals. The depth of scheduling-specific workflows, callout handling, and compliance documentation reflects that focus.
+**Scheduling is the primary function.** TCP TimeClock+ is designed around time and attendance; scheduling is a secondary feature. A managed service is built entirely around nurse scheduling for Critical Access Hospitals. The depth of scheduling-specific workflows, callout handling, and change records reflects that focus.
 
 **Weekly burden.** The nurse manager using a managed service spends 1-2 hours per week on review and approval. A nurse manager operating any scheduling platform, including TCP TimeClock+, spends additional time on schedule building, callout coverage, and system maintenance on top of time tracking approvals.
 
@@ -300,7 +300,7 @@ TCP TimeClock+ maintains event logs and audit trails for time and attendance rec
 
 **What happens when a nurse calls out at 5 AM with TCP TimeClock+ vs. a managed service?**
 
-With TCP TimeClock+: the nurse manager checks the platform for availability, reviews overtime status manually, and makes replacement calls. For automated callout backfill, TCP's feature for this is in Humanity Schedule, not TimeClock+. Average time without the add-on: 30-60 minutes per callout. With a managed service: the replacement call list is pre-ranked with all constraints applied before the nurse manager sees it. Average time: 10-15 minutes.
+With TCP TimeClock+: the nurse manager checks the platform for availability, reviews overtime status manually, and makes replacement calls. For automated callout backfill, TCP's feature for this is in Humanity Schedule, not TimeClock+. Average time without the add-on: 30-60 minutes per callout. With a managed service: the replacement call list is pre-ranked with all constraints applied before the nurse manager sees it. Estimated time: 10-15 minutes.
 
 **What is the main reason to stay with TCP TimeClock+ instead of switching to a managed service?**
 

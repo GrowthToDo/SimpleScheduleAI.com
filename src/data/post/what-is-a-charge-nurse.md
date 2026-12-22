@@ -113,7 +113,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Acc
 
 Charge coverage is one of the compliance rules every draft is checked against. A shift with no charge-qualified nurse does not pass, so you see it while the schedule is still a draft.
 
-Two things matter here. Weekend charge shifts get filled first. They fall at the end of the schedule period, and filling in date order leaves your charge nurses with too many hours by the time it reaches them. Second, when a nurse calls out, the replacement ranking knows whether that nurse was in charge. If nobody free is cleared for charge, you are told that straight away, rather than handed a name who cannot take the shift. Agency is never offered for charge.
+Two things matter here. Weekend ICU and ER charge shifts get filled first. They fall at the end of the schedule period, and filling in date order leaves your charge nurses with too many hours by the time it reaches them. Second, when a nurse calls out, the replacement ranking knows whether that nurse was in charge. If nobody free is cleared for charge, you are told that straight away, rather than handed a name who cannot take the shift. An agency nurse is offered for charge only if your roster marks that nurse as charge-qualified, and is listed last.
 
 One thing decides whether this fits you. **We are not right for a hospital that wants a vendor to judge who should hold charge.** We do not assess competency, track charge nurse training, or certify anyone. Your roster tells us who is cleared, so an out-of-date list produces a confidently wrong schedule.
 
@@ -137,7 +137,7 @@ Watch the AI build a week with charge coverage in the [interactive simulator](/s
 5. **See how charge coverage is enforced when a schedule is built.** Start at [how it works](/how-it-works), or read the wider picture in [critical access hospital scheduling](/critical-access-hospital-scheduling).
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Never publish a schedule missing charge coverage</p>
+  <p class="text-lg font-semibold text-default mb-2">See missing charge coverage before you publish</p>
   <p class="text-muted text-sm mb-6">SimpleScheduleAI checks every draft for charge coverage, and tells you when a callout leaves nobody qualified to take it. Built for Texas Critical Access Hospitals.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>

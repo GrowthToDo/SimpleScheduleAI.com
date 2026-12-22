@@ -29,7 +29,7 @@ This guide separates the run-it-yourself platform model from the managed service
 ## Key Takeaways
 
 - In-House Health is an AI scheduling and workforce platform the hospital operates itself. Its [product page](https://www.inhouse.health/) positions it for larger nursing teams in bigger hospitals: acuity-driven inpatient units and union environments.
-- SimpleScheduleAI is a different category: an AI-native nurse scheduling service for Texas Critical Access Hospitals. The vendor builds the schedule, maintains the CMS audit trail, and returns callout replacement lists. The nurse manager reviews and approves rather than operates a platform.
+- SimpleScheduleAI is a different category: an AI-native nurse scheduling service for Texas Critical Access Hospitals. The vendor builds the schedule, keeps a change log, and returns callout replacement lists. The nurse manager reviews and approves rather than operates a platform.
 - In-House Health publishes its own efficiency figures (over 50% fewer scheduling hours, 10% lower labor cost) for hospitals running its software with their own staff.[2] These are vendor figures, not independent results, so confirm them against your own facility before relying on them.
 - No documented Critical Access Hospital or rural reference customers appear on the product page. See the note on sources for the full review and verification picture.
 - In-House Health is a reasonable choice for a larger nursing organization that wants to run its own AI scheduling platform. SimpleScheduleAI fits a 25-bed hospital that needs the scheduling work removed, not a platform to operate.
@@ -93,7 +93,7 @@ Getting started with a self-operated AI platform and a managed service require d
 
 In-House Health is a seed-stage startup whose product is still being shaped by early customers. Its product page notes it can layer on an existing scheduling system or run end to end, and it offers iOS and Android apps for nurses to view shifts and set availability. What the hospital is responsible for configuring, which systems need to connect, and what the onboarding timeline looks like are not documented publicly. Because In-House Health targets larger nursing teams in bigger hospitals, a CAH buyer should ask the vendor directly: what does onboarding look like for a 25-bed hospital with no scheduling software, limited IT, and no dedicated scheduler? How many hours does the hospital own during setup, and what does week-over-week maintenance require after go-live? The answers will tell you whether the operating model fits your facility.
 
-With SimpleScheduleAI, the hospital sends an Excel file of its staff roster. The service produces the first schedule draft within days. There is no system to integrate, no configuration to own, and no platform to maintain. When a nurse joins or leaves, the hospital tells us and we update the roster. When the CMS survey cycle approaches, the posted schedules and change log are already there.
+With SimpleScheduleAI, the hospital sends an Excel file of its staff roster. The service produces the first schedule inside two weeks. There is no system to integrate, no configuration to own, and no platform to maintain. When a nurse joins or leaves, the hospital tells us and we update the roster. When the CMS survey cycle approaches, the posted schedules and change log are already there.
 
 For a CAH with a nurse manager who is also a clinician, this difference matters more than feature comparisons. The practical test is not which product has a better demo. It is whether the nurse manager is spending more or less time on scheduling after the first 60 days.
 
@@ -159,7 +159,7 @@ The clearest way to see the gap is across the operating model, not feature check
       <tr class="bg-slate-50 dark:bg-slate-800/50 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-800 dark:text-slate-200">Vendor stat claims</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">In-House Health's own published scheduling-hour and labor-cost figures (detailed above); measured on self-operated deployments</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">No published independent metrics; new service in pilot phase</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">No published independent metrics; new service</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-800 dark:text-slate-200">Third-party ratings</td>
@@ -174,7 +174,7 @@ The clearest way to see the gap is across the operating model, not feature check
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-800 dark:text-slate-200">Pricing</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Not listed on the product page; contact vendor</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Contact for pricing</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">$1,000 to $1,500 a month flat, by roster size</td>
       </tr>
     </tbody>
   </table>
@@ -272,7 +272,7 @@ No. There is no G2 listing and no Capterra listing for In-House Health, and no u
 
 **What is the real difference between an AI scheduling platform and a managed scheduling service?**
 
-An AI scheduling platform is software the hospital operates: someone inside the facility configures it, feeds it data, and owns the workflow. A managed scheduling service does the work for the hospital: the vendor builds the schedule and maintains compliance documentation while the nurse manager reviews and approves. The difference decides who carries the weekly operating burden.
+An AI scheduling platform is software the hospital operates: someone inside the facility configures it, feeds it data, and owns the workflow. A managed scheduling service does the work for the hospital: the vendor builds the schedule and keeps the change log while the nurse manager reviews and approves. The difference decides who carries the weekly operating burden.
 
 **How long does it take to get started with In-House Health as a small hospital?**
 

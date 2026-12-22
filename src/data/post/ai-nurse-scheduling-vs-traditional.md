@@ -30,7 +30,7 @@ This guide separates the genuine workflow changes from the marketing claims, wri
 ## Key Takeaways
 
 - Traditional nurse scheduling (Excel, paper grids, manual rule-checking) requires the nurse manager to hold every scheduling rule in her head and apply it by hand. At a typical 25-bed hospital this consumes 8 to 12 hours per week, our own estimate from [more than 30 nurse manager interviews](/blog/nurse-manager-scheduling-time-breakdown).
-- AI scheduling, whether delivered as software or as a managed service, applies overtime, credential, and coverage rules automatically, generates constraint-aware schedule options, and produces callout replacement lists without manual calculation.
+- AI scheduling, whether delivered as software or as a managed service, applies overtime, competency, and coverage rules automatically, generates constraint-aware schedule options, and produces callout replacement lists without manual calculation.
 - The real AI advantage is not abstract "optimization." It is three concrete capabilities: consistent constraint enforcement, overtime-aware callout ranking, and continuous fairness tracking across the rotation.
 - AI scheduling does not replace clinical judgment. It removes the computational rule-checking so the manager spends her time on decisions that actually require nursing knowledge.
 - SimpleScheduleAI pairs constraint-aware AI scheduling with a managed service model, delivering a finished schedule for a Critical Access Hospital inside two weeks of roster submission, with no software for the nurse manager to install or configure.
@@ -88,7 +88,7 @@ Each of these constraints has to be checked against every shift assignment in th
 
 ## What Does AI Scheduling Change, and What Does It Leave Alone?
 
-AI scheduling changes who enforces the rules: the system applies every constraint simultaneously when generating shift assignments, so a schedule that breaks a coverage minimum or overtime threshold is never produced. It does not change who owns the clinical and interpersonal judgment. The manager still decides which nurses pair well, who needs a lighter month, and which exceptions to make.
+AI scheduling changes who enforces the rules: the system applies every constraint simultaneously when generating shift assignments, so coverage gaps and overtime are flagged before anything is posted. It does not change who owns the clinical and interpersonal judgment. The manager still decides which nurses pair well, who needs a lighter month, and which exceptions to make.
 
 What changes in the manager's week is concrete. Schedule construction shifts from manual rule-checking to reviewing pre-verified options. Callout replacement shifts from manual overtime math to reviewing a pre-ranked list. Fairness tracking shifts from informal memory to systematic logging of weekend and overnight distribution. Each of these is a measurable time recovery, not a vague efficiency claim.
 
@@ -142,7 +142,7 @@ The largest impact is not schedule construction. It is callout replacement, wher
 
 **Callout replacement ranking.** When a nurse calls out, an AI system generates a ranked list of available replacements cross-referenced against overtime thresholds and competency levels in under two minutes. The manual equivalent forces the nurse manager to check hours for each available nurse, verify credentials, and mentally rank the list while managing a patient floor. At a 25-bed CAH with multiple callout events most weeks, this is the single largest time recovery in the manager's week.
 
-**Consistent overtime enforcement.** Traditional scheduling produces overtime surprises because no one can reliably track cumulative hours across a 14-day pay period while also building the grid. AI scheduling treats the [applicable FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) as a hard constraint in every schedule generation and every callout ranking, so the threshold is checked before an assignment is ever offered.
+**Consistent overtime enforcement.** Traditional scheduling produces overtime surprises because no one can reliably track cumulative hours across a 14-day pay period while also building the grid. AI scheduling treats the [applicable FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) as a rule it checks in every schedule generation and every callout ranking, so the threshold is checked before an assignment is ever offered.
 
 **Schedule construction time.** A 4-week schedule for a 20-nurse roster takes 6 to 10 hours to build by hand. AI scheduling reduces that to 1 to 2 hours of review and adjustment. The construction work is done by the system; the manager's time goes to judgment, not math.
 
@@ -314,7 +314,7 @@ One honest limitation: a managed AI scheduling service is not the right fit for 
 
 3. **Decide whether you want AI scheduling tools or an AI scheduling service.** Software gives the manager better tools but still requires her to use them. A managed service applies the AI on her behalf. The right choice depends on how much scheduling time your nurse manager actually has and how directly she wants to stay involved in construction.
 
-4. **Request a SimpleScheduleAI walkthrough with a real scenario.** Describe a recent callout event and ask how the AI would have ranked replacements differently from your manual process, specifically how it handled overtime thresholds and credentials. Start at [how it works](/how-it-works).
+4. **Request a SimpleScheduleAI walkthrough with a real scenario.** Describe a recent callout event and ask how the AI would have ranked replacements differently from your manual process, specifically how it handled overtime thresholds and competency levels. Start at [how it works](/how-it-works).
 
 5. **If you are evaluating software platforms, ask each vendor how constraint conflicts are resolved.** What happens when overtime avoidance and minimum coverage requirements collide? How is that tradeoff surfaced to the nurse manager? The answer separates genuine constraint optimization from sequential rule-checking with a new label.
 
@@ -331,7 +331,7 @@ One honest limitation: a managed AI scheduling service is not the right fit for 
 
 **What is AI nurse scheduling?**
 
-AI nurse scheduling refers to systems that apply constraint-aware algorithms to generate shift assignments instead of requiring the nurse manager to apply rules by hand. The system checks overtime thresholds, credentials, minimum coverage, and availability for every possible assignment and surfaces only those that satisfy all rules. The manager reviews and approves the output rather than constructing it.
+AI nurse scheduling refers to systems that apply constraint-aware algorithms to generate shift assignments instead of requiring the nurse manager to apply rules by hand. The system checks overtime thresholds, credentials, minimum coverage, and availability for every possible assignment and flags the rules a schedule breaks. The manager reviews and approves the output rather than constructing it.
 
 **Is AI scheduling better than Excel for small hospitals?**
 
@@ -339,7 +339,7 @@ For most small hospitals, yes, with one qualification. AI scheduling is better a
 
 **How does AI scheduling handle FLSA overtime for nurses?**
 
-AI scheduling built for healthcare tracks each nurse's running hours against the applicable FLSA overtime threshold and blocks any assignment or callout replacement that would cross it, removing the end-of-period overtime surprise. (The FLSA 8-and-80 method, which calculates overtime on an 80-hour, 14-day basis instead of the standard 40-hour week, is one such threshold a healthcare employer can adopt in writing.)
+AI scheduling built for healthcare tracks each nurse's running hours against the applicable FLSA overtime threshold and flags any assignment or callout replacement that would cross it, removing the end-of-period overtime surprise. (The FLSA 8-and-80 method, which calculates overtime on an 80-hour, 14-day basis instead of the standard 40-hour week, is one such threshold a healthcare employer can adopt in writing.)
 
 **Can AI scheduling replace the nurse manager's judgment?**
 

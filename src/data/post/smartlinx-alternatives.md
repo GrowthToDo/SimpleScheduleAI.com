@@ -130,7 +130,7 @@ SmartLinx competes in a different tier than most small hospital alternatives. Th
         <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">CAHs, AI-native scheduling service</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">First schedule inside two weeks, no IT needed</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, automatic</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No CMS reports</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$1,000 to $1,500 a month, by roster size</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
@@ -183,7 +183,7 @@ SimpleScheduleAI delivers a schedule change log, overtime tracking, and callout 
 - Schedule changes are logged as they happen. The service does not produce CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports
 - Callout overtime ranking is built into the shortlist generation, not a separately configured compliance rule
 - No ongoing IT dependency; the service manages configuration as the hospital changes
-- Texas [FLSA overtime compliance](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) and CMS CAH requirements are defaults, not configuration options
+- The 40-hour [FLSA overtime compliance](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) check is on by default
 
 **Key limitations:**
 
@@ -385,7 +385,7 @@ The most meaningful difference between SmartLinx and SimpleScheduleAI for a 25-b
       <tr class="align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Pricing model</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Per-user, not listed</td>
-        <td class="py-3 text-primary">Not listed, contact for quote</td>
+        <td class="py-3 text-primary">Flat monthly price by roster size</td>
       </tr>
     </tbody>
   </table>

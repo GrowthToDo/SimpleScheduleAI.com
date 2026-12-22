@@ -149,7 +149,7 @@ The scheduling requirements for a CAH are not simple. They are just different fr
 - Callout coverage logic that applies clinical credential requirements
 - Fast implementation without IT infrastructure
 
-Smaller tools can cover these at a fraction of UKG's cost and complexity, but check each one against your own rules.
+Smaller tools can cover much of this at a fraction of UKG's cost and complexity, but check each one against your own rules.
 
 <div class="not-prose my-8">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -181,7 +181,7 @@ Smaller tools can cover these at a fraction of UKG's cost and complexity, but ch
         <td class="py-2 px-3 font-semibold bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">CMS docs</td>
         <td class="py-2 px-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Manual config</td>
         <td class="py-2 px-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Configurable</td>
-        <td class="py-2 px-3 bg-green-50 dark:bg-green-950 text-green-800 dark:text-green-300 border border-slate-200 dark:border-slate-700 align-top">Auto-generated</td>
+        <td class="py-2 px-3 bg-green-50 dark:bg-green-950 text-green-800 dark:text-green-300 border border-slate-200 dark:border-slate-700 align-top">Change log only</td>
         <td class="py-2 px-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Configurable</td>
       </tr>
       <tr class="border-b border-slate-200 dark:border-slate-700">

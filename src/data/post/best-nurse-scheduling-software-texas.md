@@ -26,7 +26,7 @@ metadata:
 - Texas has 92 Critical Access Hospitals (CAHs), among the most of any state, concentrated in rural west Texas, the Panhandle, and south Texas border communities where rural isolation amplifies every scheduling challenge.
 - Texas has no separate state overtime law; the federal [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) governs, including the healthcare "8-and-80" option many hospitals elect. The scheduling question that matters is whether a tool tracks that 8-and-80 calculation, not a Texas-specific overtime layer, because there isn't one.
 - A nurse manager at a Texas CAH can lose a meaningful slice of the week to scheduling, on the order of 8 to 12 hours by our own directional estimate (not a published figure). That time cost is the baseline any tool needs to beat before it provides positive ROI.
-- SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. FLSA overtime threshold tracking, a log of every schedule change, and charge nurse coverage logic are defaults, not configuration options.
+- SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. FLSA overtime threshold tracking, a log of every schedule change, and charge nurse coverage logic are on by default.
 - For larger Texas hospitals (50-200 beds), SmartLinx is the strongest self-serve option. Aladtec is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. For small community hospitals needing physician scheduling, QGenda enters the picture.
 
 ## Table of Contents
@@ -68,7 +68,7 @@ Here is how all 8 platforms compare for Texas hospitals before we go deeper:
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Built for TX CAHs</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, built in</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No CMS reports</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$1,000-1,500 flat</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
@@ -178,7 +178,7 @@ Texas Critical Access Hospitals are surveyed by [Texas HHSC](https://www.hhs.tex
 
 <img src="/images/blog/best-nurse-scheduling-software-texas/SimpleScheduleAI.webp" alt="SimpleScheduleAI scheduling service for Texas hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. It is a new service without public G2 or Capterra reviews yet. FLSA overtime threshold tracking, charge nurse coverage logic, and a log of every schedule change are built in, not configuration options. The service does not produce CMS reports or PBJ files. [AI nurse scheduling](/ai-nurse-scheduling) drafts the weekly schedule from your Excel roster, a scheduling specialist checks it, and the nurse manager reviews and approves.
+SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Texas Critical Access Hospitals. It is a new service without public G2 or Capterra reviews yet. FLSA overtime threshold tracking, charge nurse coverage logic, and a log of every schedule change are built in. The service does not produce CMS reports or PBJ files. [AI nurse scheduling](/ai-nurse-scheduling) drafts the schedule from your Excel roster, a scheduling specialist checks it, and the nurse manager reviews and approves.
 
 Setup is 100% remote and takes 3 to 5 business days. No IT involvement, no configuration burden, no training period at the facility. For a Texas Critical Access Hospital in a rural county, the fully remote model eliminates the need for on-site vendor support entirely.
 
@@ -186,7 +186,7 @@ Setup is 100% remote and takes 3 to 5 business days. No IT involvement, no confi
 
 **Key advantages:**
 
-- Texas-specific compliance built into the scheduling logic from day one, no configuration required
+- Safety and fairness rules built into the scheduling logic from day one, no configuration required
 - 100% remote setup in 3 to 5 business days from an Excel roster upload
 - Callout coverage handled with a ranked, compliance-checked shortlist within minutes
 
@@ -194,7 +194,7 @@ Setup is 100% remote and takes 3 to 5 business days. No IT involvement, no confi
 
 - Not a self-serve tool. If your Texas hospital wants to manage scheduling internally, this model is not the right fit.
 - Specific to small hospitals under 50 beds. Not designed for larger Texas facilities.
-- A new service with no independent G2 or Capterra reviews yet. Ask for a walkthrough and a sample CMS §485.635 audit output before deciding.
+- A new service with no independent G2 or Capterra reviews yet. Ask for a walkthrough and a sample change log before deciding.
 
 **Verdict:** The strongest operational fit for a Texas CAH. For self-serve scheduling at this size, Aladtec is the alternative covered next. For larger Texas community hospitals, SmartLinx or QGenda are the better fit.
 
@@ -520,7 +520,7 @@ Texas hospitals operate under a layered compliance environment that generic sche
 
 **Texas CAH (under 25 beds, rural):**
 
-Two options worth a look: SimpleScheduleAI (AI-native nurse scheduling service, Texas-specific compliance built in) or Aladtec, if TCP confirms it supports hospital nursing (self-serve; confirm which overtime rules it handles). Skip everything else.
+Two options worth a look: SimpleScheduleAI (AI-native nurse scheduling service, safety and fairness rules built in) or Aladtec, if TCP confirms it supports hospital nursing (self-serve; confirm which overtime rules it handles). Skip everything else.
 
 **Texas small community hospital (25-75 beds, non-CAH):**
 
@@ -561,7 +561,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Texas Critical Access Hospital?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. Texas compliance built in. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing. Safety and fairness rules built in. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

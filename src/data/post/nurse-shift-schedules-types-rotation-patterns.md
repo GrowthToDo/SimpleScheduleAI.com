@@ -191,9 +191,9 @@ You send us your staff list and shift structure via Excel. We configure the rule
 
 Every draft is checked against 23 compliance and fairness rules. Three of them bear directly on shift patterns. No nurse works more than 5 days in a row. Every nurse gets at least 10 hours of rest between shifts. No nurse goes past 60 hours in any 7 days. The 8-hour layout above with 7 days in a row would not pass the first of those.
 
-Weekends are counted per nurse against a weekend quota, and weekend history carries over from one schedule period to the next. That keeps the same nurses from landing on weekends every period. Holidays are scored against the team average. Weekly hours are checked against the same 40-hour Monday-to-Sunday week used in the table, and nurses who can work a shift at straight time are used before anyone who would go into overtime.
+Weekends are counted per nurse against a weekend quota, and weekend history carries over from one schedule period to the next. That helps keep the same nurses from landing on weekends every period. Holidays are scored against the team average. Weekly hours are checked against the same 40-hour Monday-to-Sunday week used in the table, and nurses who can work a shift at straight time are used before anyone who would go into overtime.
 
-Three limits matter for this topic. We build 12-hour day and night shifts only. We do not calculate the 8-and-80 overtime method, so if your payroll uses it, our overtime count will not match yours. And night shifts are filled first, because they are the hardest to cover, but the schedule does not balance nights against a running per-nurse count the way it does weekends.
+Three limits matter for this topic. We build 12-hour day and night shifts only. We do not calculate the 8-and-80 overtime method, so if your payroll uses it, our overtime count will not match yours. And night shifts are filled ahead of ordinary day shifts, because they are the hardest to cover, but the schedule does not balance nights against a running per-nurse count the way it does weekends.
 
 See [how it works](/how-it-works), the [AI nurse scheduling](/ai-nurse-scheduling) overview, or the wider picture in [critical access hospital scheduling](/critical-access-hospital-scheduling). You can also watch the AI build a week in the [interactive simulator](/simulator).
 

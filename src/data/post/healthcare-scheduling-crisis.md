@@ -300,7 +300,7 @@ Watch the AI build a schedule and generate a callout replacement shortlist in th
   </div>
 </div>
 
-One honest limitation: a managed scheduling service is not the right fit for facilities over 50 beds, hospitals with dedicated scheduling administrators, or facilities where the nurse manager has protected administrative time for scheduling and prefers direct cell-by-cell control.
+One honest limitation: a managed scheduling service is not the right fit for facilities over 25 beds, hospitals with dedicated scheduling administrators, or facilities where the nurse manager has protected administrative time for scheduling and prefers direct cell-by-cell control.
 
 ## Sources
 

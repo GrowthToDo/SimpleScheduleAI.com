@@ -199,7 +199,7 @@ SimpleScheduleAI operates at Level 5: a managed service where our AI builds the 
 
 Each scheduling cycle, the AI generates a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, using the facility's roster, competency levels, and coverage requirements, and our scheduling team checks them. The schedules arrive for the nurse manager to review and approve. You can watch the compliance checklist tick off as the AI builds a draft in the [interactive simulator](/simulator), and for a plain-English, step-by-step walkthrough of that build see [how AI builds a nurse schedule](/blog/how-ai-builds-a-nurse-schedule). The nurse manager's scheduling work is reviewing output, requesting adjustments if needed, and approving the final schedule.
 
-For callout coverage, a pre-ranked replacement list is maintained with certification, [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime status, and availability constraints already applied. When a nurse calls out, the manager sees the ranked shortlist immediately rather than running the calculation herself.
+For callout coverage, a ranked replacement list is built with unit training, [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime status, and availability constraints already applied. When a nurse calls out, the manager sees the ranked shortlist immediately rather than running the calculation herself.
 
 This is a different operating model from a software tool with automation features. The AI handles the schedule build and our scheduling team checks it; the nurse manager retains clinical judgment and final approval authority.
 
@@ -209,7 +209,7 @@ For the broader context on [nurse scheduling software for critical access hospit
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Want to see what Level 5 automation looks like for your facility?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI's AI builds the schedule and our scheduling team checks it. Your nurse manager reviews and approves. Operational in 3 to 5 business days.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI's AI builds the schedule and our scheduling team checks it. Your nurse manager reviews and approves. Onboarding takes 3 to 5 business days.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
