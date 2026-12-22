@@ -5,52 +5,57 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T12:17:14.755Z",
-      "contentHash": "7bbe4b69abb5f1ea0509097138ff479de7556219e80b48a3b58a3a02be0db70f"
+      "checkedAt": "2026-12-22T16:25:08.405Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T12:17:16.648Z",
-      "contentHash": "7bbe4b69abb5f1ea0509097138ff479de7556219e80b48a3b58a3a02be0db70f"
+      "checkedAt": "2026-12-22T16:25:08.787Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T12:17:19.168Z",
-      "contentHash": "7bbe4b69abb5f1ea0509097138ff479de7556219e80b48a3b58a3a02be0db70f"
+      "checkedAt": "2026-12-22T16:25:11.121Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T12:17:19.239Z",
-      "contentHash": "7bbe4b69abb5f1ea0509097138ff479de7556219e80b48a3b58a3a02be0db70f"
+      "checkedAt": "2026-12-22T16:25:11.130Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T12:17:19.449Z",
-      "contentHash": "7bbe4b69abb5f1ea0509097138ff479de7556219e80b48a3b58a3a02be0db70f"
+      "checkedAt": "2026-12-22T16:25:11.199Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T12:17:19.449Z",
-      "contentHash": "7bbe4b69abb5f1ea0509097138ff479de7556219e80b48a3b58a3a02be0db70f"
+      "checkedAt": "2026-12-22T16:25:11.199Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T12:17:19.452Z",
-      "contentHash": "7bbe4b69abb5f1ea0509097138ff479de7556219e80b48a3b58a3a02be0db70f"
+      "checkedAt": "2026-12-22T16:25:11.200Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-22T16:25:11.200Z",
+      "contentHash": "2e77dd4de471a5fe5939191920cd90260872033639b3139f0a630607949103dd"
     }
   },
   "recorded": {
     "proofread": {
       "value": "READY",
-      "setBy": "bench-claim-sweep",
-      "setAt": "2026-08-10T12:17:21.437Z",
-      "contentHash": "f6c46751cdba1f9dbc3aa1217ade4cac865aab01d7cce8412fb88581f80c71b4"
+      "setBy": "third_proofread",
+      "setAt": "2026-12-22T16:25:35.620Z",
+      "contentHash": "8a26b3339a4874ad8b264aab2fe9425ba2256f971ad1a3e57a3ff4e60dc45656"
     },
     "factCheck": {
       "value": "PASS",
-      "setBy": "inventory-verified-2026-08-10",
-      "setAt": "2026-08-10T12:17:22.986Z",
-      "contentHash": "f6c46751cdba1f9dbc3aa1217ade4cac865aab01d7cce8412fb88581f80c71b4"
+      "setBy": "third_factcheck",
+      "setAt": "2026-12-22T16:25:48.257Z",
+      "contentHash": "8a26b3339a4874ad8b264aab2fe9425ba2256f971ad1a3e57a3ff4e60dc45656"
     },
     "imageEyeball": {
       "value": "OK",
@@ -61,8 +66,8 @@
     "founderApproval": {
       "value": "YES",
       "setBy": "founder",
-      "setAt": "2026-08-10T12:17:26.929Z",
-      "contentHash": "f6c46751cdba1f9dbc3aa1217ade4cac865aab01d7cce8412fb88581f80c71b4"
+      "setAt": "2026-12-22T16:29:21.981Z",
+      "contentHash": "8a26b3339a4874ad8b264aab2fe9425ba2256f971ad1a3e57a3ff4e60dc45656"
     },
     "indexNow": {
       "value": "DONE",
@@ -75,7 +80,117 @@
       "setBy": "2026-08-10",
       "setAt": "2026-08-10T12:17:30.410Z",
       "contentHash": "f6c46751cdba1f9dbc3aa1217ade4cac865aab01d7cce8412fb88581f80c71b4"
+    },
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-22T12:34:02.999Z",
+      "contentHash": "d8a846e7168be94673d699b5934565e14860ca8ae9de89abf3f546e37901930a"
     }
   },
-  "overrides": []
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 96.7,
+        "headings": 100,
+        "actionability": 100,
+        "attention": 70
+      },
+      "overall": 94.7,
+      "counts": {
+        "sections": 10,
+        "rereads": 1,
+        "undefinedTerms": 1,
+        "headingsAnswered": 10,
+        "mondayActions": 7,
+        "blockedActions": 0,
+        "quitPoints": 3
+      },
+      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-07-03T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "AI-native"
+        ],
+        "mondayActions": [
+          "Count the past four weeks of gaps that one qualified float nurse could have covered",
+          "Compare those hours with paid hours and the alternative costs",
+          "Review PRN nurses and record availability in advance",
+          "Keep the unit and assignment clearance list in a spreadsheet",
+          "Check both units before releasing nurses",
+          "Check the staffing plan and applicable requirements",
+          "Ask nearby hospitals about credentialing, employment/pay, assignment approval and priority arrangements"
+        ],
+        "blockedActions": [],
+        "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Table of Contents",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "When Does a Dedicated Float Pool Fit a Small Hospital?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does a Standing Per-Diem List Cover Callouts?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does Cross-Training Help a Small Hospital Cover Gaps?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Can Regional or Shared Staffing Give a Small Hospital a Shared List of Nurses?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Help Small Hospitals Cover Gaps?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "Sources",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          }
+        ]
+      },
+      "scoredAt": "2026-12-22T16:25:35.323Z",
+      "contentHash": "8a26b3339a4874ad8b264aab2fe9425ba2256f971ad1a3e57a3ff4e60dc45656"
+    }
+  }
 }

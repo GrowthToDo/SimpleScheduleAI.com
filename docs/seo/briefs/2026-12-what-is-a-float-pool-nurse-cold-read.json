@@ -1,0 +1,90 @@
+{
+  "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+  "intent": "both",
+  "sections": [
+    {
+      "heading": "Key Takeaways",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Table of Contents",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Does a Float Pool Nurse Do?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Do Dedicated and Unit-Based Float Nurses Differ?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Is a Float Pool Nurse Different From a Travel Nurse or a PRN Nurse?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Do Float Pool Nurses Get Paid More?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Are the Safety Risks of Floating to an Unfamiliar Unit?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Does a 25-Bed Hospital Have a Float Pool?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does SimpleScheduleAI Decide Which Nurse Covers a Short Shift?",
+      "rereadCount": 1,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "What to Do This Week",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Frequently Asked Questions",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "Sources",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    }
+  ],
+  "undefinedTerms": [
+    "AI-native"
+  ],
+  "mondayActions": [
+    "List nurses cleared for each unit and verify clearance",
+    "Separate dedicated float staff from regular unit staff",
+    "Check both units before moving a nurse",
+    "Agree mentor and patient assignment changes",
+    "Count last four weeks' gaps one float nurse could safely cover, then compare paid hours and costs with alternatives",
+    "Compare floated pay, benefits and required hours with local RN offers"
+  ],
+  "blockedActions": []
+}

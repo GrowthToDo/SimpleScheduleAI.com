@@ -5,63 +5,63 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:34.348Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:24:55.095Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:34.619Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:24:55.396Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:36.695Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:25:08.103Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:36.709Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:25:08.151Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:36.715Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:25:08.160Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:36.715Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:25:08.160Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:36.716Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:25:08.161Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-12T04:55:36.717Z",
-      "contentHash": "2ae03481e59e37a4a4c20b32b7fa50a2380e86a8a7d3e6bbd728132f86ab932e"
+      "checkedAt": "2026-12-22T16:25:08.162Z",
+      "contentHash": "7ca5abc0c3310dfe29ac23ce744a62217f9ce253649fcef25271b949fd49112f"
     }
   },
   "recorded": {
     "proofread": {
       "value": "READY",
-      "setBy": "proofread agent + final review agent; all fixes applied 2026-12-12",
-      "setAt": "2026-12-12T04:55:36.989Z",
-      "contentHash": "1abdc5aabf8bda71a65e5e6c8449f0b7f8f08267d4d7db1b3035c2aa8fe0eb2b"
+      "setBy": "third_proofread",
+      "setAt": "2026-12-22T16:25:35.472Z",
+      "contentHash": "670666068082713f059e2211b3913640af67392b9a981d5c1650bc3fd3bfcc9f"
     },
     "factCheck": {
       "value": "PASS",
-      "setBy": "fact-check agent (4 FAIL fixed) + final review agent 2026-12-12",
-      "setAt": "2026-12-12T04:55:36.853Z",
-      "contentHash": "1abdc5aabf8bda71a65e5e6c8449f0b7f8f08267d4d7db1b3035c2aa8fe0eb2b"
+      "setBy": "third_factcheck",
+      "setAt": "2026-12-22T16:25:48.120Z",
+      "contentHash": "670666068082713f059e2211b3913640af67392b9a981d5c1650bc3fd3bfcc9f"
     },
     "founderApproval": {
       "value": "YES",
-      "setBy": "founder: Push and submit 2026-12-12",
-      "setAt": "2026-12-12T04:58:12.546Z",
-      "contentHash": "1abdc5aabf8bda71a65e5e6c8449f0b7f8f08267d4d7db1b3035c2aa8fe0eb2b"
+      "setBy": "founder",
+      "setAt": "2026-12-22T16:29:21.848Z",
+      "contentHash": "670666068082713f059e2211b3913640af67392b9a981d5c1650bc3fd3bfcc9f"
     },
     "indexNow": {
       "value": "DONE",
@@ -80,7 +80,128 @@
       "setBy": "founder: Push and submit 2026-12-12 (images unchanged)",
       "setAt": "2026-12-12T04:58:12.414Z",
       "contentHash": "1abdc5aabf8bda71a65e5e6c8449f0b7f8f08267d4d7db1b3035c2aa8fe0eb2b"
+    },
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-22T10:32:49.396Z",
+      "contentHash": "99d12408a31da08d922c9f95691b5b3f4502ae853e60ac356de43491f86bc8aa"
     }
   },
-  "overrides": []
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "both",
+      "parts": {
+        "comprehension": 97.2,
+        "headings": 100,
+        "actionability": 100,
+        "attention": 75
+      },
+      "overall": 93.7,
+      "counts": {
+        "sections": 12,
+        "rereads": 1,
+        "undefinedTerms": 1,
+        "headingsAnswered": 12,
+        "mondayActions": 6,
+        "blockedActions": 0,
+        "quitPoints": 3
+      },
+      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-09-03T00:00:00Z",
+      "postType": "tofu",
+      "observations": {
+        "undefinedTerms": [
+          "AI-native"
+        ],
+        "mondayActions": [
+          "List nurses cleared for each unit and verify clearance",
+          "Separate dedicated float staff from regular unit staff",
+          "Check both units before moving a nurse",
+          "Agree mentor and patient assignment changes",
+          "Count last four weeks' gaps one float nurse could safely cover, then compare paid hours and costs with alternatives",
+          "Compare floated pay, benefits and required hours with local RN offers"
+        ],
+        "blockedActions": [],
+        "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Table of Contents",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does a Float Pool Nurse Do?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Do Dedicated and Unit-Based Float Nurses Differ?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Is a Float Pool Nurse Different From a Travel Nurse or a PRN Nurse?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Do Float Pool Nurses Get Paid More?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Are the Safety Risks of Floating to an Unfamiliar Unit?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does a 25-Bed Hospital Have a Float Pool?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Decide Which Nurse Covers a Short Shift?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "Sources",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          }
+        ]
+      },
+      "scoredAt": "2026-12-22T16:25:35.173Z",
+      "contentHash": "670666068082713f059e2211b3913640af67392b9a981d5c1650bc3fd3bfcc9f"
+    }
+  }
 }

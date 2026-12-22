@@ -1,0 +1,79 @@
+{
+  "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+  "intent": "act",
+  "sections": [
+    {
+      "heading": "Key Takeaways",
+      "rereadCount": 1,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Table of Contents",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "When Does a Dedicated Float Pool Fit a Small Hospital?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does a Standing Per-Diem List Cover Callouts?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does Cross-Training Help a Small Hospital Cover Gaps?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Can Regional or Shared Staffing Give a Small Hospital a Shared List of Nurses?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does SimpleScheduleAI Help Small Hospitals Cover Gaps?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "What to Do This Week",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Frequently Asked Questions",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "Sources",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    }
+  ],
+  "undefinedTerms": [
+    "AI-native"
+  ],
+  "mondayActions": [
+    "Count the past four weeks of gaps that one qualified float nurse could have covered",
+    "Compare those hours with paid hours and the alternative costs",
+    "Review PRN nurses and record availability in advance",
+    "Keep the unit and assignment clearance list in a spreadsheet",
+    "Check both units before releasing nurses",
+    "Check the staffing plan and applicable requirements",
+    "Ask nearby hospitals about credentialing, employment/pay, assignment approval and priority arrangements"
+  ],
+  "blockedActions": []
+}

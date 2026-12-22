@@ -1,12 +1,12 @@
 ---
 publishDate: 2026-09-03T00:00:00Z
-updateDate: 2026-12-12T00:00:00Z
+updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'What Is a Float Pool Nurse? Role, Pay, and How Floating Works'
 excerpt: >
-  A float pool nurse covers whichever unit is short that day. Big hospitals use them to fill
-  holes without calling an agency. A 25-bed hospital has one floor, so there is nowhere to
-  float and nobody spare to float.
+  When a unit is short, a float nurse might be the first person a manager calls. But a nurse
+  who is trained to work in two units may still be needed in their own unit. The staffing
+  model determines who is available to help.
 image: ~/assets/images/pool/one-on-one-03.webp
 imageCredit: 'AI-generated illustration'
 category: Healthcare Operations
@@ -23,16 +23,16 @@ metadata:
 
 ## Key Takeaways
 
-- A float pool nurse is employed by one hospital or health system and is not assigned to a single unit. Each shift they are sent to whichever unit is short.
-- Floating is about where a nurse works. Per diem is about whether their hours are guaranteed. A nurse can be both, and the two words are often mixed up.
-- Hospitals normally require real experience before they will float someone. [WakeMed](https://www.wakemed.org/careers/nursing-careers/float-pool-and-contract-positions) asks that applicants "have worked in the skills area applied for in a hospital for the past two years."
-- Pay varies. Some hospitals add a differential for float work and some pay the same as unit staff, so treat any single figure you read as one hospital's practice.
-- Floating carries a real safety concern. The [New York State Nurses Association](https://www.nysna.org/position-statement-floating) says floating to unfamiliar specialty units "poses grave concerns regarding patient safety and potential liability for both the professional nurse as well as the facility."
-- A 25-bed hospital almost never has a float pool. Floating needs a second unit to send someone to and spare headcount to carry between shifts, and a single-floor hospital has neither.
+- A float pool nurse, also called a float nurse, covers shifts across hospital units where they are cleared to work.
+- Dedicated float nurses have no permanent home unit. Cross-trained unit nurses can move only if their own unit has enough staff left.
+- Float describes where a nurse works. Per diem (PRN, or as-needed work) describes the employment arrangement. A nurse can be both.
+- Float pay varies by employer. [Northwestern Medicine](https://jobs.nm.org/job/dekalb/registered-nurse-float-pool-full-time-days/27763/90953148976) advertised an extra $5 per hour worked on a qualifying float assignment.
+- Some small hospitals recruit dedicated float nurses, but tight budgets make a dedicated role harder to justify. Cross-training is another option.
 
 ## Table of Contents
 
 - [What Does a Float Pool Nurse Do?](#what-does-a-float-pool-nurse-do)
+- [How Do Dedicated and Unit-Based Float Nurses Differ?](#how-do-dedicated-and-unit-based-float-nurses-differ)
 - [How Is a Float Pool Nurse Different From a Travel Nurse or a PRN Nurse?](#how-is-a-float-pool-nurse-different-from-a-travel-nurse-or-a-prn-nurse)
 - [Do Float Pool Nurses Get Paid More?](#do-float-pool-nurses-get-paid-more)
 - [What Are the Safety Risks of Floating to an Unfamiliar Unit?](#what-are-the-safety-risks-of-floating-to-an-unfamiliar-unit)
@@ -41,126 +41,92 @@ metadata:
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-A float pool nurse, also called a float nurse, is a nurse employed by one hospital or health system who is not assigned to a single unit. Each shift they are told where to go, based on which unit is short that day.
-
-Most writing about float pool nursing is aimed at nurses deciding whether to take the job. This guide answers the definition first, then looks at the role from the staffing side, because whether a hospital can run a float pool at all depends on how many units it has.
+A float pool nurse, also called a float nurse or float RN when they are a registered nurse, is assigned across a group of hospital units based on staffing needs. A nurse might work in medical-surgical care on Monday and telemetry on Tuesday, if cleared for both.
 
 ## What Does a Float Pool Nurse Do?
 
-A float pool nurse does the same clinical work as the unit's own staff. They take report, carry a patient assignment, give medications, chart, and hand off at the end of the shift. The difference is that they arrive without knowing the patients, the layout, or the people.
+A float pool nurse provides patient care in the assigned unit, including assessments, medication administration, charting and handing over patients.
 
-Where they can be sent is set by what they are signed off for. Being signed off means the hospital has documented that a nurse is competent to work a particular unit, usually after an orientation period and a competency checklist. [WakeMed](https://www.wakemed.org/careers/nursing-careers/float-pool-and-contract-positions) is a large North Carolina system. Its float nurses work "within skill areas" that include "Medical/Surgical, Telemetry and Stepdown, Critical Care," with the list running further depending on a nurse's experience. Applicants need two years of hospital experience "in the skills area applied for."
+The hospital decides which units each nurse is cleared to work in. [WakeMed](https://www.wakemed.org/careers/nursing-careers/float-pool-and-contract-positions), for example, requires two years of hospital experience in the relevant skill area and describes clinical and department orientation. A nurse cleared for medical-surgical care and telemetry may cover either. An intensive care assignment requires separate clearance.
 
-That sign-off list is what makes a float pool work. A nurse signed off for medical surgical and telemetry floats between those two. She does not float to critical care. So a float pool is a group of nurses with a wider than usual list of units they are cleared for, which is why hospitals ask for experience before hiring into it.
+## How Do Dedicated and Unit-Based Float Nurses Differ?
+
+A dedicated float nurse has no permanent home unit and covers eligible units as needed. A cross-trained unit nurse normally works on one unit and can float only if that unit has enough staff left.
+
+Consider an illustrative day shift. The medical-surgical unit needs three registered nurses (RNs) under its own staffing plan. The emergency department (ED) needs one more RN. One nurse on medical-surgical is cleared for the ED.
+
+| RNs on medical-surgical | After one nurse moves | Can the nurse float?    |
+| ----------------------- | --------------------- | ----------------------- |
+| 3                       | 2                     | No. One RN short.       |
+| 4                       | 3                     | Possibly. All 3 remain. |
+
+The manager still checks patient needs, skills and charge coverage on both units before releasing the nurse. A dedicated float nurse who is available and cleared for the ED could go directly there. These numbers illustrate the decision, rather than prescribing staffing levels. If nobody can move safely, consider other [callout coverage options](/blog/how-to-handle-nurse-callouts).
 
 ## How Is a Float Pool Nurse Different From a Travel Nurse or a PRN Nurse?
 
-These four terms get used as if they were interchangeable, and they answer different questions. Float describes where a nurse works. Per diem, also written PRN, describes whether their hours are guaranteed. Travel describes who employs them.
+Float pool describes where a nurse may work. PRN and per diem describe work on an as-needed basis. A travel nurse generally works on a temporary contract.
 
-<div class="not-prose overflow-x-auto my-8">
-  <table class="min-w-full table-fixed break-words align-top text-sm border border-slate-200 dark:border-slate-700">
-    <thead class="bg-slate-50 dark:bg-slate-800">
-      <tr>
-        <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700"></th>
-        <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">Float pool nurse</th>
-        <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">Travel nurse</th>
-        <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">Per diem or PRN nurse</th>
-        <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">Unit staff nurse</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">Who employs them</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The hospital</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">A staffing agency, on contract to the hospital</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The hospital, on as-needed terms</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The hospital</td>
-      </tr>
-      <tr>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">Where they work</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Any unit in that hospital they are signed off for</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">A different facility each contract, often in another state</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Usually one or two units they already know</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">One home unit</td>
-      </tr>
-      <tr>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">Hours guaranteed</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Varies. Both benefited lines and as-needed float roles exist</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Yes, for the length of the contract</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">No, they pick up shifts as offered</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Yes</td>
-      </tr>
-      <tr>
-        <td class="px-3 py-2 font-medium">What a manager reaches for them to solve</td>
-        <td class="px-3 py-2">One unit is short today and another has room</td>
-        <td class="px-3 py-2">A vacancy that has lasted months and cannot be hired into</td>
-        <td class="px-3 py-2">A single open shift</td>
-        <td class="px-3 py-2">Baseline coverage every week</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+| Nurse type       | Typical arrangement                                    | Staffing need                      |
+| ---------------- | ------------------------------------------------------ | ---------------------------------- |
+| Float pool nurse | Full-time, part-time or as-needed across cleared units | Changing coverage between units    |
+| Travel nurse     | Temporary contract, often through an agency            | Vacancy or temporary staffing need |
+| Per diem nurse   | Works shifts as needed                                 | Open shifts                        |
+| Unit staff nurse | Regular assignment to one unit                         | Baseline coverage                  |
 
-The pair most often confused is float and per diem. Float describes how many units a nurse covers. Per diem describes the terms she works on. A hospital can have a per diem nurse who only ever works one unit, and a float nurse on a benefited line with set hours who covers four different units. It can also hire float staff on as-needed terms, so neither word tells you the other answer. For the full picture of the as-needed side, see [per diem nursing](/blog/what-is-per-diem-nursing).
+A nurse can belong to a float pool and work per diem. Our guide to [per diem nursing](/blog/what-is-per-diem-nursing) explains those employment terms.
 
 ## Do Float Pool Nurses Get Paid More?
 
-Usually yes, though not everywhere. The common arrangement is a differential, meaning extra money per hour on top of the base rate. Some hospitals instead put float staff in a higher pay grade, and some pay exactly what unit staff earn.
+Float pool nurses may earn more than other unit staff. Extra pay for floating, called a float differential, depends on the employer.
 
-What you cannot get is a reliable national number. Published figures disagree with each other, and the surveys behind the numbers that circulate are frequently undated. Treat any percentage you read as one employer's practice rather than a benchmark. The premium, where it exists, buys the hospital flexibility and pays the nurse for giving up a home unit.
+[Northwestern Medicine](https://jobs.nm.org/job/dekalb/registered-nurse-float-pool-full-time-days/27763/90953148976) advertised an extra $5 per hour worked on a qualifying float assignment across two Illinois hospitals. That is $60 extra for a qualifying 12-hour shift ($5 × 12 hours). [WakeMed](https://www.wakemed.org/careers/nursing-careers/float-pool-and-contract-positions) listed an as-needed role at $47.25 per hour, requiring 32 hours of availability per month. A full-time medical-surgical and telemetry role paid $52 per hour. WakeMed lists both hourly rates before any extra pay for particular shifts. The published rates were checked in December 2026.
+
+Compare the base rate, extra pay for floating, required hours and benefits with your hospital's regular RN offer.
 
 ## What Are the Safety Risks of Floating to an Unfamiliar Unit?
 
-This is the part the career guides skip, and it is why floating is governed by policy rather than convenience.
+A nurse who is unfamiliar with a unit may need help with equipment, procedures and patient assignments.
 
-The [New York State Nurses Association](https://www.nysna.org/position-statement-floating) is direct about it, in a position statement last reviewed in March 2018. It says floating to unfamiliar specialty units "poses grave concerns regarding patient safety and potential liability" for the nurse and the facility alike. The statement cites Joint Commission data from 2004 on why. A sentinel event is a safety incident that reached a patient and caused serious harm. Inadequate orientation and training "was identified as the most common root cause of more than half of all sentinel events reviewed."
-
-NYSNA's headline position is that floating should be avoided. Where an unanticipated emergency makes it necessary anyway, the statement sets out what the hospital owes the nurse. Give adequate orientation for the settings they are expected to float to. Assign "a proficient, regularly scheduled staff member to the floated RN to act as a mentor." Then "reduce the patient assignment of both the mentor and the floated RN."
-
-That last instruction has a consequence worth sitting with. The mentor gives up patients as well, so the unit ends up with two nurses carrying lighter assignments. A float arriving is therefore worth less than one full nurse, and a staffing plan that counts her as one is already short.
-
-Nurses carry a right here as well, and NYSNA attaches a condition to it. Registered nurses "have the right and responsibility to express their concerns and protest an assignment in writing if placed in a potentially unsafe practice situation without fear of retribution."
-
-Joan Borgatti put it from the nurse's side in [American Nurse Today](https://www.myamericannurse.com/tips-for-floaters/) in 2010: "Don't accept an assignment that's beyond your level of competency and could place a patient in jeopardy."
+For unanticipated emergency floating, the [New York State Nurses Association](https://www.nysna.org/position-statement-floating) recommends assigning a proficient nurse as a mentor and reducing the patient assignments of both nurses. The mentor needs time to help, so the unit may have to reduce both nurses' workloads. The amount depends on patients' needs and the support required. Do not count a nurse who needs mentoring as an additional nurse carrying a full patient load. If the receiving unit cannot provide the support needed, the manager should look for another coverage option. Follow your hospital's policy and applicable state rules; this association's position was reviewed in March 2018 and is specific to New York.
 
 ## Does a 25-Bed Hospital Have a Float Pool?
 
-Almost never, and the reason is structural rather than budgetary. A float pool needs somewhere to float to. A hospital running one inpatient floor has one destination, so there is no gap between units to move a nurse into.
+Some small hospitals recruit dedicated float nurses. Tight budgets make those roles harder to fund when a hospital already staffs close to its daily requirements.
 
-The second requirement is spare headcount. A float pool nurse is paid whether or not any unit is short that day. Small hospitals cross-train the nurses they already employ instead, keep a per diem list for callouts, and share staff regionally where they can. Those three models are covered in [why a 25-bed hospital does not have a float pool](/blog/float-pool-nursing-small-hospitals).
+[Martin County Hospital District](https://www.martincountyhospital.org/about/) in Stanton, Texas, describes its facility as an 18-bed Critical Access Hospital. In September 2026, the hospital [advertised a full-time float pool RN](https://recruiting.paylocity.com/recruiting/jobs/Details/4487826/Martin-County-Hospital-District/Float-Pool-Registered-Nurse---Full-Time) to cover day or night shifts across patient care departments, working at least 36 hours per week. The hospital advertised the job; the posting does not show whether anyone was hired.
 
-The consequence lands on the same few people. With no bench to absorb a short shift, the nurses who always say yes absorb it, which is the pattern behind most [nurse burnout](/blog/nurse-burnout-scheduling-cah) at a small hospital. A callout also has to be solved by phone rather than by redeployment, which makes [handling nurse callouts](/blog/how-to-handle-nurse-callouts) a bigger job here than at a hospital with a staffing office.
+Would a dedicated role pay off? In an illustrative four-week roster, assume one float nurse works three 12-hour shifts each week:
+
+1. The hospital pays for 12 shifts (3 shifts × 4 weeks).
+2. Assume the nurse was available and cleared for only 5 otherwise open shifts.
+3. That leaves 7 paid shifts (12 minus 5) with no staffing gap to fill.
+
+Check if the remaining seven shifts could cover other needed work. Compare the cost of paying for all twelve shifts with the cost of filling the five gaps another way. Cross-training existing nurses and keeping a per diem list may make more sense. Avoid relying on the same few nurses for every gap; see our guide to [nurse burnout](/blog/nurse-burnout-scheduling-cah). See [float staffing models for small hospitals](/blog/float-pool-nursing-small-hospitals) for more options.
 
 ## How Does SimpleScheduleAI Decide Which Nurse Covers a Short Shift?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. We build the schedule, our scheduling team checks it, and your nurse manager approves it.
+SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. Our AI builds and our team checks schedules. We favor regular unit assignments and use the hospital's list of other units each nurse can cover.
 
-Your roster tells us each nurse's employment type, the unit she normally works, and which other units she is signed off for. When we build the schedule, nurses stay on their own unit by default. If covering a shift means moving someone, the schedule only moves a nurse who is already cross-trained for that unit. So people get moved only when there is no better answer.
+After a callout, our team can return up to three eligible replacement candidates with reasons for the ranking. Nurses who are free that day come first. Of those, staff at their normal rate rank above staff who would go into overtime, and agency nurses come last. We use the roster's roles, skills and charge qualifications. The manager checks staffing in both units before releasing a nurse, contacts candidates and confirms coverage.
 
-When a nurse calls out, the replacement shortlist puts every non-agency nurse who can work the shift at straight time above anyone who would cross into overtime. Within each group the shortlist weighs competency for the unit first, gives float and per diem nurses a preference, and flags agency nurses as a last resort. You get the top three names with the reason each one is there.
+The hospital maintains training and certification records and decides which nurses are competent to work in each unit. **We are not right for a hospital that wants a vendor to assess clinical competency.** Read about [AI nurse scheduling](/ai-nurse-scheduling), [how it works](/how-it-works), the [nurse scheduling software](/nurse-scheduling-software) service and [Critical Access Hospital scheduling](/critical-access-hospital-scheduling).
 
-One boundary matters more than the rest here. **We are not right for a hospital that wants a vendor to judge who is safe to float.** We do not assess competency, run cross-training, or track certifications and their expiry dates. Your roster tells us who is signed off for which unit, so a cross-training list that has gone stale produces a confidently wrong schedule. We also cannot give a hospital a float pool it does not have the headcount to staff.
-
-See [how AI nurse scheduling works](/ai-nurse-scheduling) and [how it works](/how-it-works), or the wider picture in [critical access hospital scheduling](/critical-access-hospital-scheduling) and [nurse scheduling software](/nurse-scheduling-software).
-
-<div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
-  <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
-  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">
-    Hospitals talk about a float pool as though it were a hiring decision. It is really a competency record, the list of which nurses are signed off for which units. Big systems get value from that list because they have somewhere to send people. A small hospital still needs the same list. Most do not have one written down, which is how a manager ends up on the phone at 5am guessing who can safely cover.
-  </p>
+<div class="not-prose my-10 rounded-xl bg-amber-50 border-l-4 border-amber-500 px-6 py-5">
+  <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 mb-2">Our Take</p>
+  <p class="text-sm text-slate-800 leading-relaxed m-0">In a small hospital, I would start with a written list of which nurses are cleared for which units and when each clearance was last reviewed. That list is useful whether the hospital hires dedicated float staff or relies on cross-training. A manager should know who can safely cover a shift before the callout comes in.</p>
 </div>
 
 ## What to Do This Week
 
-1. **Write down which of your nurses is signed off for which unit.** Not who has helped out once, but who your hospital has actually cleared.
-2. **Check when each of those sign-offs was last refreshed.** A competency nobody has used in two years is a name on a list, not a safe assignment.
-3. **Count the shifts this month where only one nurse could have covered a given area.** Each one was a single callout away from a problem.
-4. **Decide what a floated nurse gets on arrival.** Name the person who orients them and agree whether the receiving unit takes a lighter load that shift.
-5. **Look at how a schedule can be built around who is cross-trained.** Start at [how it works](/how-it-works), or read the [coverage models that fit a small hospital](/blog/float-pool-nursing-small-hospitals).
+1. List the nurses cleared for each unit and verify their current clearance.
+2. Identify dedicated float staff and regular unit staff separately.
+3. Review staffing on both units before moving a nurse.
+4. Agree who will mentor nurses who need support and how patient assignments will change.
+5. Count gaps a dedicated float role could have covered in the last four weeks, then compare the cost with alternatives.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">Cover the short shift without a float pool</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI plans around who on your roster is cross-trained, and ranks replacements when someone calls out. Built for Texas Critical Access Hospitals.</p>
+  <p class="text-lg font-semibold text-default mb-2">Build the schedule around the nurses you have</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI uses your roster and unit eligibility information to build the schedule and rank replacements for callouts.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>
@@ -169,23 +135,23 @@ See [how AI nurse scheduling works](/ai-nurse-scheduling) and [how it works](/ho
 
 **Q: Is a float pool nurse the same as a PRN nurse?**
 
-No. Float describes which units a nurse covers, and PRN describes whether their hours are guaranteed. A float pool nurse may hold a benefited line with set hours or work on as-needed terms, but either way she covers several units. A PRN nurse picks up shifts as they are offered and may work only one unit.
+A float pool nurse covers units where the hospital has cleared them to work. PRN describes as-needed employment. Float nurses may work full-time or on PRN terms.
 
 **Q: Can a float pool nurse be the charge nurse?**
 
-Usually not on a unit they are floating into. Charge depends on knowing the unit's policies, people and escalation paths, which is exactly what a floated nurse lacks that day. See [what a charge nurse does](/blog/what-is-a-charge-nurse) for how hospitals set that qualification.
+A float nurse can take charge if the hospital has cleared them for charge duties on the receiving unit. See [what a charge nurse does](/blog/what-is-a-charge-nurse).
 
 **Q: How much experience do you need to join a float pool?**
 
-It is set by each hospital rather than by any national rule. WakeMed, for example, asks for two years of hospital experience in each skill area a nurse applies to float into.
+The employer sets the experience requirement. WakeMed, for example, requires two years in the relevant hospital skill area.
 
 ## Sources
 
-[1] New York State Nurses Association, Position Statement on Floating (reviewed March 2018). [nysna.org](https://www.nysna.org/position-statement-floating).
-
-[2] WakeMed, Float Pool and Contract Positions. [wakemed.org](https://www.wakemed.org/careers/nursing-careers/float-pool-and-contract-positions).
-
-[3] Joan C. Borgatti, "Tips for floaters," American Nurse Today (2010), now published as American Nurse Journal. [myamericannurse.com](https://www.myamericannurse.com/tips-for-floaters/).
+1. WakeMed, [Float Pool and Contract Positions](https://www.wakemed.org/careers/nursing-careers/float-pool-and-contract-positions). Checked December 2026.
+2. New York State Nurses Association, [Position Statement on Floating](https://www.nysna.org/position-statement-floating). Reviewed March 2018.
+3. Martin County Hospital District, [About the hospital](https://www.martincountyhospital.org/about/). Verified December 2026.
+4. Martin County Hospital District, [Float Pool Registered Nurse, Full Time](https://recruiting.paylocity.com/recruiting/jobs/Details/4487826/Martin-County-Hospital-District/Float-Pool-Registered-Nurse---Full-Time). Posted September 2026; verified December 2026.
+5. Northwestern Medicine, [Registered Nurse, Float Pool, Full-Time Days](https://jobs.nm.org/job/dekalb/registered-nurse-float-pool-full-time-days/27763/90953148976). Pay differential checked December 2026.
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy (Operations and Marketing). His work focuses on workforce optimization and scheduling operations for Critical Access Hospitals and other small rural facilities._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)

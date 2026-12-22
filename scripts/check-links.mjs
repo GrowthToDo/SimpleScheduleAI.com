@@ -52,8 +52,8 @@ async function statusOf(url) {
   const headers = { 'User-Agent': 'Mozilla/5.0 (SimpleScheduleAI link-check)' };
   try {
     let res = await fetch(url, { method: 'HEAD', redirect: 'follow', headers, signal: AbortSignal.timeout(20000) });
-    // Some servers reject HEAD with 405/403/501 — retry GET before judging.
-    if ([403, 405, 501].includes(res.status)) {
+    // Some servers reject HEAD with 403/404/405/501 — retry GET before judging.
+    if ([403, 404, 405, 501].includes(res.status)) {
       res = await fetch(url, { method: 'GET', redirect: 'follow', headers, signal: AbortSignal.timeout(25000) });
     }
     return res.status;

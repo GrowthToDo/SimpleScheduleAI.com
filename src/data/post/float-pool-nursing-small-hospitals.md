@@ -1,13 +1,13 @@
 ---
 draft: false
 publishDate: 2026-07-03T00:00:00Z
-updateDate: 2026-07-03T00:00:00Z
+updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
-title: "Float Pool Nursing: Why 25-Bed Hospitals Don't Have One, and What Works Instead"
+title: 'Float Pool Nursing: What Works for a 25-Bed Hospital?'
 excerpt: >
-  A float pool needs multiple units, spare headcount, and a staffing office. A 25-bed hospital
-  has one floor and a dual-role nurse manager, so there is nothing to pool. This guide covers
-  the three coverage models that actually fit a small rural hospital instead.
+  A paid float role can help a small hospital cover short shifts, but only if there is enough
+  work for the nurse. Compare dedicated float staff, per diem nurses, cross-training and shared
+  staffing before adding a position.
 image: https://images.unsplash.com/photo-1755189118414-14c8dacdb082?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
 category: Healthcare Operations
 postType: mofu
@@ -21,160 +21,135 @@ metadata:
 
 ## Key Takeaways
 
-- Float pool nursing is a large-hospital instrument. It needs several units to float nurses between, spare headcount to sit on the bench, and a staffing office to deploy them, and a 25-bed hospital has none of the three
-- A small rural hospital typically runs one floor with 15 to 25 nurses and a nurse manager who also carries patients, so there is nothing to pool and nowhere to float
-- The realistic substitutes are a standing per-diem or PRN bench for callouts, cross-training the nurses you already have across the few functions on site, and regional or shared-staffing arrangements with nearby facilities
-- Under [42 CFR 485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), a registered nurse, clinical nurse specialist, or licensed practical nurse must be on duty whenever there is one or more inpatients, so coverage is a compliance floor, not a preference
-- The average cost to replace one staff RN is $60,090 per the [2026 NSI National Health Care Retention Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf), so the goal of any small-hospital model is to cover gaps without burning out the few nurses who always agree to pick up the extra shifts
+- A dedicated float pool can work in a small hospital when there are enough shifts to cover and funding for the role.
+- [Martin County Hospital District](https://www.martincountyhospital.org/about/) in Texas is an 18-bed Critical Access Hospital that advertised a full-time float registered nurse (RN) in September 2026.
+- A per-diem or PRN (as-needed) list for callouts, cross-training existing nurses and shared staffing with nearby facilities are additional coverage options.
+- At a Critical Access Hospital, [42 CFR 485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires a registered nurse, clinical nurse specialist, or licensed practical nurse on duty when there is at least one inpatient. Texas has an additional rule. It [requires an RN on duty in each hospital building with a nursing unit where patients are present](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41).
+- Compare staffing needs and costs before adding a full-time float role.
 
 ## Table of Contents
 
-- [What Is Float Pool Nursing, and Why Does It Not Fit a Small Hospital?](#what-is-float-pool-nursing-and-why-does-it-not-fit-a-small-hospital)
-- [How Does a Standing Per-Diem Bench Cover Callouts Instead?](#how-does-a-standing-per-diem-bench-cover-callouts-instead)
-- [How Does Cross-Training Your Existing Nurses Replace a Float Pool?](#how-does-cross-training-your-existing-nurses-replace-a-float-pool)
-- [Can Regional or Shared Staffing Give a Small Hospital a Bench?](#can-regional-or-shared-staffing-give-a-small-hospital-a-bench)
+- [When Does a Dedicated Float Pool Fit a Small Hospital?](#when-does-a-dedicated-float-pool-fit-a-small-hospital)
+- [How Does a Standing Per-Diem List Cover Callouts?](#how-does-a-standing-per-diem-list-cover-callouts)
+- [How Does Cross-Training Help a Small Hospital Cover Gaps?](#how-does-cross-training-help-a-small-hospital-cover-gaps)
+- [Can Regional or Shared Staffing Give a Small Hospital a Shared List of Nurses?](#can-regional-or-shared-staffing-give-a-small-hospital-a-shared-list-of-nurses)
 - [How Does SimpleScheduleAI Help Small Hospitals Cover Gaps?](#how-does-simplescheduleai-help-small-hospitals-cover-gaps)
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-Float pool nursing is the answer a big health system reaches for when one unit is short and another is overstaffed: pull a cross-trained nurse off the bench and send her where the need is. It works because a large hospital has the three things a float pool requires. A 25-bed rural hospital has none of them, so copying the model produces a bench with no one on it and no second unit to float to. This guide walks through why the float pool does not fit a small hospital, and the three coverage models that actually do: a standing per-diem bench, cross-training the nurses you already employ, and shared staffing with nearby facilities.
+A large health system may use dedicated float nurses to fill shifts across departments. Smaller hospitals can also do this, but budgeting a dedicated role is harder when the roster is already lean. This guide compares a paid float pool with three other coverage models: a standing per-diem list, cross-training existing nurses and shared staffing with nearby facilities.
 
-## What Is Float Pool Nursing, and Why Does It Not Fit a Small Hospital?
+## When Does a Dedicated Float Pool Fit a Small Hospital?
 
-A float pool is a group of cross-trained nurses who are not assigned to a single unit and can be redeployed wherever coverage is thin on a given shift. It is a large-hospital tool by design. The American Organization for Nursing Leadership frames flexible staffing pools as an operational lever big systems use to reduce agency spend across many units, per [AONL on flexible staffing](https://www.aonl.org/education/webinars/Unlock-nursing-operational-success-with-flexible-staffing). A pool needs three things to function: multiple units to move nurses between, spare headcount above baseline to sit on the bench, and a staffing office to decide each shift where the bench goes.
+A dedicated float pool fits a hospital with recurring coverage gaps across units, qualified nurses to cover them and a budget for the hours.
 
-A 25-bed hospital has none of the three. It runs one floor that blends emergency, swing bed, and med-surg care rather than separate units. Its roster is usually 15 to 25 nurses, with no headcount above the minimum needed to cover the schedule, so there is no one to spare for a bench. And the nurse manager is typically a dual-role leader who carries a patient assignment herself, so there is no staffing office to deploy anyone. There is nothing to pool and nowhere to float. The right question for a small hospital is not "how do we build a float pool," it is "how do we cover a callout with the people we already have."
+Even small hospitals can recruit dedicated float staff. [Martin County Hospital District](https://www.martincountyhospital.org/about/) in Stanton, Texas, describes itself as an 18-bed Critical Access Hospital. The hospital [advertised a full-time float pool RN](https://recruiting.paylocity.com/recruiting/jobs/Details/4487826/Martin-County-Hospital-District/Float-Pool-Registered-Nurse---Full-Time) in September 2026 to cover patient care departments, with at least 36 hours of work each week. The advertisement shows the hospital recruited for the role. It does not show whether a nurse was hired.
 
-## How Does a Standing Per-Diem Bench Cover Callouts Instead?
+Review actual open shifts across the last four weeks. Count only gaps one nurse could have covered given qualifications, availability and rest requirements. One nurse cannot cover overlapping shifts.
 
-The small-hospital equivalent of a float pool is a standing per-diem or PRN bench: a short list of qualified nurses who have agreed in advance to pick up open shifts, so a callout starts a targeted set of calls instead of a cold scramble. It substitutes a pre-built, willing group for the spare full-time headcount a large hospital carries. Our guide to [per diem nurse scheduling software](/blog/best-per-diem-nurse-scheduling-software) compares the tools that keep that bench and its availability current.
+Consider an illustrative four-week schedule:
 
-A per-diem bench is a roster of nurses, often your own part-timers, recent retirees who still want a few shifts, or nurses at a nearby facility, who have credentialed at your hospital and said they are open to short-notice work. When a nurse calls out, the manager works from that list rather than the whole phone tree, and the replacement is someone already cleared for the floor. The rural labor pool is thin to begin with, per [RHIhub on the rural health workforce](https://www.ruralhealthinfo.org/topics/health-care-workforce), so a bench that is assembled and credentialed before you need it is worth far more than a longer list you have to vet at 3 a.m. This is the mechanism behind [after-hours callout coverage at small hospitals](/blog/after-hours-callout-coverage-small-hospitals), and it depends on knowing exactly what [per-diem nursing](/blog/what-is-per-diem-nursing) is and how these nurses are scheduled. Done well, a standing bench is also the cleanest way to avoid an agency invoice for a single-shift gap.
+1. Six 12-hour gaps one qualified float nurse could cover total 72 hours (6 × 12 hours).
+2. A 36-hour-a-week float role requires 144 paid hours over four weeks (36 × 4 hours).
+3. That leaves 72 paid hours (144 minus 72 hours) for other necessary work.
 
-## How Does Cross-Training Your Existing Nurses Replace a Float Pool?
+Compare the full cost of the role with the cost of filling the six gaps using other staff.
 
-Cross-training the nurses you already employ across the few functions on your floor, emergency, swing bed, and med-surg, gives a small hospital the flexibility a float pool provides a large one, without needing spare headcount. Instead of a separate bench that floats between units, every nurse can cover more than one type of assignment on a single floor. If some of those nurses also make visits for your hospital's home health agency, their hours from both jobs count toward one overtime week. Our guide to [home health and hospital scheduling](/blog/home-health-care-scheduling-vs-hospital) walks through how to add them up.
+Cross-training and as-needed staff may be a better fit if there are few gaps. Our [float pool nurse guide](/blog/what-is-a-float-pool-nurse) explains the difference between dedicated and unit-based float nurses and includes a worked budget example.
 
-At a 25-bed hospital, the "units" are functions in one physical space, not separate wings. A nurse who can move between the emergency department, a swing bed patient, and a med-surg assignment is her own float pool of one. This matters most on nights and weekends, when the building may run on two or three nurses total and each has to be able to handle whatever comes through the door. Cross-training also protects the schedule when someone calls out: if any on-shift nurse can pick up the open function, you are not forced to find an exact-match replacement. The cost is real, cross-training takes deliberate orientation time and competency sign-offs, and it should be tracked so you know who is cleared for what. Losing a broadly cross-trained nurse hurts more than losing a single-function one, which is another reason the [2026 NSI National Health Care Retention Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf) figure of $60,090 to replace one RN lands harder at a small hospital. When your building has only limited on-site IT to manage a competency matrix, this becomes a scheduling problem, which is why [nurse scheduling with no IT department](/blog/nurse-scheduling-no-it-department-rural-hospital) and cross-training are the same conversation.
+## How Does a Standing Per-Diem List Cover Callouts?
 
-The table below lines up the large-hospital float pool against the two models a small hospital can actually run.
+One alternative to a dedicated float pool is a standing per-diem or PRN (as-needed) list: qualified nurses who have agreed in advance to be contacted for open shifts. Our guide to [per diem nurse scheduling software](/blog/best-per-diem-nurse-scheduling-software) compares tools for keeping that list current.
 
-<div class="not-prose overflow-x-auto my-8">
-  <table class="w-full text-sm border-collapse table-fixed break-words">
-    <thead>
-      <tr class="border-b border-slate-200 dark:border-slate-700">
-        <th class="align-top text-left py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800">Model</th>
-        <th class="align-top text-left py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800">What It Needs</th>
-        <th class="align-top text-left py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800">Fits a 25-Bed Hospital?</th>
-        <th class="align-top text-left py-3 font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800">Main Risk</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="align-top py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Float pool</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">Multiple units, spare headcount, staffing office</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">No</td>
-        <td class="align-top py-3 text-slate-700 dark:text-slate-300">Nothing to pool</td>
-      </tr>
-      <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="align-top py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Per-diem bench</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">Pre-credentialed list of willing nurses</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">Yes</td>
-        <td class="align-top py-3 text-slate-700 dark:text-slate-300">Thin local pool</td>
-      </tr>
-      <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="align-top py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Cross-training</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">Orientation time, competency tracking</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">Yes</td>
-        <td class="align-top py-3 text-slate-700 dark:text-slate-300">Time to train, retention</td>
-      </tr>
-      <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="align-top py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Shared staffing</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">Nearby facility, credentialing agreement</td>
-        <td class="align-top py-3 pr-4 text-slate-700 dark:text-slate-300">Sometimes</td>
-        <td class="align-top py-3 text-slate-700 dark:text-slate-300">Both short at once</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+The list could include part-timers, retired nurses who still want a few shifts, or nurses at nearby facilities who are cleared to work at your hospital. When a nurse calls out, the manager contacts candidates from the list rather than starting with everyone's number. [Rural hospitals often have a harder time recruiting nurses](https://www.ruralhealthinfo.org/topics/health-care-workforce), so build the list before you need it. If a manager has verified the nurse's qualifications ahead of time, there is one less thing to check at 3 a.m.
 
-## Can Regional or Shared Staffing Give a Small Hospital a Bench?
+A standing list supports [after-hours callout coverage at small hospitals](/blog/after-hours-callout-coverage-small-hospitals). Record the dates and times each [per-diem nurse](/blog/what-is-per-diem-nursing) is available and confirm availability before offering a shift. If a qualified per-diem nurse accepts the shift, the hospital may avoid using agency staff for that gap.
 
-A regional or shared-staffing arrangement lets several small hospitals share a common bench of nurses who are credentialed at more than one site, which gives each facility a wider pool than it could staff alone. It is the closest a rural hospital gets to a float pool, and it works only when the participating facilities are close enough and rarely short on the same night.
+## How Does Cross-Training Help a Small Hospital Cover Gaps?
 
-The idea is straightforward: if three nearby hospitals each keep a handful of nurses cleared to work at all three, a callout at one can sometimes be filled by a nurse from another. Some states and rural health networks support these arrangements formally. The constraints are just as real. The facilities have to be within a reasonable drive, the credentialing has to be done ahead of time at every site, and the math only helps when the hospitals do not all hit a shortage together, which a regional flu week or a bad-weather stretch can undo. The thin rural labor market documented by [RHIhub](https://www.ruralhealthinfo.org/topics/health-care-workforce) is the underlying reason shared staffing is attractive and also why it is fragile: there is no regional surplus to draw on, only the same scarce nurses shared more efficiently. Treated as one layer of coverage rather than the whole plan, it can meaningfully widen a bench that is otherwise limited to one building. For a fuller picture of the software choices behind these models, see our guides to [scheduling software for a 25-bed hospital](/blog/best-scheduling-software-25-bed-hospital) and [the best options for critical access hospitals](/blog/best-nurse-scheduling-software-critical-access-hospitals).
+Cross-training existing nurses across emergency, swing bed or medical-surgical care can make a small roster more flexible. A nurse who normally works on one unit may cover another assignment if cleared for it and their own unit has enough nurses to release them.
+
+The manager has to check both units before moving the nurse. Extra clearance does not create extra staff. The receiving unit may also need to provide orientation or supervision. Keep an updated list of which nurses are cleared for each assignment. A hospital with [limited IT support](/blog/nurse-scheduling-no-it-department-rural-hospital) can keep that list in a spreadsheet. If a nurse also works for the hospital's home health agency, check how hours from both jobs count toward overtime. Our guide to [home health and hospital scheduling](/blog/home-health-care-scheduling-vs-hospital) explains how to add them up.
+
+Cross-training takes time to arrange and maintain. Losing a trained staff RN can mean losing several coverage options, as well as the cost of replacement. The [2026 NSI National Health Care Retention Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf) reports an average cost of $60,090 for bedside RN turnover.
+
+Compare four coverage options by the resources each requires and the main risks.
+
+| Model                | What it needs                                  | When it fits                                         | Main risk                                |
+| -------------------- | ---------------------------------------------- | ---------------------------------------------------- | ---------------------------------------- |
+| Dedicated float pool | Funded float role and qualified staff          | Recurring coverage needs across units                | Paid hours without enough gaps           |
+| Per-diem list        | Qualified nurses willing to pick up shifts     | Occasional open shifts                               | Limited availability                     |
+| Cross-training       | Orientation and documented unit eligibility    | One unit has enough staff to release a trained nurse | Creating a shortage on the original unit |
+| Shared staffing      | Nearby facilities and credentialing agreements | Coverage gaps across facilities                      | Facilities short at the same time        |
+
+## Can Regional or Shared Staffing Give a Small Hospital a Shared List of Nurses?
+
+A shared-staffing arrangement lets participating hospitals share nurses credentialed at more than one site. Instead of each hospital paying for its own dedicated float role, they can agree on how to request available staff.
+
+Suppose three nearby hospitals have nurses cleared to work at all three. A callout at one might be covered by a nurse from another. The facilities need to be close enough for travel, complete credentialing and agree who employs and pays the nurse, who approves assignments, and how to decide which hospital gets priority before the first request.
+
+Shared staffing helps only when the participating facilities have staff available. During a regional illness surge, all three may need extra nurses at the same time. The [Rural Health Information Hub](https://www.ruralhealthinfo.org/topics/health-care-workforce) describes the recruitment challenges rural communities face. Use shared staffing as one coverage option alongside the hospital's own plan.
+
+For a fuller picture of software choices behind these models, see [scheduling software for a 25-bed hospital](/blog/best-scheduling-software-25-bed-hospital) and [the best nurse scheduling options for critical access hospitals](/blog/best-nurse-scheduling-software-critical-access-hospitals).
 
 ## How Does SimpleScheduleAI Help Small Hospitals Cover Gaps?
 
-SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. We do not try to give a small hospital a float pool it cannot staff. Instead, the scheduling logic is built around the three models that fit. Each nurse's employment type sits on the roster we configure at onboarding, and per-diem availability is tracked as it comes in, so a callout returns a ranked shortlist of nurses who are actually qualified for the unit and available rather than a manual phone tree.
+SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. The AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. The service can use dedicated float nurses, cross-trained unit staff and per-diem staff on the hospital's roster.
 
-The same draft respects who is cross-trained for which function, so when it fills an open emergency, swing bed, or med-surg assignment, it only offers the shift to nurses cleared for it. For Texas hospitals, the draft tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold, so covering a gap does not quietly push someone into unplanned overtime. If you take part in a shared-staffing arrangement, nurses credentialed at your facility can sit on the same roster.
+When someone calls out, our team can return up to three eligible replacement candidates with reasons for the ranking, based on roles, unit eligibility, charge qualifications and overtime risk. The hospital retains responsibility for clinical competency and checking whether a nurse can safely be released from their usual unit. The manager contacts candidates and confirms coverage.
 
-One honest limitation: the quality of any of these models depends on how many willing, credentialed nurses actually exist near you. If your local pool is genuinely five people, the system will surface coverage risk accurately, but it cannot manufacture availability that is not there. We are direct about that during onboarding rather than promising coverage we cannot produce. The same gap-spotting discipline is what keeps [night shift coverage](/blog/night-shift-nurse-schedule-coverage) from collapsing onto three people, and it is where [AI nurse scheduling](/ai-nurse-scheduling) earns its place: it models coverage across the full period before anyone approves it.
+**We are not right for a hospital that wants a vendor to supply nurses.** If no eligible nurse is available, we can identify the gap rather than promising a replacement. Read more about [night shift coverage](/blog/night-shift-nurse-schedule-coverage) and [AI nurse scheduling](/ai-nurse-scheduling). See [nurse scheduling software](/nurse-scheduling-software), our [Critical Access Hospital scheduling](/critical-access-hospital-scheduling) guide, [how it works](/how-it-works), or [try the scheduling demo](/simulator).
 
-You can read the full process on our [nurse scheduling software](/nurse-scheduling-software) page, our [critical access hospital scheduling](/critical-access-hospital-scheduling) hub, or [how the scheduling process works](/how-it-works) step by step. [Try the scheduling demo](/simulator).
-
-<div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
-  <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
-  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">Chasing a float pool at a 25-bed hospital wastes the one thing a small hospital cannot spare: the nurse manager's time. The lever is not a bench of extra people you do not have. It is making the people you do have more coverable, a pre-credentialed per-diem list you can call first, cross-training so any on-shift nurse can absorb the open function, and a shared arrangement with a neighbor for the weeks you run dry. Build those three, and you get most of the flexibility a big system buys with a float pool, at a headcount you can actually afford.</p>
+<div class="not-prose my-10 rounded-xl bg-amber-50 border-l-4 border-amber-500 px-6 py-5">
+  <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 mb-2">Our Take</p>
+  <p class="text-sm text-slate-800 leading-relaxed m-0">Before funding a dedicated float role, I would count the hours of staffing gaps a float nurse could have covered and compare them with the hours the hospital would pay for. If the two numbers are close, a dedicated role may be justified. For a smaller roster with fewer gaps, a current per-diem list, documented cross-training and shared staffing may be a better fit.</p>
 </div>
 
 ## What to Do This Week
 
-1. Write down your actual structure: one floor, your real nurse count, and which functions (emergency, swing bed, med-surg) each shift has to cover. Confirming there is no second unit to float to settles the float-pool question in five minutes.
-2. Build or refresh your per-diem bench. List every part-timer, willing retiree, and nearby nurse who is already credentialed, and note who has genuinely agreed to short-notice shifts. A longer uncredentialed list does not help at 3 a.m.
-3. Map your cross-training. For each nurse, mark which functions she is cleared for, then find the single-point-of-failure gaps where only one person can cover a given assignment.
-4. Confirm your coverage meets the floor: under 42 CFR 485.631, a registered nurse, clinical nurse specialist, or licensed practical nurse must be on duty whenever there is an inpatient. Check that every shift in your posted schedule clears that bar before you optimize anything else.
-5. Book a call with our team to see how a scheduling draft would use your roster, respect your cross-training, and fill a callout from a ranked shortlist across your specific staff.
+1. List each unit's staffing needs. Count the gaps a dedicated float nurse could have covered in the last four weeks.
+2. Review the list of per-diem nurses already cleared to work and willing to accept extra shifts.
+3. Confirm which nurses are cross-trained, and when their own units can release them safely.
+4. Check that every shift meets the hospital's staffing plan and applicable requirements.
+5. Speak with nearby hospitals about how a shared staffing arrangement would work before relying on one.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">
-    Running a Critical Access Hospital in Texas?
-  </p>
-  <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI covers callouts from your credentialed, available roster and respects who is cross-trained for what. We build the schedule, you approve it.
-  </p>
-  <a
-    href="/how-it-works"
-    class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200"
-  >
-    See how it works →
-  </a>
-  <p class="mt-4 text-sm text-muted">
-    Or <a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">book a call with our team</a>.
-  </p>
+  <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
+  <p class="text-muted text-sm mb-6">See how SimpleScheduleAI builds a schedule around available staff and ranks replacements for callouts.</p>
+  <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
+  <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>
 
 ## Frequently Asked Questions
 
 **Q: What is float pool nursing?**
 
-Float pool nursing is a staffing model where cross-trained nurses are not tied to one unit and get redeployed shift by shift to wherever coverage is thin. It relies on having multiple units, spare headcount for the bench, and a staffing office to deploy it, which is why it is a large-hospital tool rather than a small-hospital one.
+A dedicated float pool is a group of nurses assigned across hospital units where they are cleared to work. Small hospitals may operate one if staffing demand and funding support it.
 
-**Q: Why do small rural hospitals not have a float pool?**
+**Q: Why might a small rural hospital use cross-training instead of a dedicated float pool?**
 
-A 25-bed hospital runs one floor, staffs 15 to 25 nurses with no headcount above the schedule minimum, and has a nurse manager who also carries patients. There is no second unit to float to and no spare bench to draw from, so the float pool has nothing to work with. Small hospitals substitute a per-diem bench, cross-training, and shared staffing instead.
+A dedicated role requires funded hours even when there is no gap to fill. When a small hospital has fewer coverage gaps or a limited staffing budget, cross-training eligible nurses and using as-needed coverage can help.
 
-**Q: What is the difference between a float pool and a per-diem bench?**
+**Q: What is the difference between a float pool and a per-diem list?**
 
-A float pool is spare staff a large hospital carries and moves between its units. A per-diem bench is a pre-credentialed list of nurses, often part-timers or nearby staff, who have agreed to pick up open shifts on short notice. The bench costs nothing when idle because those nurses are not on salary, which is what makes it workable for a small hospital.
+A float pool involves nurses assigned across units, whereas a per-diem list records nurses who have agreed to be contacted for shifts as needed. A nurse can belong to both.
 
-**Q: How do you cover a nurse callout without a float pool?**
+**Q: How do you cover a callout without a float pool?**
 
-Cover it from a [standing per-diem bench](/blog/prn-pool-critical-access-hospital) and your cross-trained on-shift staff. Work a pre-agreed shortlist of credentialed nurses rather than a cold phone tree, and let any nurse cleared for the open function absorb it. A scheduling system that keeps availability and the competency map current turns a 3 a.m. scramble into a short set of targeted calls.
+Consider a [standing per-diem list](/blog/prn-pool-critical-access-hospital) and cross-trained staff. Confirm eligibility and availability before contacting candidates, and do not move a nurse from their usual unit if that leaves it short.
 
 **Q: Does a critical access hospital need a registered nurse on duty at all times?** <!-- facts-ok -->
 
-Under 42 CFR 485.631, a registered nurse, clinical nurse specialist, or licensed practical nurse must be on duty whenever the facility has one or more inpatients, and a qualified practitioner must be available whenever the facility operates. In practice that means overnight and weekend coverage is a compliance requirement, not an optional staffing preference.
+The federal staffing rule, [42 CFR 485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), allows a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever the facility has an inpatient. Texas has a separate requirement: [26 TAC 505.41(o)(2)(D)](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) requires an RN on duty in each hospital building with a nursing unit where patients are present. Confirm with your compliance lead.
 
 ## Sources
 
 1. eCFR, [42 CFR 485.631, Condition of Participation: Staffing and Staff Responsibilities](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631)
 2. NSI Nursing Solutions, [2026 National Health Care Retention and RN Staffing Report](https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf)
 3. Rural Health Information Hub, [Health Care Workforce](https://www.ruralhealthinfo.org/topics/health-care-workforce)
-4. American Organization for Nursing Leadership, [webinar on nursing operational success with flexible staffing](https://www.aonl.org/education/webinars/Unlock-nursing-operational-success-with-flexible-staffing)
-
----
+4. Martin County Hospital District, [About the hospital](https://www.martincountyhospital.org/about/). Verified December 2026.
+5. Martin County Hospital District, [Float Pool Registered Nurse, Full Time](https://recruiting.paylocity.com/recruiting/jobs/Details/4487826/Martin-County-Hospital-District/Float-Pool-Registered-Nurse---Full-Time). Posted September 2026; verified December 2026.
+6. [26 TAC 505.41, Hospital Functions and Services](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41), Texas hospital RN duty requirement.
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling service built for Critical Access Hospitals in Texas. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)
