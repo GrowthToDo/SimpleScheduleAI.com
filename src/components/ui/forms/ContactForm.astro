@@ -178,6 +178,16 @@ const GOOGLE_SCRIPT_URL =
         });
 
         // With no-cors, we can't read the response, but if fetch completes without error, assume success
+        // Count the lead in GA4, the same event the template form and ROI calculator send.
+        // Skipped when the hidden spam field is filled, so bots do not count as leads.
+        if (!data.website) {
+          window.dataLayer = window.dataLayer || [];
+          (function () {
+            // gtag.js only runs commands pushed as an Arguments object, not an array.
+            // eslint-disable-next-line prefer-rest-params
+            window.dataLayer.push(arguments);
+          })('event', 'generate_lead', { lead_source: 'contact_form' });
+        }
         successDiv.classList.remove('hidden');
         form.reset();
       } catch (error) {
