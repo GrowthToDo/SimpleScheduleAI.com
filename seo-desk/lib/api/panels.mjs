@@ -34,6 +34,7 @@ import { parseHygiene } from './site-check.mjs';
 import { AI_CRAWLERS } from '../robots.mjs';
 import { MIN_CHECKS } from '../ai-visibility.mjs';
 import { bingCopilotOf } from '../sources/clarity.mjs';
+import { googleAiOf } from '../sources/gsc-ai.mjs';
 import { SHARE_MIN_VIEWS } from '../explore.mjs';
 
 // A share of visits (of a total, or of a page's own visits) only from SHARE_MIN_VIEWS visits, the
@@ -179,6 +180,9 @@ export function aiView(model) {
     // Copilot and Bing AI answers that cited us, from Clarity's citation report: null before the first
     // read, {error} when it could not be read, else the numbers (see bingCopilotOf).
     bingCopilot: bingCopilotOf(model.data.clarity),
+    // Clicks and times shown in Google's AI Overviews and AI Mode, from Search Console: null before the
+    // first read, {error} when it could not be read, else the numbers (see googleAiOf).
+    googleAi: googleAiOf(model.data.gsc),
     visitsFromAi: {
       range: rangeOf(w.cur),
       prevRange: rangeOf(w.prev),
@@ -204,7 +208,7 @@ export function aiView(model) {
             rows: last.rows.slice(0, 50),
           }
         : null,
-      how: 'Export the Generative AI report from Search Console by hand (there is no API for it), then upload the CSV here. Each upload is kept as its own dated snapshot.',
+      how: 'The desk now reads the Generative AI numbers from Search Console by itself. A CSV exported from the report can still be uploaded here, and each upload is kept as its own dated snapshot.',
     },
     check: { job: 'citations', cost: 'about $0.62', writes: ['docs/seo/aeo-trend.jsonl'] },
   };

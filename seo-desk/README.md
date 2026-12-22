@@ -62,6 +62,7 @@ Data is one entry in the menu. It opens a strip of tabs across the top of the pa
 **AI visibility tab**
 
 - **AI visibility.** Are AI assistants naming and citing us? Split by kind of question (alternatives, category, brand) and by assistant. Counts read "at least", because the check looks at a limited number of answers.
+- **Google AI Overviews and AI Mode** (a section on the same page). How often Google showed our pages in its AI features and how many clicks they brought, straight from Search Console with each Search Console refresh: the latest 28 days against the 28 before, the share of all Google times shown, every day since 18 May 2026 (Google has nothing earlier) and the pages it showed. Google counts AI Overviews and AI Mode together and gives no positions and no searches here, so the desk cannot say which searches showed us there. The page counts can add up to more than the site total, because one AI answer that shows two of our pages counts once for each. The Search Console connection cannot ask for these numbers, so the desk asks Google itself with the sign-in that connection keeps; it only reads that sign-in and never starts one. If the read fails, the section says why and keeps the last good numbers, and the rest of the Search Console pull is not held up. If it says the sign-in could not be used, sign in again to the Search Console connection, then refresh.
 
 **Visitors tab**
 

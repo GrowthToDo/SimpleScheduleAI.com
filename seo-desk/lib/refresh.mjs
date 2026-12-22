@@ -10,6 +10,7 @@
 
 import { pullLocal } from './sources/local.mjs';
 import { pullGsc } from './sources/gsc.mjs';
+import { withGenerativeAi } from './sources/gsc-ai.mjs';
 import { pullBing } from './sources/bing.mjs';
 import { pullGa4 } from './sources/ga4.mjs';
 import { pullClarity } from './sources/clarity.mjs';
@@ -74,7 +75,8 @@ const STATE_FILE = 'state/refresh.json';
 // is aborted when the engine gives up on it, which closes its connection and kills the process.
 export const DEFAULT_PULLERS = {
   local: ({ today }) => pullLocal({ today }),
-  gsc: ({ today, signal }) => pullGsc({ today, signal }),
+  // Google's AI feature numbers ride on the Search Console snapshot; a failure there is only a note.
+  gsc: async ({ today, prev, signal }) => withGenerativeAi(await pullGsc({ today, signal }), { prev, signal }),
   bing: ({ today, signal }) => pullBing({ today, signal }),
   ga4: ({ today, signal }) => pullGa4({ today, signal }),
   clarity: ({ today, signal }) => pullClarity({ today, signal }),

@@ -353,6 +353,13 @@ export const SECTIONS = [
         ...pick(aiVisibilityView(m), ['byKind', 'byAssistant', 'lastCheck', 'note']),
         ...pick(ai, ['moneyCitations', 'atLeastNote', 'keywordCheck', 'bingCopilot']),
         answersText: ai.latestCheck?.answersText ?? null,
+        // Google's AI Overviews and AI Mode from Search Console, without the day by day line.
+        googleAi: ai.googleAi
+          ? {
+              ...pick(ai.googleAi, ['error', 'note', 'about', 'cur', 'prev', 'all', 'pagesRange', 'pagesNote']),
+              pages: (ai.googleAi.pages ?? []).slice(0, 20),
+            }
+          : null,
         visitsFromAi: ai.visitsFromAi
           ? pick(ai.visitsFromAi, ['range', 'total', 'prevRange', 'prevTotal', 'change', 'bySource'])
           : null,

@@ -2,7 +2,8 @@
 //
 // One plain sentence from the data, four big numbers, the split by kind of question and by
 // assistant (GET /api/ai-visibility: counts only, never a share), the answers-over-time line, the money
-// keyword table, visits that came from AI assistants, the Search Console CSV import and the
+// keyword table, Google's own AI Overviews and AI Mode numbers from Search Console, visits that came
+// from AI assistants, the Search Console CSV import and the
 // paid citation check (confirm first, then poll the job and show its output).
 
 import { lineChart } from '../chart.js';
@@ -138,6 +139,7 @@ export async function render(el, ctx) {
         )
       )
     ),
+    googleAiSection(data.googleAi, ctx),
     splitSection(split, ctx),
     trendSection(data, ctx),
     keywordSection(data, ctx),
@@ -375,6 +377,142 @@ function keywordSection(data, ctx) {
   );
 }
 
+// ------------------------------------------------------------------ Google AI Overviews and AI Mode
+
+// One plain sentence for the latest 28 days.
+export function googleAiSentence(g) {
+  const c = g.cur;
+  const shown = `${c.impressions.toLocaleString('en-US')} ${c.impressions === 1 ? 'time' : 'times'}`;
+  const clicks = `${c.clicks.toLocaleString('en-US')} ${c.clicks === 1 ? 'click' : 'clicks'}`;
+  const share =
+    typeof c.share === 'number'
+      ? ` That is ${(c.share * 100).toFixed(c.share > 0 && c.share < 0.1 ? 1 : 0)}% of all the times Google showed us in that time.`
+      : '';
+  return `From ${c.range.text}, Google showed our pages in its AI features ${shown} and they brought ${clicks}.${share}`;
+}
+
+// Search Console's numbers for Google's AI features (GET /api/ai `googleAi`): null before the first
+// read, {error} when it could not be read, else the numbers. Clicks and times shown only: Google gives
+// no positions and no searches here, and the section says so.
+export function googleAiSection(g, ctx) {
+  const { h, fmt } = ctx;
+  const line = (text) => h('p', { class: 'muted small', style: { margin: '0 0 8px' } }, text);
+  const head = (extra = {}) => panelHead(h, { title: 'Google AI Overviews and AI Mode', ...extra });
+  if (!g) {
+    return h(
+      'section',
+      { class: 'section' },
+      head(),
+      line("No numbers for Google's AI features read yet. They arrive with the next Search Console refresh.")
+    );
+  }
+  if (g.error) return h('section', { class: 'section' }, head(), line(g.error));
+
+  const before = (w) => (g.prev ? `${fmt.num(g.prev[w])} in the 28 days before, ${fmt.range(g.prev.range)}` : '');
+  const box = h('div', { class: 'ai-chart' });
+  const seriesFor = (key) => g.series.map((d) => ({ date: d.date, value: d[key] }));
+  const labelFor = (key) =>
+    key === 'clicks' ? "Clicks from Google's AI features per day" : "Times shown in Google's AI features per day";
+  const chart = lineChart(box, { series: seriesFor('impressions'), label: labelFor('impressions') });
+  const chips = h('div', {});
+  const draw = (current) =>
+    chips.replaceChildren(
+      filterChips(h, {
+        label: 'Show on the chart',
+        options: [
+          { key: 'impressions', label: 'Times shown' },
+          { key: 'clicks', label: 'Clicks' },
+        ],
+        current,
+        onPick: (key) => {
+          chart.update({ series: seriesFor(key), label: labelFor(key) });
+          draw(key);
+        },
+      })
+    );
+  draw('impressions');
+
+  const pages = g.pages.length
+    ? showFirst(h, g.pages, {
+        first: 10,
+        noun: ['page', 'pages'],
+        tag: 'ul',
+        listClass: 'bc-rows',
+        render: (r) =>
+          h(
+            'li',
+            {},
+            h('a', { class: 'page-path bc-text', href: `#/pages?page=${encodeURIComponent(r.page)}` }, r.page),
+            h(
+              'span',
+              { class: 'bc-count' },
+              `${fmt.plural(r.impressions, 'time', 'times')} shown, ${fmt.plural(r.clicks, 'click', 'clicks')}`
+            )
+          ),
+      })
+    : line('No page was shown in AI features in these days.');
+
+  return h(
+    'section',
+    { class: 'section' },
+    head({ updated: g.pulledAt }),
+    line(`From Search Console. ${g.about}`),
+    g.note ? line(g.note) : null,
+    h('p', { style: { margin: '0 0 12px' } }, googleAiSentence(g)),
+    h(
+      'div',
+      { class: 'tiles' },
+      tile(
+        h,
+        "Times shown in Google's AI features",
+        fmt.num(g.cur.impressions),
+        `${fmt.range(g.cur.range)}${before('impressions') ? `; ${before('impressions')}` : ''}`
+      ),
+      tile(
+        h,
+        "Clicks from Google's AI features",
+        fmt.num(g.cur.clicks),
+        `${fmt.range(g.cur.range)}${before('clicks') ? `; ${before('clicks')}` : ''}`
+      ),
+      tile(
+        h,
+        'Share of all Google times shown',
+        typeof g.cur.share === 'number' ? fmt.share(g.cur.share) : fmt.NOT_ENOUGH,
+        typeof g.cur.share === 'number'
+          ? `${fmt.range(g.cur.range)}; out of ${fmt.num(g.cur.allImpressions)} times shown in all of Google search`
+          : fmt.range(g.cur.range),
+        { text: typeof g.cur.share !== 'number' }
+      ),
+      tile(
+        h,
+        'Since Google started counting',
+        fmt.num(g.all.impressions),
+        `times shown and ${fmt.plural(g.all.clicks, 'click', 'clicks')}, ${fmt.range(g.all.range)}`
+      )
+    ),
+    h(
+      'div',
+      { class: 'section-head', style: { marginTop: '16px' } },
+      h('h3', { class: 'section-title' }, 'Every day'),
+      h(
+        'span',
+        { class: 'section-note' },
+        `${fmt.range(g.all.range)}. Google has no AI numbers before 18 May 2026. A day Google left out counts as 0.`
+      )
+    ),
+    chips,
+    box,
+    h(
+      'div',
+      { class: 'section-head', style: { marginTop: '16px' } },
+      h('h3', { class: 'section-title' }, 'Pages Google showed in its AI features'),
+      h('span', { class: 'section-note' }, `${fmt.range(g.pagesRange)}, most times shown first.`)
+    ),
+    line(g.pagesNote),
+    pages
+  );
+}
+
 // ------------------------------------------------------------------ Bing and Copilot (Clarity)
 
 // One plain sentence. A citation is one time an answer linked one of our pages, and one answer can cite
@@ -607,7 +745,7 @@ function importSection(data, ctx) {
     h(
       'p',
       {},
-      'In Search Console, open the Generative AI report, press Export and choose Download CSV, then pick that file here. Search Console has no way for the desk to fetch it. Each file is kept as a dated snapshot, so a trend builds up.'
+      'The desk now reads these numbers from Search Console by itself (see Google AI Overviews and AI Mode above). You can still keep a copy of the report: in Search Console, open the Generative AI report, press Export and choose Download CSV, then pick that file here. Each file is kept as a dated snapshot.'
     ),
     h('div', { class: 'ai-import' }, file, button),
     imp.trend.length
