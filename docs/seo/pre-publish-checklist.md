@@ -190,6 +190,11 @@ These repeatedly slip past agent passes. Check each explicitly.
 - [ ] **Key Takeaways re-read AFTER all body edits** — KT language must match the body framing
       exactly. If body says "not documented on product page," KTs cannot say "no X"/"lacks X".
       Re-check KTs last, not first. Same rule for the excerpt.
+- [ ] **Sentence usefulness and countability (founder feedback, 2026-12-23)** — for every sentence,
+      ask what the reader loses if it is cut; remove it if nothing. Each Key Takeaway has one point
+      and every sentence supports that point. For any stated number of conditions, steps, rules or
+      exceptions, count the visible items as a reader; use a numbered list for three or more and
+      never join two conditions in one sentence. Correct facts alone do not pass the cold read.
 - [ ] **No structural AI-tells** (tropes.fyi catalog, adopted 2026-06-12). Sentence/paragraph
       patterns a grep can only candidate-flag; each needs a human read:
   - **Negative parallelism:** "It's not X, it's Y" / "Not X. Not Y. Just Z." — zero instances

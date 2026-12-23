@@ -22,7 +22,7 @@ metadata:
 ## Key Takeaways
 
 - **Four hours can fit without overtime.** Assume a nurse works 36 hours and agrees to attend required training on a day off. Four more hours bring the nurse to the [federal weekly overtime threshold of 40 hours](https://www.law.cornell.edu/uscode/text/29/207).
-- **Six hours put the same nurse two hours over.** The nurse works 42 hours that week. On a day off, the nurse has no patients to hand over.
+- **Six hours put the same nurse two hours over.** The nurse works 42 hours that week.
 - **Training during a shift needs a coverage plan.** If several team members leave the emergency room for a drill, plan qualified coverage for all their assignments.
 - **Texas already offers team training.** [Texas A&M Health](https://vitalrecord.tamu.edu/special-delivery-aggies-work-to-support-obstetrics-in-rural-communities/) brings obstetric emergency drills to rural hospitals. The care team practices together.
 - **The [Rural Obstetrics Readiness Act](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) would expand federal support for training.** The bill makes no promise to pay for a replacement nurse.
@@ -67,7 +67,12 @@ Texas A&M's description of the hands-on program gives no minimum team size. Ask 
 
 A hospital must count the time an emergency nurse spends at a required, job-related drill, even on a day off. For example, the hospital might require all emergency nurses to take the class but let each nurse pick a date. Choosing the date doesn't make attendance voluntary.
 
-Under the [federal training rule](https://www.law.cornell.edu/cfr/text/29/785.27), a hospital can generally leave class time off the time sheet only when all four conditions apply. The class falls outside regular hours and attendance is voluntary. The topic has no direct connection to the job, and the nurse does no work for the hospital during class, such as taking patient calls.
+Under the [federal training rule](https://www.law.cornell.edu/cfr/text/29/785.27), a hospital can generally leave class time off the time sheet only when all four of these conditions apply:
+
+1. The class falls outside the nurse's regular hours.
+2. Attendance is voluntary.
+3. The topic has no direct connection to the nurse's job.
+4. The nurse does no work for the hospital during class, such as taking patient calls.
 
 A Texas nurse can decline an extra day even before reaching 40 hours. [Texas law covers extra days as well as extra hours](https://texas.public.law/statutes/tex._health_and_safety_code_section_258.002). The [right to refuse](https://texas.public.law/statutes/tex._health_and_safety_code_section_258.003) has narrow [exceptions](https://texas.public.law/statutes/tex._health_and_safety_code_section_258.004) for disasters, declared emergencies, unforeseen emergencies and procedures a nurse cannot safely leave. A planned class does not trigger any of these exceptions by itself.
 

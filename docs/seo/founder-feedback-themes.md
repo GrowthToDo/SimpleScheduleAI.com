@@ -22,9 +22,12 @@ check can decide it; only what needs a human eye lands here.
 ## Facts and takeaways
 
 **T1. Key Takeaways answer the title's question, nothing else.**
-Every bullet earns its place by helping answer the exact question the title
-asks. A true, interesting, well-sourced side fact still fails.
-(A BLS wage bullet in a "what is a nurse manager" post: "How is KT2 relevant here?")
+Every sentence must earn its place: ask what the reader loses if it is cut.
+If the answer is nothing, cut it. Key Takeaways are strictest: one point per
+bullet, every sentence supports that point. A true, well-sourced side fact still
+fails. (A BLS wage bullet in a "what is a nurse manager" post: "How is KT2 relevant here?")
+(Obstetrics, 2026-12-23: "On a day off, the nurse has no patients to hand
+over" added nothing to the overtime calculation.)
 
 **T2. Every number justifies its presence to this reader.**
 For each figure, say in one sentence why the ICP needs it here. If it answers a
@@ -38,6 +41,11 @@ explain itself in the same sentence or be replaced by its plain meaning.
 When two figures with different units share a paragraph, name each unit in the
 sentence.
 ("We say 8 to 12 hours per week, and then you are talking about a 4- to 6-week cycle. Are the numbers making sense?")
+When promising a count of conditions, steps, rules or exceptions, the reader
+must be able to count exactly that many on one read. Use a numbered list for
+three or more; never join two conditions in one sentence. (Obstetrics,
+2026-12-23: four legally correct training-time conditions read as three
+because they were packed into two sentences.)
 
 **T10. One fact, one figure, across the whole corpus.**
 For any load-bearing figure, grep the corpus first; reconcile before publishing.
