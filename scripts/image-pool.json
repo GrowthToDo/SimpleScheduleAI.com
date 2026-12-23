@@ -1,5 +1,11 @@
 [
   {
+    "id": "1653508311322-aa1d52e0a4ea",
+    "description": "Group portrait of medical staff in scrubs, Angels for Humanity, Unsplash IflZFir8RAE. Illustrative team photo, seen 2026-12-23.",
+    "family": "team-meeting",
+    "topics": ["clinical team", "training", "staffing"]
+  },
+  {
     "id": "1529070538774-1843cb3265df",
     "description": "Rows of seated people at an assembly with notebooks open, shallow focus",
     "family": "team-meeting",
@@ -1082,5 +1088,18 @@
     "description": "Open paper month calendar on a wooden desk with a few handwritten entries, no people (seen 2026-12-21)",
     "family": "desk-admin",
     "topics": ["flexible scheduling", "calendar", "days off", "planning"]
+  },
+  {
+    "id": "1758691463203-cce9d415b2b5",
+    "description": "Two clinicians in white coats reviewing a tablet together, Vitaly Gariev, Unsplash 2kopEHjST-g. Illustrative clinical discussion, not the training event (seen 2026-12-23).",
+    "family": "one-on-one",
+    "topics": ["clinical team", "training", "staffing"]
+  },
+  {
+    "id": "rora-nurse-station-pexels-6129151",
+    "description": "Two nurses in blue scrubs discussing a clipboard at a nurses station, RDNE Stock project, Pexels 6129151; free licensed illustrative stock, not the training event. Visually verified Dec 23.",
+    "family": "nurse-station",
+    "topics": ["nurse shift coverage", "handoff", "team training", "staffing"],
+    "source": "https://www.pexels.com/photo/nurse-in-blue-scrub-suit-holding-a-clipboard-6129151/"
   }
 ]

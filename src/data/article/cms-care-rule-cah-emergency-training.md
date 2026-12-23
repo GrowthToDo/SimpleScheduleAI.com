@@ -103,7 +103,7 @@ Here is a made-up example, not a real hospital. Say 40 of your staff take the tr
 - 8 new staff x 3 hours = 24 hours
 - Total: 56 staff hours a year
 
-Those hours come out of the schedule. At 12-hour shifts, 56 hours is close to five shifts of nurse time a year, before you count the cover needed while nurses sit in training. Swap in your own headcount and new hires to get your number.
+Those hours come out of the schedule. At 12-hour shifts, 56 hours is close to five shifts of nurse time a year, before you count the cover needed while nurses sit in training. Our article on [covering the unit during obstetric training](/articles/rural-obstetrics-readiness-act-nurse-training) works through those hours. Swap in your own headcount and new hires to get your number.
 
 ## What Else Does CMS-3484-P Change for Critical Access Hospitals?
 

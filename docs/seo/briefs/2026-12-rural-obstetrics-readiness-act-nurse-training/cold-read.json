@@ -1,0 +1,85 @@
+{
+  "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+  "intent": "act",
+  "sections": [
+    {
+      "heading": "Key Takeaways",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Table of Contents",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Would the Rural Obstetrics Readiness Act Fund?",
+      "rereadCount": 1,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does Texas A&M Train Rural Emergency Teams?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Does Required Nurse Training on a Day Off Count as Work?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Much Overtime Does Nurse Training Add to a 36-Hour Week?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Who Covers Patients During an Obstetric Drill?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Our Take",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What to Do This Week",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Frequently Asked Questions",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Sources",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    }
+  ],
+  "undefinedTerms": [],
+  "mondayActions": [
+    "Confirm trainer dates, required team roles and whether a second team can attend separately.",
+    "Calculate total qualified relief hours (two nurses for four hours each requires eight hours), name relief staff and a backup, or choose agreed day-off training.",
+    "Tally trainees' and relief nurses' actual workweek hours.",
+    "Ask payroll to price incremental costs and compare shift and day-off options with administrator.",
+    "Check whether the night crew will attend and coverage remains safe."
+  ],
+  "blockedActions": [
+    "Final dates require the trainer's availability, capacity and role requirements.",
+    "Final cost estimate requires payroll arrangement, rates and hours."
+  ],
+  "sha256": "ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f"
+}

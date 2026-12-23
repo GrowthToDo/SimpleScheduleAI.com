@@ -91,7 +91,7 @@ For the night shift, C-0896 means the nurses you schedule have to be ready to st
 
 That raises three questions worth asking about any night on your schedule:
 
-1. **Is the nurse on duty trained on this year's emergency protocols,** including the obstetric ones?
+1. **Is the nurse on duty trained on this year's emergency protocols,** including the obstetric ones? If not, see [when a training day adds overtime](/articles/rural-obstetrics-readiness-act-nurse-training).
 2. **Does the protocol say who does what** with the number of nurses you actually have on at night?
 3. **Could you show, from your records, who was on duty** for each emergency a surveyor pulls?
 

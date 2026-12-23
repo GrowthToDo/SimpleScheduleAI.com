@@ -386,3 +386,14 @@ Dropped, with reasons:
   further (whether any Texas hospital takes part, and whether the program excludes Critical
   Access Hospitals, are unchecked). Sherman Medical Center (Sherman, Texas) bankruptcy, WFAA
   2026-12-07: one report; its size and status were not checked.
+
+### Detection pass 2026-12-23
+
+- **APPROVED FOR RELEASE — Rural Obstetrics Readiness Act and nurse training** (4 × 4 × 4 × 1 = 64).
+  The House passed S. 380 on Dec 14. Check presidential action again before release.
+  Compare an agreed day off with relief during a shift. Texas A&M trains teams together.
+  [Brief, sources and other candidates](briefs/2026-12-rural-obstetrics-readiness-act-nurse-training.md).
+- **HOLD for early January 2027 — No tax on overtime for hospital nurses** (provisional 48).
+  Check which premium qualifies under the weekly and 8-and-80 systems. Recheck the
+  [IRS W-2 instructions](https://www.irs.gov/instructions/iw2w3), deadlines, primary sources
+  and search results before choosing the story. No draft yet.

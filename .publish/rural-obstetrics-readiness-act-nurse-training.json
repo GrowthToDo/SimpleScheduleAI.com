@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "slug": "rural-obstetrics-readiness-act-nurse-training",
+  "collection": "article",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:53.993Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:54.364Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:56.403Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:56.417Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:56.417Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:56.417Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:56.418Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-23T11:58:56.418Z",
+      "contentHash": "52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-23T07:00:49.056Z",
+      "contentHash": "9d0321980b14ff3994cfc2e487653116b02fd516f9d1fca4b9714e8e7faa6865"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "dot-independent-verifier",
+      "setAt": "2026-12-23T11:52:54.879Z",
+      "contentHash": "aef4568a9f9d98181c24879543ed79e15bcae705874e1a4aac3313e8c054d315"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "dot-independent-proofreader",
+      "setAt": "2026-12-23T11:52:54.677Z",
+      "contentHash": "aef4568a9f9d98181c24879543ed79e15bcae705874e1a4aac3313e8c054d315"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-23T11:58:53.382Z",
+      "contentHash": "aef4568a9f9d98181c24879543ed79e15bcae705874e1a4aac3313e8c054d315"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 98.5,
+        "headings": 100,
+        "actionability": 71.4,
+        "attention": 90.9
+      },
+      "overall": 86.8,
+      "counts": {
+        "sections": 11,
+        "rereads": 1,
+        "undefinedTerms": 0,
+        "headingsAnswered": 11,
+        "mondayActions": 5,
+        "blockedActions": 2,
+        "quitPoints": 1
+      },
+      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-12-23T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [],
+        "mondayActions": [
+          "Confirm trainer dates, required team roles and whether a second team can attend separately.",
+          "Calculate total qualified relief hours (two nurses for four hours each requires eight hours), name relief staff and a backup, or choose agreed day-off training.",
+          "Tally trainees' and relief nurses' actual workweek hours.",
+          "Ask payroll to price incremental costs and compare shift and day-off options with administrator.",
+          "Check whether the night crew will attend and coverage remains safe."
+        ],
+        "blockedActions": [
+          "Final dates require the trainer's availability, capacity and role requirements.",
+          "Final cost estimate requires payroll arrangement, rates and hours."
+        ],
+        "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Table of Contents",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Would the Rural Obstetrics Readiness Act Fund?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does Texas A&M Train Rural Emergency Teams?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does Required Nurse Training on a Day Off Count as Work?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Much Overtime Does Nurse Training Add to a 36-Hour Week?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Who Covers Patients During an Obstetric Drill?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Our Take",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Sources",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          }
+        ]
+      },
+      "scoredAt": "2026-12-23T11:52:54.477Z",
+      "contentHash": "aef4568a9f9d98181c24879543ed79e15bcae705874e1a4aac3313e8c054d315"
+    }
+  }
+}
