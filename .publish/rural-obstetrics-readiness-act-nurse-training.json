@@ -68,6 +68,24 @@
       "setBy": "founder",
       "setAt": "2026-12-23T12:43:04.993Z",
       "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+    },
+    "indexNow": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-23T12:46:51.941Z",
+      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+    },
+    "gscSitemap": {
+      "value": "DONE",
+      "setBy": "claude",
+      "setAt": "2026-12-23T12:46:51.998Z",
+      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+    },
+    "imageEyeball": {
+      "value": "OK",
+      "setBy": "founder",
+      "setAt": "2026-12-23T12:47:24.367Z",
+      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
     }
   },
   "overrides": [],

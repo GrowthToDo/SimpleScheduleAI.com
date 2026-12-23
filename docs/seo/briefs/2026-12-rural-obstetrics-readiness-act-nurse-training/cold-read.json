@@ -81,5 +81,18 @@
     "Final dates require the trainer's availability, capacity and role requirements.",
     "Final cost estimate requires payroll arrangement, rates and hours."
   ],
-  "sha256": "ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f"
+  "sha256": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4c47d8d3082b18a524c3510",
+  "revisionReview": {
+    "publishedCommit": "094f1bd025875c37bb34eff9f4fd4aa2a78ee2f6",
+    "publishedVerdictHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b",
+    "priorIndependentReadSha256": "ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f",
+    "priorIndependentScore": 86.8,
+    "method": "Focused reread of the published text and exact two-change diff; retained prior section observations where the source is unchanged. Not a newly scored independent cold read.",
+    "observations": [
+      "Key Takeaways: the overtime bullet ends at 42 hours for the same nurse; the irrelevant patient-handover sentence is absent. The single-point bullet is clearer.",
+      "Does Required Nurse Training on a Day Off Count as Work?: the four named legal conditions are exactly four numbered HTML list items, each separate, in the same order and with the same source. A first-pass reader can count all four.",
+      "The other headings, Monday actions, blockers, worked calculations, FAQ, funding nuance and Our Take are unchanged; the historical funding reread and Sources quit point therefore remain recorded."
+    ],
+    "liveHtmlSha256": "a30cf5e583c868c1daac6359582bca622ee55bced7cab0a806e3927020711089"
+  }
 }
