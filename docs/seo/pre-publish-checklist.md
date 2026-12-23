@@ -41,6 +41,17 @@ Run these; fix every HARD FAILURE; a human never re-verifies a green row by hand
   verdict fields. The pre-commit hook re-runs it on the draft flip.
 - `npm run smoke` — route smoke test after any routing/template change.
 
+## Mandatory release checks outside the manifest
+
+- [ ] **Full script test suite before every push:** run `npm run test:scripts` on the revision
+      being pushed and require zero failures. The publish gate does not cover this suite;
+      a green manifest or post-push CI result is not a substitute. Do not push if tests fail.
+- [ ] **Exact revision hashes in review records:** take the SHA-256 straight from `shasum -a 256 <source-file>`
+      output (prefer programmatic insertion over retyping). Confirm it is 64 hexadecimal characters,
+      then search each review/evidence file for the exact computed value (for example, `grep -F -- "$sha" <file>`).
+      Verify the SHA-256 field equals the source hash, not just a nearby or older hash. Do this before
+      committing the records and again if the source changes.
+
 ## Quality heuristics (guidelines, never publish gates)
 
 These predate Google's AI-optimization guidance and stay as thoroughness heuristics only — never
