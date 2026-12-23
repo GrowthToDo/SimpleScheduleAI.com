@@ -9,7 +9,7 @@ import '@fontsource-variable/inter';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SimpleScheduleAI — Pitch Deck</title>
+    <title>SimpleScheduleAI: Pitch Deck</title>
     <meta name="robots" content="noindex" />
     <style>
       *,
@@ -58,6 +58,8 @@ import '@fontsource-variable/inter';
         position: relative;
         width: var(--slide-w);
         height: var(--slide-h);
+        /* keep the full 1280px: scale() does the shrinking, not the flex parent */
+        flex: none;
         transform-origin: center center;
       }
 
@@ -539,6 +541,122 @@ import '@fontsource-variable/inter';
         color: var(--muted);
         line-height: 1.4;
       }
+      /* ── Phones: slides stack and scroll instead of scaling down ── */
+      @media (max-width: 820px) {
+        html,
+        body {
+          height: auto;
+          overflow: visible;
+          user-select: auto;
+        }
+        #scaler {
+          position: static;
+          display: block;
+        }
+        #deck {
+          width: 100%;
+          height: auto;
+          transform: none !important; /* beats the inline scale set by the script */
+        }
+        #nav {
+          display: none;
+        }
+        .slide {
+          position: relative;
+          inset: auto;
+          padding: 48px 20px;
+          opacity: 1;
+          pointer-events: auto;
+          border-bottom: 1px solid var(--border);
+        }
+        #s1 h1 {
+          font-size: 40px;
+        }
+        h2,
+        #s7 h2,
+        #s8 h2 {
+          font-size: 31px;
+        }
+        .sub {
+          font-size: 17px;
+        }
+        .sub br {
+          display: none;
+        }
+        #s3 .sub br {
+          display: inline;
+        }
+        .divider,
+        #s7 .divider,
+        #s8 .divider {
+          margin: 20px 0;
+        }
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        #s2 .big-pain {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card,
+        #s7 .card,
+        #s8 .card {
+          padding: 20px;
+        }
+        .check-list li,
+        #s8 .check-list li {
+          font-size: 17px !important;
+        }
+        #s7 .card p {
+          font-size: 16px !important;
+        }
+        .stat-num {
+          font-size: 48px;
+        }
+        #s1 .byline {
+          margin-top: 32px;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .glow-ring {
+          position: static;
+          transform: none;
+          width: 200px;
+          height: 200px;
+          margin: 36px auto 0;
+        }
+        .vs-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .vs-col.left {
+          border-radius: 16px 16px 0 0;
+        }
+        .vs-col.right {
+          border-radius: 0 0 16px 16px;
+          border-left: 1px solid rgba(123, 175, 155, 0.35);
+        }
+        .vs-badge {
+          height: auto;
+          padding: 8px 0;
+          border: 1px solid var(--border);
+          border-width: 0 1px;
+        }
+        #s9 .cta-card {
+          width: 100%;
+          padding: 28px 20px;
+          margin-top: 28px;
+        }
+        #s9 .cta-card > div:first-child {
+          flex-direction: column;
+          gap: 28px !important;
+        }
+        #s9 .cta-card > div:first-child > div:nth-child(2) {
+          width: 100% !important;
+          height: 1px;
+        }
+        #s9 .email-link {
+          font-size: 18px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -548,13 +666,13 @@ import '@fontsource-variable/inter';
         <section class="slide active" id="s1">
           <div class="logo-mark">SimpleScheduleAI</div>
           <h1>
-            Nurse Scheduling<br />for <span class="accent">Critical Access</span><br />Hospitals — <span class="accent2"
+            Nurse Scheduling<br />for <span class="accent">Critical Access</span><br />Hospitals: <span class="accent2"
               >Solved.</span
             >
           </h1>
           <p class="sub">
-            An AI-native nurse scheduling service that eliminates manual scheduling<br />so CAH administrators can focus
-            on running their hospital.
+            An AI-native nurse scheduling service that eliminates manual scheduling <br />so CAH administrators can
+            focus on running their hospital.
           </p>
           <div class="byline">
             <div class="byline-name"><strong>Pradeep Pandey</strong> · Founder</div>
@@ -574,7 +692,7 @@ import '@fontsource-variable/inter';
           <div class="big-pain">
             <div class="pain-card">
               <div class="pain-icon">🕐</div>
-              <div class="pain-title">8–12 hrs/week — gone</div>
+              <div class="pain-title">8 to 12 hrs/week, gone</div>
               <div class="pain-body">
                 Nurse managers spend a full day each week juggling spreadsheets, tracking availability, and manually
                 enforcing shift rules.
@@ -584,15 +702,15 @@ import '@fontsource-variable/inter';
               <div class="pain-icon">⚠️</div>
               <div class="pain-title">Rules get violated</div>
               <div class="pain-body">
-                FLSA overtime rules, CMS PBJ reporting, charge nurse ratios — manual scheduling misses constraints that
-                trigger compliance risk.
+                FLSA overtime, rest between shifts, charge nurse cover: manual scheduling misses constraints that create
+                risk.
               </div>
             </div>
             <div class="pain-card">
               <div class="pain-icon">📞</div>
               <div class="pain-title">Callouts = chaos</div>
               <div class="pain-body">
-                A single unexpected callout cascades into hours of calls, texts, and manual rescheduling — every time,
+                A single unexpected callout cascades into hours of calls, texts, and manual rescheduling, every time,
                 every shift.
               </div>
             </div>
@@ -611,12 +729,12 @@ import '@fontsource-variable/inter';
             </div>
             <div class="card">
               <div class="stat-num">80+</div>
-              <div class="stat-label">CAHs in Texas alone — our initial market</div>
+              <div class="stat-label">CAHs in Texas alone, our initial market</div>
             </div>
             <div class="card">
               <div class="stat-num">0</div>
               <div class="stat-label">
-                Scheduling tools built <em>for</em> CAHs — not adapted from large health systems
+                Scheduling tools built <em>for</em> CAHs, not adapted from large health systems
               </div>
             </div>
           </div>
@@ -639,16 +757,16 @@ import '@fontsource-variable/inter';
             <div>
               <ul class="check-list">
                 <li>
-                  <span class="icon">✓</span>AI-generated schedules built around your unit's rules — charge ratios,
-                  skill mix, overtime limits
+                  <span class="icon">✓</span>AI-generated schedules built around your unit's rules: charge nurse, staff
+                  by role, overtime limits
                 </li>
                 <li>
-                  <span class="icon">✓</span>Three draft options every cycle: balanced coverage, fairness-optimized, and
-                  cost-optimized
+                  <span class="icon">✓</span>A fairness-first schedule every cycle, plus a lower-cost option when it
+                  saves money
                 </li>
                 <li>
-                  <span class="icon">✓</span>Real-time callout management — AI ranks the top 3 replacements with
-                  reasoning, one-click approval
+                  <span class="icon">✓</span>Callouts: up to 3 eligible replacements with reasons, agency last. A person
+                  makes the call
                 </li>
                 <li>
                   <span class="icon">✓</span>Schedules delivered as PDF and Excel, with an optional nurse portal for
@@ -665,7 +783,7 @@ import '@fontsource-variable/inter';
               <p style="font-size: 22px; line-height: 1.6; color: var(--text);">
                 "CAH administrators don't have time to learn new software. They need the <span class="accent"
                   >schedule done</span
-                > — and they need it <span class="accent">right.</span>"
+                >, and they need it <span class="accent">right.</span>"
               </p>
               <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
                 <p style="font-size: 15px; color: var(--muted);">
@@ -700,22 +818,24 @@ import '@fontsource-variable/inter';
             <div class="card">
               <div class="step-num">STEP 03</div>
               <div class="step-title">Review Drafts</div>
-              <div class="step-desc">AI generates 3 schedule options. You review, provide feedback, approve.</div>
+              <div class="step-desc">
+                A fairness-first draft, plus a cost option when it saves money. You review and approve.
+              </div>
             </div>
             <div class="card">
               <div class="step-num">STEP 04</div>
               <div class="step-title">Go Live</div>
               <div class="step-desc">
-                Schedules published and distributed. Callout replacements handled automatically going forward.
+                Schedules published and distributed. Callouts get a ranked shortlist, and you make the call.
               </div>
             </div>
           </div>
           <div style="margin-top: 28px; display: flex; gap: 16px; flex-wrap: wrap;">
             <div class="pill">No IT project</div>
             <div class="pill">No staff training</div>
-            <div class="pill">Automated audit trail</div>
+            <div class="pill">Change log</div>
             <div class="pill">FLSA overtime threshold tracking</div>
-            <div class="pill">CMS PBJ reporting ready</div>
+            <div class="pill">23 rule checks</div>
           </div>
         </section>
 
@@ -736,11 +856,11 @@ import '@fontsource-variable/inter';
             <div class="vs-badge">VS</div>
             <div class="vs-col right">
               <div class="vs-label" style="color: var(--accent);">SimpleScheduleAI</div>
-              <div class="vs-item"><span class="vs-check">✓</span> Zero IT — live in under 2 weeks</div>
+              <div class="vs-item"><span class="vs-check">✓</span> Zero IT, live in under 2 weeks</div>
               <div class="vs-item"><span class="vs-check">✓</span> Zero required adoption for nursing staff</div>
               <div class="vs-item"><span class="vs-check">✓</span> Purpose-built for CAHs (≤25 beds)</div>
-              <div class="vs-item"><span class="vs-check">✓</span> We do the scheduling — you approve</div>
-              <div class="vs-item"><span class="vs-check">✓</span> FLSA overtime + CMS PBJ built in</div>
+              <div class="vs-item"><span class="vs-check">✓</span> We do the scheduling, you approve</div>
+              <div class="vs-item"><span class="vs-check">✓</span> 23 rule checks, 40-hour overtime flagged</div>
             </div>
           </div>
         </section>
@@ -754,22 +874,21 @@ import '@fontsource-variable/inter';
             <div class="card">
               <h3 style="font-size: 20px;">🧠 AI-Ranked Callout Replacement</h3>
               <p style="font-size: 16px; color: var(--muted); margin-top: 10px; line-height: 1.6;">
-                When a nurse calls out, the system surfaces the top 3 replacements — with reasoning for each. One-click
-                approval. No phone chain.
+                When a nurse calls out, the system ranks up to 3 eligible replacements with reasons. You call the one
+                you pick. No phone chain.
               </p>
             </div>
             <div class="card">
-              <h3 style="font-size: 20px;">📋 CAH Compliance, Built In</h3>
+              <h3 style="font-size: 20px;">📋 23 Rules, Every Draft</h3>
               <p style="font-size: 16px; color: var(--muted); margin-top: 10px; line-height: 1.6;">
-                Overtime rules, CMS PBJ staffing data, and audit trail logging are enforced automatically — not
-                something the admin has to track manually.
+                14 safety and 9 fairness rules are checked. A shift left open is named with a reason before posting.
               </p>
             </div>
             <div class="card">
-              <h3 style="font-size: 20px;">⚖️ Three Schedule Philosophies</h3>
+              <h3 style="font-size: 20px;">⚖️ Fair First, Cost Second</h3>
               <p style="font-size: 16px; color: var(--muted); margin-top: 10px; line-height: 1.6;">
-                Every cycle delivers balanced coverage, fairness-optimized, and cost-optimized drafts. Administrators
-                choose — AI executes.
+                The fairness-first draft comes every cycle. A cost option appears only when it saves money with no less
+                coverage.
               </p>
             </div>
             <div class="card">
@@ -785,7 +904,7 @@ import '@fontsource-variable/inter';
         <!-- ── SLIDE 8: Traction & Model ── -->
         <section class="slide" id="s8">
           <div class="tag"><span class="dot"></span>Traction & Business Model</div>
-          <h2>Buyers are already <span class="accent">finding us.</span></h2>
+          <h2>Our first hospital conversations are <span class="accent">underway.</span></h2>
           <div class="divider"></div>
           <div class="grid-2" style="margin-top: 8px; align-items: start;">
             <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -800,17 +919,6 @@ import '@fontsource-variable/inter';
                     <span class="icon">✓</span><span style="font-size: 17px;"
                       >Live pursuit at a ~70-nurse North Carolina hospital, with a nursing-operations partner opening
                       her hospital network</span
-                    >
-                  </li>
-                  <li>
-                    <span class="icon">✓</span><span style="font-size: 17px;"
-                      >#1 on Google for "best software for nurse scheduling"; named by four AI answer engines on buyer
-                      prompts</span
-                    >
-                  </li>
-                  <li>
-                    <span class="icon">✓</span><span style="font-size: 17px;"
-                      >Unsolicited acquisition inquiry from a venture-backed vertical-software acquirer, June 2026</span
                     >
                   </li>
                 </ul>
@@ -846,7 +954,9 @@ import '@fontsource-variable/inter';
             >
               <div>
                 <div class="stat-num" style="font-size: 48px;">2-Week</div>
-                <div class="stat-label" style="font-size: 18px;">Free pilot. No contract, no IT project, no risk.</div>
+                <div class="stat-label" style="font-size: 18px;">
+                  Or less to your first schedule. Flat monthly price, no IT project.
+                </div>
               </div>
               <div style="border-top: 1px solid var(--border); padding-top: 20px;">
                 <p style="font-size: 16px; color: var(--muted); line-height: 1.7;">
@@ -857,7 +967,7 @@ import '@fontsource-variable/inter';
               <div style="border-top: 1px solid var(--border); padding-top: 20px;">
                 <p style="font-size: 15px; color: var(--muted); line-height: 1.6;">
                   A ~20-nurse hospital's nurse manager spends a day a week on scheduling, roughly $20 to 30K a year of
-                  senior clinical time. The pilot shows the savings inside two scheduling cycles.
+                  senior clinical time. We onboard in 3 to 5 business days from your roster Excel.
                 </p>
               </div>
             </div>
@@ -877,7 +987,7 @@ import '@fontsource-variable/inter';
                   For Hospital Administrators
                 </p>
                 <p style="font-size: 18px; line-height: 1.65; color: var(--text);">
-                  Start a flat monthly engagement. Your nursing team keeps getting schedules exactly as before — we just
+                  Start a flat monthly engagement. Your nursing team keeps getting schedules exactly as before. We just
                   handle the hard part.
                 </p>
                 <a
