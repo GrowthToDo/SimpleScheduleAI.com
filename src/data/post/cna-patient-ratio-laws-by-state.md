@@ -95,7 +95,7 @@ That nursing facility figure of 2.45 was the only federal aide number that has e
 
 No, and this is the question a Critical Access Hospital actually needs answered.
 
-A [swing bed](/blog/what-is-a-swing-bed) is a hospital bed used to deliver long term care, so it is fair to ask whether nursing home staffing rules come with it. The swing bed rule answers that directly. [42 CFR 485.645(d)](https://www.law.cornell.edu/cfr/text/42/485.645) lists the nursing home requirements a Critical Access Hospital has to meet for those beds, and staffing is not one of them.
+A [swing bed](/blog/what-is-a-swing-bed) is a hospital bed used to deliver long term care, so it is fair to ask whether nursing home staffing rules come with it. The swing bed rule answers that directly. [42 CFR 485.645(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.645) lists the nursing home requirements a Critical Access Hospital has to meet for those beds, and staffing is not one of them.
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="min-w-full table-fixed break-words align-top text-sm border border-slate-200 dark:border-slate-700">
@@ -231,7 +231,7 @@ Your written staffing plan and the schedule you actually worked. The question is
 
 [4] Hospital nursing service standard, "adequate numbers," no ratio. [42 CFR 482.23(b)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-C/section-482.23).
 
-[5] Critical Access Hospital swing bed requirements, listing the Part 483 provisions that apply. [42 CFR 485.645(d)](https://www.law.cornell.edu/cfr/text/42/485.645). Verified 2026-08-20.
+[5] Critical Access Hospital swing bed requirements, listing the Part 483 provisions that apply. [42 CFR 485.645(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.645). Verified 2026-08-20.
 
 [6] Critical Access Hospital staffing and on-duty requirement. [42 CFR 485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631).
 

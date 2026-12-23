@@ -23,7 +23,7 @@ metadata:
 
 - **A swing bed is a change in payment status.** A hospital bed "swings" from acute care to skilled nursing care. The patient does not have to move to a different room or unit.
 - **Critical Access Hospitals and rural hospitals under 100 beds can run swing beds.** Medicare covers a swing-bed stay only after a hospital stay of at least three days. Coverage runs up to 100 days in a benefit period.
-- **Swing-bed patients stay hospital patients.** The same RN duty applies to them under [42 CFR 485.635(d)](https://www.law.cornell.edu/cfr/text/42/485.635), and they share the hospital's 25 beds.
+- **Swing-bed patients stay hospital patients.** The same RN duty applies to them under [42 CFR 485.635(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), and they share the hospital's 25 beds.
 - **The nursing home staffing standard does not carry over.** The swing-bed rule lists eight nursing home requirements that do apply, such as a comprehensive assessment, a team care plan and discharge planning.
 - **Texas adds a 30-day rule for Medicaid swing beds.** If its swing beds are used for "more than one 30-day length of stay per year, per resident," a hospital in that program must comply with the full Nursing Facility Requirements. Confirm with HHSC how that is counted.
 
@@ -57,8 +57,8 @@ For example, a patient admitted for pneumonia may be stable but too weak to go h
 
 Two kinds of hospitals can run swing beds, under two different rules.
 
-- **Critical Access Hospitals** are covered by [42 CFR 485.645](https://www.law.cornell.edu/cfr/text/42/485.645). The hospital must be certified as a Critical Access Hospital and provide "not more than 25 inpatient beds."
-- **Other rural hospitals** are covered by [42 CFR 482.58](https://www.law.cornell.edu/cfr/text/42/482.58). That hospital must have "fewer than 100 hospital beds," not counting newborn and intensive care beds, and must be "located in a rural area."
+- **Critical Access Hospitals** are covered by [42 CFR 485.645](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.645). The hospital must be certified as a Critical Access Hospital and provide "not more than 25 inpatient beds."
+- **Other rural hospitals** are covered by [42 CFR 482.58](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-D/section-482.58). That hospital must have "fewer than 100 hospital beds," not counting newborn and intensive care beds, and must be "located in a rural area."
 
 Both need a swing-bed approval from CMS.
 
@@ -66,15 +66,15 @@ Our guide to [what a Critical Access Hospital is](/blog/what-is-a-critical-acces
 
 ## Who Qualifies for a Swing Bed, and How Long Can a Patient Stay?
 
-Medicare covers a swing-bed stay only if the patient first had a hospital stay of at least three days. Under [42 CFR 409.30](https://www.law.cornell.edu/cfr/text/42/409.30), the patient must have been an inpatient "for at least 3 consecutive calendar days, not counting the date of discharge." Other coverage conditions apply, and Medicaid and private insurance rules differ, so check with your billing office.
+Medicare covers a swing-bed stay only if the patient first had a hospital stay of at least three days. Under [42 CFR 409.30](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-D/section-409.30), the patient must have been an inpatient "for at least 3 consecutive calendar days, not counting the date of discharge." Other coverage conditions apply, and Medicaid and private insurance rules differ, so check with your billing office.
 
-Medicare covers up to 100 days. [42 CFR 409.61](https://www.law.cornell.edu/cfr/text/42/409.61) says "Up to 100 days are available in each benefit period." A benefit period is Medicare's way of counting one spell of illness. For the first 20 days, Medicare "pays for all covered services." From day 21 to day 100, the patient owes a daily coinsurance amount.
+Medicare covers up to 100 days. [42 CFR 409.61](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-F/section-409.61) says "Up to 100 days are available in each benefit period." A benefit period is Medicare's way of counting one spell of illness. For the first 20 days, Medicare "pays for all covered services." From day 21 to day 100, the patient owes a daily coinsurance amount.
 
 The CMS survey manual sets no length-of-stay limit for a Critical Access Hospital swing-bed patient. It says "There is no length of stay restriction for any CAH swing-bed patient." The 100 days is the Medicare coverage limit, not a facility rule.
 
 ## How Does Medicare Pay for a Swing-Bed Stay?
 
-Medicare pays a Critical Access Hospital 101 percent of its reasonable cost for swing-bed care. Reasonable cost is Medicare's measure of the allowable cost of the care, worked out on the hospital's cost report. Ask your finance team for the figure. The [CMS fact sheet on swing beds](https://www.cms.gov/files/document/mln006951-swing-bed-services.pdf) says: "We exempt CAH swing bed services from the SNF PPS and pay them based on 101% of reasonable cost of the services." [42 CFR 413.114](https://www.law.cornell.edu/cfr/text/42/413.114) sets the same "101 percent of reasonable cost."
+Medicare pays a Critical Access Hospital 101 percent of its reasonable cost for swing-bed care. Reasonable cost is Medicare's measure of the allowable cost of the care, worked out on the hospital's cost report. Ask your finance team for the figure. The [CMS fact sheet on swing beds](https://www.cms.gov/files/document/mln006951-swing-bed-services.pdf) says: "We exempt CAH swing bed services from the SNF PPS and pay them based on 101% of reasonable cost of the services." [42 CFR 413.114](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-413/subpart-F/section-413.114) sets the same "101 percent of reasonable cost."
 
 Other rural hospitals are paid differently. CMS pays their swing beds under the skilled nursing facility prospective payment system, a set daily rate.
 
@@ -95,7 +95,7 @@ Only some nursing home rules carry over. Section 485.645(d) lists eight requirem
 7. Dental services
 8. Nutrition
 
-The nursing home staffing standard, [42 CFR 483.35](https://www.law.cornell.edu/cfr/text/42/483.35), is not on that list. So the federal rules do not bring the nursing home staffing numbers onto your floor for swing-bed patients. Our guide to [CNA ratio laws by state](/blog/cna-patient-ratio-laws-by-state) covers what that means for aide staffing.
+The nursing home staffing standard, [42 CFR 483.35](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.35), is not on that list. So the federal rules do not bring the nursing home staffing numbers onto your floor for swing-bed patients. Our guide to [CNA ratio laws by state](/blog/cna-patient-ratio-laws-by-state) covers what that means for aide staffing.
 
 The table below sets the three side by side for a Critical Access Hospital under the federal rules. The 96-hour average in the table is explained in the next section.
 
@@ -154,7 +154,7 @@ A separately certified skilled nursing unit is a different case. That unit is ce
 
 ## Do Swing Beds Count Against the 25-Bed Limit?
 
-Yes. Swing beds come out of the same 25 beds. [42 CFR 485.620(a)](https://www.law.cornell.edu/cfr/text/42/485.620) says "Inpatient beds may be used for either inpatient or swing-bed services."
+Yes. Swing beds come out of the same 25 beds. [42 CFR 485.620(a)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.620) says "Inpatient beds may be used for either inpatient or swing-bed services."
 
 A Critical Access Hospital must keep its acute patients' stays to an annual average of 96 hours or less. Swing-bed days do not count toward that average. The CMS fact sheet says Critical Access Hospitals "don't include time spent providing skilled nursing swing bed services" in that calculation. Our guide to [Critical Access Hospital requirements](/blog/critical-access-hospital-requirements) covers the 96-hour rule in full.
 
@@ -162,7 +162,7 @@ A Critical Access Hospital must keep its acute patients' stays to an annual aver
 
 Three federal nursing rules that cover any inpatient also cover a swing-bed patient. The eight nursing home requirements above come on top of them.
 
-- **A licensed nurse on duty whenever there is an inpatient.** [42 CFR 485.631(a)(5)](https://www.law.cornell.edu/cfr/text/42/485.631) requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty "whenever the CAH has one or more inpatients." The CMS survey manual adds "including patients in a swing bed receiving long term care services."
+- **A licensed nurse on duty whenever there is an inpatient.** [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty "whenever the CAH has one or more inpatients." The CMS survey manual adds "including patients in a swing bed receiving long term care services."
 - **An RN is responsible for each patient's care.** That RN may give the care or assign it to another staff member. 42 CFR 485.635(d)(1) says a registered nurse must provide or assign "the nursing care of each patient, including patients at a SNF level of care in a swing-bed CAH."
 - **A care plan for each inpatient.** 485.635(d)(4) says "A nursing care plan must be developed and kept current for each inpatient."
 
@@ -173,7 +173,7 @@ As of November 2026, no federal rule sets a nurse-to-patient ratio for swing-bed
 The eight carried-over requirements add specific tasks for a swing-bed patient. The regulation sets the tasks, and your team decides who does each one.
 
 - **A comprehensive assessment.** A Critical Access Hospital is "not required to use the resident assessment instrument," the MDS form. The assessment itself is still required. The survey manual says "There is no requirement for a CAH to use the MDS form for recording the patient assessment or for nursing care planning," so your own form can record it.
-- **A care plan built by a team.** Under [42 CFR 483.21](https://www.law.cornell.edu/cfr/text/42/483.21), the care plan is "Prepared by an interdisciplinary team," meaning staff from more than one discipline. The team includes "A registered nurse with responsibility for the resident" and "A nurse aide with responsibility for the resident."
+- **A care plan built by a team.** Under [42 CFR 483.21](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.21), the care plan is "Prepared by an interdisciplinary team," meaning staff from more than one discipline. The team includes "A registered nurse with responsibility for the resident" and "A nurse aide with responsibility for the resident."
 - **Discharge planning and social services.** Discharge planning and social services are both on the 485.645(d) list. Our advice is to name who owns each one on the day the patient swings.
 - **Rehabilitation, dental and nutrition items.** Therapy may come from an outside provider. The nutrition item covers acceptable weight and enough fluid intake.
 
@@ -259,16 +259,16 @@ Yes. Swing beds come from the same 25 inpatient beds. Swing-bed days are left ou
 
 ## Sources
 
-1. [42 CFR 485.645, Special requirements for CAH providers of long-term care services ("swing-beds")](https://www.law.cornell.edu/cfr/text/42/485.645), via Cornell LII.
-2. [42 CFR 482.58, Special requirements for hospital providers of long-term care services ("swing-beds")](https://www.law.cornell.edu/cfr/text/42/482.58), via Cornell LII.
-3. [42 CFR 485.620, Number of beds and length of stay](https://www.law.cornell.edu/cfr/text/42/485.620), via Cornell LII.
-4. [42 CFR 485.631, Staffing and staff responsibilities](https://www.law.cornell.edu/cfr/text/42/485.631), via Cornell LII.
-5. [42 CFR 485.635, Provision of services](https://www.law.cornell.edu/cfr/text/42/485.635), via Cornell LII.
-6. [42 CFR 483.35, Nursing services](https://www.law.cornell.edu/cfr/text/42/483.35), via Cornell LII.
-7. [42 CFR 483.21, Comprehensive person-centered care planning](https://www.law.cornell.edu/cfr/text/42/483.21), via Cornell LII.
-8. [42 CFR 409.30, Basic requirements](https://www.law.cornell.edu/cfr/text/42/409.30), via Cornell LII.
-9. [42 CFR 409.61, General limitations on amount of benefits](https://www.law.cornell.edu/cfr/text/42/409.61), via Cornell LII.
-10. [42 CFR 413.114, Payment for posthospital SNF care furnished by a swing-bed hospital](https://www.law.cornell.edu/cfr/text/42/413.114), via Cornell LII.
+1. [42 CFR 485.645, Special requirements for CAH providers of long-term care services ("swing-beds")](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.645), via eCFR.
+2. [42 CFR 482.58, Special requirements for hospital providers of long-term care services ("swing-beds")](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-D/section-482.58), via eCFR.
+3. [42 CFR 485.620, Number of beds and length of stay](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.620), via eCFR.
+4. [42 CFR 485.631, Staffing and staff responsibilities](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), via eCFR.
+5. [42 CFR 485.635, Provision of services](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), via eCFR.
+6. [42 CFR 483.35, Nursing services](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.35), via eCFR.
+7. [42 CFR 483.21, Comprehensive person-centered care planning](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.21), via eCFR.
+8. [42 CFR 409.30, Basic requirements](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-D/section-409.30), via eCFR.
+9. [42 CFR 409.61, General limitations on amount of benefits](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-F/section-409.61), via eCFR.
+10. [42 CFR 413.114, Payment for posthospital SNF care furnished by a swing-bed hospital](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-413/subpart-F/section-413.114), via eCFR.
 11. CMS, State Operations Manual Appendix W, Survey Protocol, Regulations and Interpretive Guidelines for Critical Access Hospitals. [cms.gov](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf).
 12. CMS Medicare Learning Network, "Swing Bed Services" (MLN006951). [cms.gov](https://www.cms.gov/files/document/mln006951-swing-bed-services.pdf).
 13. Medicare.gov, "Swing bed services." [medicare.gov](https://www.medicare.gov/coverage/swing-bed-services).

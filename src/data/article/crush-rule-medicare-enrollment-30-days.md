@@ -50,7 +50,7 @@ Comments are open until January 19, 2027, under [docket CMS-2026-0826 at regulat
 
 ## Does the CRUSH Rule Apply to Critical Access Hospitals?
 
-Yes, the reporting change applies to Critical Access Hospitals, even though the rule never names them. A search of the 545-page [rule text](https://public-inspection.federalregister.gov/2026-23461.pdf) finds no mention of critical access hospitals. The change reaches them through the general enrollment rules every Medicare provider follows, at [42 CFR 424.516](https://www.law.cornell.edu/cfr/text/42/424.516).
+Yes, the reporting change applies to Critical Access Hospitals, even though the rule never names them. A search of the 545-page [rule text](https://public-inspection.federalregister.gov/2026-23461.pdf) finds no mention of critical access hospitals. The change reaches them through the general enrollment rules every Medicare provider follows, at [42 CFR 424.516](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P/section-424.516).
 
 CMS also looked at small rural hospitals as a group. It defines one as a hospital outside a metropolitan area with fewer than 100 beds. A 25-bed hospital outside a metropolitan area falls in that group. CMS certified the rule as a whole for that group. The certification says the rule "will not have a significant impact on the operations of a substantial number of small rural hospitals." It covers the whole rule, not the 30-day clock alone.
 
@@ -123,7 +123,7 @@ Under today's rule, both filings could wait until late May or early June. Under 
 
 ## Who Counts as a Managing Employee at a Small Hospital?
 
-A managing employee is anyone who runs the hospital's day-to-day operations, whether or not they are on the payroll. The federal definition in [42 CFR 424.502](https://www.law.cornell.edu/cfr/text/42/424.502) covers "a general manager, business manager, administrator, director, or other individual" with operational or managerial control. The definition includes someone working "under contract or through some other arrangement, whether or not the individual is a W-2 employee."
+A managing employee is anyone who runs the hospital's day-to-day operations, whether or not they are on the payroll. The federal definition in [42 CFR 424.502](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P/section-424.502) covers "a general manager, business manager, administrator, director, or other individual" with operational or managerial control. The definition includes someone working "under contract or through some other arrangement, whether or not the individual is a W-2 employee."
 
 So an interim administrator placed by a management company counts. The [Medicare Program Integrity Manual](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/pim83c10.pdf) gives the same example. A hospital that hires an independent contractor "to run its day-to-day-operations" must list that person.
 
@@ -135,7 +135,7 @@ Some Texas hospitals are run by hospital districts or other public bodies. For a
 
 ## What Happens If a Hospital Reports a Change Late?
 
-Late reporting can already lead to revocation, which ends the hospital's Medicare enrollment and its provider agreement. Under [42 CFR 424.535(a)(9)](https://www.law.cornell.edu/cfr/text/42/424.535), CMS weighs whether the change was reported, how late it was, and how much the missing information mattered.
+Late reporting can already lead to revocation, which ends the hospital's Medicare enrollment and its provider agreement. Under [42 CFR 424.535(a)(9)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P/section-424.535), CMS weighs whether the change was reported, how late it was, and how much the missing information mattered.
 
 CMS says the proposal "does not mean" it intends to revoke every late filer. The proposal reads: "This proposal does not mean that CMS now intends to revoke every provider that fails to meet these reporting timeframes."
 
@@ -197,9 +197,9 @@ We found nothing that changes how Medicare pays a Critical Access Hospital in th
 
 1. Centers for Medicare & Medicaid Services, "Medicare, Medicaid, and Marketplace Programs; Comprehensive Regulations to Uncover Suspicious Healthcare (CRUSH)," proposed rule CMS-6098-P, 91 FR 74680, November 19, 2026. [federalregister.gov](https://www.federalregister.gov/documents/2026/11/19/2026-23461/medicare-medicaid-and-marketplace-programs-comprehensive-regulations-to-uncover-suspicious)
 2. Centers for Medicare & Medicaid Services, "Comprehensive Regulations to Uncover Suspicious Healthcare (CRUSH) Proposed Rule (CMS-6098-P)," fact sheet, November 16, 2026. [cms.gov](https://www.cms.gov/newsroom/fact-sheets/comprehensive-regulations-uncover-suspicious-healthcare-crush-proposed-rule-cms-6098-p)
-3. 42 CFR 424.516, Additional provider and supplier requirements for enrolling and maintaining active enrollment status. [Cornell Law School LII](https://www.law.cornell.edu/cfr/text/42/424.516)
-4. 42 CFR 424.502, Definitions. [Cornell Law School LII](https://www.law.cornell.edu/cfr/text/42/424.502)
-5. 42 CFR 424.535, Revocation of enrollment in the Medicare program. [Cornell Law School LII](https://www.law.cornell.edu/cfr/text/42/424.535)
+3. 42 CFR 424.516, Additional provider and supplier requirements for enrolling and maintaining active enrollment status. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P/section-424.516)
+4. 42 CFR 424.502, Definitions. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P/section-424.502)
+5. 42 CFR 424.535, Revocation of enrollment in the Medicare program. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P/section-424.535)
 6. Centers for Medicare & Medicaid Services, Form CMS-855A, Medicare Enrollment Application for Institutional Providers. [cms.gov](https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms855a.pdf)
 7. Centers for Medicare & Medicaid Services, Medicare Program Integrity Manual, chapter 10. [cms.gov](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/pim83c10.pdf)
 

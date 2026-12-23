@@ -45,7 +45,7 @@ On September 18, 2026, CMS issued new instructions for the surveyors who inspect
 
 A transmittal is how CMS sends an update to its manuals. Transmittal 247 updates the State Operations Manual, the handbook state surveyors work from, in Appendix W, the section for critical access hospitals. It adds a new tag, C-0896. A tag is the numbered item a surveyor cites when writing up a finding. It took effect the day it was issued, September 18, 2026. It does not create a new rule. It explains how surveyors should check a rule that took effect on July 1, 2025.
 
-That rule is [42 CFR 485.618(e)](https://www.law.cornell.edu/cfr/text/42/485.618), the emergency services readiness standard. It says "there must be adequate provisions ... and protocols to meet the emergency needs of patients." CMS first described the change in a memo to state survey agencies, [QSO-26-07](https://www.cms.gov/files/document/qso-26-07-hospitals-cahs-ob-cop-original-release-2026-03-27.pdf), in March 2026. Transmittal 247 is the follow-up that puts it into the surveyors' manual.
+That rule is [42 CFR 485.618(e)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618), the emergency services readiness standard. It says "there must be adequate provisions ... and protocols to meet the emergency needs of patients." CMS first described the change in a memo to state survey agencies, [QSO-26-07](https://www.cms.gov/files/document/qso-26-07-hospitals-cahs-ob-cop-original-release-2026-03-27.pdf), in March 2026. Transmittal 247 is the follow-up that puts it into the surveyors' manual.
 
 ## What Does Tag C-0896 Ask a Critical Access Hospital to Have?
 
@@ -79,7 +79,7 @@ CMS also tells surveyors to "avoid evaluating clinical judgment; focus on docume
 
 C-0896 counts people as part of emergency readiness. The guidance says: "Adequate provision requires equipment, supplies, medication, and personnel to address patient needs during emergencies. The absence of any of these components constitutes noncompliance." A stocked hemorrhage cart does not meet the standard if no one on shift can use it.
 
-The regulation also already requires training. Under [42 CFR 485.618(e)(2)](https://www.law.cornell.edu/cfr/text/42/485.618), "Applicable staff, as identified by the CAH, must be trained annually on the protocols and provisions implemented pursuant to this section." The hospital decides which staff that covers. When a surveyor asks a nurse to explain the steps for a postpartum hemorrhage, that nurse is showing whether the training reached the floor.
+The regulation also already requires training. Under [42 CFR 485.618(e)(2)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618), "Applicable staff, as identified by the CAH, must be trained annually on the protocols and provisions implemented pursuant to this section." The hospital decides which staff that covers. When a surveyor asks a nurse to explain the steps for a postpartum hemorrhage, that nurse is showing whether the training reached the floor.
 
 **Update, November 6, 2026:** CMS has proposed removing this annual training requirement in rule CMS-3484-P. The requirement stays in force until a final rule takes effect, and the protocols and the C-0896 survey check stay either way. Our article on [the CMS emergency training proposal](/articles/cms-care-rule-cah-emergency-training) covers what would change.
 
@@ -87,7 +87,7 @@ So the question for a nurse manager is not only "do we have a protocol?" It is a
 
 ## What Does C-0896 Mean for the Night Shift at a 25-Bed Hospital?
 
-For the night shift, C-0896 means the nurses you schedule have to be ready to start an emergency response on their own. Under [42 CFR 485.618(d)](https://www.law.cornell.edu/cfr/text/42/485.618), the on-call doctor, physician assistant, nurse practitioner or clinical nurse specialist must be "immediately available by telephone or radio contact, and available on site within ... 30 minutes, on a 24-hour a day basis" (60 minutes in the most remote areas that qualify under the rule). An obstetric emergency that walks into the emergency department at 3 a.m. starts with whoever is on the floor.
+For the night shift, C-0896 means the nurses you schedule have to be ready to start an emergency response on their own. Under [42 CFR 485.618(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618), the on-call doctor, physician assistant, nurse practitioner or clinical nurse specialist must be "immediately available by telephone or radio contact, and available on site within ... 30 minutes, on a 24-hour a day basis" (60 minutes in the most remote areas that qualify under the rule). An obstetric emergency that walks into the emergency department at 3 a.m. starts with whoever is on the floor.
 
 That raises three questions worth asking about any night on your schedule:
 
@@ -162,7 +162,7 @@ Yes. The regulation already requires that "Applicable staff, as identified by th
 ## Sources
 
 1. CMS Transmittal 247 (R247SOMA), Revisions to State Operations Manual Appendix W, Critical Access Hospitals, September 18, 2026. [cms.gov](https://www.cms.gov/files/document/r247soma.pdf)
-2. 42 CFR 485.618, Condition of participation: Emergency services, including (d) personnel and (e) emergency services readiness. [Cornell Law School LII](https://www.law.cornell.edu/cfr/text/42/485.618)
+2. 42 CFR 485.618, Condition of participation: Emergency services, including (d) personnel and (e) emergency services readiness. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618)
 3. CMS memo QSO-26-07, Interpretive guidance for hospital and critical access hospital emergency services protocols and training, March 27, 2026. [cms.gov](https://www.cms.gov/files/document/qso-26-07-hospitals-cahs-ob-cop-original-release-2026-03-27.pdf)
 
 A note on who wrote this. We build [nurse scheduling software](/nurse-scheduling-software) for critical access hospitals in Texas, and we are not the right fit for a hospital outside Texas or above 25 beds. Nothing we sell makes a hospital compliant with this rule, and we are not going to pretend otherwise: protocols, training and supplies are the hospital's work. If you want to know what we actually do, start with [how it works](/how-it-works), or read our background pages on [critical access hospital scheduling](/critical-access-hospital-scheduling) and [AI nurse scheduling](/ai-nurse-scheduling).

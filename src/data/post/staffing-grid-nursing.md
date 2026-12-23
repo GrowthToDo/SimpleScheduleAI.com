@@ -82,7 +82,7 @@ Texas does not require a document called a staffing grid, but it does require th
 
 In our reading, a grid by census band is one way to meet both parts. The rule itself never uses the words "grid" or "census".
 
-Two floors sit under every Texas grid. The federal floor, [42 CFR 485.631(a)(5)](https://www.law.cornell.edu/cfr/text/42/485.631) in the Code of Federal Regulations, requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever a Critical Access Hospital has inpatients. The Texas floor is stricter, and for a hospital with one building it means an RN on duty whenever patients are present. The Texas rule reads: "An RN shall be on duty in each building of a licensed hospital that contains at least one nursing unit where patients are present."
+Two floors sit under every Texas grid. The federal floor, [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) in the Code of Federal Regulations, requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever a Critical Access Hospital has inpatients. The Texas floor is stricter, and for a hospital with one building it means an RN on duty whenever patients are present. The Texas rule reads: "An RN shall be on duty in each building of a licensed hospital that contains at least one nursing unit where patients are present."
 
 ## What Does a Staffing Grid Look Like for a 25-Bed Hospital's Inpatient Unit?
 
@@ -339,7 +339,7 @@ The Texas licensing rule says minimum staffing levels must be recalculated at le
 ## Sources
 
 1. [26 TAC 505.41, Nursing services](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41), Texas hospital licensing rules, via Cornell LII.
-2. [42 CFR 485.631, Condition of participation: Staffing and staff responsibilities](https://www.law.cornell.edu/cfr/text/42/485.631), via Cornell LII.
+2. [42 CFR 485.631, Condition of participation: Staffing and staff responsibilities](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), via eCFR.
 3. MultiCare Good Samaritan Hospital staffing plan on Washington's uniform form (DOH 346-154), effective January 1, 2026. [Washington State Department of Health](https://www.doh.wa.gov/sites/default/files/hospital-policies/MulticareGoodSamaritanNS.pdf).
 4. Ferry County Memorial Hospital, Nurse Staffing Matrix, policy 14.1.013, revised February 10, 2022. [Washington State Department of Health](https://doh.wa.gov/sites/default/files/legacy/Documents/2300/HospPolicies/FerryCountyNS.pdf).
 5. CDC National Healthcare Safety Network, Nurse Staffing Hours Indicator protocol, August 2023. [cdc.gov](https://www.cdc.gov/nhsn/psc/nshi/Nurse-Staffing-Indicator-Protocol508c.pdf).

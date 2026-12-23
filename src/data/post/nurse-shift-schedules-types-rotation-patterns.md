@@ -47,7 +47,7 @@ Every nurse shift schedule rests on two choices: how long each shift is, and how
 
 A nurse shift schedule is the plan that says which nurse works which shift on which day. It covers a set number of weeks, for example 4 or 6, and then the next period starts. A workable schedule keeps the unit covered around the clock, keeps each nurse's weekly hours under control, and shares nights, weekends and holidays fairly.
 
-Two rules sit under every schedule at a critical access hospital. The first is a Medicare staffing rule. It requires that "a registered nurse, clinical nurse specialist, or licensed practical nurse is on duty whenever the CAH has one or more inpatients." That rule is [42 CFR 485.631(a)(5)](https://www.law.cornell.edu/cfr/text/42/485.631). The second is federal overtime law. Hospital overtime is generally due after 40 hours in a workweek, as the Department of Labor's [Fact Sheet #54 on health care overtime](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) explains.
+Two rules sit under every schedule at a critical access hospital. The first is a Medicare staffing rule. It requires that "a registered nurse, clinical nurse specialist, or licensed practical nurse is on duty whenever the CAH has one or more inpatients." That rule is [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631). The second is federal overtime law. Hospital overtime is generally due after 40 hours in a workweek, as the Department of Labor's [Fact Sheet #54 on health care overtime](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) explains.
 
 In day-to-day terms, the manager drafts the period, works in leave and requests, and posts the schedule before the period starts. After that, callouts and swaps are handled as changes to the posted schedule.
 
@@ -236,7 +236,7 @@ No. Texas Health and Safety Code Chapter 258 bars a hospital from requiring a nu
 ## Sources
 
 1. U.S. Department of Labor, Wage and Hour Division. Fact Sheet #54: The Health Care Industry and Calculating Overtime Pay. [U.S. Department of Labor](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime)
-2. 42 CFR 485.631, Condition of participation: Staffing and staff responsibilities. [Cornell Law School Legal Information Institute](https://www.law.cornell.edu/cfr/text/42/485.631)
+2. 42 CFR 485.631, Condition of participation: Staffing and staff responsibilities. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631)
 3. Texas Health and Safety Code Chapter 258, Mandatory Overtime for Nurses Prohibited. [Justia](https://law.justia.com/codes/texas/health-and-safety-code/title-4/subtitle-b/chapter-258/)
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy (Operations and Marketing). His work focuses on workforce optimization and scheduling operations for Critical Access Hospitals and other small rural facilities._

@@ -49,7 +49,7 @@ An on-call schedule is planned weeks ahead and posted with the rest of the nurse
 
 A nurse on-call schedule lists, for each night or weekend, the nurse who stays reachable and comes in if the unit needs another nurse. The on-call nurse is at home or nearby, not on the unit. Reasons to call the nurse in include a new admission, a sicker patient, or a transfer that needs a second nurse on the unit.
 
-On call is different from on duty. [42 CFR 485.631(a)(5)](https://www.law.cornell.edu/cfr/text/42/485.631) requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever the hospital has one or more inpatients. [Texas rules](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) add an RN on duty in each building with patients. Neither rule defines "on duty." We read it as working on the unit, so an on-call nurse at home does not meet either rule. The on-call nurse is an extra nurse, added to the one on duty.
+On call is different from on duty. [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever the hospital has one or more inpatients. [Texas rules](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) add an RN on duty in each building with patients. Neither rule defines "on duty." We read it as working on the unit, so an on-call nurse at home does not meet either rule. The on-call nurse is an extra nurse, added to the one on duty.
 
 A [per diem nurse](/blog/what-is-per-diem-nursing) can take call too. Physicians and other practitioners have their own call rules, which our guide to [medical staff scheduling at a small hospital](/blog/physician-medical-staff-scheduling-small-hospital) covers. This post is about nurses.
 
@@ -92,7 +92,7 @@ The definition says on-call time is "compensated for availability," so one quest
 
 ## Does CMS Set a Response Time for On-Call Nurses?
 
-Not in the federal regulations for Critical Access Hospitals. We searched those regulations and found no response time for on-call nurses; we did not read CMS's separate guidance for surveyors. The only on-call timing rule in the regulations is for practitioners. [42 CFR 485.618(d)](https://www.law.cornell.edu/cfr/text/42/485.618) requires a doctor, physician assistant, nurse practitioner or clinical nurse specialist to be "on call and immediately available by telephone or radio contact, and available on site within ... 30 minutes." Hospitals in some very remote areas get 60 minutes. That rule covers emergency practitioners, not staff nurses. A narrow temporary exception lets an emergency-trained RN fill the role at some remote hospitals of 10 beds or fewer.
+Not in the federal regulations for Critical Access Hospitals. We searched those regulations and found no response time for on-call nurses; we did not read CMS's separate guidance for surveyors. The only on-call timing rule in the regulations is for practitioners. [42 CFR 485.618(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618) requires a doctor, physician assistant, nurse practitioner or clinical nurse specialist to be "on call and immediately available by telephone or radio contact, and available on site within ... 30 minutes." Hospitals in some very remote areas get 60 minutes. That rule covers emergency practitioners, not staff nurses. A narrow temporary exception lets an emergency-trained RN fill the role at some remote hospitals of 10 beds or fewer.
 
 So the response time for an on-call nurse is your hospital's choice. Write it into the on-call policy and the staffing plan, for example "on the unit within 30 minutes of the call." A very short response time ties the nurse down more. Under 29 CFR 785.17, that can make on-call time count as hours worked.
 
@@ -265,8 +265,8 @@ We found no Texas rule that stops a hospital from putting nurses on call in adva
 
 ## Sources
 
-1. [42 CFR 485.631, Condition of participation: Staffing and staff responsibilities](https://www.law.cornell.edu/cfr/text/42/485.631), via Cornell LII.
-2. [42 CFR 485.618, Condition of participation: Emergency services](https://www.law.cornell.edu/cfr/text/42/485.618), via Cornell LII.
+1. [42 CFR 485.631, Condition of participation: Staffing and staff responsibilities](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), via eCFR.
+2. [42 CFR 485.618, Condition of participation: Emergency services](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618), via eCFR.
 3. [29 CFR 785.17, On-call time](https://www.law.cornell.edu/cfr/text/29/785.17), via Cornell LII.
 4. [29 CFR 778.223, Pay for non-productive hours distinguished](https://www.law.cornell.edu/cfr/text/29/778.223), via Cornell LII.
 5. [29 CFR 778.221, "Call-back" pay](https://www.law.cornell.edu/cfr/text/29/778.221), via Cornell LII.

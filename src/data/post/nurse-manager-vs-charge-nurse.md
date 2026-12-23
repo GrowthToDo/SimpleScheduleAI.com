@@ -104,7 +104,7 @@ It depends who is asking. There are three answers.
 
 **Under CMS rules, partly.** At a critical access hospital an RN has to supervise and evaluate the nursing care for every patient, under [42 CFR 485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635). State law can allow a physician assistant to do it instead. Either way that duty belongs to whoever is on duty, not to a job title.
 
-**In labor law, it depends on whether charge rotates.** The National Labor Relations Board looked at exactly this in a case called Oakwood Healthcare. It ruled that twelve permanent charge nurses were supervisors under the law. It ruled that the rotating charge nurses were not. The [Congressional Research Service](https://www.everycrsreport.com/reports/RL34350.html) summarizes both holdings. If a nurse is part supervisor and part staff nurse, the test is how much of their time goes to supervising. It has to be "a regular and substantial portion." And whoever claims a nurse is a supervisor has to prove it, which the Supreme Court settled in [NLRB v. Kentucky River](https://www.law.cornell.edu/supct/html/99-1815.ZS.html).
+**In labor law, it depends on whether charge rotates.** The National Labor Relations Board looked at exactly this in a case called Oakwood Healthcare. It ruled that twelve permanent charge nurses were supervisors under the law. It ruled that the rotating charge nurses were not. The [Congressional Research Service](https://www.everycrsreport.com/reports/RL34350.html) summarizes both holdings. If a nurse is part supervisor and part staff nurse, the test is how much of their time goes to supervising. It has to be "a regular and substantial portion." And whoever claims a nurse is a supervisor has to prove it, which the Supreme Court settled in [NLRB v. Kentucky River](https://www.law.cornell.edu/supremecourt/text/99-1815).
 
 None of this is legal advice, and that ruling turned on one hospital's facts. The point for a small hospital is simple. If the same three nurses take charge every week because only three are cleared for it, that starts to look permanent rather than rotating. Ask your HR counsel about it before a union or a labor attorney raises it first.
 
@@ -193,7 +193,7 @@ It depends on when it lands. A callout during a shift is usually the charge nurs
 
 [7] Critical access hospital Conditions of Participation: staffing at [42 CFR 485.631](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), provision of services at [42 CFR 485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
 
-[8] Burden of proof on supervisory status: _NLRB v. Kentucky River Community Care_, 532 U.S. 706 (2001). [Cornell LII](https://www.law.cornell.edu/supct/html/99-1815.ZS.html). Verified 2026-08-19.
+[8] Burden of proof on supervisory status: _NLRB v. Kentucky River Community Care_, 532 U.S. 706 (2001). [Cornell LII](https://www.law.cornell.edu/supremecourt/text/99-1815). Verified 2026-08-19.
 
 [9] Texas hospital licensing, nursing services: 26 Texas Administrative Code § 505.41(o), transferred from 25 TAC § 133.41 effective 2025-01-31. [Cornell LII](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41). Verified 2026-08-19.
 

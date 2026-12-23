@@ -113,7 +113,7 @@ The reports do not say when the rotation started, how many nights it asks of eac
 
 ## Why Should a Texas Critical Access Hospital Care About a Maine Emergency Room?
 
-The count depends only on how many nurses you keep on duty, not on the state. Every critical access hospital has to keep emergency services "available on a 24-hours a day basis" under federal rules ([42 CFR 485.618](https://www.law.cornell.edu/cfr/text/42/485.618)). That rule does not say how many nurses the ER needs. But if your ER also keeps two nurses on around the clock, your week has the same 28 twelve-hour or 42 eight-hour shifts, and the same 14 nights.
+The count depends only on how many nurses you keep on duty, not on the state. Every critical access hospital has to keep emergency services "available on a 24-hours a day basis" under federal rules ([42 CFR 485.618](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618)). That rule does not say how many nurses the ER needs. But if your ER also keeps two nurses on around the clock, your week has the same 28 twelve-hour or 42 eight-hour shifts, and the same 14 nights.
 
 We are not saying Texas hospitals face this dispute. We are saying the count is the same, and it is worth knowing how far your full-time roster is from it.
 
@@ -179,7 +179,7 @@ It is a schedule where the same nurse works some day shifts and some night shift
 4. "Six Emergency Department Nurses Leave N.M.M.C.," WAGM-TV, October 6, 2026. The hospital's press release on travel nurses. [wagmtv.com](https://www.wagmtv.com/2026/10/06/six-emergency-department-nurses-leave-nmmc/)
 5. "NMMC Nurse Speaks Out on Recent Nurse Departures," WAGM-TV, October 12, 2026. The board's statement and Terry Caron's account of the rotation and the mid-shift nurse. [wagmtv.com](https://www.wagmtv.com/2026/10/12/nmmc-nurse-speaks-out-recent-nurse-departures/)
 6. Centers for Medicare & Medicaid Services, Hospital General Information, released August 13, 2026. Northern Maine Medical Center is listed as a Critical Access Hospital with emergency services. [data.cms.gov](https://data.cms.gov/provider-data/dataset/xubh-q36u)
-7. 42 CFR 485.618, Condition of participation: Emergency services. [Cornell Law School LII](https://www.law.cornell.edu/cfr/text/42/485.618)
+7. 42 CFR 485.618, Condition of participation: Emergency services. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618)
 8. Texas Health and Safety Code, Chapter 258: sections 258.002 and 258.003 on mandatory overtime for nurses, and section 258.004 on its exceptions. [texas.public.law](https://texas.public.law/statutes/tex._health_and_safety_code_section_258.003) and [section 258.004](https://texas.public.law/statutes/tex._health_and_safety_code_section_258.004)
 
 A note on who wrote this. We build [nurse scheduling software](/nurse-scheduling-software) for critical access hospitals in Texas. Nothing we sell would have settled this dispute or filled those shifts, and we are not going to pretend otherwise. If you want to know what we actually do, start with [how it works](/how-it-works), or read our background pages on [critical access hospital scheduling](/critical-access-hospital-scheduling) and [AI nurse scheduling](/ai-nurse-scheduling).

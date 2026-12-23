@@ -26,7 +26,7 @@ metadata:
 - The first things to take a hit are the ones you use every shift: the posted schedule, the staff phone list, the callout call order, and the record of hours worked.
 - [Shannon Medical Center in San Angelo](https://www.techtarget.com/healthtechsecurity/news/366594979/Kronos-Cyberattack-Takes-Down-Healthcare-Workforce-Management-Services) used Kronos for timekeeping and scheduling, and switched to its backup process for running payroll without the system. [UMass Memorial Health](https://www.cybersecuritydive.com/news/kronos-outage-UMass-restoration/620966/) relied on backup timekeeping, including hours written on paper, for more than a month.
 - The fix is a downtime kit that lives outside the software: a printed four-week schedule, a paper phone list, a written callout order, and a paper hours sheet.
-- CMS (the Centers for Medicare and Medicaid Services) requires a critical access hospital's [emergency preparedness communication plan](https://www.law.cornell.edu/cfr/text/42/485.625) to hold staff contact information and an alternate way to reach staff. A phone list that exists only inside the scheduling system does not meet that need during an outage.
+- CMS (the Centers for Medicare and Medicaid Services) requires a critical access hospital's [emergency preparedness communication plan](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.625) to hold staff contact information and an alternate way to reach staff. A phone list that exists only inside the scheduling system does not meet that need during an outage.
 
 ## Table of Contents
 
@@ -82,7 +82,7 @@ For a small hospital, a holiday callout already stretches a thin bench. Our guid
 
 ## What Does CMS Require a Critical Access Hospital to Have if Its Systems Fail?
 
-CMS requires every critical access hospital to keep an emergency preparedness plan under its federal emergency preparedness rule, [42 CFR 485.625](https://www.law.cornell.edu/cfr/text/42/485.625). Its communication plan must include "Names and contact information" for staff. It must also include "Primary and alternate means for communicating with" the hospital's staff. Both the plan and the communication plan must be reviewed at least every two years.
+CMS requires every critical access hospital to keep an emergency preparedness plan under its federal emergency preparedness rule, [42 CFR 485.625](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.625). Its communication plan must include "Names and contact information" for staff. It must also include "Primary and alternate means for communicating with" the hospital's staff. Both the plan and the communication plan must be reviewed at least every two years.
 
 The rule does not name scheduling software, so CMS does not require a scheduling downtime plan as such. It does require the staff contact list and the second way to reach staff. If your only copy of staff phone numbers lives inside the scheduling system, that second way does not exist during an outage.
 
@@ -184,7 +184,7 @@ Yes. Most of the kit is lists you already have, and keeping it current is one ex
 1. UKG customer statement on the Kronos Private Cloud ransomware incident, republished by AHA and H-ISAC (the Health Information Sharing and Analysis Center), December 13, 2021. [American Hospital Association](https://www.aha.org/h-isac-reports/2021-12-13-h-isac-tlp-white-kronos-private-cloud-kpc-ransomware-incident-causes)
 2. "Kronos Cyberattack Takes Down Healthcare Workforce Management Services," December 16, 2021. [TechTarget HealthTech Security](https://www.techtarget.com/healthtechsecurity/news/366594979/Kronos-Cyberattack-Takes-Down-Healthcare-Workforce-Management-Services)
 3. Ryan Golden, "The Kronos outage disrupted one employer's payroll for more than a month," March 24, 2022. [Cybersecurity Dive](https://www.cybersecuritydive.com/news/kronos-outage-UMass-restoration/620966/)
-4. 42 CFR 485.625, Condition of participation: Emergency preparedness (critical access hospitals). [Cornell Law School LII](https://www.law.cornell.edu/cfr/text/42/485.625)
+4. 42 CFR 485.625, Condition of participation: Emergency preparedness (critical access hospitals). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.625)
 5. ShiftWizard reviews, reviewer Erika A., Registered Nurse, July 9, 2024. [Capterra](https://www.capterra.com/p/178376/ShiftWizard/reviews/)
 6. NurseGrid reviews, reviewer Inpatient Director, Hospital and Health Care, June 17, 2024. [Capterra](https://www.capterra.com/p/254829/NurseGrid/reviews/)
 7. Flu season timing. [Centers for Disease Control and Prevention](https://www.cdc.gov/flu/about/season.html)

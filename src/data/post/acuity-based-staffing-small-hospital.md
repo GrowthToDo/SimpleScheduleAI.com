@@ -196,7 +196,7 @@ Yes. Census bands with a defined skill mix per band, plus a small set of written
 
 [4] 42 CFR 482.23(b), Condition of Participation: Nursing services (general hospitals). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-C/section-482.23).
 
-[5] 42 CFR 485.635(d), Standard: Nursing services (Critical Access Hospitals). [Cornell LII](https://www.law.cornell.edu/cfr/text/42/485.635).
+[5] 42 CFR 485.635(d), Standard: Nursing services (Critical Access Hospitals). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
 
 [6] Texas Department of State Health Services, 2024 Hospital Nurse Staffing Survey highlights (staff mix and turnover by hospital group). [DSHS](https://www.dshs.texas.gov/sites/default/files/chs/cnws/HNSS/2024/2024_HNSS_Highlights_accessible.pdf).
 

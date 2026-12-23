@@ -97,7 +97,7 @@ An inpatient scheduler at a [Critical Access Hospital](/critical-access-hospital
 
 A home health agency (HHA) that bills Medicare follows its own federal conditions of participation (the rules a provider must meet to bill Medicare) in 42 CFR Part 484, even when a hospital runs it. The inpatient unit follows the Critical Access Hospital conditions in 42 CFR Part 485. In practice, the agency's visit schedule is driven by each patient's plan of care, and the unit's nurse shift schedule is driven by the rule to keep a licensed nurse on duty.
 
-The plan of care is where visit frequency comes from: [42 CFR 484.60](https://www.law.cornell.edu/cfr/text/42/484.60) requires it to include the "frequency and duration of visits to be made."
+The plan of care is where visit frequency comes from: [42 CFR 484.60](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.60) requires it to include the "frequency and duration of visits to be made."
 
 The inpatient side runs on a different clause. Under [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), a registered nurse, clinical nurse specialist, or licensed practical nurse is on duty whenever the CAH has one or more inpatients. That sentence is why the inpatient nurse schedule is built around unbroken coverage. Part 484 has no clause requiring a nurse on duty around the clock.
 
@@ -233,7 +233,7 @@ No. SimpleScheduleAI is an AI-native nurse scheduling service for inpatient nurs
 
 1. Rural Health Information Hub, [Home Health](https://www.ruralhealthinfo.org/topics/home-health)
 2. Cornell LII, [42 CFR Part 484, Home Health Services](https://www.law.cornell.edu/cfr/text/42/part-484)
-3. Cornell LII, [42 CFR 484.60, Care planning, coordination of services, and quality of care](https://www.law.cornell.edu/cfr/text/42/484.60)
+3. eCFR, [42 CFR 484.60, Care planning, coordination of services, and quality of care](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.60)
 4. eCFR, [42 CFR 485.631, Condition of Participation: Staffing and staff responsibilities](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631)
 5. Medicaid.gov, [Electronic Visit Verification (EVV)](https://www.medicaid.gov/medicaid/home-community-based-services/guidance/electronic-visit-verification-evv)
 6. Cornell LII, [42 U.S.C. 1396b, Payment to States](https://www.law.cornell.edu/uscode/text/42/1396b)

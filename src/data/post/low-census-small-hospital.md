@@ -22,7 +22,7 @@ metadata:
 ## Key Takeaways
 
 - **Low census means fewer patients than the shift was staffed for.** At a small hospital the choices are to send nurses home, cancel a shift, or put someone on call.
-- **Staffing can only go down to your minimums.** [Federal rules](https://www.law.cornell.edu/cfr/text/42/485.631) require a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever a Critical Access Hospital has inpatients. [Texas rules](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) add an RN on duty in each building where patients are present, and your written staffing plan sets the minimums for each unit.
+- **Staffing can only go down to your minimums.** [Federal rules](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) require a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever a Critical Access Hospital has inpatients. [Texas rules](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) add an RN on duty in each building where patients are present, and your written staffing plan sets the minimums for each unit.
 - **Who goes home first should be written down.** One small hospital's published policy asks for volunteers first, then rotates equally among the nurses on the unit. A practical order is overtime and agency hours first, then volunteers, then the rotation. Each pick is checked against the skills the remaining shift still needs.
 - **A running count keeps the rotation honest.** Track low-census hours for each nurse across the year. Send home the nurse with the lowest count whom the shift can spare, so the same people do not keep losing pay.
 - **Federal pay rules matter in two places.** A nurse on a fixed salary who is not paid overtime cannot have that salary cut for a day the hospital cancels. On-call time can count as hours worked depending on how restricted it is.
@@ -53,7 +53,7 @@ Losing three patients from a unit of eight is a big change for a small hospital.
 
 Only as low as your minimum staffing levels, the floor under every shift. Three rules set them for a Texas Critical Access Hospital, and they apply whatever the census is, as long as patients are present.
 
-- **The federal floor.** [42 CFR 485.631(a)(5)](https://www.law.cornell.edu/cfr/text/42/485.631) requires that "a registered nurse, clinical nurse specialist, or licensed practical nurse is on duty whenever the CAH has one or more inpatients." Texas calls a licensed practical nurse a licensed vocational nurse (LVN).
+- **The federal floor.** [42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires that "a registered nurse, clinical nurse specialist, or licensed practical nurse is on duty whenever the CAH has one or more inpatients." Texas calls a licensed practical nurse a licensed vocational nurse (LVN).
 - **The Texas floor.** [26 TAC 505.41(o)(2)(D)](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) adds a state rule. It says: "An RN shall be on duty in each building of a licensed hospital that contains at least one nursing unit where patients are present." So in Texas, a night with patients still needs a registered nurse in each of those buildings, even if an LVN alone would meet the federal rule. For a hospital with one building, that means one RN on duty whenever patients are present.
 - **Your own plan.** [Texas Health and Safety Code 257.003](https://codes.findlaw.com/tx/health-and-safety-code/health-safety-sect-257-003) requires a written nurse staffing policy. Its purpose is to "ensure that an adequate number and skill mix of nurses are available to meet the level of patient care needed." The minimums in that plan are the floor your hospital set for itself. Our guide to [nurse staffing ratios at a critical access hospital](/blog/nurse-staffing-ratios-critical-access-hospital) covers the plan in more detail.
 
@@ -226,7 +226,7 @@ It depends on the restrictions. Under 29 CFR 785.17, a nurse who must stay on or
 
 ## Sources
 
-1. [42 CFR 485.631, Condition of participation: Staffing and staff responsibilities](https://www.law.cornell.edu/cfr/text/42/485.631), via Cornell LII.
+1. [42 CFR 485.631, Condition of participation: Staffing and staff responsibilities](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), via eCFR.
 2. [26 TAC 505.41, Nursing services](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41), Texas hospital licensing rules, via Cornell LII.
 3. Texas Health and Safety Code 257.003, Nurse Staffing Policy and Plan. [FindLaw](https://codes.findlaw.com/tx/health-and-safety-code/health-safety-sect-257-003).
 4. [29 CFR 541.602, Salary basis](https://www.law.cornell.edu/cfr/text/29/541.602), via Cornell LII.
