@@ -3,9 +3,13 @@
 
   // Scheduling cost calculator (ungated, 2026-10-01).
   // Every result is visible as the sliders move. Savings are never quoted as a
-  // percentage: the only reduction we state is the approved `hours-returned`
-  // line (1 to 2 hours of review, docs/seo/positioning-registry.md); anything
-  // else is the visitor's own "what if".
+  // percentage: the only reduction we state is our estimate that 1 to 2 hours of
+  // review a week stay with the manager (`hours-returned`,
+  // docs/seo/positioning-registry.md); anything else is the visitor's own "what if".
+  // Cash and capacity are kept apart (2026-12-22): cash savings come only from the
+  // what-if (agency + overtime), our fee is subtracted from that alone, and the net
+  // is shown even when it is negative. Manager time returned is capacity, never
+  // added into a money figure.
 
   const CALL_LINK = 'https://cal.com/gautham-8bdvdx/30min';
   const NSI_LINK = 'https://www.nsinursingsolutions.com/documents/library/nsi_national_health_care_retention_report.pdf';
@@ -51,8 +55,18 @@
     Math.round(coverShiftsC * n(agencyShiftHours) * n(agencyPremium) * 12 + avoidOtC * 52 * n(otPremium))
   );
 
+  // --- Our fee (src/pages/pricing.astro tiers; the calculator has no roster input, so the visitor picks) ---
+  const TIERS = [
+    { id: 'core', roster: 'Up to 20 nurses', monthly: 1000 },
+    { id: 'plus', roster: '21 to 40 nurses', monthly: 1500 },
+  ];
+  let tierId = $state('core');
+  let annualFee = $derived((TIERS.find((t) => t.id === tierId) ?? TIERS[0]).monthly * 12);
+  let netCash = $derived(whatIf - annualFee);
+
   function fmt(v) {
-    return '$' + Math.round(v).toLocaleString('en-US');
+    const r = Math.round(v);
+    return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US');
   }
   const pct = (v) => (totalCost > 0 ? Math.max(2, Math.round((v / totalCost) * 100)) : 0);
 
@@ -109,9 +123,9 @@
 
     bdSending = true;
     try {
-      await fetch(LEADS_SCRIPT_URL, {
+      // Read the script's reply. "sent" is the only status that emails the breakdown and counts as a lead.
+      const res = await fetch(LEADS_SCRIPT_URL, {
         method: 'POST',
-        mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           kind: 'roi_breakdown',
@@ -121,9 +135,20 @@
           page: location.pathname,
           timestamp: new Date().toISOString(),
           inputs: { mgmtHours, otHours, agencyShifts, rnExits, coverShifts: coverShiftsC, avoidOt: avoidOtC },
+          // The plan the visitor picked; the script maps it to our fee itself (core $1,000, plus $1,500 a month).
+          plan: tierId,
           rates: { mgrRate: n(mgrRate), otPremium: n(otPremium), agencyPremium: n(agencyPremium), agencyShiftHours: n(agencyShiftHours), replaceCost: n(replaceCost) },
         }),
       });
+      const status = String((res.ok && (await res.json()).status) || '');
+      if (status.startsWith('skipped')) {
+        bdDone = `We already sent your breakdown to ${email} a few minutes ago. Check your spam folder, or write to support@simplescheduleai.com.`;
+        return;
+      }
+      if (status === 'rejected: personal email')
+        return (bdError =
+          'Please use your work email. We send the breakdown to hospital and organization addresses only, not Gmail, Yahoo or other personal accounts.');
+      if (status !== 'sent') throw new Error('Leads script did not confirm: ' + status);
       window.dataLayer = window.dataLayer || [];
       (function () {
         window.dataLayer.push(arguments);
@@ -241,11 +266,14 @@
     <ul class="mt-5 space-y-5">
       <li>
         <p class="text-sm font-semibold text-gray-900">Manager time</p>
-        <p class="mt-1 text-sm text-default">Most of those hours go back to the floor. What's left is 1 to 2 hours of review.</p>
+        <p class="mt-1 text-sm text-default">
+          Most of those hours can go back to the floor. We estimate 1 to 2 hours of review a week stay with your
+          manager.
+        </p>
         {#if backHigh > 0}
           <p class="mt-1 text-sm font-semibold text-primary tabular-nums">
             {#if backLow > 0}About {fmt(backLow)} to {fmt(backHigh)}{:else}Up to {fmt(backHigh)}{/if} a year of manager time back,
-            using your numbers.
+            using your numbers. That is time, not cash.
           </p>
         {/if}
       </li>
@@ -314,17 +342,66 @@
       </div>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-4 border-t border-hairline pt-5 sm:grid-cols-2">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-muted">Your what-if</p>
-        <p class="mt-1 text-2xl font-bold text-gray-900 tabular-nums">{fmt(whatIf)}/yr</p>
-      </div>
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-muted">With manager time back</p>
-        <p class="mt-1 text-2xl font-bold text-primary tabular-nums">
-          {#if backLow !== backHigh}{fmt(whatIf + backLow)} to {fmt(whatIf + backHigh)}/yr{:else}{fmt(whatIf + backHigh)}/yr{/if}
+    <!-- Our fee: the visitor picks the plan that matches their roster -->
+    <div class="mt-6 border-t border-hairline pt-5">
+      <fieldset>
+        <legend class="text-sm font-medium text-gray-700">Your roster size, for our monthly fee</legend>
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2" onchange={() => track('roi_tier_changed')}>
+          {#each TIERS as t (t.id)}
+            <label
+              class="flex cursor-pointer items-center justify-between gap-3 rounded-lg border p-3 text-sm {tierId === t.id
+                ? 'border-primary ring-2 ring-primary'
+                : 'border-hairline'}"
+            >
+              <span class="flex items-center gap-2">
+                <input type="radio" name="roi-tier" value={t.id} bind:group={tierId} class="accent-primary" />
+                <span class="text-gray-700">{t.roster}</span>
+              </span>
+              <span class="font-semibold tabular-nums">{fmt(t.monthly)}/month</span>
+            </label>
+          {/each}
+        </div>
+        <p class="mt-2 text-xs text-muted">
+          One price per hospital from our <a href="/pricing" class="underline underline-offset-2 hover:text-primary">pricing page</a>.
         </p>
+      </fieldset>
+    </div>
+
+    <!-- Cash: what-if savings minus our fee -->
+    <div class="mt-6 border-t border-hairline pt-5">
+      <p class="text-xs font-semibold uppercase tracking-widest text-muted">Cash, per year</p>
+      <div class="mt-3 space-y-2 text-sm">
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-gray-700">Agency and overtime you said you could avoid</span>
+          <span class="font-semibold tabular-nums">{fmt(whatIf)}/yr</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="text-gray-700">Our fee ({fmt(annualFee / 12)} a month for 12 months)</span>
+          <span class="font-semibold tabular-nums">{fmt(-annualFee)}/yr</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-4 border-t border-hairline pt-2">
+          <span class="font-semibold text-gray-900">Net cash result</span>
+          <span class="text-2xl font-bold tabular-nums {netCash >= 0 ? 'text-primary' : 'text-gray-900'}">{fmt(netCash)}/yr</span>
+        </div>
       </div>
+      {#if netCash < 0}
+        <p class="mt-3 rounded-lg bg-page p-3 text-sm text-default">
+          With these numbers, the service may not pay for itself in cash. Your manager's time is the other part of the
+          case, shown below.
+        </p>
+      {/if}
+    </div>
+
+    <!-- Capacity: manager time, kept out of the cash figure -->
+    <div class="mt-6 border-t border-hairline pt-5">
+      <p class="text-xs font-semibold uppercase tracking-widest text-muted">Manager time back, per year</p>
+      <p class="mt-1 text-2xl font-bold text-gray-900 tabular-nums">
+        {#if backHigh <= 0}{fmt(0)}/yr{:else if backLow > 0 && backLow !== backHigh}{fmt(backLow)} to {fmt(backHigh)}/yr{:else}Up to {fmt(backHigh)}/yr{/if}
+      </p>
+      <p class="mt-1 text-sm text-muted">
+        This is your manager's hours valued at their hourly cost, so you can see what that time is worth. It is time for
+        the floor, not money off your budget, so we keep it out of the cash result above.
+      </p>
     </div>
   </div>
 

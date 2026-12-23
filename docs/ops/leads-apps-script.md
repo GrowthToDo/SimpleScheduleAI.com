@@ -34,6 +34,28 @@ Edit > New version, so the URL stays the same.
 Founder decisions: work addresses only (no Gmail, Yahoo or other personal accounts),
 fields = email + hospital + role (template 2026-10-02; breakdown 2026-10-02).
 
+## Update of 2026-12-23: steps for Gautham
+
+The /roi page now keeps manager time out of the cash result and subtracts our fee. The
+emailed PDF must match it. Only the calculator part changes; the template gate is untouched.
+
+1. Open the leads script at script.google.com, signed in as the account that owns it (the one
+   whose web app URL ends `...wzNsW/exec`).
+2. Select all the code in `Code.gs` and replace it with the whole code block below. Keep your own
+   values for anything set at the top (sheet ID, notify emails, template file) if they differ.
+3. Save (Cmd+S).
+4. In the `Calculator breakdowns` tab of the sheet, type three headers in the next empty columns
+   (right after `Page`): `Plan`, `Our fee/yr`, `Net cash/yr`. The script fills them from now on.
+5. **Deploy > Manage deployments**, click the pencil on the existing web app, set **Version** to
+   **New version**, then **Deploy**. Do NOT use "New deployment": that makes a new URL, and the
+   site would keep calling the old one.
+6. Test: on simplescheduleai.com/roi, pick "21 to 40 nurses", set the what-if sliders to 0, and
+   request a breakdown with your own work email. The PDF should show our fee of $18,000, a net
+   cash result of -$18,000/yr, the line "may not pay for itself in cash", and manager time in its
+   own section. The new sheet row should say `21 to 40 nurses`, `18000`, `-18000`.
+
+Until step 5 is done the site still works: the old script ignores the plan it is sent.
+
 ## What the breakdown script does
 
 1. Re-checks the email domain and required fields (a browser check can be bypassed).
@@ -138,11 +160,13 @@ const BREAKDOWN_HEADER = [
   'Manager $/hr', 'Overtime premium $/hr', 'Agency premium $/hr', 'Hours per agency shift', 'RN replacement cost',
   'Manager cost/yr', 'Overtime cost/yr', 'Agency cost/yr', 'Turnover cost/yr',
   'Manager time back (low)', 'Manager time back (high)', 'What-if $/yr', 'Page',
+  // Added 2026-12-23, at the end so the older columns keep their place.
+  'Plan', 'Our fee/yr', 'Net cash/yr',
 ];
 function handleBreakdown(data) {
   const lead = checkLead(data);
   const sheet = getSheet('Calculator breakdowns', BREAKDOWN_HEADER);
-  const c = computeBreakdown(data.inputs || {}, data.rates || {});
+  const c = computeBreakdown(data.inputs || {}, data.rates || {}, data.plan);
   let status = lead.status === 'ok' ? 'sent' : lead.status;
   if (status === 'sent' && sentRecently(sheet, lead.email, 10, 5)) status = 'skipped: already sent in last 10 min';
   if (status === 'sent') {
@@ -159,13 +183,19 @@ function handleBreakdown(data) {
     i.mgmtHours, i.otHours, i.agencyShifts, i.rnExits, i.coverShifts, i.avoidOt,
     r.mgrRate, r.otPremium, r.agencyPremium, r.agencyShiftHours, r.replaceCost,
     c.mgmt, c.ot, c.agency, c.turnover, c.backLow, c.backHigh, c.whatIf, data.page || '',
+    c.plan.label, c.fee, c.net,
   ]);
-  if (status === 'sent') notifyTeam('Calculator breakdown', lead, 'Total: $' + c.total.toLocaleString('en-US') + ' a year');
+  if (status === 'sent') notifyTeam('Calculator breakdown', lead, 'Total: $' + c.total.toLocaleString('en-US') + ' a year. Plan: ' + c.plan.label + '. Net cash: $' + c.net.toLocaleString('en-US') + ' a year');
   return { status: status };
 }
 
 // Mirrors ROICalculatorWidget.svelte. Every value is clamped to the calculator's own ranges.
-function computeBreakdown(inputs, rates) {
+// Our fee comes from the plan id, never from a number the page sends (src/pages/pricing.astro).
+const PLANS = {
+  core: { label: 'Up to 20 nurses', monthly: 1000 },
+  plus: { label: '21 to 40 nurses', monthly: 1500 },
+};
+function computeBreakdown(inputs, rates, planId) {
   const num = (v, lo, hi, dflt) => {
     const x = Number(v);
     return isFinite(x) ? Math.min(hi, Math.max(lo, x)) : dflt;
@@ -192,7 +222,11 @@ function computeBreakdown(inputs, rates) {
   const backLow = Math.max(0, Math.round((i.mgmtHours - 2) * 52 * r.mgrRate));
   const backHigh = Math.max(0, Math.round((i.mgmtHours - 1) * 52 * r.mgrRate));
   const whatIf = Math.round(i.coverShifts * r.agencyShiftHours * r.agencyPremium * 12 + i.avoidOt * 52 * r.otPremium);
-  return { inputs: i, rates: r, mgmt: mgmt, ot: ot, agency: agency, turnover: turnover, total: mgmt + ot + agency + turnover, backLow: backLow, backHigh: backHigh, whatIf: whatIf };
+  const plan = PLANS[planId] || PLANS.core;
+  const fee = plan.monthly * 12;
+  // Cash only: manager time is never added to the net.
+  const net = whatIf - fee;
+  return { inputs: i, rates: r, mgmt: mgmt, ot: ot, agency: agency, turnover: turnover, total: mgmt + ot + agency + turnover, backLow: backLow, backHigh: backHigh, whatIf: whatIf, plan: plan, fee: fee, net: net };
 }
 
 function sendBreakdown(lead, c) {
@@ -217,8 +251,9 @@ function breakdownHtml(lead, c) {
     '<tr><td style="padding:8px 0;border-bottom:1px solid #e4ddd1"><b>' + label + '</b><br><span style="color:#5d6673;font-size:12px">' + detail + '</span></td>' +
     '<td style="padding:8px 0;border-bottom:1px solid #e4ddd1;text-align:right;white-space:nowrap"><b>' + $(value) + '/yr</b></td></tr>';
   const back = c.backHigh > 0
-    ? (c.backLow > 0 ? 'About ' + $(c.backLow) + ' to ' + $(c.backHigh) : 'Up to ' + $(c.backHigh)) + ' a year of manager time back, using your numbers.'
+    ? (c.backLow > 0 && c.backLow !== c.backHigh ? 'About ' + $(c.backLow) + ' to ' + $(c.backHigh) : 'Up to ' + $(c.backHigh)) + ' a year'
     : '';
+  const neg = (v) => (v < 0 ? '-' + $(-v) : $(v));
   const i = c.inputs, r = c.rates;
   return [
     '<div style="font-family:Arial,Helvetica,sans-serif;color:#1a2332;max-width:640px;margin:0 auto;font-size:14px;line-height:1.5">',
@@ -235,13 +270,20 @@ function breakdownHtml(lead, c) {
     '</table>',
     '<p style="color:#5d6673;font-size:12px">Not all of this comes from scheduling. It is what these four costs add up to with your numbers. Default rates come from the <a href="' + NSI_LINK + '">2026 NSI National Health Care Retention &amp; RN Staffing Report</a>; the manager rate is our estimate. Any rate you changed is shown above as you entered it.</p>',
     '<h2 style="font-size:16px;margin:18px 0 6px">Where SimpleScheduleAI helps</h2>',
-    '<p style="margin:0 0 6px"><b>Manager time.</b> Most of those hours go back to the floor. What\'s left is 1 to 2 hours of review.' + (back ? ' <b style="color:#2d5a4a">' + back + '</b>' : '') + '</p>',
+    '<p style="margin:0 0 6px"><b>Manager time.</b> Most of those hours can go back to the floor. We estimate 1 to 2 hours of review a week remain.</p>',
     '<p style="margin:0 0 6px"><b>Overtime.</b> Overtime shows up on the draft, before anyone works it. When someone calls out, nurses who can cover without going into overtime are ranked first.</p>',
     '<p style="margin:0 0 6px"><b>Agency.</b> When someone calls out, you get a ranked list in under two minutes. Your own nurses come first. Agency comes last.</p>',
     '<p style="margin:0 0 6px"><b>Turnover.</b> Weekends and holidays are shared evenly, so the same few nurses don\'t carry them.</p>',
-    '<h2 style="font-size:16px;margin:18px 0 6px">Your what-if</h2>',
-    '<p style="margin:0">Your own assumption: ' + i.coverShifts + ' agency shifts a month covered by your own nurses, and ' + i.avoidOt + ' overtime hours a week avoided. That comes to <b>' + $(c.whatIf) + ' a year</b>' +
-      (c.backHigh > 0 ? ', or <b>' + (c.backLow !== c.backHigh ? $(c.whatIf + c.backLow) + ' to ' + $(c.whatIf + c.backHigh) : $(c.whatIf + c.backHigh)) + ' a year</b> with the manager time back' : '') + '.</p>',
+    '<h2 style="font-size:16px;margin:18px 0 6px">Your what-if, in cash</h2>',
+    '<p style="margin:0 0 6px">Your own assumption: ' + i.coverShifts + ' agency shifts a month covered by your own nurses, and ' + i.avoidOt + ' overtime hours a week avoided.</p>',
+    '<table style="width:100%;border-collapse:collapse">',
+    '<tr><td style="padding:6px 0">Agency and overtime you said you could avoid</td><td style="padding:6px 0;text-align:right"><b>' + $(c.whatIf) + '/yr</b></td></tr>',
+    '<tr><td style="padding:6px 0;border-bottom:1px solid #e4ddd1">Our fee (' + esc(c.plan.label) + ', ' + $(c.plan.monthly) + ' a month for 12 months)</td><td style="padding:6px 0;border-bottom:1px solid #e4ddd1;text-align:right"><b>-' + $(c.fee) + '/yr</b></td></tr>',
+    '<tr><td style="padding:8px 0"><b>Net cash result</b></td><td style="padding:8px 0;text-align:right;font-size:18px"><b>' + neg(c.net) + '/yr</b></td></tr>',
+    '</table>',
+    (c.net < 0 ? '<p style="margin:4px 0 0">With these numbers, the service may not pay for itself in cash. Your manager\'s time is the other part of the case, shown below.</p>' : ''),
+    '<h2 style="font-size:16px;margin:18px 0 6px">Manager time back: time, not cash</h2>',
+    '<p style="margin:0">' + (back ? '<b>' + back + '</b> of your manager\'s hours, valued at their hourly cost. ' : '') + 'It is time for the floor, not money off your budget, so it is kept out of the cash result above.</p>',
     '<p style="color:#5d6673;font-size:12px;margin:4px 0 0">We don\'t quote savings percentages. These figures are yours.</p>',
     '<div style="margin-top:20px;padding:12px 16px;background:#e3ece7;border-radius:8px">Want to walk through these numbers for your hospital? <a href="' + CALL_LINK + '">Book a 30-minute call with our team</a>, or reply to this email.</div>',
     '</div>',

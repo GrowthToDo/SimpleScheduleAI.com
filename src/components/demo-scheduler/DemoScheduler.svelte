@@ -328,10 +328,11 @@
     emailError = workEmailError(email);
     if (emailError) return;
     sending = true;
+    // Read the script's reply: "thanks" and the lead event only when it says the row was saved.
+    let saved = false;
     try {
-      await fetch(CONFIG.captureUrl, {
+      const res = await fetch(CONFIG.captureUrl, {
         method: 'POST',
-        mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         // The contact script stores only name, email and message, so the role and the
         // source go into the message (and the name column) or they would be dropped.
@@ -343,10 +344,15 @@
           message: `Role: ${role.trim() || 'not given'}. Wants a walkthrough for their hospital (from the /simulator demo).`,
         }),
       });
+      saved = res.ok && (await res.json()).result === 'success';
     } catch {
-      /* no-cors: opaque response, treat as delivered (mirrors site contact form) */
+      saved = false;
     }
     sending = false;
+    if (!saved) {
+      emailError = "That didn't go through. Please try again, or write to support@simplescheduleai.com.";
+      return;
+    }
     sent = true;
     track('demo_email_submit');
   }
@@ -378,7 +384,7 @@
   <p class="quiet">
     {scene ? 'Each try starts again from the original week.' : 'Or click any name in the week to have that person call out.'}
   </p>
-  {#if nextTry && tried.length && !sent}
+  {#if nextTry && !sent}
     <button class="back" onclick={goToForm}>See this for your hospital</button>
   {/if}
 {/snippet}
@@ -621,9 +627,12 @@
     </section>
   </div>
 
-  {#if phase === 'ready'}
-    <div class="ssa-convert" bind:this={ask}>
-      <h3>That was one unit and one week. Your hospital is harder, and that's the point.</h3>
+  <div class="ssa-convert" bind:this={ask}>
+      <h3>
+        {phase === 'ready'
+          ? "That was one unit and one week. Your hospital is harder, and that's the point."
+          : 'Want to see this for your hospital?'}
+      </h3>
         <p>
           Leave your work email and we'll walk you through what next week's schedule would look like at your
           hospital. Nothing needed from your side to start.
@@ -655,7 +664,6 @@
           </a>
         {/if}
       </div>
-  {/if}
 </div>
 
 <style>

@@ -92,6 +92,10 @@ const GOOGLE_SCRIPT_URL =
         {formStrings.message}
       </label>
       <p id="input-message-hint" class="mt-1.5 px-1 text-xs text-muted">{formStrings.messageHint}</p>
+      <p class="mt-1 px-1 text-xs text-muted">
+        We never need patient information. Please don't paste staff names or schedules here; we ask for the roster after
+        we talk.
+      </p>
     </div>
   </fieldset>
 
@@ -168,16 +172,16 @@ const GOOGLE_SCRIPT_URL =
       };
 
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
+        // text/plain keeps this a simple request (no preflight, which Apps Script does not answer),
+        // and lets us read the script's reply. Only a "success" reply counts as a lead.
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(data),
         });
+        const reply = res.ok ? await res.json() : {};
+        if (reply.result !== 'success') throw new Error('Form script did not confirm: ' + res.status);
 
-        // With no-cors, we can't read the response, but if fetch completes without error, assume success
         // Count the lead in GA4, the same event the template form and ROI calculator send.
         // Skipped when the hidden spam field is filled, so bots do not count as leads.
         if (!data.website) {
