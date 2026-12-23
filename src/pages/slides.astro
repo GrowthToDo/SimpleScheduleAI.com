@@ -359,7 +359,8 @@ import '@fontsource-variable/inter';
         gap: 6px;
         align-items: center;
       }
-      .dot-nav {
+      /* :global because the script creates the dots, so Astro's scoped styles miss them */
+      .progress-dots :global(.dot-nav) {
         width: 6px;
         height: 6px;
         border-radius: 50%;
@@ -369,7 +370,7 @@ import '@fontsource-variable/inter';
         padding: 0;
         transition: all 0.25s;
       }
-      .dot-nav.active {
+      .progress-dots :global(.dot-nav.active) {
         background: var(--accent);
         width: 20px;
         border-radius: 3px;
