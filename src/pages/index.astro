@@ -18,7 +18,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 const metadata = {
   title: 'SimpleScheduleAI | Nurse Scheduling for Critical Access Hospitals',
   description:
-    "A fair schedule every cycle. When your own nurses can't cover a shift, we turn to per diem and agency. For Texas hospitals of 25 beds or fewer.",
+    'AI nurse scheduling for Texas Critical Access Hospitals. Send us your Excel roster, get back a checked schedule ready to post, with weekends shared fairly.',
   ignoreTitleTemplate: true,
 };
 
@@ -31,11 +31,11 @@ const webSiteSchema = {
 
 const softwareAppSchema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'SimpleScheduleAI',
+  '@type': 'Service',
+  name: 'SimpleScheduleAI AI-Native Nurse Scheduling Service',
   url: 'https://simplescheduleai.com',
-  applicationCategory: 'HealthcareApplication',
-  operatingSystem: 'Web',
+  serviceType: 'Nurse Scheduling',
+  areaServed: { '@type': 'State', name: 'Texas' },
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
@@ -120,36 +120,67 @@ const faqSchema = {
     </Fragment>
 
     <Fragment slot="subtitle">
-      A fair schedule every cycle. When your own nurses can't cover a shift, we turn to per diem and agency, not the
-      same few nurses.
+      AI nurse scheduling for Texas Critical Access Hospitals. Send us your Excel roster, get back a checked schedule
+      ready to post. Your manager stays in control.
     </Fragment>
 
     <Fragment slot="content">
       <p class="mt-3 text-center text-base text-default reveal-delay-3" data-reveal>
         AI builds your schedule, our scheduling team checks it, you approve. No IT.
+        <a href="/how-it-works#files" class="ml-1 font-semibold text-primary underline underline-offset-4"
+          >See a sample schedule</a
+        >
       </p>
       <div class="mx-auto mt-8 max-w-5xl">
         <StoryVideo
           id="home-video"
-          src="/videos/ssai-hero-v2c.mp4"
-          poster="/videos/ssai-hero-v2c-poster.jpg"
+          src="/videos/ssai-hero-v2d.mp4"
+          poster="/videos/ssai-hero-v2d-poster.jpg"
           width={1920}
           height={1080}
           soundLabel="Play with sound"
           cta={{
             href: 'https://cal.com/gautham-8bdvdx/30min',
             label: 'Book a call with our team',
-            from: 78.4,
-            to: 84.8,
+            from: 70.9,
+            to: 77.3,
             left: 35.6,
             top: 64.3,
             width: 28.8,
             height: 8.2,
           }}
+          phone={{
+            src: '/videos/ssai-hero-v2d.mp4',
+            poster: '/videos/ssai-hero-v2d-poster.jpg',
+            width: 1920,
+            height: 1080,
+            button: 'Watch the film full screen',
+            label:
+              'Video with captions and voice: a nurse manager sends us the roster and leave. The AI builds a fair week with nobody in overtime and checks 23 rules, our scheduling team reviews it, and the manager approves. When a nurse calls out, the manager gets a short ranked list and picks who to call.',
+          }}
           label="Video with captions: a nurse manager sends us the roster and leave. The AI builds a fair week with nobody in overtime and checks 23 rules, our scheduling team reviews it, and the manager approves. When a nurse calls out, the manager gets a short ranked list and picks who to call."
         />
         <p class="mt-3 text-center text-sm text-muted">
-          One week of nurse scheduling with SimpleScheduleAI, in 85 seconds. Sample names and hours.
+          One week of nurse scheduling with SimpleScheduleAI, in 78 seconds. Sample names and hours.
+        </p>
+        <details class="mx-auto mt-3 max-w-2xl text-left text-sm text-muted">
+          <summary class="cursor-pointer text-center font-medium text-default">What happens in this film</summary>
+          <ol class="mt-3 list-decimal space-y-1 pl-5">
+            <li>Sunday, 9:48 PM: a nurse manager is still building next week's schedule in Excel.</li>
+            <li>She sends us the roster and the leave instead.</li>
+            <li>The AI builds the week, with nobody in overtime and hours shared across the team.</li>
+            <li>
+              Every rule is checked. Safety: enough rest, enough nurses, approved leave. Fairness: overtime, weekends,
+              holidays. 23 rules in all.
+            </li>
+            <li>Our scheduling team checks it, and the manager approves.</li>
+            <li>Thursday, 10:15 AM: a nurse calls out. At 10:48 AM our team sends three names, with the reasons.</li>
+            <li>The manager calls Nina, Nina says yes, and the corrected schedule goes out.</li>
+          </ol>
+        </details>
+        <p class="mx-auto mt-10 max-w-3xl text-center font-heading text-2xl font-semibold leading-snug sm:text-3xl">
+          A fair schedule every cycle. Weekends, holidays and extra shifts are shared across your whole team, not loaded
+          onto the same few nurses.
         </p>
       </div>
     </Fragment>

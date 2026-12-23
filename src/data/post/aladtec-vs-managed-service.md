@@ -33,7 +33,7 @@ This guide compares the two models on the operational dimensions that decide the
 
 - Aladtec is a scheduling software platform, and TCP now markets it to public safety agencies rather than hospitals. The nurse manager still builds every schedule, checks every callout for overtime risk, and maintains all configuration as staff changes. The software makes those tasks faster, but the tasks do not go away.
 - A managed scheduling service is a different product category. The vendor builds the schedule, manages callout ranking, and keeps a record of every schedule change. The nurse manager reviews and approves rather than builds.
-- For a Critical Access Hospital (CAH) nurse manager covering 2-3 clinical shifts per week, spending 4-6 hours per week on scheduling versus 1-2 hours is a real operational gap. Those 3-4 recovered hours go directly to patient care.
+- For a Critical Access Hospital (CAH) nurse manager covering 2-3 clinical shifts per week, spending 4-6 hours per week on scheduling versus our estimate of 1-2 hours is a real operational gap. Those 3-4 recovered hours go directly to patient care.
 - Aladtec wins for organizations that want direct control over the scheduling process and have an administrator with bandwidth to manage it. SimpleScheduleAI wins for CAH nurse managers who need the scheduling overhead eliminated, not reduced.
 - The comparison is not about which software is better. It is about which model fits the operational reality of a 25-bed hospital.
 
@@ -104,7 +104,7 @@ Both Aladtec and SimpleScheduleAI serve [critical access hospital scheduling](/c
       <tr class="bg-slate-50 dark:bg-slate-800/50 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">Weekly NM scheduling time</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">4-6 hours/week</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">1-2 hours/week (review and approval only)</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">1-2 hours/week (review and approval only, our estimate)</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">Ideal for</td>
@@ -162,7 +162,7 @@ These considerations are not unique to Aladtec. Other scheduling platforms not b
 
 ## What Is a Managed Scheduling Service?
 
-A managed scheduling service is not scheduling software with extra support. It is a different delivery model where the vendor's team handles scheduling operations as an ongoing function. The hospital's nurse manager reviews and approves schedules rather than building them, reducing scheduling time from 4-6 hours per week to 1-2 hours.
+A managed scheduling service is not scheduling software with extra support. It is a different delivery model where the vendor's team handles scheduling operations as an ongoing function. The hospital's nurse manager reviews and approves schedules rather than building them, reducing scheduling time from 4-6 hours per week to an estimated 1-2 hours.
 
 <img src="/images/blog/aladtec-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI managed scheduling service interface" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
@@ -174,7 +174,7 @@ With SimpleScheduleAI, the process works like this:
 4. When callouts happen, the nurse manager receives a ranked replacement list showing who can cover the shift without triggering overtime or creating a skill-mix gap. They call from the top of the list.
 5. As staff join or leave, credentials change, or availability patterns shift, the nurse manager sends the update and the SimpleScheduleAI team handles the rest. The nurse manager does not administer a system. They manage a roster.
 
-The weekly time commitment for the nurse manager drops from 4-6 hours (typical for software users actively managing scheduling) to 1-2 hours (review and approval only). That difference, across a 25-nurse staff on a rolling 4-week schedule, is 100-200 hours per year returned to clinical work. [Try the scheduling demo](/simulator).
+The weekly time commitment for the nurse manager drops from 4-6 hours (typical for software users actively managing scheduling) to an estimated 1-2 hours (review and approval only). That difference, across a 25-nurse staff on a rolling 4-week schedule, is 100-200 hours per year returned to clinical work. [Try the scheduling demo](/simulator).
 
 The six most operationally significant differences between Aladtec and a managed scheduling service are implementation speed, weekly time burden, callout coverage workflow, CMS documentation, ongoing configuration maintenance, and total cost of ownership. Each one affects a different dimension of the nurse manager's weekly workload at a Critical Access Hospital.
 
@@ -207,7 +207,7 @@ A nurse manager using SimpleScheduleAI spends:
 - 15-30 minutes handling callout coverage (reviewing ranked list, confirming fills)
 - 15 minutes on exceptions and edge cases
 
-Total: 1-2 hours per week.
+Total (our estimate): 1-2 hours per week.
 
 The 3-4 hour weekly difference adds up to approximately 150-200 hours per year. At a nurse manager's hourly rate, 150-200 hours is the equivalent of 12-16 twelve-hour shifts per year.
 
@@ -295,7 +295,7 @@ When the full labor cost is included, self-serve scheduling software is often mo
         </div>
         <div class="border-t border-slate-100 dark:border-slate-700 pt-3">
           <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">SimpleScheduleAI</p>
-          <p class="text-xs text-slate-600 dark:text-slate-400">1-2 hrs/week. You review and approve.</p>
+          <p class="text-xs text-slate-600 dark:text-slate-400">1-2 hrs/week (our estimate). You review and approve.</p>
         </div>
         <p class="text-xs font-semibold text-blue-700 dark:text-blue-400 pt-1">Best for dual-role CAH nurse manager: managed service</p>
       </div>

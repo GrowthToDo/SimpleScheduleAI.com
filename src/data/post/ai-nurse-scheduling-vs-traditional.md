@@ -144,7 +144,7 @@ The largest impact is not schedule construction. It is callout replacement, wher
 
 **Consistent overtime enforcement.** Traditional scheduling produces overtime surprises because no one can reliably track cumulative hours across a 14-day pay period while also building the grid. AI scheduling treats the [applicable FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) as a rule it checks in every schedule generation and every callout ranking, so the threshold is checked before an assignment is ever offered.
 
-**Schedule construction time.** A 4-week schedule for a 20-nurse roster takes 6 to 10 hours to build by hand. AI scheduling reduces that to 1 to 2 hours of review and adjustment. The construction work is done by the system; the manager's time goes to judgment, not math.
+**Schedule construction time.** A 4-week schedule for a 20-nurse roster takes 6 to 10 hours to build by hand. We estimate AI scheduling reduces that to 1 to 2 hours of review and adjustment. The construction work is done by the system; the manager's time goes to judgment, not math.
 
 ## What Are the Real Limitations of AI Nurse Scheduling?
 
@@ -166,7 +166,7 @@ Start with the time number, because it is the easiest to defend in a budget conv
 
 ## How Do Traditional and AI Scheduling Compare at a 25-Bed Hospital?
 
-At a 25-bed hospital, traditional Excel scheduling costs the manager 8 to 12 hours a week with manual, error-prone overtime tracking. AI scheduling software cuts that to 4 to 6 hours but still requires her to operate the tool. An AI managed service reduces it to 1 to 2 hours of review and approval, with overtime and skill-mix enforcement handled automatically in every cycle. These figures, and the loaded-rate cost calculation below, are operational estimates from SimpleScheduleAI's work with Critical Access Hospitals, not vendor benchmarks or a survey dataset.
+At a 25-bed hospital, traditional Excel scheduling costs the manager 8 to 12 hours a week with manual, error-prone overtime tracking. AI scheduling software cuts that to 4 to 6 hours but still requires her to operate the tool. An AI managed service reduces it to 1 to 2 hours of review and approval, with overtime and skill-mix enforcement handled automatically in every cycle. These figures, and the loaded-rate cost calculation below, are SimpleScheduleAI's estimates. The 8 to 12 hours comes from our interviews with Critical Access Hospital nurse managers; the other figures are our estimates, not vendor benchmarks or a survey dataset.
 
 <div class="not-prose my-10">
   <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100 mb-4">Workflow Comparison: Same Posted Schedule, Different Path</h3>
@@ -191,7 +191,7 @@ At a 25-bed hospital, traditional Excel scheduling costs the manager 8 to 12 hou
     <div class="border border-emerald-300 dark:border-emerald-700 rounded-lg p-4 bg-white dark:bg-slate-900">
       <div class="flex items-center justify-between mb-3">
         <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100 m-0">AI Managed Service</h4>
-        <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 rounded">1-2 hr/week</span>
+        <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 rounded">1-2 hr/week (estimate)</span>
       </div>
       <ol class="m-0 p-0 list-none space-y-2">
         <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="w-5 h-5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center shrink-0">1</span><span>Upload roster (Excel, one-time setup)</span></li>

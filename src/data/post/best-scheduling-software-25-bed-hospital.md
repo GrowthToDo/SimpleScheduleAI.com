@@ -179,7 +179,7 @@ A 25-bed hospital has structurally different scheduling problems from a 200-bed 
 
 <img src="/images/blog/best-scheduling-software-25-bed-hospital/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling dashboard for 25-bed critical access hospital" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service designed from the start for 25-bed Critical Access Hospitals. The nurse manager sends the roster in Excel with preferences and constraints. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the first schedule arrives inside two weeks. The manager approves one before it posts. Under the service, the manager's weekly scheduling work is 1 to 2 hours of review.
+SimpleScheduleAI is an AI-native nurse scheduling service designed from the start for 25-bed Critical Access Hospitals. The nurse manager sends the roster in Excel with preferences and constraints. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the first schedule arrives inside two weeks. The manager approves one before it posts. Under the service, we estimate the manager's weekly scheduling work is 1 to 2 hours of review.
 
 **Best for:** Critical Access Hospitals at or below 25 beds with a nurse manager who also takes clinical shifts and cannot afford 8+ hours per week on scheduling overhead.
 
@@ -469,7 +469,7 @@ The decision comes down to two operational questions: does the nurse manager als
 
 Most scheduling software solves for roster size. SimpleScheduleAI solves for the specific operating reality of a 25-bed Critical Access Hospital (CAH): a dual-role nurse manager, a thin callout pool, and staffing rules that do not scale down with the hospital's size. The full delivery workflow is documented on [how it works](/how-it-works).
 
-The service model is the structural difference. Rather than configuring software and maintaining it, the nurse manager at a 25-bed CAH sends a roster and preferences. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the manager approves one. In our [interviews with more than 30 nurse managers](/blog/nurse-manager-scheduling-time-breakdown), scheduling took 8 to 12 hours a week. Under the service, the manager's part is 1 to 2 hours a week of review.
+The service model is the structural difference. Rather than configuring software and maintaining it, the nurse manager at a 25-bed CAH sends a roster and preferences. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the manager approves one. In our [interviews with more than 30 nurse managers](/blog/nurse-manager-scheduling-time-breakdown), scheduling took 8 to 12 hours a week. Under the service, we estimate the manager's part is 1 to 2 hours a week of review.
 
 When a nurse calls out, the manager gets a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. The shortlist does not remove a nurse whose level is too low, so the final check stays with the person making the call. [Try the scheduling demo](/simulator).
 
@@ -537,7 +537,7 @@ Some honest limitations. SimpleScheduleAI is not the right fit for hospitals ove
 
 **Is Aladtec or SimpleScheduleAI better for a 25-bed hospital?**
 
-It depends on how much direct control the nurse manager wants over the scheduling process. Aladtec is a self-serve tool that gives the manager full control once it is configured, but the manager does the setup and builds each schedule. It is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. SimpleScheduleAI is an AI-native nurse scheduling service: the manager sends preferences and receives finished draft schedules, and the weekly work is 1 to 2 hours of review. For a dual-role nurse manager who also takes clinical shifts, that usually matters more than direct control.
+It depends on how much direct control the nurse manager wants over the scheduling process. Aladtec is a self-serve tool that gives the manager full control once it is configured, but the manager does the setup and builds each schedule. It is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. SimpleScheduleAI is an AI-native nurse scheduling service: the manager sends preferences and receives finished draft schedules, and we estimate the weekly work is 1 to 2 hours of review. For a dual-role nurse manager who also takes clinical shifts, that usually matters more than direct control.
 
 **Does When I Work work for nurse scheduling at a 25-bed hospital?**
 

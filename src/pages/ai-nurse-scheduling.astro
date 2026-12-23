@@ -13,22 +13,15 @@ const metadata = {
 
 const softwareSchema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  '@id': 'https://simplescheduleai.com/ai-nurse-scheduling#software',
-  name: 'SimpleScheduleAI',
-  applicationCategory: 'BusinessApplication',
-  applicationSubCategory: 'AI Nurse Scheduling Software',
-  operatingSystem: 'Web',
+  '@type': 'Service',
+  '@id': 'https://simplescheduleai.com/ai-nurse-scheduling#service',
+  name: 'SimpleScheduleAI AI-Native Nurse Scheduling Service',
+  serviceType: 'AI Nurse Scheduling',
+  areaServed: { '@type': 'State', name: 'Texas' },
   url: 'https://simplescheduleai.com/ai-nurse-scheduling',
   description:
     'An AI-native nurse scheduling service for critical access hospitals. Constraint-based schedule generation, fairness optimization, and ranked callout replacements, checked by our scheduling team, with nurse manager approval.',
-  author: {
-    '@type': 'Person',
-    '@id': 'https://simplescheduleai.com/about/pradeep-pandey#person',
-    name: 'Pradeep Pandey',
-    url: 'https://simplescheduleai.com/about/pradeep-pandey',
-  },
-  publisher: {
+  provider: {
     '@type': 'Organization',
     '@id': 'https://simplescheduleai.com/#organization',
     name: 'SimpleScheduleAI',
@@ -37,14 +30,6 @@ const softwareSchema = {
     '@type': 'Audience',
     audienceType: 'Nurse Managers, Directors of Nursing, CAH Administrators',
   },
-  featureList: [
-    'Constraint-based AI schedule generation',
-    'Fairness-optimized draft, plus a cost-optimized option when it saves money',
-    'Ranked callout replacement shortlist',
-    'Overtime threshold detection before publishing',
-    'Change log of schedule changes and recorded reasons',
-    'Nurse manager final approval on every schedule',
-  ],
 };
 
 const faqItems = [

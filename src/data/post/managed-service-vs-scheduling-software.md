@@ -103,7 +103,7 @@ The practical result: CAHs that implement scheduling apps often see initial impr
 
 ## How Does Each Model Affect the Nurse Manager's Week?
 
-Scheduling software reduces the nurse manager's weekly scheduling time to roughly 4-6 hours per week, but she still builds every schedule, handles callouts, and maintains the system. A managed scheduling service takes the build off her desk, to 1-2 hours per week for review and approval only. The difference is not incremental. For a nurse manager who also takes clinical shifts, it determines whether scheduling is a manageable task or a persistent burnout driver.
+Scheduling software reduces the nurse manager's weekly scheduling time to roughly 4-6 hours per week, but she still builds every schedule, handles callouts, and maintains the system. A managed scheduling service takes the build off her desk, to an estimated 1-2 hours per week for review and approval only. The difference is not incremental. For a nurse manager who also takes clinical shifts, it determines whether scheduling is a manageable task or a persistent burnout driver.
 
 At a 25-bed Critical Access Hospital (CAH), the average nurse manager currently spends 8 to 12 hours per week on scheduling-related tasks: building the next schedule, handling callout replacements, managing shift swap requests, updating the scheduling system as staff changes occur, and assembling CMS documentation before surveys. That figure is our own estimate from [more than 30 nurse manager interviews](/blog/nurse-manager-scheduling-time-breakdown), not a published study.
 
@@ -111,7 +111,7 @@ The [NSI National Health Care Retention Report](https://www.nsinursingsolutions.
 
 **With scheduling software:** The time investment drops to approximately 4-6 hours per week. The software automates parts of the schedule construction process, displays availability more clearly, and reduces some manual calculation. The manager still builds the schedule, still runs the overtime check manually during callouts, and still assembles CMS documentation.
 
-**With a managed scheduling service:** The time investment drops to approximately 1-2 hours per week. The service builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The manager reviews and approves one in under 30 minutes. During callout events, the service delivers a ranked replacement list in under two minutes. The posted schedule and change log are kept for you. The manager's scheduling time is limited to decision-making.
+**With a managed scheduling service:** The time investment drops to an estimated 1-2 hours per week. The service builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The manager reviews and approves one in under 30 minutes. During callout events, the service delivers a ranked replacement list in under two minutes. The posted schedule and change log are kept for you. The manager's scheduling time is limited to decision-making.
 
 <div class="not-prose my-8 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6">
   <p class="text-center text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">Nurse Manager Weekly Scheduling Hours by Model</p>
@@ -137,7 +137,7 @@ The 8.5-hour weekly difference between the current state and a managed service a
 
 ## Feature Comparison: Software vs. Managed Service
 
-The key differences between scheduling software and a managed service are who builds the schedule, how compliance is configured, and what happens during a callout at 5am. Software gives the manager full control with 4-6 hours of weekly construction time. The managed service delivers 1-2 hours of review time per week, but the nurse manager cannot edit assignments directly in real time. Neither model includes a nurse-facing self-service mobile app by default for the managed service.
+The key differences between scheduling software and a managed service are who builds the schedule, how compliance is configured, and what happens during a callout at 5am. Software gives the manager full control with 4-6 hours of weekly construction time. The managed service delivers an estimated 1-2 hours of review time per week, but the nurse manager cannot edit assignments directly in real time. Neither model includes a nurse-facing self-service mobile app by default for the managed service.
 
 <div class="not-prose overflow-x-auto">
   <table class="w-full text-sm border-collapse table-fixed break-words">
@@ -192,7 +192,7 @@ The key differences between scheduling software and a managed service are who bu
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100 align-top">Time reduction from baseline</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400 align-top">30-50% (4-6 hrs/week)</td>
-        <td class="py-3 text-green-700 dark:text-green-400 align-top">80-90% (1-2 hrs/week)</td>
+        <td class="py-3 text-green-700 dark:text-green-400 align-top">80-90% (1-2 hrs/week, our estimate)</td>
       </tr>
     </tbody>
   </table>
@@ -230,7 +230,7 @@ A scheduling app fits when the hospital has a dedicated scheduler or an administ
       <tr class="bg-slate-50 dark:bg-slate-800">
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Weekly scheduling time</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-400 align-top">4-6 hours</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-green-700 dark:text-green-400 align-top">1-2 hours</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-green-700 dark:text-green-400 align-top">1-2 hours (our estimate)</td>
       </tr>
       <tr>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Compliance configuration</td>
@@ -310,7 +310,7 @@ The managed service model has real limitations that are important to understand 
 
 ## How Does SimpleScheduleAI Work as a Managed Service?
 
-SimpleScheduleAI delivers nurse schedules as a managed service for Critical Access Hospitals in Texas. The nurse manager submits a staff roster in Excel; the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our team checks them, and she receives them inside two weeks. She approves one, the service keeps the posted schedule and change log, and callout coverage generates a ranked replacement list in under two minutes. The total weekly time commitment for review and approval is 1-2 hours. See [how the full process works](/how-it-works). See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
+SimpleScheduleAI delivers nurse schedules as a managed service for Critical Access Hospitals in Texas. The nurse manager submits a staff roster in Excel; the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our team checks them, and she receives them inside two weeks. She approves one, the service keeps the posted schedule and change log, and callout coverage generates a ranked replacement list in under two minutes. The total weekly time commitment for review and approval is an estimated 1-2 hours. See [how the full process works](/how-it-works). See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
 
 SimpleScheduleAI is the scheduling service built specifically for Critical Access Hospitals where the nurse manager takes clinical shifts and cannot spend 8-12 hours per week on scheduling. For the broader category context on how AI-built schedules differ from traditional methods, see [AI nurse scheduling vs. traditional](/blog/ai-nurse-scheduling-vs-traditional).
 

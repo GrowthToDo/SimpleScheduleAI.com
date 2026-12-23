@@ -138,7 +138,7 @@ Verify current capabilities directly with TCP before making a purchasing decisio
 
 ## What Does a Managed Scheduling Service Do Differently?
 
-A managed scheduling service removes the scheduling function from the nurse manager's plate entirely. The hospital provides a staff roster and scheduling constraints; a specialist builds the schedule each cycle, monitors the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), pre-ranks callout replacements, and logs every schedule change. The nurse manager reviews and approves. The manager's weekly scheduling time drops to 1-2 hours, and they never touch the configuration or the call list.
+A managed scheduling service removes the scheduling function from the nurse manager's plate entirely. The hospital provides a staff roster and scheduling constraints; a specialist builds the schedule each cycle, monitors the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), pre-ranks callout replacements, and logs every schedule change. The nurse manager reviews and approves. The manager's weekly scheduling time drops to an estimated 1-2 hours, and they never touch the configuration or the call list.
 
 <img src="/images/blog/tcp-scheduling-software-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
@@ -163,7 +163,7 @@ TCP TimeClock+ implementation timelines vary by configuration complexity and are
 
 ## What Weekly Time Does Each Model Cost the Nurse Manager?
 
-With TCP TimeClock+, the nurse manager uses the platform for both time tracking approvals and schedule building. The scheduling component alone requires reviewing drafts, processing time-off requests, managing callout coverage, and maintaining configuration. A managed service reduces the scheduling portion to 1-2 hours of review and approval per week. The time tracking and payroll functions, if handled through TCP TimeClock+, remain separate from what a managed scheduling service covers.
+With TCP TimeClock+, the nurse manager uses the platform for both time tracking approvals and schedule building. The scheduling component alone requires reviewing drafts, processing time-off requests, managing callout coverage, and maintaining configuration. A managed service reduces the scheduling portion to an estimated 1-2 hours of review and approval per week. The time tracking and payroll functions, if handled through TCP TimeClock+, remain separate from what a managed scheduling service covers.
 
 ## How Does Each Model Handle After-Hours Callouts?
 
@@ -191,7 +191,7 @@ A managed service focuses entirely on scheduling. For a nurse manager already st
 
 **Scheduling is the primary function.** TCP TimeClock+ is designed around time and attendance; scheduling is a secondary feature. A managed service is built entirely around nurse scheduling for Critical Access Hospitals. The depth of scheduling-specific workflows, callout handling, and change records reflects that focus.
 
-**Weekly burden.** The nurse manager using a managed service spends 1-2 hours per week on review and approval. A nurse manager operating any scheduling platform, including TCP TimeClock+, spends additional time on schedule building, callout coverage, and system maintenance on top of time tracking approvals.
+**Weekly burden.** The nurse manager using a managed service spends an estimated 1-2 hours per week on review and approval. A nurse manager operating any scheduling platform, including TCP TimeClock+, spends additional time on schedule building, callout coverage, and system maintenance on top of time tracking approvals.
 
 **Setup speed for scheduling.** A managed scheduling service onboards in 3 to 5 business days and delivers your first schedule inside two weeks from your staff roster. TCP TimeClock+ implementation covers both time tracking and scheduling configuration, and typical timelines are not published.
 

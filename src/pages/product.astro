@@ -80,7 +80,7 @@ const softwareAppSchema = {
   <DarkHero
     badge="For 25-bed hospitals"
     title={'Next month\'s schedule <span class="text-sage">in minutes, not weekends</span>'}
-    subtitle="A fair schedule every cycle. Per diem and agency fill the gaps."
+    subtitle="A fair schedule every cycle. Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses."
     actions={[
       { text: 'Try the interactive demo', href: '/simulator', variant: 'primary' },
       { text: 'Book a call with our team', href: ctaLink, variant: 'secondary' },
@@ -91,23 +91,40 @@ const softwareAppSchema = {
       <StoryVideo
         id="product-video"
         tone="dark"
-        src="/videos/ssai-product-v4f.mp4"
-        poster="/videos/ssai-product-v4f-poster.jpg"
+        src="/videos/ssai-product-v4g.mp4"
+        poster="/videos/ssai-product-v4g-poster.jpg"
         width={1600}
         height={900}
         soundLabel="Play with sound"
         cta={{
           href: '/simulator',
           label: 'Try the interactive demo',
-          from: 80.4,
+          from: 87.1,
           left: 34.8,
           top: 59.5,
           width: 30.3,
           height: 9.3,
         }}
-        label="Product video with captions: a nurse calls out at 5:12 a.m. The app builds next month with every shift covered and nobody in overtime, offers a cheaper option, checks 23 rules, and ranks who to call, agency last. The manager assigns the first nurse."
+        label="Product video with captions: a nurse calls out at 5:12 a.m. The app builds a sample schedule with no open shifts and nobody in overtime, offers a cheaper option, checks 23 rules, and ranks who to call, agency last. The manager calls the first nurse, she says yes, and the manager assigns her."
       />
-      <p class="mt-3 text-sm text-ivory/60">The app at work, in 85 seconds. Sample names and hours.</p>
+      <p class="mt-3 text-sm text-ivory/60">The app at work, in 92 seconds. Sample names and hours.</p>
+      <details class="mx-auto mt-3 max-w-2xl text-left text-sm text-ivory/70">
+        <summary class="cursor-pointer text-center font-medium text-ivory">What happens in this film</summary>
+        <ol class="mt-3 list-decimal space-y-1 pl-5">
+          <li>5:12 a.m.: a charge nurse calls out, and the manager's phone list starts.</li>
+          <li>
+            The app builds the fair schedule as your draft: the first 4 weeks of a 6-week sample, no open shifts, nobody
+            in overtime.
+          </li>
+          <li>It also shows a Cost option: $570 less, and who would lose hours for it. You choose.</li>
+          <li>Every draft is checked against 23 rules.</li>
+          <li>
+            For the callout, the app ranks who to call: no overtime first, agency last, and who can't work the shift and
+            why.
+          </li>
+          <li>The manager calls Priya, she says yes, and the manager assigns her.</li>
+        </ol>
+      </details>
     </div>
   </DarkHero>
 
@@ -362,6 +379,10 @@ const softwareAppSchema = {
         <p class="mt-4 text-lg text-muted">
           $10 per user per month, or $100 per user per year. Every nurse and manager on the roster is a user. No setup
           fees.
+        </p>
+        <p class="mt-3 text-base text-muted">
+          This price is for the software your own team runs. The service, where our team builds and checks every
+          schedule for you, is a separate offer priced per hospital: $1,000 or $1,500 a month by roster size.
         </p>
       </div>
 

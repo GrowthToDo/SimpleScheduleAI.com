@@ -4,6 +4,8 @@
 // waits while it is off screen, and stops when a visitor picks a step. Without JavaScript,
 // or with reduced motion, every screen simply shows its finished state.
 // `loop` starts again after the last screen; `hold(true)` waits, e.g. while the pointer is on it.
+// With reduced motion, Play still moves one finished screen at a time, every `seconds`; it used
+// to skip a screen every tick, because a finished screen counts as done at once.
 const TICK_MS = 200;
 const DONE = 99;
 
@@ -15,10 +17,12 @@ export function createStepPlayer(count, seconds, { loop = false } = {}) {
   let visible = false;
   let started = false;
   let held = false;
+  let waited = 0; // reduced motion only: seconds shown on the current finished screen
 
   const goTo = (i) => {
     step = i;
     t = still ? DONE : 0;
+    waited = 0;
   };
 
   return {
@@ -67,7 +71,8 @@ export function createStepPlayer(count, seconds, { loop = false } = {}) {
       io.observe(node);
       const timer = setInterval(() => {
         if (!visible || held || (still && !playing)) return;
-        if (t < seconds) t = Math.round((t + TICK_MS / 1000) * 10) / 10;
+        if (still && waited < seconds) waited = Math.round((waited + TICK_MS / 1000) * 10) / 10;
+        else if (t < seconds) t = Math.round((t + TICK_MS / 1000) * 10) / 10;
         else if (playing) {
           if (step < count - 1) goTo(step + 1);
           else if (loop) goTo(0);

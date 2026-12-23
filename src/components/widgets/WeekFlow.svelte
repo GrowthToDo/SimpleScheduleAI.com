@@ -14,7 +14,7 @@
     },
     {
       title: 'Our AI builds it',
-      text: "It fills your 12-hour day and night shifts fairly. When your own nurses can't cover a shift, we turn to per diem and agency.",
+      text: "It fills your 12-hour day and night shifts. Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses.",
     },
     {
       title: 'Our team checks it',

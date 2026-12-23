@@ -162,7 +162,7 @@ The trade-off is the staff-facing experience: TCP TimeClock+ has a nurse-facing 
       <tr class="bg-slate-50 dark:bg-slate-700">
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Weekly scheduling</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Nurse manager builds in platform</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-green-700 dark:text-green-400 align-top">1-2 hrs (nurse manager reviews)</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-green-700 dark:text-green-400 align-top">1-2 hrs (nurse manager reviews, our estimate)</td>
       </tr>
       <tr class="bg-white dark:bg-slate-800">
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Callout coverage</td>
@@ -293,7 +293,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve plat
 **Key advantages:**
 
 - Onboarding in 3 to 5 business days from your staff roster, first schedule inside two weeks
-- Weekly scheduling time drops to 1-2 hours of reviewing and approving
+- Weekly scheduling time drops to an estimated 1-2 hours of reviewing and approving
 - The 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold and a schedule change log included by default
 - Callout coverage shortlists delivered pre-ranked with competency and overtime constraints applied
 

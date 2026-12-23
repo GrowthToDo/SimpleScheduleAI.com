@@ -3,6 +3,9 @@
 // pause and full-screen buttons, an optional "play with sound" button, an optional
 // hold on the closing frame, and an optional link laid over the button drawn inside
 // the video's end card. Without JavaScript the browser's own controls show instead.
+// With `phone`, screens under 640px wide show a still and a button that plays the film
+// full screen with sound instead, because the film's text is unreadable at phone width.
+// `phone` may point at the same file as `src`; the file loads only when tapped.
 export interface Props {
   id: string;
   src: string;
@@ -24,9 +27,30 @@ export interface Props {
     width: number;
     height: number;
   };
+  phone?: {
+    src: string;
+    poster: string;
+    width: number;
+    height: number;
+    label: string;
+    button: string;
+  };
 }
 
-const { id, src, poster, width, height, label, tone = 'light', soundLabel, holdAt, holdMs = 3500, cta } = Astro.props;
+const {
+  id,
+  src,
+  poster,
+  width,
+  height,
+  label,
+  tone = 'light',
+  soundLabel,
+  holdAt,
+  holdMs = 3500,
+  cta,
+  phone,
+} = Astro.props;
 
 const frame =
   tone === 'dark'
@@ -39,7 +63,46 @@ const button =
 const external = cta ? /^https?:\/\//.test(cta.href) : false;
 ---
 
-<div data-story-video data-hold-at={holdAt} data-hold-ms={holdMs}>
+{
+  phone && (
+    <div data-phone-film class="sm:hidden">
+      <button type="button" data-phone-open class="block w-full text-left" aria-label={phone.button}>
+        <span class:list={['block overflow-hidden rounded-2xl border bg-ink', frame]}>
+          <img
+            src={phone.poster}
+            width={phone.width}
+            height={phone.height}
+            alt=""
+            loading="lazy"
+            class="w-full object-cover"
+            style={`aspect-ratio:${phone.width}/${phone.height}`}
+          />
+        </span>
+        <span class="mt-4 flex justify-center">
+          <span class="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            {phone.button}
+          </span>
+        </span>
+      </button>
+      <video
+        data-phone-video
+        class="hidden"
+        src={phone.src}
+        poster={phone.poster}
+        width={phone.width}
+        height={phone.height}
+        playsinline
+        controls
+        preload="none"
+        aria-label={phone.label}
+      />
+    </div>
+  )
+}
+<div data-story-video data-hold-at={holdAt} data-hold-ms={holdMs} class:list={[{ 'hidden sm:block': phone }]}>
   <div class:list={['relative overflow-hidden rounded-2xl border bg-ink', frame]}>
     <video
       id={id}
@@ -111,6 +174,36 @@ const external = cta ? /^https?:\/\//.test(cta.href) : false;
 
 <script is:inline>
   (function () {
+    // Phone: the still's button plays the film full screen with sound; leaving full screen stops it.
+    document.querySelectorAll('[data-phone-film]:not([data-ready])').forEach(function (box) {
+      box.setAttribute('data-ready', '');
+      const open = box.querySelector('[data-phone-open]');
+      const pv = box.querySelector('[data-phone-video]');
+      if (!open || !pv) return;
+      function close() {
+        pv.pause();
+        pv.classList.add('hidden');
+        open.classList.remove('hidden');
+      }
+      open.addEventListener('click', function () {
+        pv.classList.remove('hidden');
+        open.classList.add('hidden');
+        pv.currentTime = 0;
+        const p = pv.play();
+        if (p && p.catch) p.catch(function () {});
+        if (pv.requestFullscreen) pv.requestFullscreen().catch(function () {});
+        else if (pv.webkitEnterFullscreen) pv.webkitEnterFullscreen();
+      });
+      document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement) close();
+      });
+      pv.addEventListener('webkitendfullscreen', close);
+      pv.addEventListener('ended', function () {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+        else close();
+      });
+    });
+
     document.querySelectorAll('[data-story-video]:not([data-ready])').forEach(function (wrap) {
       wrap.setAttribute('data-ready', '');
       const v = wrap.querySelector('video');

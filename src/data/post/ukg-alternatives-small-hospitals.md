@@ -164,7 +164,7 @@ The three best UKG alternatives for a Critical Access Hospital are SimpleSchedul
 
 SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Critical Access Hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it, and it is delivered inside two weeks, after 3 to 5 business days of onboarding. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking, a log of every schedule change, and charge nurse coverage checks are built-in defaults, not configuration options.
 
-The nurse manager reviews and approves schedules and handles callout coverage using the automated ranked replacement list. Weekly scheduling time drops to 1-2 hours. No IT involvement. No implementation project. For a CAH coming off UKG, a managed service is typically the fastest path to operational simplicity.
+The nurse manager reviews and approves schedules and handles callout coverage using the automated ranked replacement list. Weekly scheduling time drops to an estimated 1-2 hours. No IT involvement. No implementation project. For a CAH coming off UKG, a managed service is typically the fastest path to operational simplicity.
 
 **Best for:** Critical Access Hospitals leaving UKG because the platform demands IT resources and implementation capacity the facility does not have, and where the nurse manager cannot sustain a weekly platform operation alongside clinical duties.
 
@@ -331,7 +331,7 @@ If none of these conditions apply, a 25-bed CAH cannot run UKG correctly, and th
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">Weekly scheduling time</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">6-12 hours (manager + IT)</td>
-        <td class="py-3 text-primary align-top">1-2 hours (review + approval)</td>
+        <td class="py-3 text-primary align-top">1-2 hours (review + approval, our estimate)</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">Enterprise workforce analytics</td>

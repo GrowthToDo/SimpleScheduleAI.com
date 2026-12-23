@@ -31,7 +31,7 @@ This guide compares the two models on the operational dimensions that decide the
 - ShiftWizard is a self-serve hospital scheduling platform owned by HealthStream. It holds 4.3/5 on G2 and 4.4/5 on [Capterra](https://www.capterra.com/p/178376/ShiftWizard/reviews/) (723 reviews), with over 88% of Capterra reviews rating 4 stars or higher.
 - Self-serve platforms and managed services are not feature-equivalent products at different price points. They are different operating models. The right framing for a CAH evaluation is "what operating model fits my facility?" not "which product is better?"
 - Self-serve platforms ask the nurse manager to configure and operate the scheduling system every week. Setup typically runs 2-4 weeks; weekly burden after go-live is typically 4-6 hours.
-- Managed services handle configuration and weekly schedule generation through a specialist outside the hospital. The nurse manager reviews and approves. Setup typically runs 3 to 5 business days via Excel upload; weekly burden after go-live is typically 1-2 hours.
+- Managed services handle configuration and weekly schedule generation through a specialist outside the hospital. The nurse manager reviews and approves. Setup typically runs 3 to 5 business days via Excel upload; weekly burden after go-live is an estimated 1-2 hours.
 - The right choice depends on whether your nurse manager has 4-6 weekly hours of capacity to dedicate to scheduling administration. If she does, a self-serve platform fits. If she does not, the operating model is the actual constraint, not the platform.
 
 ## Table of Contents
@@ -100,7 +100,7 @@ On time to get running, G2 lists ShiftWizard's average time to implement as 3 mo
 
 ## What Is a Managed Scheduling Service?
 
-A managed scheduling service builds schedules for the hospital rather than giving the hospital tools to build them. The vendor's specialist team handles configuration, weekly schedule generation, and ongoing system maintenance. The nurse manager reviews delivered drafts and approves them. Her role shifts from builder to reviewer, and the weekly scheduling time drops from 4-6 hours to 1-2 hours for approval decisions only.
+A managed scheduling service builds schedules for the hospital rather than giving the hospital tools to build them. The vendor's specialist team handles configuration, weekly schedule generation, and ongoing system maintenance. The nurse manager reviews delivered drafts and approves them. Her role shifts from builder to reviewer, and the weekly scheduling time drops from 4-6 hours to an estimated 1-2 hours for approval decisions only.
 
 A managed scheduling service is a different category of product. Instead of providing a platform your team operates, the service provides outcomes: a delivered schedule, on a cadence, configured to your facility's rules.
 
@@ -141,7 +141,7 @@ The answers to these five questions, not the feature pages, determine operationa
 
 ## What Does the Direct Comparison of the Two Operating Models Look Like?
 
-The two operating models differ on who configures the system, who builds each schedule, who handles callouts, setup timeline, weekly nurse manager burden, whether a staff-facing mobile app exists, and how much direct control the nurse manager retains. Self-serve platforms deliver full control with 4-6 weekly hours of construction work. Managed services deliver 1-2 hours of review time per week and delegate construction to a specialist outside the hospital.
+The two operating models differ on who configures the system, who builds each schedule, who handles callouts, setup timeline, weekly nurse manager burden, whether a staff-facing mobile app exists, and how much direct control the nurse manager retains. Self-serve platforms deliver full control with 4-6 weekly hours of construction work. We estimate managed services deliver 1-2 hours of review time per week and delegate construction to a specialist outside the hospital.
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="w-full text-sm border-collapse table-fixed break-words" style="min-width:680px">
@@ -176,7 +176,7 @@ The two operating models differ on who configures the system, who builds each sc
       <tr class="bg-white dark:bg-slate-800">
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Weekly nurse manager burden</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">~4-6 hours</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">~1-2 hours</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">~1-2 hours (our estimate)</td>
       </tr>
       <tr class="bg-slate-50 dark:bg-slate-900">
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Staff-facing mobile app</td>
@@ -268,7 +268,7 @@ It is not the right choice if staff-facing self-service mobile features are a ha
 
 ## What to Do This Week
 
-1. **Time-track your nurse manager's ShiftWizard hours for one cycle.** Schedule build, configuration edits, credential updates, callout coverage, and FLSA threshold checks. Compare the total to the 1 to 2 hours per week a managed service requires. The gap is the recovered-time number for an ROI calculation.
+1. **Time-track your nurse manager's ShiftWizard hours for one cycle.** Schedule build, configuration edits, credential updates, callout coverage, and FLSA threshold checks. Compare the total to the 1 to 2 hours per week we estimate a managed service requires. The gap is the recovered-time number for an ROI calculation.
 2. **Audit which ShiftWizard configurations have drifted.** Credential expiration dates current for all staff? Minimum staffing rules reflect current per-diem and float policies? Overtime thresholds match your FLSA model? Configuration drift is the silent failure mode of any self-serve hospital scheduling platform.
 3. **Calculate total cost of ownership, not just license fee.** Subscription plus implementation labor plus ongoing maintenance labor plus the nurse manager's weekly scheduling hours at her loaded rate. Use the [SimpleScheduleAI ROI calculator](/roi) to compare the two models on dollar value.
 4. **Identify whether your nurse manager would rather operate a tool or approve a finished schedule.** ShiftWizard is the right answer for managers who want direct control of every cell. A managed service is the right answer for managers who want the construction work removed. Neither is universally better; the fit depends on the manager's preference and available time.

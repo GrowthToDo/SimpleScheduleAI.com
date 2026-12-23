@@ -88,7 +88,7 @@ SimpleScheduleAI is AI-native nurse scheduling software, delivered as a service:
 
 <img src="/images/blog/qgenda-vs-shiftwizard-vs-simplescheduleai/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for Texas Critical Access Hospitals" width="1200" height="568" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-The design assumption behind it is narrow on purpose. It assumes nobody at the hospital wants to learn a scheduling platform. The hospital sends its roster as an Excel file, the rules are configured during onboarding, and each cycle a finished schedule arrives for the nurse manager to approve by email. Onboarding takes 3 to 5 business days and the first schedule arrives inside two weeks. After that the manager's weekly scheduling work is 1 to 2 hours of review.
+The design assumption behind it is narrow on purpose. It assumes nobody at the hospital wants to learn a scheduling platform. The hospital sends its roster as an Excel file, the rules are configured during onboarding, and each cycle a finished schedule arrives for the nurse manager to approve by email. Onboarding takes 3 to 5 business days and the first schedule arrives inside two weeks. After that we estimate the manager's weekly scheduling work is 1 to 2 hours of review.
 
 **Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees and no setup fees, with the full breakdown on the [pricing page](/pricing).
 
@@ -241,7 +241,7 @@ Here are SimpleScheduleAI's answers to the same six, in the same order.
 1. A scheduling team outside the hospital builds it in week six and every week after.
 2. We cannot show it: a nurse is scheduled to one unit per shift. Cross-trained units are set up during onboarding.
 3. A callout returns a ranked shortlist with the reason for each name, and says plainly when nobody left can take charge.
-4. The price is flat and published, so first-year cost is that price plus 1 to 2 hours of review a week.
+4. The price is flat and published, so first-year cost is that price plus an estimated 1 to 2 hours of review a week.
 5. Onboarding takes 3 to 5 business days, and the first schedule arrives inside two weeks.
 6. Escalation runs to a named person with a written response time, not a ticket queue.
 

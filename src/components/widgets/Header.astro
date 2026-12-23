@@ -45,6 +45,7 @@ const {
 } = Astro.props;
 
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
+// The full menu shows from 1024px (lg). Home hides between 1024 and 1280px, since the logo links home.
 ---
 
 <header
@@ -60,10 +61,10 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     class:list={[
       'relative text-default py-3 px-3 md:px-6 mx-auto w-full',
       {
-        'xl:flex xl:justify-between': position !== 'center',
+        'lg:flex lg:justify-between': position !== 'center',
       },
       {
-        'xl:grid xl:grid-cols-[auto_1fr_auto] xl:items-center': position === 'center',
+        'lg:grid lg:grid-cols-[auto_1fr_auto] lg:items-center': position === 'center',
       },
       {
         'max-w-7xl': !isFullWidth,
@@ -74,20 +75,20 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
       <a class="flex items-center" href={getHomePermalink()}>
         <Logo />
       </a>
-      <div class="flex items-center xl:hidden">
+      <div class="flex items-center lg:hidden">
         <ToggleMenu />
       </div>
     </div>
     <nav
-      class="items-center w-full xl:w-auto hidden xl:flex xl:mx-5 text-default overflow-y-auto overflow-x-hidden xl:overflow-y-visible xl:overflow-x-auto xl:justify-self-center"
+      class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-y-visible lg:overflow-x-auto lg:justify-self-center"
       aria-label="Main navigation"
     >
       <ul
-        class="flex flex-col xl:flex-row xl:self-center w-full xl:w-auto text-xl xl:text-base tracking-[0.01rem] font-medium xl:justify-center"
+        class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-base tracking-[0.01rem] font-medium lg:justify-center"
       >
         {
           links.map(({ text, href, links }) => (
-            <li class={links?.length ? 'dropdown' : ''}>
+            <li class:list={[{ dropdown: links?.length }, { 'lg:hidden xl:list-item': href === '/' }]}>
               {links?.length ? (
                 <>
                   <button
@@ -98,14 +99,14 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                     ]}
                   >
                     {text}{' '}
-                    <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden xl:inline" />
+                    <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden lg:inline" />
                   </button>
-                  <ul class="dropdown-menu rounded-lg xl:absolute pl-4 xl:pl-0 xl:hidden font-medium xl:bg-white xl:min-w-[210px] xl:border xl:border-hairline xl:shadow-[0_12px_32px_-12px_rgb(26_35_50/0.25)]">
+                  <ul class="dropdown-menu rounded-lg lg:absolute pl-4 lg:pl-0 lg:hidden font-medium lg:bg-white lg:min-w-[210px] lg:border lg:border-hairline lg:shadow-[0_12px_32px_-12px_rgb(26_35_50/0.25)]">
                     {links.map(({ text: text2, href: href2 }) => (
                       <li>
                         <a
                           class:list={[
-                            'relative text-[0.95rem] text-default/80 first:rounded-t-lg last:rounded-b-lg xl:hover:bg-primary/5 hover:text-primary hover:pl-6 py-2.5 px-5 block whitespace-no-wrap transition-all duration-150',
+                            'relative text-[0.95rem] text-default/80 first:rounded-t-lg last:rounded-b-lg lg:hover:bg-primary/5 hover:text-primary hover:pl-6 py-2.5 px-5 block whitespace-no-wrap transition-all duration-150',
                             'before:absolute before:left-2.5 before:top-2.5 before:bottom-2.5 before:w-[2px] before:rounded-full before:bg-primary before:origin-center before:scale-y-0 before:transition-transform before:duration-150 hover:before:scale-y-100',
                             { 'text-primary pl-6 before:scale-y-100': href2 === currentPath },
                           ]}
@@ -139,10 +140,10 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     <div
       class:list={[
         { 'ml-auto rtl:ml-0 rtl:mr-auto': position === 'left' },
-        'hidden xl:self-center xl:flex items-center xl:mb-0 fixed w-full xl:w-auto xl:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 xl:p-0 xl:justify-self-end',
+        'hidden lg:self-center lg:flex items-center lg:mb-0 fixed w-full lg:w-auto lg:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 lg:p-0 lg:justify-self-end',
       ]}
     >
-      <div class="items-center flex justify-between w-full xl:w-auto">
+      <div class="items-center flex justify-between w-full lg:w-auto">
         <div class="flex">
           {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 md:w-5 md:h-5 md:inline-block" />}
           {

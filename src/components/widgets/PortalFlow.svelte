@@ -1,8 +1,9 @@
 <script>
   // Nurse portal and manager screen, side by side: a leave request turns into an
   // open shift that another nurse picks up. Illustration with sample names; the
-  // flow follows app 1.28.0 (leave approval cancels the shifts and opens them,
-  // eligible nurses are told inside the app, the manager fills the open shift).
+  // flow follows app 1.32.0 (leave approval cancels the shifts and opens them,
+  // eligible nurses are told inside the app, the manager fills the open shift, and
+  // since 1.31.0 the nurse picked is told "You were picked for an open shift").
   import { onMount } from 'svelte';
 
   const STEPS = [
@@ -10,7 +11,7 @@
     'The request lands in the manager’s leave requests.',
     'The manager approves. Rosa’s two shifts open up on their own.',
     'Kim is eligible for the open shift. She sees it in her portal and puts her name forward.',
-    'The manager picks Kim. The schedule and the change log update.',
+    'The manager picks Kim. Kim is told in her portal, and the schedule and the change log update.',
   ];
   const STEP_MS = 7000;
 
