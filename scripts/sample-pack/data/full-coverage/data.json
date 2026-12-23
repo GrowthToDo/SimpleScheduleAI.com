@@ -1,0 +1,2000 @@
+{
+  "set": "full-coverage",
+  "source": "cah-scheduler 1.32.0, its own routes on a scratch database: public/sample-hospital-data.xlsx, ICU, seed 2. Built by scripts/sample-pack/app-build.mjs.",
+  "schedule": {
+    "unit": "ICU",
+    "start": "2026-06-29",
+    "end": "2026-08-09"
+  },
+  "leave": [
+    {
+      "name": "Owen Gallagher",
+      "type": "vacation",
+      "start": "2026-07-06",
+      "end": "2026-07-19"
+    },
+    {
+      "name": "Vincent Alvarez",
+      "type": "vacation",
+      "start": "2026-07-13",
+      "end": "2026-07-26"
+    }
+  ],
+  "offRoster": [],
+  "posted": {
+    "grid": [
+      {
+        "date": "2026-06-29",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-06-29",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-06-30",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-06-30",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-01",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-01",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-02",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-02",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-03",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Vincent Alvarez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-03",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-04",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-04",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-05",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-05",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-06",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Megan Foley",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-06",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-07",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-07",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Megan Foley",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-08",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-08",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-09",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-09",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-10",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-10",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Kevin Turner",
+            "charge": false,
+            "unit": "Med-Surg",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-11",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-11",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-12",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-12",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-13",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-13",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-14",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-14",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-15",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-15",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-16",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-16",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Andre Castillo",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-17",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Abigail Owens",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "agency",
+            "level": 4
+          },
+          {
+            "name": "Tiffany Ross",
+            "charge": false,
+            "unit": "Med-Surg",
+            "employment": "part_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-17",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Kevin Turner",
+            "charge": false,
+            "unit": "Med-Surg",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-18",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-18",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-19",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-19",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-20",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-20",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-21",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Megan Foley",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-21",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-22",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-22",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-23",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-23",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-24",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-24",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-25",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-25",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-26",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-26",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-27",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-27",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-28",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-28",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-29",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-29",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-07-30",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-30",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-07-31",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-07-31",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-01",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-01",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-02",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-02",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-03",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-03",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-04",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Vincent Alvarez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-08-04",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-05",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Priya Nair",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Teresa Holloway",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "date": "2026-08-05",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Samuel Okafor",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 5
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-06",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-06",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Andre Castillo",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Owen Gallagher",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-07",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Vincent Alvarez",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Leah Hartman",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-07",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Dominic Rhodes",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-08-08",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-08-08",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-08-09",
+        "type": "day",
+        "start": "07:00",
+        "end": "19:00",
+        "nurses": [
+          {
+            "name": "Teresa Holloway",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Shannon Pruitt",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-08-09",
+        "type": "night",
+        "start": "19:00",
+        "end": "07:00",
+        "nurses": [
+          {
+            "name": "Megan Foley",
+            "charge": true,
+            "unit": "ICU",
+            "employment": "full_time",
+            "level": 4
+          },
+          {
+            "name": "Carlos Mendez",
+            "charge": false,
+            "unit": "ICU",
+            "employment": "part_time",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "overtime": [],
+    "overtimePremium": 0,
+    "hardViolations": [],
+    "nightBeforeLeave": [],
+    "activeRules": [
+      {
+        "type": "hard",
+        "n": 14
+      },
+      {
+        "type": "soft",
+        "n": 9
+      }
+    ],
+    "generationSummary": [
+      "Fairness Optimized schedule auto-generated: 168 assignments, 0 shifts short of a required role, 0 shifts without a charge nurse, 0 ICU/ER shifts without an RN supervisor. Weekend days off: 3 nurses worked a preferred Saturday or Sunday off (6 shifts); such a day off gives way when keeping it would put another nurse over her weekend limit or her most weekends in a row, or leave another nurse a single-day weekend",
+      "Cost Optimized offered with contract cuts: 168 assignments. This schedule gives fewer hours to 1 nurse who is already under her contract hours. Shannon Pruitt: 132 hours here, 144 in Fairness Optimized (contract 144)."
+    ],
+    "scenarios": [
+      {
+        "name": "Fairness Optimized",
+        "offered": null,
+        "costDifferenceFromFairness": null,
+        "estimatedCost": {
+          "total": 85938,
+          "overtimePremium": 0,
+          "uncosted": {
+            "staffCount": 0,
+            "hours": 0
+          }
+        },
+        "overtimeShifts": 0,
+        "agencyShifts": 1
+      },
+      {
+        "name": "Cost Optimized",
+        "offered": true,
+        "costDifferenceFromFairness": -570,
+        "estimatedCost": {
+          "total": 85368,
+          "overtimePremium": 0,
+          "uncosted": {
+            "staffCount": 0,
+            "hours": 0
+          }
+        },
+        "overtimeShifts": 0,
+        "agencyShifts": 0
+      }
+    ],
+    "openShifts": [],
+    "calloutShortlist": [
+      {
+        "name": "Priya Nair",
+        "source": "overtime",
+        "wouldBeOvertime": false
+      },
+      {
+        "name": "Andre Castillo",
+        "source": "overtime",
+        "wouldBeOvertime": true
+      },
+      {
+        "name": "Yvonne Marsh",
+        "source": "agency",
+        "wouldBeOvertime": false
+      }
+    ]
+  },
+  "changeLog": [
+    {
+      "at": "2026-06-20T14:00:00.000Z",
+      "entity": "schedule",
+      "action": "created",
+      "description": "Schedule created: July 2026 ICU (2026-06-29 to 2026-08-09)"
+    },
+    {
+      "at": "2026-06-20T14:00:00.000Z",
+      "entity": "schedule",
+      "action": "schedule_auto_generated",
+      "description": "Fairness Optimized schedule auto-generated: 168 assignments, 0 shifts short of a required role, 0 shifts without a charge nurse, 0 ICU/ER shifts without an RN supervisor. Weekend days off: 3 nurses worked a preferred Saturday or Sunday off (6 shifts); such a day off gives way when keeping it would put another nurse over her weekend limit or her most weekends in a row, or leave another nurse a single-day weekend"
+    },
+    {
+      "at": "2026-06-20T14:00:00.000Z",
+      "entity": "schedule",
+      "action": "schedule_auto_generated",
+      "description": "Cost Optimized offered with contract cuts: 168 assignments. This schedule gives fewer hours to 1 nurse who is already under her contract hours. Shannon Pruitt: 132 hours here, 144 in Fairness Optimized (contract 144)."
+    },
+    {
+      "at": "2026-07-08T10:10:00.000Z",
+      "entity": "callout",
+      "action": "callout_logged",
+      "description": "Callout logged for Vincent Alvarez (sick)"
+    },
+    {
+      "at": "2026-07-08T10:24:00.000Z",
+      "entity": "assignment",
+      "action": "manual_assignment",
+      "description": "Replacement assignment created: Priya Nair assigned to shift on 2026-07-08"
+    },
+    {
+      "at": "2026-07-08T10:24:00.000Z",
+      "entity": "callout",
+      "action": "callout_filled",
+      "description": "Callout filled — Priya Nair assigned via overtime"
+    },
+    {
+      "at": "2026-07-08T18:30:00.000Z",
+      "entity": "swap_request",
+      "action": "swap_requested",
+      "description": "Shift swap requested by Leah Hartman (2026-07-10) ↔ Shannon Pruitt (2026-07-11)"
+    },
+    {
+      "at": "2026-07-08T23:45:00.000Z",
+      "entity": "swap_request",
+      "action": "updated",
+      "description": "Swap accepted by target nurse Shannon Pruitt — awaiting manager final approval"
+    },
+    {
+      "at": "2026-07-09T13:05:00.000Z",
+      "entity": "swap_request",
+      "action": "swap_approved",
+      "description": "Swap approved between Leah Hartman and Shannon Pruitt"
+    }
+  ]
+}

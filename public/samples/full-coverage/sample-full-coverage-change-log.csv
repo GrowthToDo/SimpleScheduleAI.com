@@ -1,0 +1,12 @@
+"Sample file. The hospital, the unit and every nurse in it are made up."
+
+Logged (Central),Shift date,What changed,Details
+"Jun 20, 9:00 AM",Jun 29 to Aug 9,Schedule created,"ICU, Jun 29 to Aug 9, 2026"
+"Jun 20, 9:00 AM",Jun 29 to Aug 9,Schedule built,"168 nurse shifts, no open shift"
+"Jun 20, 9:00 AM",Jun 29 to Aug 9,Cost option offered,"Shannon Pruitt: 132 hours, not 144"
+"Jul 8, 5:10 AM",Jul 8,Callout logged,"Vincent Alvarez, sick"
+"Jul 8, 5:24 AM",Jul 8,Replacement added,Priya Nair takes the shift
+"Jul 8, 5:24 AM",Jul 8,Callout filled,Priya Nair assigned
+"Jul 8, 1:30 PM",Jul 10 and 11,Swap requested,Leah Hartman (Jul 10) and Shannon Pruitt (Jul 11)
+"Jul 8, 6:45 PM",Jul 10 and 11,Swap agreed,Shannon Pruitt agreed. Waiting for the manager.
+"Jul 9, 8:05 AM",Jul 10 and 11,Swap approved,Leah Hartman and Shannon Pruitt

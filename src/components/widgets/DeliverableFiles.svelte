@@ -2,6 +2,7 @@
   // /how-it-works: the files a hospital gets each cycle, opened one at a time. SERVICE mode.
   // The workbook is the app's real export; the summary and change log use the same schedule.
   import FilePanel from './tour/FilePanel.svelte';
+  import { FULL, OPEN } from './tour/sample-downloads.js';
 
   const FILES = [
     { name: 'Schedule PDF', use: 'Print it for the unit board.' },
@@ -38,3 +39,29 @@
   </div>
 </div>
 <p class="mt-4 text-muted lg:hidden">{FILES[open].use}</p>
+<div class="mx-auto mt-8 max-w-3xl space-y-2 text-center text-muted">
+  <p>
+    <a href={FULL.zip} download class={`rounded font-semibold text-primary underline underline-offset-4 ${focus}`}
+      >Download the sample pack</a
+    >
+    (zip), or one file:
+    {#each FULL.files as f, i (f.href)}<a
+        href={f.href}
+        download
+        class={`rounded text-primary underline underline-offset-4 ${focus}`}>{f.name}</a
+      >{i < FULL.files.length - 1 ? ', ' : ''}
+    {/each}
+    (PDF, or <a href={FULL.csv} download class={`rounded text-primary underline underline-offset-4 ${focus}`}>CSV</a>).
+  </p>
+  <p>
+    Not every month fills. In this sample, one night has no charge nurse, and the manager summary says which shift,
+    why, and what you decide:
+    <a href={OPEN.zip} download class={`rounded font-semibold text-primary underline underline-offset-4 ${focus}`}
+      >download that pack</a
+    >
+    (zip), or read
+    <a href={OPEN.files[2].href} class={`rounded text-primary underline underline-offset-4 ${focus}`}
+      >its manager summary</a
+    >.
+  </p>
+</div>

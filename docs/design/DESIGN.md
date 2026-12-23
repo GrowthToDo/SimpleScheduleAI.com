@@ -52,7 +52,10 @@ unreachable; never required (check-blog WARNs only). Existing dark: code may rem
 - **Homepage motion:** the video under the headline (`StoryVideo`, silent until asked) and one moving
   piece below it, `HoursShift.svelte`, in the nurse manager tab. That one runs once, can be replayed, and
   holds still with reduced motion. The four sample files (`HomeFiles.svelte`)
-  change every 4 seconds (founder 2026-12-22), wait under the pointer, and have a Pause button. No other
+  change every 4 seconds (founder 2026-12-22), wait under the pointer, and have a Pause button. Once a
+  visitor clicks or taps a file (in the list or inside it), they stop for good (founder 2026-12-22); with
+  reduced motion they hold still and show no Play button. Downloads under the viewer and on
+  `/how-it-works#files` come from `public/samples/`, built by `scripts/sample-pack/`. No other
   looping motion on these pages. No left accent stripes and no
   01/02/03 numerals on lists whose order does not matter.
 - **Step animations:** `/product` uses `ScreenTour.svelte` and `/how-it-works` uses `WeekFlow.svelte`.

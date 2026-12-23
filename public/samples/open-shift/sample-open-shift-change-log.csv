@@ -1,0 +1,6 @@
+"Sample file. The hospital, the unit and every nurse in it are made up."
+
+Logged (Central),Shift date,What changed,Details
+"Jun 20, 9:00 AM",Jun 29 to Aug 9,Schedule created,"ICU, Jun 29 to Aug 9, 2026"
+"Jun 20, 9:00 AM",Jun 29 to Aug 9,Schedule built,"168 nurse shifts, no shift short of a nurse. Fri, Jul 17, night has no charge nurse"
+"Jun 20, 9:00 AM",Jun 29 to Aug 9,Cost option offered,"Megan Foley: 132 hours, not 144; Owen Gallagher: 132 hours, not 144"
