@@ -2,7 +2,7 @@
 
 **Local editorial readiness: 87/100 · December 23, 2026 · Second Claude review incorporated.** Editorial assessment only; not a prediction of actual citations, ranking or Google eligibility.
 
-- [Exact revision preview](http://127.0.0.1:4588/articles/rural-obstetrics-readiness-act-nurse-training/?review=ffb4fe98); Markdown SHA-256 `ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f`; rendered build and fresh HTTP GET SHA-256 `ae171f06544810cd6a0c24ff867a23f094e0c96d63080fe1399a74e7ef93f617`. Isolated Astro build 314 pages, original draft remains true. Shared seo-geo v2 skill and both references (Google AI guide, llms.txt evidence) applied; no paid LLM probes.
+- [Exact revision preview](http://127.0.0.1:4588/articles/rural-obstetrics-readiness-act-nurse-training/?review=ffb4fe98); Markdown SHA-256 `ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f`; rendered build and fresh HTTP GET SHA-256 `ae171f06544810cd6a0c24ff867a23f094e0c96d63080fe1399a74e7ef93f617`. Isolated Astro build 314 pages; live text unchanged from reviewed draft apart from the draft flag. Shared seo-geo v2 skill and both references (Google AI guide, llms.txt evidence) applied; no paid LLM probes.
 - Desktop 1280×1100 and mobile 390×844 inspected; screenshots current: [desktop](desktop.jpeg), [mobile](mobile.jpeg).
 
 ## Weighted methodology
