@@ -36,6 +36,8 @@ fields = email + hospital + role (template 2026-10-02; breakdown 2026-10-02).
 
 ## Update of 2026-12-23: steps for Gautham
 
+**Done on 2026-12-23** in the founder's Chrome (pradeep.pandey99@gmail.com): code updated with the live settings kept, deployed as Leads v4 version 11 (same URL), headers added in AA1:AC1 of "Calculator Breakdowns". Live test from /roi (21 to 40 nurses, sliders at 0) returned "sent" and wrote 21 to 40 nurses / 18000 / -18000; the test row was then deleted.
+
 The /roi page now keeps manager time out of the cash result and subtracts our fee. The
 emailed PDF must match it. Only the calculator part changes; the template gate is untouched.
 
