@@ -1,7 +1,8 @@
 // Keywords: the searches you want to win and the page meant to win each one. Tabs: Targeted (your
 // keyword file plus the ones added here, with priority, page and search group), Discovered
 // (searches Google already shows the site for that no target covers: target or ignore, one at a
-// time or up to 200 at once), Ignored (bring them back), Topics (searches grouped by shared
+// time or up to 200 at once), Ignored (bring them back), By buyer (every search grouped by what the person is trying to get done,
+// buyers.js), Topics (searches grouped by shared
 // words) and Searches by page (every page with the searches it shows for; the Keyword map page is
 // the one table of every keyword). Keywords can be imported
 // from a CSV. The address #/keywords?tab=discovered opens a tab.
@@ -11,6 +12,7 @@ import { dataTable, downloadCsv } from './table.js';
 import { showFirst } from './show-more.js';
 import { entryFor } from './nav.js';
 import { filterChips } from './panel.js';
+import { buyersPanel } from './buyers.js';
 import {
   openSearchDrawer,
   followRows,
@@ -28,6 +30,7 @@ const TABS = [
   { key: 'targeted', label: 'Targeted' },
   { key: 'discovered', label: 'Discovered' },
   { key: 'ignored', label: 'Ignored' },
+  { key: 'buyers', label: 'By buyer' },
   { key: 'topics', label: 'Topics' },
   { key: 'map', label: 'Searches by page' },
 ];
@@ -212,7 +215,9 @@ export async function render(el, ctx) {
         ? api.get(`/api/topics?range=${days}&minSearches=${single ? 1 : 2}${all ? '&all=1' : ''}`)
         : tab === 'map'
           ? api.get(`/api/keyword-map?range=${days}`)
-          : null,
+          : tab === 'buyers'
+            ? api.get('/api/buyer-questions')
+            : null,
     livePages(ctx).catch(() => []),
   ]);
   ctx.envelope(targeted);
@@ -276,7 +281,9 @@ export async function render(el, ctx) {
                 ? tabData.total
                 : t.key === tab && t.key === 'map'
                   ? tabData.total
-                  : null;
+                  : t.key === tab && t.key === 'buyers'
+                    ? tabData.counts.all
+                    : null;
       return h(
         'button',
         {
@@ -297,6 +304,7 @@ export async function render(el, ctx) {
   if (tab === 'targeted') targetedPanel(panel, targeted, shared);
   else if (tab === 'discovered') discoveredPanel(panel, tabData, shared);
   else if (tab === 'ignored') ignoredPanel(panel, tabData, shared);
+  else if (tab === 'buyers') panel.append(buyersPanel(tabData, ctx));
   else if (tab === 'topics') topicsPanel(panel, tabData, { ...shared, days, single, all, goTab });
   else mapPanel(panel, tabData, { ...shared, days, goTab });
 

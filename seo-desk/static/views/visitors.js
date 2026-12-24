@@ -7,6 +7,7 @@ import { lineChart } from '../chart.js';
 import { dataTable } from './table.js';
 import { tile } from './jobs.js';
 import { showFirst } from './show-more.js';
+import { leadsSection } from './leads.js';
 
 const CSS = `
 .vs-signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -98,6 +99,7 @@ export async function render(el, ctx) {
     landingSection(data, ctx),
     signalSection(data, ctx),
     outcomeSection(data, ctx),
+    leadsSection(ctx),
     claritySection(data, ctx)
   );
 }

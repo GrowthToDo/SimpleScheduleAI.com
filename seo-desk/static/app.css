@@ -1536,6 +1536,84 @@ textarea.input {
   }
 }
 
+/* ------------------------------------------------------------------ Keywords, By buyer (buyers.js) */
+
+.bq-tools {
+  margin-top: 12px;
+}
+
+.bq-job {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+}
+
+.bq-why {
+  margin: 12px 0 0;
+}
+
+.bq-list {
+  margin-top: 14px;
+}
+
+.bq-row-chip {
+  margin-right: 8px;
+  font-size: 12px;
+}
+
+.bq-query {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.bq-reasons {
+  margin: 4px 0 16px;
+  padding-left: 18px;
+  line-height: 1.55;
+}
+
+.bq-facts {
+  margin: 0 0 16px;
+}
+
+.bq-fact {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.bq-fact dt {
+  color: var(--muted);
+}
+
+.bq-fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.bq-fix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bq-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bq-field .input {
+  width: 100%;
+}
+
 /* ------------------------------------------------------------------ the week page */
 
 .ledger {

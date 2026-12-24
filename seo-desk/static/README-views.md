@@ -229,6 +229,13 @@ page says `not enough data yet`. No em or en dashes in any text; plain words ("c
   row; with too few comparable rows it is one muted line. `movesBlock(h, fmt, searchReply, {level})` is what the
   pages call: Performance (its own `/api/search?range=28` fetch, after the numbers) and Did it work? (the
   `/api/search` data it already pulls, after the numbers). No buttons, no links, no new data.
+- `views/buyers.js` (Keywords, the By buyer tab, `#/keywords?tab=buyers`): `buyersPanel(data, ctx)` draws
+  `GET /api/buyer-questions`, every search grouped by what the person is trying to get done, with its label (looks
+  human, likely automated, not enough data), the reasons and two boxes that correct the desk (`POST`, saved in
+  `state/buyer-questions.json`). The rules are in `lib/buyer-questions.mjs`; the page never works out a label.
+- `views/leads.js` (Visitors, Website leads by source, folded at first): `leadsSection(ctx)` asks `GET /api/leads`
+  when it is opened. The desk reads the lead tracker's totals and passes on counts only, never a name or an email;
+  a closed tracker is said in words, never shown as zero. `SEO_DESK_LEADS_URL` points it elsewhere.
 - `views/panel.js` (the calm-screen habits; pure, `h` is passed in). `panelHead(h, {title, count, actions = [],
 updated, level = 'h2'})` draws `div.panel-head`: the title heading (`section-title`, none when there is no
   title), `span.panel-count` (only when `count` is a number), `span.panel-updated` ("Updated 16 Dec, 2:29 pm",

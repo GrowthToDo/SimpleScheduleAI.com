@@ -459,6 +459,9 @@ function available(id, items, today) {
   return true;
 }
 
+// Who an idea is for, or why its search looks automated (buyer-questions.mjs), for the card's brief.
+const buyerOf = (o) => ({ ...(o.buyer ? { buyer: o.buyer } : {}), ...(o.automated ? { automated: o.automated } : {}) });
+
 // opts: {recent, week} for eligibility (lifecycle.mjs): the git edits the freeze does not know, and
 // whether this week's used page edit holds the card back.
 export function oppCard(o, slot, frozen, today, opts = {}) {
@@ -476,6 +479,7 @@ export function oppCard(o, slot, frozen, today, opts = {}) {
     source: 'opportunity',
     oppId: o.id,
     eligibility: eligibility(o, frozen, today, opts),
+    ...buyerOf(o),
   };
 }
 
@@ -885,6 +889,8 @@ export const WHY = {
   doneEdit: (size, day) => `It is this week's ${size} page change: you marked it done on ${longDate(day)}.`,
   bestEdit: (size, measured) =>
     `It is this week's ${size} page change: the best ${size} page edit that can go in now. ${firstSentence(measured)}`,
+  buyerEdit: (size, text) =>
+    `It is this week's ${size} page change: the best ${size} page edit for people who may buy. ${text}`,
   research: 'It is the monthly research day: once a month, from the first working day.',
   verdict: (n) => `${n === 1 ? 'A past change can' : `${n} past changes can`} be read now.`,
   index: (n) =>
@@ -1055,7 +1061,7 @@ export function proposeTop5({
   const asCard = (o) => {
     const w = slipWorry.get(o.id);
     return w
-      ? { ...worryCard(w, frozen, today, opts), slot: 'page-edit' }
+      ? { ...worryCard(w, frozen, today, opts), slot: 'page-edit', ...buyerOf(o) }
       : oppCard(o, 'page-edit', frozen, today, opts);
   };
   // The pages this week already holds: the pages edited in a used slot and the pages proposed below. A
@@ -1067,6 +1073,9 @@ export function proposeTop5({
   const free = (page) => !page || !clashes(page);
   // The size a plan improvement was marked Done as (the founder's pick), else its row's tag.
   const doneSize = (r) => editSizeOf({ size: items?.[`plan-improve-${r.page}`]?.size ?? planRowSize(r) });
+  // At most one buyer idea a week. It only decides between the desk's own suggestions: a pinned item or
+  // a plan row always comes first, and every hold applies to it like to any other edit.
+  let buyerUsed = false;
   for (const slot of EDIT_SLOTS) {
     // A plan page improvement of this size marked Done this week stays as this week's change, shown done.
     const doneRow = (plan?.improve ?? []).find((r) => doneSize(r) === slot && doneThisWeek(`plan-improve-${r.page}`));
@@ -1081,6 +1090,7 @@ export function proposeTop5({
       (o) => o.isPageEdit && doneThisWeek(o.id) && editSizeOf({ size: items[o.id].size ?? editSizeOf(o) }) === slot
     );
     if (doneOpp) {
+      if (doneOpp.buyer) buyerUsed = true;
       add({ ...asCard(doneOpp), size: slot }, WHY.doneEdit(slot, items[doneOpp.id].doneAt));
       if (doneOpp.page) held.push(doneOpp.page);
       continue;
@@ -1107,11 +1117,15 @@ export function proposeTop5({
       editCard = improveCard(row, frozen, today, opts);
       why = WHY.planRow(slot);
     } else {
-      const best = ordered.find((o) => fits(o) && ok(o));
+      // An edit aimed at a search that looks automated is never picked by the desk; it stays in All ideas.
+      const can = (o) => fits(o) && ok(o) && !o.automated;
+      const forBuyer = buyerUsed ? null : ordered.find((o) => can(o) && o.buyer);
+      const best = forBuyer ?? ordered.find((o) => can(o) && !o.buyer) ?? null;
       if (best) {
         editCard = asCard(best);
-        why = WHY.bestEdit(slot, editCard.measured);
+        why = best.buyer ? WHY.buyerEdit(slot, best.buyer.text) : WHY.bestEdit(slot, editCard.measured);
       }
+      if (forBuyer) buyerUsed = true;
     }
     if (!editCard) continue;
     if (!pinnedOk && pinnedBlocked) {

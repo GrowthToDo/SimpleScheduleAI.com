@@ -34,6 +34,7 @@ import { loadTargets, allTargets, applySignals } from '../targets.mjs';
 import { longDate, longRange, plain } from '../text.mjs';
 import { TERMS, termOf } from '../insights.mjs';
 import { realQueryCounts } from '../query-counts.mjs';
+import { buyerQuestions, attachBuyers } from '../buyer-questions.mjs';
 import { clickRates, upsideOf, upsideSignal, upsideNullWhy, NO_ESTIMATE } from '../upside.mjs';
 
 // news: the feeds the Newsroom page reads (lib/sources/news.mjs). It never sets a page's "Data through".
@@ -54,6 +55,7 @@ const STATE_FILES = [
   'insight-choices',
   'news-pasted',
   'newsroom-ask',
+  'buyer-questions',
 ].map((n) => `state/${n}.json`);
 
 // The label for one item. The standard terms live in insights.mjs. Callers may still pass the item's
@@ -125,6 +127,13 @@ export { SIGNALS };
 export const lowCtrMin = (model) => model.settings.thresholds.LOW_CTR_MIN_IMP ?? THRESHOLDS.LOW_CTR_MIN_IMP;
 
 export const ADJUSTABLE_THRESHOLDS = ['LOW_CTR_MIN_IMP', 'SLIP_MIN_PREV_IMP', 'SLIP_DROP', 'NEEDS_LINKS_MIN'];
+
+// The founder's corrections of the buyer view: {[search]: {task?, label?, at}}.
+export const FIXES_FILE = 'state/buyer-questions.json';
+export const readFixes = () => {
+  const v = readJson(FIXES_FILE, {});
+  return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+};
 
 // ---------------------------------------------------------------- the cache
 
@@ -248,7 +257,7 @@ export function buildModel() {
       ...(value === null ? { signalNull: { ...o.signalNull, upside: upsideNullWhy(upside) } } : {}),
     };
   });
-  const opps = rank(
+  const ranked = rank(
     applySignals(withUpside, {
       targets,
       strategic: settings.strategicKeywords,
@@ -256,6 +265,14 @@ export function buildModel() {
     }),
     settings.weights
   );
+  // Who each page edit is for, and which searches look automated. A failure here never empties the desk.
+  let buyers = null;
+  try {
+    buyers = buyerQuestions({ gsc: data.gsc, bing: data.bing, brands, fixes: readFixes() });
+  } catch (e) {
+    warnings.push(`The buyer view failed: ${String(e?.message ?? e).slice(0, 120)}`);
+  }
+  const opps = buyers ? attachBuyers(ranked, buyers) : ranked;
   const items = reconcile(
     loadItems(),
     detected.map((o) => o.id),
@@ -307,6 +324,7 @@ export function buildModel() {
     brands,
     cfg,
     opps,
+    buyers,
     oppById: new Map(opps.map((o) => [o.id, o])),
     clickRates: clickRateData,
     items,
@@ -582,6 +600,8 @@ export function decorateOpp(model, o) {
     size: o.isPageEdit ? editSizeOf(o) : null,
     range: rangeOf(o.range),
     source: o.source,
+    buyer: o.buyer ?? null,
+    automated: o.automated ?? null,
     evidence: o.evidence ?? [],
     signals: o.signals,
     score: o.score ?? null,

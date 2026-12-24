@@ -148,6 +148,24 @@ export function capSnapshot(snap) {
   };
 }
 
+// On how many days each search came back, its first day, and its showings on computers apart from
+// phones and tablets, from the search by day and search by device rows: [{query, days, first,
+// computer, phone}]. The buyer view (lib/buyer-questions.mjs) reads its label from these.
+export function seenOf(dayRows, deviceRows) {
+  const out = new Map();
+  const at = (query) => {
+    if (!out.has(query)) out.set(query, { query, days: 0, first: null, computer: 0, phone: 0 });
+    return out.get(query);
+  };
+  for (const r of dayRows ?? []) {
+    const s = at(r.query);
+    s.days += 1;
+    if (!s.first || r.date < s.first) s.first = r.date;
+  }
+  for (const r of deviceRows ?? []) at(r.query)[r.device === 'DESKTOP' ? 'computer' : 'phone'] += r.impressions;
+  return [...out.values()];
+}
+
 // {today, session?, signal?} -> snapshot of the performance numbers only; index checks are
 // their own source (sources/index.mjs). An McpError propagates. A session passed in is left
 // open for the caller; otherwise one is opened here, closed at the end, and killed if the
@@ -187,6 +205,15 @@ export async function pullGsc({ today, session, signal, open = openServer } = {}
       impressions,
     }));
 
+    // The days and devices of each search. They only feed the buyer view's label, so when Google does
+    // not send them the rest of the refresh still counts (null: the view says they are missing).
+    let querySeen = null;
+    try {
+      querySeen = seenOf(await pull('query,date', w.cur, 25000), await pull('query,device', w.cur, 25000));
+    } catch (e) {
+      if (signal?.aborted) throw e;
+    }
+
     const mergedSite = mergeDaily('history/gsc-site.json', siteDaily, (r) => r.date);
     mergeDaily('history/gsc-page.json', pageDaily, (r) => `${r.date}|${r.page}`);
 
@@ -206,6 +233,7 @@ export async function pullGsc({ today, session, signal, open = openServer } = {}
         queryCur,
         queryPrev,
         query90,
+        querySeen,
         countries,
         devices,
         windows: { cur: w.cur, prev: w.prev, d90: w.d90 },

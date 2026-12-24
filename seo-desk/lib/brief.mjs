@@ -19,6 +19,12 @@ export function brief(card, { frozen = new Map(), hold = null } = {}) {
   lines.push('');
   if (page) lines.push(`Page: ${page} (${SITE}${page})`);
   lines.push(`What we measured: ${plain(card.measured)}`);
+  // Who the change is for, and a warning when nobody may be behind the search (buyer-questions.mjs).
+  if (card.buyer?.text) lines.push(`Who it is for: ${plain(card.buyer.text)}`);
+  if (card.automated)
+    lines.push(
+      `Caution: the search behind this looks automated, so check it before spending time on it. ${plain(card.automated)}`
+    );
   lines.push(`Recommendation (a hypothesis): ${plain(card.action)}`);
   lines.push(
     `How we will know: ${plain(card.test) || 'Judged by the 28 day before and after verdict, about 30 days after the edit.'}`

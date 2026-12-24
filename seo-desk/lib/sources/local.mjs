@@ -603,19 +603,74 @@ export function parsePublishCommits(log) {
   return out;
 }
 
+// Whether one changed line only had a link address swapped. The name of the source beside it may change
+// with the link ("Cornell LII" to "eCFR"), so up to SWAP_WORDS words may differ.
+const SWAP_WORDS = 3;
+const LINK_TARGET = /(\]\()[^)\s]+|((?:href|src|url)\s*[=:]\s*["'])[^"']+|https?:\/\/[^\s)"'<>\]]+/g;
+const targetsIn = (line) => (line.match(LINK_TARGET) ?? []).join(' ');
+const wordsIn = (line) =>
+  line
+    .replace(LINK_TARGET, ' $1$2 ')
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+const extraWords = (a, b) => {
+  const left = [...b];
+  return a.filter((w) => {
+    const at = left.indexOf(w);
+    if (at >= 0) left.splice(at, 1);
+    return at < 0;
+  }).length;
+};
+function isLinkSwap(before, after) {
+  if (targetsIn(before) === targetsIn(after)) return false;
+  const [a, b] = [wordsIn(before), wordsIn(after)];
+  return extraWords(a, b) <= SWAP_WORDS && extraWords(b, a) <= SWAP_WORDS;
+}
+
+// The files a commit changed only by swapping link addresses: the same `git log -p --unified=0` output
+// to a Set of "hash|file". Such a swap leaves what the page says as it was, so it is not a page change
+// to wait 28 days for.
+export function parseLinkOnlyEdits(log) {
+  const out = new Set();
+  let hash = null;
+  let file = null;
+  let inHunk = false;
+  let removed = [];
+  let added = [];
+  const flush = () => {
+    const paired = removed.length > 0 && removed.length === added.length;
+    if (file && paired && removed.every((l, i) => isLinkSwap(l, added[i]))) out.add(`${hash}|${file}`);
+    file = null;
+    inHunk = false;
+    removed = [];
+    added = [];
+  };
+  for (const line of String(log ?? '').split(/\r?\n/)) {
+    if (line.startsWith('@@') && !line.startsWith('@@ ')) {
+      flush();
+      hash = line.slice(2).split('|')[0];
+    } else if (line.startsWith('diff --git ')) flush();
+    else if (line.startsWith('@@ ')) inHunk = true;
+    else if (!inHunk && line.startsWith('+++ ')) file = line.slice(4).replace(/^b\//, '').trim();
+    else if (inHunk && line.startsWith('-')) removed.push(line.slice(1));
+    else if (inHunk && line.startsWith('+')) added.push(line.slice(1));
+  }
+  flush();
+  return out;
+}
+
 // The content edits of the last CONTENT_EDIT_DAYS days up to `today`, through two git log calls that
-// each cover every page (the lines changed, and the commits that published a draft, which are left
-// out like the commit that created a file). `git` runs git (tests pass their own); it throws when git
+// each cover every page (the lines changed, and the changes themselves: a commit that published a draft
+// or only swapped link addresses is left out, like the commit that created a file). `git` runs git (tests pass their own); it throws when git
 // cannot be read.
 export function readContentEdits({ repoRoot, today, git = runGit }) {
   const since = addDays(today, -CONTENT_EDIT_DAYS);
   const window = [`--since=${since}`, '--no-merges'];
   const log = git(['log', ...window, '--numstat', '--summary', '--format=@@%H|%cs|%s', '--', ...POST_ROOTS], repoRoot);
-  const published = parsePublishCommits(
-    git(['log', ...window, '-G^draft:', '-p', '--unified=0', '--format=@@%H', '--', ...POST_ROOTS], repoRoot)
-  );
+  const changes = git(['log', ...window, '-p', '--unified=0', '--format=@@%H', '--', ...POST_ROOTS], repoRoot);
+  const leftOut = new Set([...parsePublishCommits(changes), ...parseLinkOnlyEdits(changes)]);
   return parseContentEdits(log).filter(
-    (e) => e.date >= since && e.date <= today && !published.has(`${e.commit}|${e.file}`)
+    (e) => e.date >= since && e.date <= today && !leftOut.has(`${e.commit}|${e.file}`)
   );
 }
 
