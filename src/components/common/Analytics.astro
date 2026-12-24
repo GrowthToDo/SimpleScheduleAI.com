@@ -1,13 +1,22 @@
 ---
 import { GoogleAnalytics } from '@astrolib/analytics';
 import { ANALYTICS } from 'astrowind:config';
+
+const gaId = ANALYTICS?.vendors?.googleAnalytics?.id;
+const partytown = ANALYTICS?.vendors?.googleAnalytics?.partytown;
+
+// Runs before Google's tag loads. A string with set:html, like the Clarity loader in Layout.astro.
+// 1. Real visits only: Google's own off switch, on any address that is not the live site (dev server,
+//    local previews, deploy previews).
+// 2. Forms and links call window.gtag(...), which Partytown forwards here (astro.config.ts). Pushing to
+//    dataLayer from the page does not work: the Arguments object arrives as a plain object, which
+//    Google's tag ignores, so lead events were lost in browsers that run Partytown.
+const setup = `
+  if (!/^(www\\.)?simplescheduleai\\.com$/.test(window.location.hostname)) window['ga-disable-${gaId}'] = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+`;
 ---
 
-{
-  ANALYTICS?.vendors?.googleAnalytics?.id ? (
-    <GoogleAnalytics
-      id={String(ANALYTICS.vendors.googleAnalytics.id)}
-      partytown={ANALYTICS?.vendors?.googleAnalytics?.partytown}
-    />
-  ) : null
-}
+{gaId ? <script is:inline set:html={setup} {...(partytown ? { type: 'text/partytown' } : {})} /> : null}
+{gaId ? <GoogleAnalytics id={String(gaId)} partytown={partytown} /> : null}

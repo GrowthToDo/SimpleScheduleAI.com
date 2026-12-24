@@ -1,4 +1,5 @@
 <script>
+  import { HEARD_LABEL, HEARD_OPTIONS, leadSource, sendEvent } from '~/utils/lead-source';
   import { FREE_EMAIL_DOMAINS } from '~/utils/work-email';
 
   // Scheduling cost calculator (ungated, 2026-10-01).
@@ -101,6 +102,7 @@
   let bdEmail = $state('');
   let bdHospital = $state('');
   let bdRole = $state('');
+  let bdHeard = $state('');
   let bdTrap = $state('');
   let bdSending = $state(false);
   let bdError = $state('');
@@ -133,6 +135,8 @@
           hospital: bdHospital.trim(),
           role: bdRole,
           page: location.pathname,
+          // Where the visit came from: heard, firstPage, cameFrom, campaign.
+          ...leadSource(bdHeard),
           timestamp: new Date().toISOString(),
           inputs: { mgmtHours, otHours, agencyShifts, rnExits, coverShifts: coverShiftsC, avoidOt: avoidOtC },
           // The plan the visitor picked; the script maps it to our fee itself (core $1,000, plus $1,500 a month).
@@ -149,10 +153,7 @@
         return (bdError =
           'Please use your work email. We send the breakdown to hospital and organization addresses only, not Gmail, Yahoo or other personal accounts.');
       if (status !== 'sent') throw new Error('Leads script did not confirm: ' + status);
-      window.dataLayer = window.dataLayer || [];
-      (function () {
-        window.dataLayer.push(arguments);
-      })('event', 'generate_lead', { lead_source: 'roi_breakdown', role: bdRole });
+      sendEvent('generate_lead', { lead_source: 'roi_breakdown', role: bdRole });
       track('roi_breakdown_requested');
       bdDone = `Sent. Your one-page breakdown is on its way to ${email}. If it hasn't arrived in 10 minutes, check your spam folder or write to support@simplescheduleai.com.`;
       bdEmail = '';
@@ -426,6 +427,13 @@
           <select id="bd-role" bind:value={bdRole} class={fieldClass} required>
             <option value="">Select your role</option>
             {#each ROLES as r (r)}<option value={r}>{r}</option>{/each}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="bd-heard" class="mb-1 block text-sm font-medium">{HEARD_LABEL}</label>
+          <select id="bd-heard" bind:value={bdHeard} class={fieldClass}>
+            <option value="">Select one</option>
+            {#each HEARD_OPTIONS as o (o)}<option value={o}>{o}</option>{/each}
           </select>
         </div>
         <input type="text" name="website" bind:value={bdTrap} class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />

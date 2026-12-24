@@ -34,6 +34,23 @@ Edit > New version, so the URL stays the same.
 Founder decisions: work addresses only (no Gmail, Yahoo or other personal accounts),
 fields = email + hospital + role (template 2026-10-02; breakdown 2026-10-02).
 
+## Update of 2026-12-24: where each lead came from (NOT deployed yet)
+
+The template and calculator forms now also send `heard` (the optional "How did you hear about
+us?"), `firstPage`, `cameFrom` and `campaign`. The code below adds them to the sheet and the team alert.
+Until it is deployed the site still works: the old script ignores the extra fields.
+
+1. Open the leads script (the web app URL ends `...wzNsW/exec`) as pradeep.pandey99@gmail.com. Replace the
+   code with the block below, keeping the live values at the top (`TEMPLATE_FILE_ID`, `NOTIFY_EMAILS`, `SHEET_ID`).
+2. In the sheet, type four headers in the next empty columns of both tabs, `Template leads` (after `Status`)
+   and `Calculator breakdowns` (after `Net cash/yr`): `Heard about us`, `First page`, `Came from`, `Campaign`.
+3. **Deploy > Manage deployments**, pencil, **Version: New version**, **Deploy**. Never "New deployment".
+4. Test: request the template with your own work email and pick an answer to "How did you hear about us?".
+   The new row and the team alert should both show it.
+
+The contact page and simulator script needs no change: those two forms put the same four lines at the end of
+the message. The label words are shared with `src/utils/lead-source.ts` and the lead tracker's `intake.py`.
+
 ## Update of 2026-12-23: steps for Gautham
 
 **Done on 2026-12-23** in the founder's Chrome (pradeep.pandey99@gmail.com): code updated with the live settings kept, deployed as Leads v4 version 11 (same URL), headers added in AA1:AC1 of "Calculator Breakdowns". Live test from /roi (21 to 40 nurses, sliders at 0) returned "sent" and wrote 21 to 40 nurses / 18000 / -18000; the test row was then deleted.
@@ -99,6 +116,15 @@ const FREE_EMAIL_DOMAINS = [
   'qq.com', '163.com',
 ];
 
+// ---- Where the lead came from (labels shared with src/utils/lead-source.ts and the lead tracker) ----
+const SOURCE_HEADER = ['Heard about us', 'First page', 'Came from', 'Campaign'];
+function sourceValues(data) {
+  return [data.heard, data.firstPage, data.cameFrom, data.campaign].map((v) => {
+    const text = String(v || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 190);
+    return /^[=+\-@]/.test(text) ? "'" + text : text; // never let a value run as a sheet formula
+  });
+}
+
 // ---- Router ----
 function doPost(e) {
   const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -121,7 +147,7 @@ function checkLead(data) {
 // ---- Template gate (unchanged behaviour) ----
 function handleTemplate(data) {
   const lead = checkLead(data);
-  const sheet = getSheet('Template leads', ['Timestamp', 'Email', 'Hospital', 'Role', 'Domain', 'Page', 'Status']);
+  const sheet = getSheet('Template leads', ['Timestamp', 'Email', 'Hospital', 'Role', 'Domain', 'Page', 'Status'].concat(SOURCE_HEADER));
   let status = lead.status === 'ok' ? 'sent' : lead.status;
   if (status === 'sent' && !TEMPLATE_FILE_ID) status = 'error: template file not set yet';
   if (status === 'sent' && sentRecently(sheet, lead.email, 24 * 60, 6)) status = 'skipped: already sent in last 24h';
@@ -132,8 +158,8 @@ function handleTemplate(data) {
       status = 'error: ' + err;
     }
   }
-  sheet.appendRow([new Date(), lead.email, lead.hospital, lead.role, lead.domain, data.page || '', status]);
-  if (status === 'sent') notifyTeam('Template request', lead, '');
+  sheet.appendRow([new Date(), lead.email, lead.hospital, lead.role, lead.domain, data.page || '', status].concat(sourceValues(data)));
+  if (status === 'sent') notifyTeam('Template request', lead, '', data);
   return { status: status };
 }
 
@@ -164,7 +190,7 @@ const BREAKDOWN_HEADER = [
   'Manager time back (low)', 'Manager time back (high)', 'What-if $/yr', 'Page',
   // Added 2026-12-23, at the end so the older columns keep their place.
   'Plan', 'Our fee/yr', 'Net cash/yr',
-];
+].concat(SOURCE_HEADER); // added 2026-12-24, also at the end
 function handleBreakdown(data) {
   const lead = checkLead(data);
   const sheet = getSheet('Calculator breakdowns', BREAKDOWN_HEADER);
@@ -186,8 +212,8 @@ function handleBreakdown(data) {
     r.mgrRate, r.otPremium, r.agencyPremium, r.agencyShiftHours, r.replaceCost,
     c.mgmt, c.ot, c.agency, c.turnover, c.backLow, c.backHigh, c.whatIf, data.page || '',
     c.plan.label, c.fee, c.net,
-  ]);
-  if (status === 'sent') notifyTeam('Calculator breakdown', lead, 'Total: $' + c.total.toLocaleString('en-US') + ' a year. Plan: ' + c.plan.label + '. Net cash: $' + c.net.toLocaleString('en-US') + ' a year');
+  ].concat(sourceValues(data)));
+  if (status === 'sent') notifyTeam('Calculator breakdown', lead, 'Total: $' + c.total.toLocaleString('en-US') + ' a year. Plan: ' + c.plan.label + '. Net cash: $' + c.net.toLocaleString('en-US') + ' a year', data);
   return { status: status };
 }
 
@@ -293,13 +319,14 @@ function breakdownHtml(lead, c) {
 }
 
 // ---- Shared ----
-function notifyTeam(kind, lead, extra) {
+function notifyTeam(kind, lead, extra, data) {
   if (!NOTIFY_EMAILS.length) return;
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAILS.join(','),
       subject: 'New lead: ' + kind + ' (' + lead.hospital + ')',
-      body: [kind, 'Email: ' + lead.email, 'Hospital: ' + lead.hospital, 'Role: ' + lead.role, extra].filter(Boolean).join('\n'),
+      body: [kind, 'Email: ' + lead.email, 'Hospital: ' + lead.hospital, 'Role: ' + lead.role, extra]
+        .concat(sourceValues(data || {}).map((v, k) => v && SOURCE_HEADER[k] + ': ' + v)).filter(Boolean).join('\n'),
       name: FROM_NAME,
     });
   } catch (err) {

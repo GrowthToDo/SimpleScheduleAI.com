@@ -1,4 +1,5 @@
 ---
+import { HEARD_LABEL, HEARD_OPTIONS } from '~/utils/lead-source';
 import { FREE_EMAIL_DOMAINS, WORK_EMAIL_MESSAGE } from '~/utils/work-email';
 
 const formStrings = {
@@ -97,6 +98,19 @@ const GOOGLE_SCRIPT_URL =
         we talk.
       </p>
     </div>
+
+    {/* Optional: AI apps often hide where a visitor came from, so we ask */}
+    <div>
+      <label for="input-heard" class="mb-1 block px-1 text-sm text-muted">{HEARD_LABEL}</label>
+      <select
+        id="input-heard"
+        name="heard"
+        class="block w-full rounded-lg border border-transparent bg-white p-4 text-sm focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary dark:bg-gray-800"
+      >
+        <option value="">Select one</option>
+        {HEARD_OPTIONS.map((o) => <option value={o}>{o}</option>)}
+      </select>
+    </div>
   </fieldset>
 
   {/* Submit button */}
@@ -163,10 +177,15 @@ const GOOGLE_SCRIPT_URL =
       btnText.textContent = formStrings.submitting;
 
       const formData = new FormData(form);
+      // The contact script stores only name, email and message, so the source goes into the message.
+      const message = String(formData.get('message') || '');
+      const heard = formData.get('heard') || '';
       const data = {
         name: formData.get('name'),
         email: formData.get('email'),
-        message: formData.get('message'),
+        message: window.ssaiLead
+          ? window.ssaiLead.withSource(message, heard)
+          : message + (heard ? '\n\nHeard about us: ' + heard : ''),
         website: formData.get('website') || '',
         timestamp: new Date().toISOString(),
       };
@@ -185,12 +204,7 @@ const GOOGLE_SCRIPT_URL =
         // Count the lead in GA4, the same event the template form and ROI calculator send.
         // Skipped when the hidden spam field is filled, so bots do not count as leads.
         if (!data.website) {
-          window.dataLayer = window.dataLayer || [];
-          (function () {
-            // gtag.js only runs commands pushed as an Arguments object, not an array.
-            // eslint-disable-next-line prefer-rest-params
-            window.dataLayer.push(arguments);
-          })('event', 'generate_lead', { lead_source: 'contact_form' });
+          window.gtag?.('event', 'generate_lead', { lead_source: 'contact_form' });
         }
         successDiv.classList.remove('hidden');
         form.reset();

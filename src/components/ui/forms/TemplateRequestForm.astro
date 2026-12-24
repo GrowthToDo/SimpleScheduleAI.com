@@ -1,4 +1,5 @@
 ---
+import { HEARD_LABEL, HEARD_OPTIONS } from '~/utils/lead-source';
 import { FREE_EMAIL_DOMAINS } from '~/utils/work-email';
 
 // Emails the nurse schedule template (.xlsx) to a work address. The Apps Script
@@ -43,6 +44,13 @@ const inputClass =
     <select id="tpl-role" name="role" class={inputClass} required>
       <option value="">Select your role</option>
       {roles.map((r) => <option value={r}>{r}</option>)}
+    </select>
+  </div>
+  <div>
+    <label for="tpl-heard" class="mb-1 block text-sm font-medium">{HEARD_LABEL}</label>
+    <select id="tpl-heard" name="heard" class={inputClass}>
+      <option value="">Select one</option>
+      {HEARD_OPTIONS.map((o) => <option value={o}>{o}</option>)}
     </select>
   </div>
   <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -96,6 +104,8 @@ const inputClass =
             hospital: String(data.hospital).trim(),
             role: data.role,
             page: location.pathname,
+            // Where the visit came from: heard, firstPage, cameFrom, campaign.
+            ...(window.ssaiLead ? window.ssaiLead.leadSource(data.heard) : { heard: data.heard || '' }),
             timestamp: new Date().toISOString(),
           }),
         });
@@ -110,13 +120,7 @@ const inputClass =
             'Please use your work email. We send the template to hospital and organization addresses only, not Gmail, Yahoo or other personal accounts.'
           );
         if (status !== 'sent') throw new Error('Template script did not confirm: ' + status);
-        window.dataLayer = window.dataLayer || [];
-        (function () {
-          // gtag.js only runs commands pushed as an Arguments object (an array
-          // is read as a plain data message), so a rest-param array won't work.
-          // eslint-disable-next-line prefer-rest-params
-          window.dataLayer.push(arguments);
-        })('event', 'generate_lead', { lead_source: 'nurse_schedule_template', role: data.role });
+        window.gtag?.('event', 'generate_lead', { lead_source: 'nurse_schedule_template', role: data.role });
         successBox.textContent = `Sent. The template is on its way to ${email}. If it has not arrived in 10 minutes, check your spam folder or write to support@simplescheduleai.com.`;
         successBox.classList.remove('hidden');
         form.reset();

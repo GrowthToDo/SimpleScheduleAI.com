@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import { HEARD_LABEL, HEARD_OPTIONS, sendEvent, withSource } from '~/utils/lead-source';
   import { workEmailError } from '~/utils/work-email';
   /*
    * /simulator: one sample week the visitor builds, then tests. All scheduling logic lives in
@@ -85,6 +86,7 @@
   let email = $state('');
   let emailError = $state('');
   let role = $state('');
+  let heard = $state('');
   let sending = $state(false);
   let sent = $state(false);
 
@@ -341,7 +343,10 @@
           name: role.trim() ? `${role.trim()} (from the demo)` : 'Demo visitor',
           email,
           role,
-          message: `Role: ${role.trim() || 'not given'}. Wants a walkthrough for their hospital (from the /simulator demo).`,
+          message: withSource(
+            `Role: ${role.trim() || 'not given'}. Wants a walkthrough for their hospital (from the /simulator demo).`,
+            heard,
+          ),
         }),
       });
       saved = res.ok && (await res.json()).result === 'success';
@@ -355,6 +360,7 @@
     }
     sent = true;
     track('demo_email_submit');
+    sendEvent('generate_lead', { lead_source: 'simulator' });
   }
 </script>
 
@@ -647,6 +653,10 @@
               aria-label="Work email"
             />
             <input type="text" bind:value={role} placeholder="Role (DON, Nurse Manager…)" aria-label="Your role" />
+            <select bind:value={heard} aria-label={HEARD_LABEL}>
+              <option value="">{HEARD_LABEL}</option>
+              {#each HEARD_OPTIONS as o (o)}<option value={o}>{o}</option>{/each}
+            </select>
             <button class="ssa-btn ssa-btn-primary" type="submit" disabled={sending}>
               {sending ? 'Sending…' : 'Show me for my hospital'}
             </button>
@@ -1092,7 +1102,8 @@
     max-width: 32rem;
     margin: 0 auto;
   }
-  .ssa-form input {
+  .ssa-form input,
+  .ssa-form select {
     flex: 1 1 12rem;
     border: 1px solid var(--line);
     border-radius: 0.6rem;
@@ -1101,7 +1112,13 @@
     font-size: 0.9rem;
     background: #fff;
   }
-  .ssa-form input:focus-visible {
+  .ssa-form select {
+    flex-basis: 100%;
+    min-width: 0;
+    color: var(--ink);
+  }
+  .ssa-form input:focus-visible,
+  .ssa-form select:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 1px;
   }
