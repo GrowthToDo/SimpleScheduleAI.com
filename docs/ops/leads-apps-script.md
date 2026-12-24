@@ -16,8 +16,8 @@ but gets "You do not have permission" on Manage deployments, a Workspace-side se
 still to fix. Once fixed, redeploy as pradeep@simplescheduleai.com so lead emails come
 from the company domain, and set `TEMPLATE_FILE_ID` back to that account's copy
 (1zde-lJHq_V07sxszkL42Mv255hRvOesA). Replies go to support@simplescheduleai.com, which
-is now a real Google Workspace mailbox (MX moved from Cloudflare Email Routing to Google
-on 2026-10-08).
+is a free Google Group since December 2026 (the paid mailbox was deleted to save cost). Its members are
+pradeep@ and gautham@, and anyone can write to it. Manage it in Google Admin under Directory > Groups.
 Web app URL:
 `https://script.google.com/macros/s/AKfycbz4p0y635-FzHVZM_Euo-D7PfMaFyuRg6GYhuG-0bA9AB8sKevRBCQTuX8sRm2wzNsW/exec`
 Both forms use it: the calculator (`ROICalculatorWidget.svelte`) and the template gate
@@ -34,11 +34,16 @@ Edit > New version, so the URL stays the same.
 Founder decisions: work addresses only (no Gmail, Yahoo or other personal accounts),
 fields = email + hospital + role (template 2026-10-02; breakdown 2026-10-02).
 
-## Update of 2026-12-24: where each lead came from (NOT deployed yet)
+## Update of 2026-12-24: where each lead came from
+
+**Done on 2026-12-24** in the founder's Chrome: code updated with the live settings kept,
+deployed as Leads v4 version 12 (same URL), headers added in H1:K1 of "Template leads" and AD1:AG1 of "Calculator
+Breakdowns". Tested through the live URL with an invalid address, which writes a row but sends no email: both tabs
+saved all four values. The old version kept answering some requests for about a minute after deploying. Test rows deleted.
 
 The template and calculator forms now also send `heard` (the optional "How did you hear about
 us?"), `firstPage`, `cameFrom` and `campaign`. The code below adds them to the sheet and the team alert.
-Until it is deployed the site still works: the old script ignores the extra fields.
+The steps below are kept for the next change.
 
 1. Open the leads script (the web app URL ends `...wzNsW/exec`) as pradeep.pandey99@gmail.com. Replace the
    code with the block below, keeping the live values at the top (`TEMPLATE_FILE_ID`, `NOTIFY_EMAILS`, `SHEET_ID`).
@@ -53,7 +58,7 @@ the message. The label words are shared with `src/utils/lead-source.ts` and the 
 
 ## Update of 2026-12-23: steps for Gautham
 
-**Done on 2026-12-23** in the founder's Chrome (pradeep.pandey99@gmail.com): code updated with the live settings kept, deployed as Leads v4 version 11 (same URL), headers added in AA1:AC1 of "Calculator Breakdowns". Live test from /roi (21 to 40 nurses, sliders at 0) returned "sent" and wrote 21 to 40 nurses / 18000 / -18000; the test row was then deleted.
+**Done on 2026-12-23** in the founder's Chrome: code updated with the live settings kept, deployed as Leads v4 version 11 (same URL), headers added in AA1:AC1 of "Calculator Breakdowns". Live test from /roi (21 to 40 nurses, sliders at 0) returned "sent" and wrote 21 to 40 nurses / 18000 / -18000; the test row was then deleted.
 
 The /roi page now keeps manager time out of the cash result and subtracts our fee. The
 emailed PDF must match it. Only the calculator part changes; the template gate is untouched.

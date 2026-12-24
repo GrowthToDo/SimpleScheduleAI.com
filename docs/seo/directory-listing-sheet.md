@@ -21,9 +21,9 @@ One-liner:       AI-native nurse scheduling software for Critical Access Hospita
                  project. $10 per user per month.
 Long description (<=300 chars):
   SimpleScheduleAI is AI-native nurse scheduling software for Critical Access
-  Hospitals with 25 or fewer beds. It tracks the 40-hour weekly FLSA overtime
-  threshold and keeps a full audit trail. 22 automated rule checks validate
-  every draft. $10 per user per month, or $100 per user per year.
+  Hospitals with 25 or fewer beds. It builds a fair schedule, checks it against
+  23 rules, and tracks the 40-hour weekly FLSA overtime threshold. Your manager
+  approves it. $10 per user per month, or $100 per user per year.
 ```
 
 **Mode note (this sheet is PRODUCT mode).** Software directories list products,

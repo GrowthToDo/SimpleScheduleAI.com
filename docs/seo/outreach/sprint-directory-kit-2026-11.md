@@ -35,50 +35,48 @@ The tier0 kit was corrected the same day.
   hospitals. Built for 25 beds and under.
 - **Tagline:** AI-native nurse scheduling software for Texas Critical Access Hospitals.
 - **Medium description (about 300 characters, matches the canonical block):** SimpleScheduleAI is
-  AI-native nurse scheduling software for Critical Access Hospitals with 25 or fewer beds. It tracks
-  the 40-hour weekly FLSA overtime threshold and keeps a full audit trail. 22 automated rule checks
-  validate every draft. $10 per user per month, or $100 per user per year.
-- **Long description (about 1,700 characters):**
+  AI-native nurse scheduling software for Critical Access Hospitals with 25 or fewer beds. It builds
+  a fair schedule, checks it against 23 rules, and tracks the 40-hour weekly FLSA overtime
+  threshold. Your manager approves it. $10 per user per month, or $100 per user per year.
+- **Long description (corrected 2026-12-24 against the live /product page):**
 
   > SimpleScheduleAI is AI-native nurse scheduling software built for Critical Access Hospitals and
   > small rural hospitals of 25 beds and under, currently focused on Texas. The AI builds your
-  > schedule, 22 automated rule checks validate every draft, and your manager approves before
-  > anything reaches nurses.
+  > schedule, checks it against 23 rules (14 for safety, 9 for fairness), and nothing posts without
+  > your manager's approval.
   >
-  > A cycle works like this. Your roster lives in the system, and the AI builds draft schedules
-  > against real constraints: coverage and skill mix, competency levels for ICU and ER shifts, charge
-  > qualification for charge slots, rest requirements, fairness across nights, weekends and holidays, and the
-  > 40-hour weekly FLSA overtime threshold. It produces three scored draft options, so the trade-offs
-  > are visible instead of hidden. The rule checks flag any violation with a documented reason before
-  > the manager reviews. You can export the schedule and the roster to Excel and the audit trail to CSV.
+  > You start from the staff Excel you already keep. The AI builds a fair schedule as your draft,
+  > working from coverage and skill mix, competency levels for ICU and ER shifts, charge coverage,
+  > rest between shifts, weekends and holidays, and the 40-hour weekly FLSA overtime threshold. When
+  > a cheaper schedule is possible without covering less, it also shows a Cost option and what that
+  > option would change. You choose, then export the schedule to Excel.
   >
-  > When a nurse calls out, log the callout and the system ranks the top three replacement
-  > candidates with reasons: skills, role, charge coverage and overtime risk. You pick one and reach
-  > out to that nurse. Every schedule change is logged with a timestamp.
+  > When a nurse calls out, log the callout and the app ranks up to 3 eligible replacements in under
+  > two minutes, with reasons. Nurses without overtime come first and agency comes last. You make the
+  > call; the app never calls or texts nurses. Schedule edits are kept in a change log.
   >
-  > It runs in the browser. There is no installation, no integration project and no IT department
-  > required. Nurses need no accounts and nothing to download. A guided setup session maps your unit
-  > rules with you once, and setup takes about four weeks from roster upload to your first live
-  > schedule.
+  > It runs in the browser, on 12-hour day and night shifts. There is nothing to install and no
+  > integration project. Nurses can see their schedule and ask for leave or a swap from a portal on
+  > their phone. Setup takes about four weeks from roster upload to your first live schedule.
   >
-  > SimpleScheduleAI is pre-launch, so there are no customer results to cite yet. You can try the
-  > full workflow in a public interactive demo with no signup required.
+  > SimpleScheduleAI is pre-launch, so there are no customer results to cite yet. You can try a
+  > public interactive demo with no signup.
 
 - **Features (name: description):**
-  - AI Schedule Generation: three scored draft schedules each cycle, built against coverage, skill
-    mix, fairness and the 40-hour weekly FLSA overtime threshold.
-  - 22 Automated Rule Checks: every draft is validated, and any rule violation is flagged with a
-    documented reason before your manager reviews it.
+  - AI Schedule Generation: a fair schedule as your draft each cycle, plus a Cost option when it
+    saves money without covering less.
+  - 23 Automated Rule Checks: 14 for safety and 9 for fairness, run on every draft.
   - Competency and Charge Checks: ICU and ER shifts check each nurse's competency level, and charge
     slots go only to charge-qualified nurses.
-  - Ranked Callout Coverage: log a callout and get the top three replacement candidates with
-    reasons: skills, role, charge coverage, overtime risk.
+  - Ranked Callout Coverage: log a callout and get up to 3 eligible replacements with reasons, no
+    overtime first and agency last. A person makes the call.
   - FLSA Overtime Tracking: tracks each nurse's running hours against the 40-hour weekly FLSA
     overtime threshold.
-  - Full Audit Trail: every schedule change is logged with a timestamp.
-  - Exports: the schedule and the full roster to Excel, the audit trail to CSV.
-  - Runs in the Browser: no installation, no integration project, no IT department required.
-    Nurses need no accounts.
+  - Leave and Shift Swaps: nurses ask from a phone portal, the app checks the safety rules, and the
+    manager approves or denies.
+  - Change Log: a record of schedule edits.
+  - Excel In and Out: start from the staff Excel you already keep and export the schedule to Excel.
+  - Runs in the Browser: nothing to install, no integration project.
 - **Pricing:** $10 per user per month, or $100 per user per year. Every nurse and manager on the
   roster is a user. No setup fees. (Never "no per-nurse fees" in a product listing.)
 - **Contact email:** hello@simplescheduleai.com (the canonical block). Note: the tier0 kit used
@@ -117,7 +115,7 @@ open-tracking pixel. The Gmail signature carries the postal address.
 >
 > I saw your "Top 10 Best Nursing Scheduling Software of 2026" list. We build SimpleScheduleAI,
 > AI-native nurse scheduling software for hospitals with 25 or fewer beds. The AI builds the
-> schedule, 22 automated rule checks validate every draft, and the manager approves. $10 per user
+> schedule, checks it against 23 rules, and the manager approves. $10 per user
 > per month.
 >
 > Would you consider it for the list? If a listing involves a fee, please tell me first.
@@ -141,22 +139,22 @@ Exafol's form asks for "Use cases" and "Made for" in an outline. Same product-mo
 Use case: Building the monthly nurse schedule
 
 Description:
-The AI builds three scored draft schedules each cycle against coverage, skill mix, rest requirements, fairness across nights, weekends and holidays, and the 40-hour weekly FLSA overtime threshold. 22 automated rule checks validate every draft. The nurse manager picks one draft and approves it before anything reaches nurses.
+The AI builds a fair schedule each cycle against coverage, skill mix, rest requirements, weekends and holidays, and the 40-hour weekly FLSA overtime threshold, and checks it against 23 rules. When a cheaper schedule is possible without covering less, it also shows a Cost option. The nurse manager approves the schedule before anything reaches nurses.
 
 Benefits:
-• Three options side by side, so the trade-offs between coverage, fairness and cost are visible
+• When there is a Cost option, the manager sees what it would change before choosing
 • Rule violations are flagged with a documented reason before the manager reviews
 • Runs in the browser: no installation, no integration project, no IT department required
 
 Use case: Covering a nurse callout
 
 Description:
-Log the callout and the system ranks the top three replacement candidates with reasons: skills, role, charge coverage and overtime risk. Straight-time candidates rank above overtime, and agency comes last. The manager picks one and reaches out.
+Log the callout and the system ranks up to 3 eligible replacements with reasons: skills, role, charge coverage and overtime risk. Straight-time candidates rank above overtime, and agency comes last. The manager picks one and reaches out.
 
 Benefits:
 • A ranked shortlist instead of calling down the whole roster
 • Each nurse who cannot take the shift is shown with the reason
-• Every schedule change is logged with a timestamp
+• Schedule edits are kept in a change log
 
 Use case: Keeping the load fair and overtime in view
 
@@ -166,7 +164,7 @@ The software counts overtime and rule violations for each nurse over a period, s
 Benefits:
 • Nights, weekends and holidays tracked per nurse
 • Running hours tracked against the 40-hour weekly FLSA overtime threshold
-• Schedule and roster export to Excel, audit trail to CSV
+• The schedule exports to Excel
 ```
 
 **Made for**
@@ -182,8 +180,28 @@ Challenges:
 • No IT department to run an installation or integration project
 
 Benefits:
-• The AI builds the schedule, 22 automated rule checks validate every draft, the manager approves
+• The AI builds the schedule, checks it against 23 rules, the manager approves
 • Built for small hospitals, with no employee minimums
 • A guided setup session maps your unit rules once
 • $10 per user per month, or $100 per user per year, no setup fees
 ```
+
+## 5. What is wrong on the listings that are live (read 2026-12-24)
+
+Assistants read these pages when a buyer asks about scheduling software, so a wrong line here can
+become a wrong answer. Unless the row says to leave it, fix it with the section 1 text. Software directories show the software
+and its $10 per user price (founder ruling, 2026-08-01).
+
+Price check, using 35 users: $10 x 35 = $350 a month, or $100 x 35 = $3,500 a **year**. If a form has
+only one price box, enter 10, per user, per month. Never enter a total for a sample hospital.
+
+| Listing | What it says today | Change it to |
+| --- | --- | --- |
+| [AlternativeTo](https://alternativeto.net/software/simple-schedule-ai/about/) | Listed as the service, at an older service price of $3,500 a month; three schedule options; 13 safety and 8 fairness rules | Leave as it is for now (founder, 2026-12-24) |
+| [Capterra](https://www.capterra.com/p/10053102/SimpleScheduleAI/) | $10 per user, but the text describes the done-for-you service: a scheduling team checks each draft, ready in two weeks, weekly delivery, PDF files. Support lists "24/7 (Live rep)". Shift swaps and leave are now true | Section 1 description. Untick 24/7 support and any other support type we do not give |
+| [GetApp](https://www.getapp.com/all-software/a/simplescheduleai/) | $10 per user in the price box and $1,000 to $1,500 a month in the text; Thursday 3pm delivery; multiple drafts; a log "with attribution"; "24/7 (Live rep)" | Same vendor login as Capterra: same text, one price |
+| Software Advice | Not read on 2026-12-24 (blocks automatic reading). Same vendor login | Check it against the same text |
+| [SaaSHub](https://www.saashub.com/simplescheduleai) | Three scored drafts; "credential matching"; a record for "CMS documentation and survey readiness"; "Nothing for nurses to log into"; tagged "Free trial" | Section 1 description; remove the free trial tag |
+| [SourceForge](https://sourceforge.net/software/product/SimpleScheduleAI/) | Listed as the service, at the current service price of $1,000 and $1,500 per hospital | Leave as it is for now (founder, 2026-12-24) |
+| G2 | Not read on 2026-12-24 (blocks automatic reading) | Check it against the same text |
+| GoodFirms | Keeps the free pilot offer | Leave it (founder, 2026-12-24) |

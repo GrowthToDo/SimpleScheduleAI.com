@@ -7,6 +7,9 @@ verbatim. Screenshots: `docs/seo/outreach/assets/01-04.png`. Logo: Route mark fr
 the site header / favicons. Submit from pradeep@. Log every submission in
 `../backlink-ledger.md`.
 
+> **Do not paste the copy below (2026-12-24).** It says 22 rules and three draft options, which are no
+> longer true. Use section 1 of `sprint-directory-kit-2026-11.md`. The pricing ruling still stands.
+
 ## READ FIRST
 
 **1. PRICING — RESOLVED (founder ruling 2026-08-01).**

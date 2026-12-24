@@ -90,6 +90,23 @@ removal before any of them publish.
 - ~~**Google Alerts** on the eight competitor names plus the three event queries.~~ **DONE** (founder confirmed 2026-11-16: set up during the Windows sessions; no repo record of the alert list).
 - ~~**Software directory submissions.**~~ **DONE** (founder confirmed 2026-11-16). Batch 1 ran July to August 2026 and batch 2 on 2026-11-06 (`5a974224`); every row and its status is in `backlink-ledger.md`, and `outreach/directory-batch-2-2026-11.md` lists the five batch-2 directories not done.
 
+## 4c. Getting named by AI assistants (added 2026-12-24)
+
+Why this section exists: assistants already use our explainer posts, but do not name us when someone
+asks which software or service to buy. For those questions they mostly build the answer from review
+sites and "best of" pages, where we are missing, have no reviews, or are described wrongly. Access is
+not the problem (checked 2026-12-24: seven AI and search crawler names all get the full page, and
+Google has 161 of our 164 sitemap pages). Evidence: `citation-shape-autopsy-2026-08.md`,
+`llm-citation-log.md`.
+
+**Blocked on the founder:**
+
+| Item | Why it matters |
+| --- | --- |
+| **Correct the Capterra, GetApp and Software Advice listing (one vendor login)** | GetApp shows two prices at once, and both Capterra and GetApp promise 24/7 live support we do not give. Text to paste and the exact errors: `outreach/sprint-directory-kit-2026-11.md`, sections 1 and 5. |
+| **Correct the SaaSHub listing** | It says three drafts, credential matching and a free trial, none of which is true. Text: same file, sections 1 and 5. Check G2 at the same time. AlternativeTo and SourceForge list us as a service and stay as they are for now (founder, 2026-12-24). |
+| **Win the first hospital with a free 2 month pilot, then ask for an honest review** | The listings read on 2026-12-24 show 0 reviews, and the pages assistants quote for buyers lean on reviews. Never tie the free pilot to leaving a review, and never ask for a positive one. Founder decision on the pilot: 2026-12-24. |
+
 ## 5. Scheduled, do not run early
 
 | When | What |
@@ -97,6 +114,9 @@ removal before any of them publish.
 | **~2026-09-16** | GSC crawl-path read. Four LinkedIn posts scheduled Aug 21 to Aug 26; check whether the four never-fetched target pages got fetched. Before-state recorded in `linkedin/posts-crawl-path-set.md`: all four "Discovered - currently not indexed", `last_crawled: null`. If unchanged, mark the hypothesis dead. |
 | **2026-10-01** | Monthly SEO audit. Founder triggers. Runbook: `monthly-seo-audit.md`. The 2026-09 run is at `monthly-audits/2026-09.md` and its carry-forward block lists 13 items, four of them decisions due next run: the 301 on `free-nurse-schedule-templates` (with its decision test written down), what to do with the two stranded `managed service` posts, the N1/N2 measurement (the test is clicks appearing at all, not position), and the first Common Crawl re-check. |
 | **not before 2026-09-01** | Chief Healthcare Executive follow-up. One attempt maximum. |
+| **2027-01-04** | Ask the assistants the fixed buyer questions, as part of the January research day. Use the four frozen prompts in `citation-shape-autopsy-2026-08.md` word for word, plus six: someone else builds the roster; PRN pool; moving off Excel; covering a 5 a.m. callout; what a small hospital should pay; what Texas staffing law requires. For each, record whether we are named, what is said about us, and which sites were used. A wrong claim about us becomes a correction. Paid checks need a yes first. |
+| **2027-01-25** | Build the 5 a.m. callout comparison on the per diem software page: one made-up hospital, one PRN callout, every option on the page. Columns: who does the work, what happens when the nurse is ineligible or near overtime, what staff still do, first-year cost. Label each cell tested, vendor documented or unknown. Check first that the page is not being measured. |
+| **2027-03-24** | Decide whether AI search is worth more work, 90 days after lead sources started being recorded. Count hospital enquiries that name an assistant or arrive from one. Two or more with a meeting: expand. None: keep only the monthly questions. |
 | **after CHE resolves** | NRHA Rural Horizons query, held deliberately. Draft ready at `outreach/nrha-rural-horizons-query.md`. |
 
 ## 6. Housekeeping
