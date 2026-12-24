@@ -150,6 +150,77 @@ test('editThisWeek gives the big and the small slot; a git edit of 15 lines or m
   assert.equal(k.big, null);
 });
 
+test('explicit product and factual changes protect their pages without spending the SEO slots', () => {
+  const subjects = [
+    'feat(product): show how a leave request becomes a covered shift',
+    'feat(site): new videos, one-week animation and real sample files',
+    'fix(site): worked example re-run on app 1.28.0',
+    'fix(blog): correct outdated SimpleScheduleAI facts in 72 posts',
+    'fix(site): pages match app 1.28.0 (two options, 23 rules, honest coverage)',
+    'fix(blog): read-through fixes for differently worded product claims',
+    'fix(product-facts): update eligible staff categories to match release',
+    'feat(site): app 1.32 copy, fairness line and recut films',
+    'feat(site): shorter pages with real app screens, and a guided demo',
+    'fix(slides): drop outdated claims and make the deck readable on phones',
+    'fix(blog): correct UKG, Deputy, Texas turnover and pricing facts',
+    'fix(blog): correct float pool claims, Smart Square ratings and hero crop',
+  ];
+  const contentEdits = subjects.map((subject, n) => ({
+    page: '/blog/product-fact-' + n,
+    date: '2026-11-24',
+    commit: 'c' + n,
+    lines: 40,
+    subject,
+  }));
+  const recent = life.recentEdits({ contentEdits, today: TODAY });
+  assert.deepEqual(life.editThisWeek(new Map(), TODAY, { recent }), { big: null, small: null });
+  for (const { page } of contentEdits) {
+    const e = life.eligibility({ isPageEdit: true, page, size: 'big' }, new Map(), TODAY, { recent, week: true });
+    assert.equal(e.eligible, false);
+    assert.equal(e.from, '2026-12-22');
+  }
+  const plan = { posts: [], improve: [row('/blog/float-pool', 'big'), row('/blog/ctr', 'small')] };
+  assert.deepEqual(edits(week.proposeTop5({ plan, recent, today: TODAY })), [
+    ['big', '/blog/float-pool'],
+    ['small', '/blog/ctr'],
+  ]);
+});
+
+test('an unknown or deliberate SEO edit still uses the big slot despite a later incidental edit', () => {
+  const recent = life.recentEdits({
+    contentEdits: [
+      { page: '/blog/guide', date: '2026-11-23', commit: 'c1', lines: 35, subject: 'rewrite buyer guide' },
+      {
+        page: '/blog/guide',
+        date: '2026-11-24',
+        commit: 'c2',
+        lines: 40,
+        subject: 'fix(blog): correct outdated SimpleScheduleAI facts in 72 posts',
+      },
+      {
+        page: '/product',
+        date: '2026-11-25',
+        commit: 'c3',
+        lines: 35,
+        subject: 'feat(product): add SEO section for nurse scheduling',
+      },
+    ],
+    today: TODAY,
+  });
+  const w = life.editThisWeek(new Map(), TODAY, { recent });
+  assert.equal(w.big.page, '/product', 'an explicit SEO experiment on a product page is not exempt');
+  const earlier = new Map([['/blog/guide', recent.get('/blog/guide')]]);
+  assert.equal(life.editThisWeek(new Map(), TODAY, { recent: earlier }).big.since, '2026-11-23');
+  assert.equal(life.editThisWeek(new Map(), TODAY, { recent: earlier }).big.until, '2026-12-22');
+  const frozen = new Map([['/blog/guide', { since: '2026-11-23', until: '2026-12-21', size: 'small' }]]);
+  assert.equal(life.editThisWeek(frozen, TODAY, { recent: earlier }).small.until, '2026-12-22');
+  assert.equal(
+    life.eligibility({ page: '/blog/guide', isPageEdit: true }, frozen, TODAY, { recent: earlier }).from,
+    '2026-12-22'
+  );
+  assert.equal(earlier.get('/blog/guide').edit.date, '2026-11-24', 'latest edit still protects the page');
+});
+
 test('eligibility holds a page back only when the slot of its own size is used', () => {
   const frozen = new Map([['/blog/small-one', { since: '2026-11-24', until: '2026-12-22', size: 'small' }]]);
   const big = life.eligibility({ isPageEdit: true, page: '/blog/other', size: 'big' }, frozen, TODAY, { week: true });

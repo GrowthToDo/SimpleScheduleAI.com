@@ -416,6 +416,8 @@ export function healthView(model) {
       page,
       verdict: r.verdict,
       reason: plain(r.reason),
+      indexedUrl: r.indexedUrl ?? null,
+      primaryUrl: r.primaryUrl ?? null,
       lastCrawl: r.lastCrawl ?? null,
       checkedAt: r.checkedAt ?? null,
       checkedOn: r.checkedAt ? todayIso(new Date(r.checkedAt)) : null,
@@ -437,6 +439,18 @@ export function healthView(model) {
   // Each issue: what was found, why it matters, the fix, the pages, sorted by the clicks they get.
   const issues = [];
   const notIndexed = index.filter((r) => r.verdict === 'not-indexed');
+  const alternateIndexed = index.filter(
+    (r) => r.verdict === 'indexed' && r.primaryUrl && r.indexedUrl && r.primaryUrl !== r.indexedUrl
+  );
+  if (alternateIndexed.length)
+    issues.push({
+      id: 'indexed-alternate-url',
+      severity: 'warn',
+      what: `${alternateIndexed.length} ${alternateIndexed.length === 1 ? 'article is' : 'articles are'} on Google under a trailing-slash URL instead of the preferred URL.`,
+      why: 'The articles are indexed. URL canonical and redirect consistency deserves a check, but this is not an indexing failure.',
+      fix: 'Compare the preferred URL, Google-selected canonical and live redirects before choosing a single URL. Do not request indexing solely because an alternate URL is indexed.',
+      urls: alternateIndexed.map((r) => ({ page: r.page, clicks: r.clicks, detail: `Indexed URL: ${r.indexedUrl}` })),
+    });
   // Each page falls under the issue its own advice names (lib/inbound.mjs notIndexedAdvice), the same
   // advice its Not indexed card gives.
   const groupOf = (r) => notIndexedAdvice({ page: r.page, reason: r.reason, inbound: inboundOf(r.page) }).group;

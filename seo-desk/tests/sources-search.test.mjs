@@ -343,6 +343,79 @@ test('index checks: an abort stops before the next batch and a sign-in error pro
   );
 });
 
+test('index checks: only inspect a slash variant after a primary negative, retain its exact evidence', async () => {
+  const urls = [];
+  const session = {
+    async call(tool, args) {
+      assert.equal(tool, 'batch_url_inspection');
+      const requested = args.urls.split('\n');
+      urls.push(...requested);
+      return {
+        results: requested.map((url) => ({
+          url,
+          verdict: url.endsWith('/already') || url.endsWith('/cah/') ? 'PASS' : 'NEUTRAL',
+          coverage_state:
+            url.endsWith('/already') || url.endsWith('/cah/')
+              ? 'Submitted and indexed'
+              : 'Crawled - currently not indexed',
+          last_crawled: '2026-12-20',
+        })),
+      };
+    },
+  };
+  const old = { page: '/old', verdict: 'indexed', checkedAt: '2026-12-01T00:00:00.000Z' };
+  const snap = await pullIndex({
+    today: '2026-12-22',
+    livePages: ['/old', '/already', '/cah', '/missing'],
+    prev: prevIndex([old]),
+    onlyPages: ['/already', '/cah', '/missing'],
+    session,
+  });
+  assert.equal(snap.ok, true);
+  assert.deepEqual(
+    snap.data.pages.find((r) => r.page === '/old'),
+    old
+  );
+  assert.equal(snap.data.checkedThisRun, 3);
+  const cah = snap.data.pages.find((r) => r.page === '/cah');
+  assert.equal(cah.verdict, 'indexed');
+  assert.equal(cah.indexedUrl, 'https://simplescheduleai.com/cah/');
+  assert.equal(cah.primaryUrl, 'https://simplescheduleai.com/cah');
+  assert.match(cah.reason, /trailing.slash/i);
+  assert.equal(snap.data.pages.find((r) => r.page === '/missing').verdict, 'not-indexed');
+  assert.equal(urls.includes('https://simplescheduleai.com/already/'), false);
+  assert.equal(urls.includes('https://simplescheduleai.com/old'), false);
+  assert.equal(urls.includes('https://simplescheduleai.com/missing/'), true);
+});
+
+test('index checks: a missing or failed slash result cannot be counted as indexed or confirmed not indexed', async () => {
+  const session = {
+    async call(tool, args) {
+      const url = args.urls;
+      if (url.endsWith('/')) return { results: [] };
+      return { results: [{ url, verdict: 'NEUTRAL', coverage_state: 'Crawled - currently not indexed' }] };
+    },
+  };
+  const snap = await pullIndex({ today: '2026-12-22', livePages: ['/p'], session });
+  const row = snap.data.pages[0];
+  assert.equal(row.verdict, 'unknown');
+  assert.match(row.reason, /trailing.slash.*not.*confirm/i);
+  assert.equal(row.indexedUrl, undefined);
+});
+
+test('index checks: a slash fallback response for the wrong URL cannot turn a negative into a positive', async () => {
+  const session = {
+    async call(tool, args) {
+      const url = args.urls;
+      if (url.endsWith('/'))
+        return { results: [{ url: url.slice(0, -1), verdict: 'PASS', coverage_state: 'Submitted and indexed' }] };
+      return { results: [{ url, verdict: 'NEUTRAL', coverage_state: 'Crawled - currently not indexed' }] };
+    },
+  };
+  const snap = await pullIndex({ today: '2026-12-22', livePages: ['/p'], session });
+  assert.equal(snap.data.pages[0].verdict, 'unknown');
+});
+
 // ---------------------------------------------------------------- Bing periods
 
 test('Bing searches and pages count only the 28 day window, with its dates in the note', async () => {

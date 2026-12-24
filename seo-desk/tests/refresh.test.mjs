@@ -572,6 +572,52 @@ test('POST /api/refresh returns at once and GET /api/refresh shows progress', as
   });
 });
 
+test('POST /api/index/recheck checks only the requested live URL and returns the saved result', async () => {
+  const dir = freshDir();
+  const page = '/blog/cah';
+  const old = { page: '/other', verdict: 'indexed', checkedAt: '2026-11-01T00:00:00Z' };
+  const retry = { retries: { index: { day: '2026-11-01', nextAt: '2026-11-01T09:00:00Z', count: 0 } } };
+  store.writeJson('state/refresh.json', retry);
+  store.writeJson('snap/local.json', snap('local', { data: { livePages: [{ page }, { page: old.page }] } }));
+  store.writeJson('snap/index.json', snap('index', { data: { pages: [old] } }));
+  let calls = [];
+  const { pullers } = fakePullers({
+    index: async ({ onlyPages, prev }) => {
+      calls.push(onlyPages);
+      if (calls.length > 1) throw new Error('Inspection unavailable');
+      return snap('index', {
+        data: {
+          pages: [
+            ...prev.data.pages,
+            {
+              page,
+              verdict: 'indexed',
+              indexedUrl: 'https://simplescheduleai.com/blog/cah/',
+              checkedAt: new Date().toISOString(),
+            },
+          ],
+        },
+      });
+    },
+  });
+  await withServer({ dataDir: dir, pullers }, async (port) => {
+    const bad = await request(port, { method: 'POST', pathname: '/api/index/recheck', body: { page: '/not-live' } });
+    assert.equal(bad.status, 400);
+    assert.equal(calls.length, 0);
+    const got = await request(port, { method: 'POST', pathname: '/api/index/recheck', body: { page } });
+    assert.equal(got.status, 200);
+    assert.equal(got.json.row.indexedUrl, 'https://simplescheduleai.com/blog/cah/');
+    assert.deepEqual(calls, [[page]]);
+    assert.deepEqual(store.readJson('snap/index.json').data.pages[0], old);
+    assert.deepEqual(store.readJson('state/refresh.json'), retry);
+    const saved = store.readJson('snap/index.json');
+    const failed = await request(port, { method: 'POST', pathname: '/api/index/recheck', body: { page } });
+    assert.equal(failed.status, 503);
+    assert.deepEqual(store.readJson('snap/index.json'), saved);
+    assert.deepEqual(store.readJson('state/refresh.json'), retry);
+  });
+});
+
 test('server serves static files, JSON 404s, and blocks path tricks', async () => {
   const dir = freshDir();
   await withServer({ dataDir: dir }, async (port) => {

@@ -2203,6 +2203,27 @@ test('once a big page change is dated this week, editStatus says so, there is no
     undefined
   );
   assert.equal(w.editStatus, "This week's big change is used (/pricing, 9 November); the small one is still open.");
+  assert.deepEqual(
+    w.completedPageChanges.map(({ page, size, doneAt, holdUntil, judgeFrom, note }) => ({
+      page,
+      size,
+      doneAt,
+      holdUntil,
+      judgeFrom,
+      note,
+    })),
+    [
+      {
+        page: '/pricing',
+        size: 'big',
+        doneAt: '2026-11-09',
+        holdUntil: '2026-12-07',
+        judgeFrom: '2026-12-09',
+        note: 'new pricing table',
+      },
+    ]
+  );
+
   // The small slot is still open: any page change card left is a small one on another page.
   assert.ok(w.top5.filter((c) => c.isPageEdit).every((c) => c.size === 'small' && c.page !== '/pricing'));
   const edit = (await get('/api/opportunities')).json.items.find(
@@ -2640,6 +2661,12 @@ test('a second page edit marked done in the same week needs an override, and say
     (await get('/api/week')).json.editStatus,
     `This week's big change (${first.page}, 10 November) and small change (${second.page}, 10 November) are both used. The next ones can go in from 16 November.`
   );
+  const displayed = (await get('/api/week')).json;
+  for (const page of [first.page, second.page]) {
+    const existing = displayed.top5.filter((c) => c.page === page && c.state?.status === 'done').length;
+    const recorded = displayed.completedPageChanges.filter((c) => c.page === page).length;
+    assert.equal(existing + recorded, 1, 'each completed page appears once');
+  }
   assert.equal((await post(`/api/item/${third.id}`, { action: 'done', size: 'huge' })).status, 400);
   // Something that is not a page edit is never held back.
   if (notEdit) assert.equal((await post(`/api/item/${notEdit.id}`, { action: 'done' })).status, 200);
@@ -2684,6 +2711,15 @@ test('the edit note: a frozen page or a second edit this week needs an override;
   assert.match(
     (await get('/api/week')).json.editStatus,
     /^This week's big change \(\/blog\/beta-notes, 10 November\) and small change \(\/blog\/gamma-tips, 10 November\) are both used\./
+  );
+
+  const completed = (await get('/api/week')).json.completedPageChanges;
+  assert.deepEqual(
+    completed.map((c) => [c.page, c.size]),
+    [
+      ['/blog/beta-notes', 'big'],
+      ['/blog/gamma-tips', 'small'],
+    ]
   );
 
   const forced = await post('/api/edit-note', {

@@ -99,19 +99,26 @@ export async function render(el, ctx) {
     if (ids.length < 5) return save([...ids, cardId], `Added to this week: ${title}`);
     ctx.menu(
       anchor,
-      week.top5.map((c, i) => ({
-        label: `Replace ${i + 1}: ${c.title.length > 48 ? `${c.title.slice(0, 46)}...` : c.title}`,
-        onSelect: () =>
-          save(
-            ids.map((x, j) => (j === i ? cardId : x)),
-            `Swapped in: ${title}`
-          ),
-      }))
+      orderedWeekItems(week).flatMap(({ card: c, index: i }, displayIndex) =>
+        c
+          ? [
+              {
+                label: `Replace ${displayIndex + 1}: ${c.title.length > 48 ? `${c.title.slice(0, 46)}...` : c.title}`,
+                onSelect: () =>
+                  save(
+                    ids.map((x, j) => (j === i ? cardId : x)),
+                    `Swapped in: ${title}`
+                  ),
+              },
+            ]
+          : []
+      )
     );
   }
 
   const openOpps = week.counts?.openOpportunities ?? week.opportunities.length;
-  const doneCount = week.top5.filter((c) => c.state?.status === 'done').length;
+  const completed = week.completedPageChanges ?? [];
+  const doneCount = week.top5.filter((c) => c.state?.status === 'done').length + completed.length;
   const nextVerdict = week.nextVerdict ?? null;
   const worryCounts = week.counts?.worries ?? { total: week.worries.length, needLook: week.worries.length, waiting: 0 };
   const watchingCount = (week.watching ?? []).length;
@@ -143,7 +150,12 @@ export async function render(el, ctx) {
       h(
         'div',
         { class: 'tiles' },
-        tile(h, 'Done this week', `${doneCount} of ${week.top5.length}`, "of this week's priorities"),
+        tile(
+          h,
+          'Done this week',
+          `${doneCount} of ${week.top5.length + completed.length}`,
+          "of this week's priorities"
+        ),
         // The tile is a button: it takes you to the worries, which sit right under these tiles.
         h(
           'button',
@@ -215,7 +227,15 @@ function planText(week, ctx) {
   lines.push('');
   if (week.editStatus) lines.push(week.editStatus, '');
   for (const line of week.statusLines ?? []) lines.push(line, '');
-  week.top5.forEach((c, i) => {
+  orderedWeekItems(week).forEach(({ card: c, change }, i) => {
+    if (change) {
+      lines.push(`${i + 1}. ${change.size === 'big' ? 'Big' : 'Small'} page change: ${change.page}`);
+      lines.push(
+        `   Done on ${ctx.fmt.date(change.doneAt)}. Hold until ${ctx.fmt.date(change.holdUntil)}. Verdict from ${ctx.fmt.date(change.judgeFrom)}.`
+      );
+      if (change.note) lines.push(`   ${change.note}`);
+      return;
+    }
     lines.push(`${i + 1}. ${c.title}`);
     if (c.why) lines.push(`   Why this week: ${c.why}`);
     if (c.action) lines.push(`   Do: ${c.action}`);
@@ -318,6 +338,93 @@ function head(week, ctx, locked) {
 
 // ------------------------------------------------------------------ the five
 
+// Completed page changes fill the same visual priority slots, but do not become
+// editable plan IDs. Keep the real plan's order and drag indices intact.
+export function orderedWeekItems(week) {
+  const rows = week.top5.map((card, index) => ({ card, index }));
+  for (const size of ['big', 'small']) {
+    const change = (week.completedPageChanges ?? []).find((c) => c.size === size);
+    if (!change) continue;
+    const isPageEdit = (row) => row.change || row.card?.slot === 'page-edit';
+    const rowSize = (row) => row.change?.size ?? row.card?.size;
+    let at = size === 'big' ? rows.findIndex((row) => isPageEdit(row) && rowSize(row) === 'small') : -1;
+    if (at < 0) {
+      let last = -1;
+      rows.forEach((row, index) => {
+        if (isPageEdit(row) || row.card?.slot === 'new-post') last = index;
+      });
+      at = last < 0 ? rows.length : last + 1;
+    }
+    rows.splice(at, 0, { change });
+  }
+  return rows;
+}
+
+function completedRow(change, number, ctx) {
+  const { h, fmt } = ctx;
+  const id = `completed:${change.page}:${change.doneAt}`;
+  const li = h('li', { 'aria-label': 'Completed page change' });
+  const rank = h(
+    'div',
+    { class: 'rank' },
+    h('span', { class: 'rank-num', 'aria-label': `Priority ${number}` }, String(number)),
+    h('span', { class: 'rank-slot' }, change.size === 'big' ? 'Big page change' : 'Small page change')
+  );
+  const badge = () => h('span', { class: 'chip chip-accent' }, `Done on ${fmt.dateShort(change.doneAt)}`);
+  const showLine = () => {
+    li.className = 'is-done-line';
+    li.replaceChildren(
+      rank,
+      h('strong', { class: 'done-line-title' }, change.page),
+      badge(),
+      h(
+        'span',
+        { class: 'verdict-row-side' },
+        h(
+          'button',
+          { type: 'button', class: 'btn btn-small', 'aria-expanded': 'false', onclick: () => showFull() },
+          'Details'
+        )
+      )
+    );
+  };
+  const showFull = ({ focus = true } = {}) => {
+    openPriorities.add(id);
+    li.className = '';
+    const less = h(
+      'button',
+      {
+        type: 'button',
+        class: 'btn btn-quiet btn-small',
+        onclick: () => {
+          openPriorities.delete(id);
+          showLine();
+          li.querySelector?.('.verdict-row-side .btn:last-child')?.focus?.();
+        },
+      },
+      'Show less'
+    );
+    const body = h(
+      'div',
+      { class: 'card' },
+      badge(),
+      h('h3', {}, h('a', { href: change.links.live, target: '_blank', rel: 'noopener' }, change.page)),
+      change.note ? h('p', {}, change.note) : null,
+      h(
+        'p',
+        { class: 'section-note' },
+        `Leave alone until ${fmt.date(change.holdUntil)}. Verdict from ${fmt.date(change.judgeFrom)}.`
+      ),
+      less
+    );
+    li.replaceChildren(rank, body);
+    if (focus) less.focus?.();
+  };
+  if (openPriorities.has(id)) showFull({ focus: false });
+  else showLine();
+  return li;
+}
+
 function topFive(week, ctx, { ids, locked, saveFive }) {
   const { h } = ctx;
   const list = h('ol', { class: 'ledger' });
@@ -331,12 +438,18 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
     return saveFive(next, 'Order saved.').catch((e) => ctx.toast(e.message, 'error'));
   };
 
-  week.top5.forEach((card, i) => {
+  const rows = orderedWeekItems(week);
+  rows.forEach(({ card, index: i, change }, displayIndex) => {
+    const number = displayIndex + 1;
+    if (change) {
+      list.append(completedRow(change, number, ctx));
+      return;
+    }
     const li = h('li', { dataset: { index: i } });
     const rank = h(
       'div',
       { class: 'rank' },
-      h('span', { class: 'rank-num', 'aria-label': `Priority ${i + 1}` }, String(i + 1)),
+      h('span', { class: 'rank-num', 'aria-label': `Priority ${number}` }, String(number)),
       h('span', { class: 'rank-slot' }, slotNote(card))
     );
     if (!locked) {
@@ -346,7 +459,7 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
           type: 'button',
           class: 'handle',
           title: 'Drag to reorder',
-          'aria-label': `Drag to reorder priority ${i + 1}`,
+          'aria-label': `Drag to reorder priority ${number}`,
         },
         '≡'
       );
@@ -480,7 +593,7 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
     { class: 'section' },
     panelHead(h, {
       title: "This week's priorities",
-      count: week.top5.length,
+      count: week.top5.length + (week.completedPageChanges?.length ?? 0),
       actions: [
         h(
           'span',
@@ -492,10 +605,10 @@ function topFive(week, ctx, { ids, locked, saveFive }) {
         ),
       ],
     }),
-    // Once one of this week's two page changes is used, one line says which, instead of a card.
+    // Keep both the slot status and the completed records visible.
     week.editStatus ? h('p', { class: 'section-note', style: { margin: '0 0 10px' } }, week.editStatus) : null,
     ...(week.statusLines ?? []).map((line) => h('p', { class: 'section-note', style: { margin: '0 0 10px' } }, line)),
-    week.top5.length
+    rows.length
       ? list
       : h(
           'p',

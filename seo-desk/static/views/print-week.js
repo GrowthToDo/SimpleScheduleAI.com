@@ -1,3 +1,4 @@
+import { orderedWeekItems } from './week.js';
 // The week's plan as a clean page to print or save as a PDF (#/print/week). The line saying this
 // week's big or small page change is used (when one is), the priorities with why each is there, the evidence, the
 // recommendation and the test for each, the worries, the pages to leave alone
@@ -80,18 +81,35 @@ export async function render(el, ctx) {
   const priorities = h(
     'ol',
     { class: 'pw-list' },
-    week.top5.map((c) =>
-      h(
-        'li',
-        { class: 'pw-item' },
-        h(
-          'p',
-          { class: 'pw-meta' },
-          [c.typeLabel ?? c.term, c.page, STATUS_WORD[c.state?.status]].filter(Boolean).join(', ')
-        ),
-        h('h3', { class: 'pw-title' }, c.title),
-        lines(c)
-      )
+    orderedWeekItems(week).map(({ card: c, change }) =>
+      change
+        ? h(
+            'li',
+            { class: 'pw-item' },
+            h(
+              'p',
+              { class: 'pw-meta' },
+              `${change.size === 'big' ? 'Big' : 'Small'} page change, Done on ${fmt.date(change.doneAt)}`
+            ),
+            h('h3', { class: 'pw-title' }, change.page),
+            change.note ? h('p', {}, change.note) : null,
+            h(
+              'p',
+              { class: 'pw-note' },
+              `Leave alone until ${fmt.date(change.holdUntil)}. Verdict from ${fmt.date(change.judgeFrom)}.`
+            )
+          )
+        : h(
+            'li',
+            { class: 'pw-item' },
+            h(
+              'p',
+              { class: 'pw-meta' },
+              [c.typeLabel ?? c.term, c.page, STATUS_WORD[c.state?.status]].filter(Boolean).join(', ')
+            ),
+            h('h3', { class: 'pw-title' }, c.title),
+            lines(c)
+          )
     )
   );
 
@@ -134,13 +152,13 @@ export async function render(el, ctx) {
         h('p', { class: 'pw-sub' }, STANDING)
       ),
       section(
-        `This week's priorities (${week.top5.length})`,
+        `This week's priorities (${week.top5.length + (week.completedPageChanges?.length ?? 0)})`,
         h(
           'div',
           {},
           week.editStatus ? h('p', { class: 'pw-note' }, week.editStatus) : null,
           ...(week.statusLines ?? []).map((line) => h('p', { class: 'pw-note' }, line)),
-          week.top5.length ? priorities : h('p', {}, 'Nothing needs doing this week.')
+          orderedWeekItems(week).length ? priorities : h('p', {}, 'Nothing needs doing this week.')
         ),
         week.locked ? 'The plan is locked.' : 'The desk proposed these. The plan is not locked yet.'
       ),

@@ -55,7 +55,16 @@ const notChecked = (page) => ({
   checkedAt: null,
 });
 
-// {today, livePages, prev, seed?, seedCheckedAt?, session?, signal?, cap?, deadlineMs?} -> snapshot.
+// URL inspection examines exact URLs, unlike the normalized paths used for ranking statistics.
+// Never fold a trailing-slash answer into a no-slash request (or vice versa).
+const exactResults = (response) =>
+  new Map(
+    (Array.isArray(response?.results) ? response.results : []).map((r) => [String(r.url ?? r.page_url ?? ''), r])
+  );
+const exactInspection = (responses, url) =>
+  normIndex({ ...(responses.get(url) ?? { error: 'No result returned' }), url });
+
+// {today, livePages, prev, seed?, seedCheckedAt?, session?, signal?, cap?, deadlineMs?, onlyPages?} -> snapshot.
 // prev: the last index snapshot. seed: the old Search Console index table, used once when there
 // is no index snapshot yet. A sign-in error propagates; a quota or other error keeps what this run
 // checked. A run that checked nothing at all is a failure (the engine then keeps the old data).
@@ -68,6 +77,7 @@ export async function pullIndex({
   session,
   signal,
   cap = INDEX_PER_RUN,
+  onlyPages = null,
   deadlineMs = INDEX_DEADLINE_MS,
   open = openServer,
 } = {}) {
@@ -81,7 +91,10 @@ export async function pullIndex({
     ? prev.data.pages
     : (seed ?? []).map((r) => ({ ...r, page: pagePathOf(r.page), checkedAt: r.checkedAt ?? seedCheckedAt ?? null }));
   const byPage = new Map(earlier.map((r) => [r.page, r]));
-  const todo = pickPages(live, earlier, cap);
+  const targets = onlyPages === null ? null : [...new Set(onlyPages.map(pagePathOf))];
+  if (targets && (!targets.length || targets.some((page) => !live.includes(page))))
+    throw new McpError('Only live page paths can be rechecked.');
+  const todo = targets ?? pickPages(live, earlier, cap);
 
   const own = !session;
   const s = session || (await open('google-search-console', { signal }));
@@ -103,12 +116,79 @@ export async function pullIndex({
           site_url: GSC_SITE_URL,
           urls: chunk.map(urlFor).join('\n'),
         });
-        const results = Array.isArray(res?.results) ? res.results : [];
-        const byUrl = new Map(results.map((r) => [pagePathOf(r.url ?? r.page_url ?? ''), r]));
+        const byUrl = exactResults(res);
+        const primaryRows = chunk.map((page) => ({
+          page,
+          url: urlFor(page),
+          row: exactInspection(byUrl, urlFor(page)),
+        }));
+        // The same article may be indexed under its slash URL even though the preferred URL
+        // says "Crawled - currently not indexed". Check only negative non-home results.
+        const candidates = primaryRows.filter(({ page, row }) => page !== '/' && row.verdict === 'not-indexed');
+        let alternatives = new Map();
+        let alternateError = null;
+        if (candidates.length) {
+          try {
+            if (signal?.aborted || Date.now() - started > deadlineMs)
+              throw new Error('The check was stopped before the trailing-slash inspection.');
+            alternatives = exactResults(
+              await s.call('batch_url_inspection', {
+                site_url: GSC_SITE_URL,
+                urls: candidates.map(({ url }) => `${url}/`).join('\n'),
+              })
+            );
+          } catch (e) {
+            if (e instanceof McpError && e.kind === 'needs-sign-in' && !QUOTA_RE.test(e.message)) throw e;
+            alternateError = String(e?.message ?? e);
+          }
+        }
         const at = new Date().toISOString();
-        for (const page of chunk) {
-          const r = normIndex({ ...(byUrl.get(page) || { error: 'No result returned' }), url: urlFor(page) });
-          fresh.set(page, { ...r, page, reason: r.reason, checkedAt: at });
+        for (const { page, url, row } of primaryRows) {
+          const base = { ...row, page, checkedAt: at, primaryUrl: url };
+          if (row.verdict === 'indexed') {
+            fresh.set(page, { ...base, indexedUrl: url });
+            continue;
+          }
+          if (page === '/' || row.verdict !== 'not-indexed') {
+            fresh.set(page, base);
+            continue;
+          }
+          const alternateUrl = `${url}/`;
+          const alternate = exactInspection(alternatives, alternateUrl);
+          const evidence = {
+            ...base,
+            primaryVerdict: row.verdict,
+            primaryReason: row.reason,
+            alternateUrl,
+            alternateVerdict: alternate.verdict,
+            alternateReason: alternate.reason,
+          };
+          if (alternate.verdict === 'indexed') {
+            fresh.set(page, {
+              ...evidence,
+              verdict: 'indexed',
+              indexedUrl: alternateUrl,
+              lastCrawl: alternate.lastCrawl,
+              reason:
+                'Indexed under trailing-slash URL; preferred non-slash URL is not indexed. Check canonical and redirect consistency.',
+            });
+          } else if (alternate.verdict === 'not-indexed') {
+            fresh.set(page, evidence);
+          } else {
+            // An unverified alternate cannot prove that the article dropped out of Google.
+            fresh.set(page, {
+              ...evidence,
+              verdict: 'unknown',
+              reason:
+                'Preferred URL is not indexed; trailing-slash URL not confirmed. Recheck before treating this as an indexing problem.',
+            });
+          }
+        }
+        if (alternateError) {
+          error = QUOTA_RE.test(alternateError)
+            ? `Search Console said its daily inspection quota is used up after ${fresh.size} pages. The rest are checked next time.`
+            : `Search Console stopped answering after ${fresh.size} pages: ${plainError(alternateError)}`;
+          break;
         }
       } catch (e) {
         if (e instanceof McpError && e.kind === 'needs-sign-in' && !QUOTA_RE.test(e.message)) throw e;

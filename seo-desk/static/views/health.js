@@ -36,7 +36,7 @@ const SEVERITY = {
 const STATUS = {
   indexed: { text: 'On Google', cls: 'chip-accent' },
   'not-indexed': { text: 'Not on Google', cls: 'chip-bad' },
-  unknown: { text: 'Not checked yet', cls: '' },
+  unknown: { text: 'Not confirmed', cls: '' },
 };
 
 export async function render(el, ctx) {
@@ -105,6 +105,8 @@ export async function render(el, ctx) {
         '  ',
         ' '
       );
+  } else if (sum.unknown) {
+    headline = `${sum.indexed} pages are confirmed on Google, ${sum.notIndexed} confirmed not indexed, and ${sum.unknown} not confirmed yet.`;
   } else if (sum.notIndexed === 0) {
     headline = `All ${sum.checked} pages with an answer from Search Console are on Google.`;
   } else {
@@ -156,7 +158,7 @@ export async function render(el, ctx) {
         tile(h, 'Not on Google', fmt.num(sum.notIndexed), sum.notIndexed ? 'see the list below' : 'none', {
           dir: sum.notIndexed ? 'down' : '',
         }),
-        tile(h, 'No answer yet', fmt.num(notChecked), `of ${fmt.num(sum.live)} live pages`),
+        tile(h, 'Not confirmed', fmt.num(sum.unknown ?? notChecked), `of ${fmt.num(sum.live)} live pages`),
         tile(
           h,
           'Bing crawl problems',
@@ -265,7 +267,7 @@ function indexSection(data, ctx) {
     filters: [
       { key: 'not', label: 'Not on Google', test: (r) => r.verdict === 'not-indexed' },
       { key: 'on', label: 'On Google', test: (r) => r.verdict === 'indexed' },
-      { key: 'unk', label: 'Not checked yet', test: (r) => r.verdict === 'unknown' },
+      { key: 'unk', label: 'Not confirmed', test: (r) => r.verdict === 'unknown' },
     ],
     rows: data.index.map((r) => ({ ...r, statusText: STATUS[r.verdict]?.text ?? STATUS.unknown.text })),
     columns: [
@@ -279,6 +281,42 @@ function indexSection(data, ctx) {
         key: 'statusText',
         label: 'Status',
         format: (v, r) => h('span', { class: `chip ${STATUS[r.verdict]?.cls ?? ''}`.trim() }, v),
+      },
+      {
+        key: 'recheck',
+        label: 'Check now',
+        sortable: false,
+        format: (v, r) => {
+          const button = h(
+            'button',
+            {
+              type: 'button',
+              class: 'btn btn-small',
+              onclick: async () => {
+                button.disabled = true;
+                button.textContent = 'Checking…';
+                try {
+                  const result = await ctx.api.post('/api/index/recheck', { page: r.page });
+                  ctx.toast(
+                    result.row?.verdict === 'unknown'
+                      ? 'Google did not confirm the URL yet.'
+                      : 'URL inspection updated.',
+                    result.row?.verdict === 'unknown' ? 'info' : 'success'
+                  );
+                  ctx.reload();
+                } catch (e) {
+                  ctx.toast(e.message, 'error');
+                } finally {
+                  button.disabled = false;
+                  button.textContent = 'Recheck URL';
+                }
+              },
+              'aria-label': `Recheck URL ${r.page}`,
+            },
+            'Recheck URL'
+          );
+          return button;
+        },
       },
       {
         key: 'reason',

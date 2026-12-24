@@ -80,7 +80,7 @@ export const DEFAULT_PULLERS = {
   bing: ({ today, signal }) => pullBing({ today, signal }),
   ga4: ({ today, signal }) => pullGa4({ today, signal }),
   clarity: ({ today, signal }) => pullClarity({ today, signal }),
-  index: ({ today, livePages, prev, signal }) => {
+  index: ({ today, livePages, prev, signal, onlyPages }) => {
     // The first run starts from the table the Search Console pull used to keep.
     const old = prev ? null : readJson(snapFile('gsc'), null);
     return pullIndex({
@@ -88,6 +88,7 @@ export const DEFAULT_PULLERS = {
       livePages,
       prev,
       signal,
+      onlyPages,
       seed: old?.data?.index ?? null,
       seedCheckedAt: old?.pulledAt ?? null,
     });
@@ -330,6 +331,54 @@ export function refreshAll({
 
 // True while a refresh is going (the index-all job waits its turn).
 export const refreshRunning = () => flight !== null;
+
+// Share the refresh lock, but a single inspection cannot clear a pending batch retry,
+// advance the batch's freshness date or turn a healthy batch red on failure.
+export function recheckIndexPage(page, livePages, puller = DEFAULT_PULLERS.index) {
+  if (flight) return null;
+  const startedAt = new Date().toISOString();
+  const prev = readJson(snapFile('index'), null);
+  const controller = new AbortController();
+  progress = { startedAt, finishedAt: null, current: 'index', queue: ['index'], completed: {} };
+  flight = withTimeout(
+    Promise.resolve().then(() =>
+      puller({
+        today: todayIso(),
+        livePages,
+        prev,
+        signal: controller.signal,
+        onlyPages: [page],
+      })
+    ),
+    SOURCE_TIMEOUT_MS.index,
+    'index',
+    () => controller.abort()
+  )
+    .then((snap) => {
+      const row = snap?.data?.pages?.find((r) => r.page === page);
+      if (!snap?.ok || !row?.checkedAt || row.checkedAt < startedAt)
+        throw new Error(snap?.error || 'Search Console did not return a fresh answer for this URL.');
+      const next = prev
+        ? {
+            ...prev,
+            through: snap.through,
+            data: { ...snap.data, checkedThisRun: prev.data?.checkedThisRun },
+          }
+        : snap;
+      writeJson(snapFile('index'), next);
+      progress.completed.index = 'fresh';
+      return { results: {}, row, note: snap.error ? plainError(snap.error) : null };
+    })
+    .catch((e) => {
+      progress.completed.index = 'failed';
+      return { results: {}, error: plainError(e) };
+    })
+    .finally(() => {
+      progress = { ...progress, current: null, finishedAt: new Date().toISOString() };
+      flight = null;
+    });
+  return flight;
+}
 
 // ------------------------------------------------------------------ freshness
 

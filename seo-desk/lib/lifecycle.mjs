@@ -250,6 +250,30 @@ export const RECENT_EDIT_MIN_LINES = 15;
 // An edit this many days after the commit that published a page or fewer is part of publishing it.
 export const AFTER_PUBLISH_DAYS = 2;
 
+// Product delivery and specifically described fact/visual corrections are not SEO experiments.
+// The test is deliberately narrow: a vague, missing or SEO-related commit subject is treated
+// conservatively as before. A Done card, completed plan row or Edit: note still uses its slot.
+function isIncidentalGitEdit(row) {
+  const subject = String(row?.subject ?? '').trim();
+  if (/\b(?:seo|ctr|keyword|rank(?:ing|s)?|search[- ]intent|meta description)\b/i.test(subject)) return false;
+  return (
+    /^(?:feat|fix)\(product\):\s+\S/i.test(subject) ||
+    /^fix\(product-facts\):\s+\S/i.test(subject) ||
+    /^feat\(site\): (?:app 1\.32 copy, fairness line and recut films|shorter pages with real app screens, and a guided demo)$/i.test(
+      subject
+    ) ||
+    /^fix\(slides\): drop outdated claims and make the deck readable on phones$/i.test(subject) ||
+    /^fix\(blog\): correct (?:UKG, Deputy, Texas turnover and pricing facts|float pool claims, Smart Square ratings and hero crop)$/i.test(
+      subject
+    ) ||
+    /^feat\(site\):\s+new videos, one-week animation and real sample files\b/i.test(subject) ||
+    /^fix\(site\):\s+(?:worked example re-run on app|pages match app)\b/i.test(subject) ||
+    /^fix\(blog\):\s+(?:correct outdated SimpleScheduleAI facts|read-through fixes for differently worded product claims)\b/i.test(
+      subject
+    )
+  );
+}
+
 const sumBy = (rows) => {
   const byDate = new Map();
   for (const r of rows) {
@@ -287,11 +311,18 @@ export function recentEdits({ contentEdits = [], frozen = new Map(), today, publ
   for (const [page, rows] of byPage) {
     const days = sumBy(rows);
     const big = days.filter((d) => d.big).pop() ?? null;
+    const slotBig =
+      sumBy(rows.filter((r) => !isIncidentalGitEdit(r)))
+        .filter((d) => d.big)
+        .pop() ?? null;
     const touched = days.filter((d) => !d.big).map((d) => ({ date: d.date, lines: d.lines }));
+    const asEdit = (d) =>
+      d ? { date: d.date, lines: d.lines, commits: d.commits, until: addDays(d.date, FREEZE_DAYS) } : null;
     out.set(page, {
-      edit: big
-        ? { date: big.date, lines: big.lines, commits: big.commits, until: addDays(big.date, FREEZE_DAYS) }
-        : null,
+      edit: asEdit(big),
+      // Keep the latest qualifying SEO-sized edit separately if an incidental later edit
+      // would otherwise obscure it. The page hold itself never depends on this distinction.
+      ...(big && big.date !== slotBig?.date ? { slotEdit: asEdit(slotBig) } : {}),
       touched,
     });
   }
@@ -319,7 +350,8 @@ export function touchedText(touched) {
 // Done, a plan row, an "Edit:" note; frozen: Map<page, {since, until, size}>, since is the date of the
 // page's latest deliberate edit, a missing size is big) or 'git' for an edit found in git that the desk
 // did not record: one commit of RECENT_EDIT_MIN_LINES lines or more uses the big slot, a smaller one
-// uses none (recent: Map<page, {edit}> from recentEdits). When two edits of one size land in a week, the
+// uses none (recent: Map<page, {edit, slotEdit?}> from recentEdits). Explicit product/factual edits
+// still hold their own page but do not spend a weekly SEO slot. When two edits of one size land in a week, the
 // latest names the slot.
 export function editThisWeek(frozen, today, { recent = null } = {}) {
   const monday = mondayOf(today);
@@ -328,13 +360,16 @@ export function editThisWeek(frozen, today, { recent = null } = {}) {
   const out = { big: null, small: null };
   const take = (e) => {
     const have = out[e.size];
-    if (!have || e.since > have.since) out[e.size] = e;
+    if (!have || e.since > have.since) {
+      const laterHold = recent?.get(e.page)?.edit?.until;
+      out[e.size] = laterHold > e.until ? { ...e, until: laterHold } : e;
+    }
   };
   for (const [page, f] of frozen ?? [])
     if (inWeek(f.since))
       take({ page, since: f.since, until: f.until, size: f.size === 'small' ? 'small' : 'big', found: 'desk' });
   for (const [page, r] of recent ?? []) {
-    const g = r?.edit;
+    const g = Object.hasOwn(r ?? {}, 'slotEdit') ? r.slotEdit : r?.edit;
     if (!g || !inWeek(g.date)) continue;
     const f = frozen?.get(page);
     if (f && f.since >= g.date) continue;
@@ -359,8 +394,8 @@ export const nextMonday = (today) => addDays(mondayOf(today), 7);
 export function eligibility(opp, frozen, today, { recent = null, week = false } = {}) {
   if (!opp.isPageEdit) return { eligible: true, from: null };
   const f = frozen?.get(opp.page);
-  if (f && f.until > today) return { eligible: false, from: f.until };
   const r = recent?.get(opp.page);
+  if (f && f.until > today && !(r?.edit?.until > f.until)) return { eligible: false, from: f.until };
   if (r?.edit && r.edit.until > today) {
     const { date, lines, until } = r.edit;
     return { eligible: false, from: until, recentEdit: { page: opp.page, date, lines, until } };

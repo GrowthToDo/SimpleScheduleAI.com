@@ -1,6 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { installDocument, fakeH, mount, textOf, walk, hasClass, click, fireNow } from './helpers/fake-dom.mjs';
+import {
+  installDocument,
+  fakeH,
+  mount,
+  textOf,
+  walk,
+  hasClass,
+  click,
+  clickAsync,
+  fireNow,
+} from './helpers/fake-dom.mjs';
 
 // Navigation redesign, task 6: This week and Did it work? open on what matters and fold every other
 // section behind a title that shows a count. The page views are drawn here with the shared fake
@@ -9,6 +19,7 @@ import { installDocument, fakeH, mount, textOf, walk, hasClass, click, fireNow }
 const { fold } = await import('../static/views/show-more.js');
 // The page modules reach app.js, which starts the shell when a document exists: import them first.
 const weekView = await import('../static/views/week.js');
+const printWeek = await import('../static/views/print-week.js');
 const resultsView = await import('../static/views/results.js');
 const { entryFor } = await import('../static/views/nav.js');
 
@@ -240,6 +251,77 @@ test('This week: a done priority is one line with no Why or Recommendation text 
   assert.equal(buttonLabels(open).includes('Details'), false);
   // leave the shared state as it was found
   click(walk(done).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+});
+
+test('This week: a completed external page change occupies its numbered slot in the same priority ledger', async () => {
+  const small = { ...priority(2), slot: 'page-edit', size: 'small' };
+  const el = await drawWeek(
+    weekData({
+      top5: [priority(1, 'done'), small],
+      completedPageChanges: [
+        {
+          page: '/blog/float-pool',
+          size: 'big',
+          doneAt: '2026-12-22',
+          holdUntil: '2027-01-19',
+          judgeFrom: '2027-01-21',
+          note: 'Revised float-pool guidance',
+          links: { live: 'https://example.com/blog/float-pool' },
+        },
+      ],
+    })
+  );
+  assert.match(textOf(el), /Done this week\s*2 of 3/);
+  const items = ledgerItems(el);
+  assert.equal(items.length, 3);
+  const [first, completed, third] = items;
+  assert.match(textOf(first), /Priority 1 title/);
+  assert.match(textOf(completed), /Big page change/);
+  assert.equal(walk(completed).find((e) => e.attrs['aria-label'] === 'Priority 2').textContent, '2');
+  assert.match(textOf(completed), /float-pool/);
+  assert.match(textOf(completed), /Done on 2026-12-22/);
+  assert.equal(completed.className, 'is-done-line');
+  assert.doesNotMatch(textOf(completed), /Revised float-pool guidance/);
+  assert.deepEqual(buttonLabels(completed), ['Details'], 'no reopen or mutation on an already published change');
+  assert.ok(walk(third).some((e) => e.attrs['aria-label'] === 'Priority 3'));
+  click(walk(completed).find((e) => e.tag === 'button' && textOf(e) === 'Details'));
+  assert.match(textOf(completed), /2027-01-19/);
+  assert.match(textOf(completed), /2027-01-21/);
+  assert.match(textOf(completed), /Revised float-pool guidance/);
+  click(walk(completed).find((e) => e.tag === 'button' && textOf(e) === 'Show less'));
+  assert.equal(completed.className, 'is-done-line');
+});
+
+test('Copy plan and print show both completed changes once, in the same order as This week', async () => {
+  const data = weekData({
+    top5: [priority(1), { ...priority(2), slot: 'other' }],
+    completedPageChanges: ['small', 'big'].map((size) => ({
+      page: '/blog/' + size,
+      size,
+      doneAt: '2026-12-22',
+      holdUntil: '2027-01-19',
+      judgeFrom: '2027-01-21',
+      links: { live: 'https://example.com/blog/' + size },
+    })),
+  });
+  const el = fakeH('div', {});
+  const ctx = makeCtx({ '/api/week': data });
+  let copied = '';
+  ctx.copyText = async (value) => {
+    copied = value;
+    return true;
+  };
+  await weekView.render(el, ctx);
+  await clickAsync(walk(el).find((e) => e.tag === 'button' && textOf(e) === 'Copy plan'));
+  const printEl = fakeH('div', {});
+  await printWeek.render(printEl, ctx);
+  const printed = textOf(printEl);
+  assert.match(printed, /priorities \(4\)/);
+  for (const text of [copied, printed]) {
+    assert.match(text, /Priority 1 title.*\/blog\/big.*\/blog\/small.*Priority 2 title/s);
+    assert.equal(text.match(/2027-01-21/g)?.length, 2);
+    assert.equal(text.match(/\/blog\//g)?.length, 2);
+  }
 });
 
 test('This week: an opened done priority stays open after the page is drawn again', async () => {

@@ -23,6 +23,7 @@ import {
   dueCounts,
   splitDue,
   editStatusOf,
+  editThisWeek,
   verdictStateOf,
   indexRequestLines,
   researchDayCard,
@@ -1001,6 +1002,36 @@ export function weekView(model) {
   const { weekOf } = wm;
   const local = model.data.local ?? {};
   const { cards, source: top5Source, stored } = currentTop5(model);
+  // Completed slots discovered through git, a plan row or a manual note are records, not
+  // selectable work. Keep them visible without offering another edit or reviving retired IDs.
+  const top5 = cards.map((c) => cardOut(model, c));
+  const completedPageChanges = Object.values(editThisWeek(model.frozen, model.today, { recent: model.recent }))
+    .filter(Boolean)
+    .filter(
+      (change) =>
+        !top5.some(
+          (card) =>
+            card.state?.status === 'done' &&
+            (card.page === change.page || card.editPages?.includes(change.page)) &&
+            (card.state.doneAt ?? card.state.since) === change.since
+        )
+    )
+    .map((change) => ({
+      page: change.page,
+      size: change.size,
+      doneAt: change.since,
+      holdUntil: change.until,
+      judgeFrom: addDays(change.since, WINDOW_DAYS + GSC_LAG_DAYS),
+      note:
+        (model.edits ?? [])
+          .filter(
+            (e) => e.page === change.page && e.date === change.since && e.kind === 'manual' && /^Edit:/i.test(e.subject)
+          )
+          .map((e) => plain(e.subject.replace(/^Edit:\s*/i, '')))
+          .join(' ') || null,
+      links: linksFor(change.page),
+    }));
+
   const inFive = new Set(cards.map((c) => c.oppId).filter(Boolean));
   const open = (o) => OPEN_STATUSES.includes(itemOf(model, o.id)?.status ?? 'new');
   // The next ten by score not in this week's priorities, the ones that can be worked on now first: an item
@@ -1088,7 +1119,8 @@ export function weekView(model) {
       'Rankings, impressions and visits are not sales. Customers come through personal contacts. This page tracks how easy we are to find.',
     sinceLastVisit: sinceLastVisit(model, last),
     lastVisit: last?.at ?? null,
-    top5: cards.map((c) => cardOut(model, c)),
+    top5,
+    completedPageChanges,
     top5Source,
     opportunities: topTen,
     counts: {

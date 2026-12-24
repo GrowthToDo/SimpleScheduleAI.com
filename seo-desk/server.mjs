@@ -12,7 +12,17 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PORT } from './lib/config.mjs';
 import { routes as apiRoutes } from './lib/api.mjs';
-import { ORDER, refreshAll, refreshProgress, sourceStatus, ensureFresh, startSchedule } from './lib/refresh.mjs';
+import {
+  recheckIndexPage,
+  ORDER,
+  refreshAll,
+  refreshProgress,
+  sourceStatus,
+  ensureFresh,
+  startSchedule,
+} from './lib/refresh.mjs';
+import { readJson } from './lib/store.mjs';
+import { pagePathOf } from './lib/sources/index.mjs';
 import { startSleepWatch } from './lib/sleep-watch.mjs';
 import { plainError } from './lib/text.mjs';
 
@@ -66,6 +76,24 @@ export function coreRoutes() {
       method: 'GET',
       path: '/api/refresh',
       handler: () => refreshProgress(),
+    },
+    {
+      method: 'POST',
+      path: '/api/index/recheck',
+      handler: async (ctx) => {
+        const body = await ctx.body();
+        const input = body?.page;
+        const live = readJson('snap/local.json', null)?.data?.livePages ?? [];
+        const page =
+          typeof input === 'string' && input.startsWith('/') && !input.startsWith('//') ? pagePathOf(input) : '';
+        if (!page || !live.some((p) => pagePathOf(typeof p === 'string' ? p : p?.page) === page))
+          return ctx.json(400, { error: 'Choose a live page from the index table.' });
+        const check = recheckIndexPage(page, live, ctx.pullers?.index);
+        if (!check) return ctx.json(409, { error: 'The desk is already refreshing. Try again when it finishes.' });
+        const { row, note, error } = await check;
+        if (error) return ctx.json(503, { error });
+        return ctx.json(200, { row, note });
+      },
     },
     {
       method: 'POST',
