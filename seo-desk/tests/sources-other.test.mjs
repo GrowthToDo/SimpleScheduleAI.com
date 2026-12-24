@@ -681,6 +681,43 @@ test('robotsAllows: the agent group wins over *, the longest rule wins, Allow wi
   ]);
 });
 
+// The change log report asks Google and can take 20 seconds. This stand-in script only writes its
+// answer once this process has created a file, which it cannot do while it is blocked.
+test('pullLocal leaves the desk free to answer while the change log report runs', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-desk-free-'));
+  fs.mkdirSync(path.join(root, 'docs', 'seo'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'scripts'));
+  fs.writeFileSync(
+    path.join(root, 'scripts', 'change-log.mjs'),
+    `import fs from 'node:fs';
+const out = process.argv[process.argv.indexOf('--json') + 1];
+fs.writeFileSync('started', '');
+const end = Date.now() + 4000;
+while (!fs.existsSync('answered') && Date.now() < end) await new Promise((r) => setTimeout(r, 20));
+if (!fs.existsSync('answered')) process.exit(1);
+fs.writeFileSync(out, JSON.stringify([{ slug: 'x' }]));
+`
+  );
+  const timer = setInterval(() => {
+    if (fs.existsSync(path.join(root, 'started'))) fs.writeFileSync(path.join(root, 'answered'), '');
+  }, 20);
+  try {
+    const snap = await pullLocal({
+      today: '2026-11-10',
+      repoRoot: root,
+      git: () => '',
+      fetchImpl: async () => {
+        throw new Error('offline');
+      },
+    });
+    assert.deepEqual(snap.data.due, [{ slug: 'x' }]);
+    assert.ok(!snap.data.warnings.some((w) => w.startsWith('due:')), 'no warning about the report');
+  } finally {
+    clearInterval(timer);
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('pullLocal reads robots.txt for the AI crawlers, and keeps the last answer when the fetch fails', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-desk-robots-'));
   fs.mkdirSync(path.join(root, 'docs', 'seo'), { recursive: true });

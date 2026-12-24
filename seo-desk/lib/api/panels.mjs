@@ -219,7 +219,9 @@ export function aiView(model) {
 const EVENT_LABEL = [
   [/template/i, 'Template downloads'],
   [/calculator|roi/i, 'Calculator breakdown requests'],
-  [/contact|generate_lead/i, 'Contact form'],
+  // The contact, template, demo and cost breakdown forms all send generate_lead (leads by source splits them).
+  [/^generate_lead$/i, 'Leads from all forms'],
+  [/contact/i, 'Contact form'],
   [/form/i, 'Form activity'],
 ];
 

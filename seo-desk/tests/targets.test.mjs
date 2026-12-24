@@ -766,6 +766,22 @@ test('visitors returns the outcome, source, country and device panels', () => {
   assert.equal(v.devices.available, true);
 });
 
+test('visitors does not call every lead a contact form: all four site forms send generate_lead', () => {
+  seed();
+  const s = store.readJson('snap/ga4.json');
+  s.data.events = [
+    { name: 'generate_lead', count: 2, prevCount: 1 },
+    { name: 'contact_submit', count: 1, prevCount: 0 },
+  ];
+  store.writeJson('snap/ga4.json', s);
+  invalidate();
+  const v = visitorsView(buildModel());
+  assert.deepEqual(
+    v.interestSignals.map((r) => r.label),
+    ['Leads from all forms', 'Contact form']
+  );
+});
+
 test('visitors on an older snapshot says the new panels need the next refresh', () => {
   seed();
   const s = store.readJson('snap/ga4.json');

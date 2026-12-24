@@ -8,8 +8,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { readJson } from '../store.mjs';
 import { addDays, todayIso } from '../dates.mjs';
 import { longDate } from '../text.mjs';
@@ -676,14 +677,21 @@ export function readContentEdits({ repoRoot, today, git = runGit }) {
 
 // ---------------------------------------------------------------- due entries
 
-function dueEntries(repoRoot, today) {
+const DUE_TIMEOUT_MS = 60000;
+const runFile = promisify(execFile);
+
+// The report asks Google and can take 20 seconds or more, so it runs beside the desk: a call that waits
+// for it here would leave every page of the desk without an answer until it ends.
+async function dueEntries(repoRoot, today) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-desk-due-'));
   const out = path.join(dir, 'due.json');
   try {
-    execFileSync(process.execPath, ['scripts/change-log.mjs', 'due', '--today', today, '--json', out], {
+    await runFile(process.execPath, ['scripts/change-log.mjs', 'due', '--today', today, '--json', out], {
       cwd: repoRoot,
-      stdio: 'ignore',
-      timeout: 60000,
+      maxBuffer: 64 * 1024 * 1024,
+      timeout: DUE_TIMEOUT_MS,
+    }).catch((e) => {
+      throw e?.killed ? new Error(`the report took longer than ${DUE_TIMEOUT_MS / 1000} seconds`) : e;
     });
     const parsed = JSON.parse(fs.readFileSync(out, 'utf8'));
     return Array.isArray(parsed) ? parsed : [];
@@ -790,7 +798,10 @@ export async function pullLocal({
   const dossierFrom = addDays(today, -120);
   const dossierLog = parseDossierLog(readText(seo('competitor-dossier.md'))).filter((r) => r.date >= dossierFrom);
 
-  const due = attempt('due', () => dueEntries(repoRoot, today), []);
+  const due = await dueEntries(repoRoot, today).catch((e) => {
+    warnings.push(`due: ${String(e?.message ?? e).slice(0, 160)}`);
+    return [];
+  });
   const gitList = attempt('edits', () => gitEdits(repoRoot, git), []);
   // The content edits of the last 35 days, for the pages edited outside the desk. A failed read is
   // null with the reason (the desk then says so and falls back to the freeze alone).
