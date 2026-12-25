@@ -270,6 +270,7 @@ export function readClaudeStream(out) {
   const retrieved = [];
   const asked = new Set();
   let answered = 0;
+  let shown = 0; // searches that worked and listed the pages they found
   let searchMode = null;
   let model = null;
   let result = null;
@@ -290,10 +291,13 @@ export function readClaudeStream(out) {
           searchMode ??= cleanText(b.input?.mode, 20) || null;
         }
     } else if (e?.type === 'user') {
-      for (const b of listOf(e.message?.content))
-        if (b?.type === 'tool_result' && asked.has(b.tool_use_id) && !b.is_error) answered += 1;
-      for (const r of listOf(e.tool_use_result?.results))
-        for (const p of listOf(r?.content)) retrieved.push(str(p?.url));
+      const worked = listOf(e.message?.content).filter(
+        (b) => b?.type === 'tool_result' && asked.has(b.tool_use_id) && !b.is_error
+      ).length;
+      answered += worked;
+      const lists = listOf(e.tool_use_result?.results).filter((r) => Array.isArray(r?.content));
+      if (worked && lists.length && lists.every((r) => r.content.every((p) => str(p?.url)))) shown += 1;
+      for (const r of lists) for (const p of r.content) retrieved.push(str(p?.url));
     }
   }
   if (!result || result.is_error || !str(result.result).trim()) return null;
@@ -303,7 +307,8 @@ export function readClaudeStream(out) {
     model,
     searchMode, // which way it searched: the results change a great deal with it
     searches: cleanSearches(searches),
-    retrieved: cleanUrls(retrieved),
+    // One search that hid its pages is enough: our page may have been among them.
+    retrieved: shown === answered ? cleanUrls(retrieved) : null,
     cited: cleanUrls(linksIn(result.result)),
     text: cleanText(result.result),
   };

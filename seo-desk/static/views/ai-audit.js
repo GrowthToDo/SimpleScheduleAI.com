@@ -108,6 +108,7 @@ function body(data, ctx, pick, again) {
     { class: 'aa' },
     statusPart(data, ctx),
     suggestionPart(data, ctx, again),
+    gapsPart(data, ctx),
     unclearPart(data, ctx, again),
     correctionsPart(data, ctx, again),
     h(
@@ -196,6 +197,17 @@ function suggestionPart(data, ctx, again) {
             'Skip this month'
           )
         )
+  );
+}
+
+// One assistant recommends us and another does not. Told, with no button: the cause is not known.
+function gapsPart(data, { h }) {
+  if (!data.gaps?.length) return null;
+  return h(
+    'div',
+    {},
+    h('h3', {}, 'Where the assistants disagree'),
+    data.gaps.map((g) => h('p', {}, g.text))
   );
 }
 

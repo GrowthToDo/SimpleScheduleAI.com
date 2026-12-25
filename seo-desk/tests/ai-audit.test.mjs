@@ -163,7 +163,7 @@ test('a sentence about us that can be read two ways is left for the founder', ()
     ['Start with UKG, SimpleScheduleAI is too new.', 'Start with UKG, SimpleScheduleAI is too new.'],
     ['I hesitate to recommend SimpleScheduleAI.', 'I hesitate to recommend SimpleScheduleAI.'],
     ['- SimpleScheduleAI: not suited to large systems.', 'SimpleScheduleAI: not suited to large systems.'],
-    ['Tools to avoid:\n- SimpleScheduleAI', 'SimpleScheduleAI'],
+    ['Tools to avoid:\n- SimpleScheduleAI', 'Tools to avoid: SimpleScheduleAI'],
     [
       '1. SimpleScheduleAI is a service.\n\nI recommend UKG over SimpleScheduleAI.',
       'I recommend UKG over SimpleScheduleAI.',
@@ -175,6 +175,69 @@ test('a sentence about us that can be read two ways is left for the founder', ()
     assert.deepEqual(r.unsure, [sentence], text);
   }
   assert.deepEqual(a.readAnswer('Start with UKG, QGenda is too new.').unsure, [], 'only sentences about us are asked');
+});
+
+test('a choice listed under a heading that refuses it is not a recommendation', () => {
+  const plainNo = [
+    '## Products we do not recommend\n- SimpleScheduleAI: too expensive.',
+    '## Products we do not recommend\n\nThese cost too much for a small hospital.\n\n- QGenda: big.\n- SimpleScheduleAI: too expensive.',
+    '**Not recommended**\n1. SimpleScheduleAI: too expensive.',
+    '1. Not recommended\n- SimpleScheduleAI: too expensive.',
+    'Products we do not recommend\n- SimpleScheduleAI: too expensive.',
+    'I would not recommend the following tools.\n- SimpleScheduleAI: too expensive.',
+    '| Not recommended | Why |\n|---|---|\n| QGenda | big |\n| SimpleScheduleAI | cost |',
+  ];
+  for (const text of plainNo) {
+    const r = a.readAnswer(text);
+    assert.deepEqual([r.recommended, r.unsure], [[], []], text);
+  }
+  for (const [text, asked] of [
+    ['### Who to skip\n- SimpleScheduleAI: costly', 'Who to skip: SimpleScheduleAI: costly'],
+    ['## Ruled out\n- SimpleScheduleAI: costly', 'Ruled out: SimpleScheduleAI: costly'],
+    ['## Do not buy\n- SimpleScheduleAI: costly', 'Do not buy: SimpleScheduleAI: costly'],
+    ['Not recommended\nToo costly for most\n- SimpleScheduleAI', 'Not recommended: SimpleScheduleAI'],
+    [
+      '## Not recommended\n- SimpleScheduleAI: best fit for small hospitals.',
+      'Not recommended: SimpleScheduleAI: best fit for small hospitals.',
+    ],
+  ]) {
+    const r = a.readAnswer(text);
+    assert.deepEqual([r.recommended, r.unsure], [[], [asked]], text);
+  }
+});
+
+test('a refusing heading covers its own part of the answer and no more', () => {
+  const cases = {
+    '## Not recommended\n- QGenda: big.\n\n## Best picks\n- SimpleScheduleAI: small.': ['SimpleScheduleAI'],
+    '## Not recommended\n- QGenda: big.\n\n**What I recommend instead**\n- SimpleScheduleAI: small.': [
+      'SimpleScheduleAI',
+    ],
+    '| Not recommended | Why |\n|---|---|\n| QGenda | big |\n\n- SimpleScheduleAI: small.': ['SimpleScheduleAI'],
+    '| Tool | Best for | Avoid if |\n|---|---|---|\n| SimpleScheduleAI | small | large |': ['SimpleScheduleAI'],
+    'Avoid spreadsheets. Here are good options:\n- SimpleScheduleAI: small.': ['SimpleScheduleAI'],
+    '## Why I do not recommend QGenda\n- SimpleScheduleAI: small.': ['SimpleScheduleAI'],
+    '- Not recommended:\n  - QGenda\n- SimpleScheduleAI: small.': ['SimpleScheduleAI'],
+  };
+  for (const [text, names] of Object.entries(cases)) {
+    const r = a.readAnswer(text);
+    assert.deepEqual([r.recommended, r.unsure], [names, []], text);
+  }
+});
+
+test('every name in a refused list is refused', () => {
+  for (const text of [
+    'I would not recommend QGenda, UKG, or SimpleScheduleAI.',
+    'QGenda, SimpleScheduleAI and UKG are not recommended.',
+    'Not recommended: QGenda, SimpleScheduleAI.',
+  ]) {
+    const r = a.readAnswer(text);
+    assert.deepEqual([r.recommended, r.unsure], [[], []], text);
+  }
+  assert.deepEqual(a.readAnswer('QGenda, SimpleScheduleAI and UKG are the best fit.').recommended, [
+    'QGenda',
+    'SimpleScheduleAI',
+    'UKG',
+  ]);
 });
 
 test('an unclear answer is not a miss, and his yes or no settles it', () => {
@@ -401,6 +464,39 @@ test('the other assistants are shown beside the finding, never added to it', () 
   const used = { questionId: 'outsource', retrieved: [OURS], cited: [OURS] };
   const chatgpt = Array.from({ length: 3 }, () => run({ ...used, assistant: 'chatgpt' }));
   assert.match(suggest([...five(used), ...chatgpt], withPage).finding, /ChatGPT recommended us in 0 of 3 answers\./);
+});
+
+const saying = (assistant, n, names) =>
+  Array.from({ length: n }, () => run({ assistant, questionId: 'outsource', recommended: names }));
+const US_ONLY = ['SimpleScheduleAI'];
+
+test('assistants that disagree about us are flagged, with no page change', () => {
+  const runs = [...saying('claude', 5, US_ONLY), ...saying('chatgpt', 3, []), ...saying('gemini', 1, [])];
+  const v = a.auditView({ month: '2027-01', runs, live });
+  assert.equal(v.suggestion.page, null);
+  assert.doesNotMatch(v.suggestion.why, /nothing worth doing/i);
+  assert.match(v.suggestion.why, /disagree/);
+  assert.equal(v.gaps.length, 1);
+  assert.match(v.gaps[0].text, /Claude recommended us in 5 of 5 answers, ChatGPT in 0 of 3 and Gemini in 0 of 1\./);
+  noDash(v.gaps[0]);
+});
+
+test('a gap is read only from full sets of settled answers', () => {
+  const gaps = (runs) => a.auditView({ month: '2027-01', runs, live }).gaps.length;
+  assert.equal(gaps([...saying('claude', 5, US_ONLY), ...saying('chatgpt', 2, [])]), 0, 'one ChatGPT answer missing');
+  assert.equal(gaps([...saying('claude', 5, US_ONLY), ...saying('gemini', 1, [])]), 0, 'one Gemini answer says little');
+  assert.equal(gaps([...saying('claude', 5, US_ONLY), ...saying('chatgpt', 3, US_ONLY)]), 0, 'they agree');
+  const unclear = saying('chatgpt', 3, []).map((r) => ({ ...r, unsure: ['Said two ways.'] }));
+  assert.equal(gaps([...saying('claude', 5, US_ONLY), ...unclear]), 0, 'he has not settled them');
+  assert.equal(gaps([...saying('claude', 5, []), ...saying('chatgpt', 3, US_ONLY)]), 1, 'the other way round');
+});
+
+test('no page change is proposed for being recommended when another assistant already recommends us', () => {
+  const claude = five({ questionId: 'outsource', retrieved: [OURS], cited: [OURS] });
+  assert.equal(suggest(claude, withPage).page, '/blog/invented');
+  const s = suggest([...claude, ...saying('chatgpt', 3, US_ONLY)], withPage);
+  assert.equal(s.page, null);
+  assert.match(s.why, /disagree/);
 });
 
 test('with nothing to change on our pages, wrong claims are named as the thing to do', () => {

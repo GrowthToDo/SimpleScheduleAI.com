@@ -78,6 +78,8 @@ const BY_HAND = /\b(grid|matrix|relief factor|self[- ]schedul\w*|rotations?|patt
 
 // "8 vs 12 hour shifts" compares shift lengths, not products.
 const SHIFT_LENGTHS = /\b(8|10|12)\b[- ]?(h|hrs?|hours?)?\b.*\b(vs|versus)\b.*\b(8|10|12)[- ]?(h|hrs?|hours?)\b/;
+// "Who can build a website" is not about us: having it done for you counts only with a schedule in it.
+const SCHEDULING = /\b(schedul\w*|roster\w*|rotas?|staffing|shifts?)\b/;
 const PRODUCT = /\b(software|apps?|platforms?|tools?|systems?)\b/;
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -95,6 +97,7 @@ export function taskOf(query, brands = []) {
   }
   if (SHIFT_LENGTHS.test(q) && !PRODUCT.test(q)) return 'byhand';
   for (const [task, re] of RULES) {
+    if (task === 'outsource' && !SCHEDULING.test(q)) continue;
     if (!re.test(q)) continue;
     // "Software" or "cost" with nothing about schedules or staff is about something else.
     if (['cost', 'software', 'excel'].includes(task) && !SCHED.test(q)) continue;

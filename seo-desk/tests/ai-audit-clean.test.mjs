@@ -241,3 +241,27 @@ test('a Claude run that never searched, or whose searches all failed, is not an 
   assert.equal(c.readClaudeStream(broken), null);
   assert.equal(c.readClaudeStream('rubbish'), null);
 });
+
+test('a search that worked but did not show its pages is not available, never none', () => {
+  const found = (id, tool_use_result) =>
+    line({
+      type: 'user',
+      message: { content: [{ type: 'tool_result', tool_use_id: id, content: 'x' }] },
+      ...(tool_use_result === undefined ? {} : { tool_use_result }),
+    });
+  const pagesFrom = (...rows) => c.readClaudeStream([CLAUDE[0], CLAUDE[1], ...rows, CLAUDE[3]].join('\n')).retrieved;
+  assert.equal(pagesFrom(found('t1')), null, 'no structured result at all');
+  assert.equal(pagesFrom(found('t1', { results: ['a summary'] })), null, 'only a summary');
+  assert.equal(pagesFrom(found('t1', { results: [{ content: [{ title: 'No address' }] }] })), null);
+  assert.deepEqual(pagesFrom(found('t1', { results: [{ content: [] }] })), [], 'shown, and there were none');
+  const second = line({
+    type: 'assistant',
+    message: { content: [{ type: 'tool_use', id: 't2', name: 'WebSearch', input: { query: 'again' } }] },
+  });
+  assert.equal(pagesFrom(CLAUDE[2], second, found('t2')), null, 'half shown cannot prove a page was missing');
+  const failed = line({
+    type: 'user',
+    message: { content: [{ type: 'tool_result', tool_use_id: 't2', is_error: true, content: 'no' }] },
+  });
+  assert.deepEqual(pagesFrom(CLAUDE[2], second, failed), ['rival.example/a'], 'a failed search found nothing to show');
+});

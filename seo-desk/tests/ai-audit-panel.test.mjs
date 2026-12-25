@@ -213,6 +213,21 @@ test('an unclear sentence is asked about with a plain yes and no', async () => {
   assert.deepEqual(ctx.calls[0], ['post', '/api/ai-audit/pick', { key: audit.claimKey(said), answer: 'no' }]);
 });
 
+test('assistants that disagree are shown without a button to change a page', () => {
+  const of = (assistant, n, names) =>
+    Array.from({ length: n }, () => run({ assistant, questionId: 'outsource', recommended: names }));
+  const el = draw(dataOf([...of('claude', 5, ['SimpleScheduleAI']), ...of('chatgpt', 3, [])]));
+  assert.match(textOf(el), /Where the assistants disagree/);
+  assert.match(textOf(el), /ChatGPT in 0 of 3/);
+  assert.doesNotMatch(textOf(el), /Add to the week/);
+});
+
+test('data from before the desk restarts still draws', () => {
+  const old = dataOf(five());
+  delete old.gaps;
+  assert.doesNotMatch(textOf(draw(old)), /disagree/);
+});
+
 test('a rival page in the suggestion can be opened', () => {
   const el = draw(dataOf(five()));
   const link = walk(el).find((e) => e.tag === 'a' && /Open their page/.test(textOf(e)));

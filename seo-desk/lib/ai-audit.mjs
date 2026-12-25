@@ -175,10 +175,15 @@ const WRONG_BY_KEY = new Map(WRONG.map((w) => [w.key, w]));
 const NEGATED = /\b(no|not|never|without|avoid|cannot|rather than|instead of)\b|n[’']t\b/i;
 // Turns the name down. Narrower than NEGATED: "a service, not just software" is no refusal.
 const TURNED_DOWN =
-  /\b(avoid|skip)\b|(\b(not|never)|n[’']t)\b[^.]{0,20}\b(recommend|fit|suit|right|ideal|choose|consider)|\btoo \w+ to (recommend|choose|consider)\b|\bhard to recommend\b/i;
+  /\b(avoid|avoiding|skip|skipping)\b|(\b(not|never)|n[’']t)\b[^.]{0,20}\b(recommend|fit|suit|right|ideal|choose|consider)|\btoo \w+ to (recommend|choose|consider)\b|\bhard to recommend\b/i;
 const PICKING =
   /\b(recommend|best fit|better (fit|choice|option)|closest fit|(best|closest) match|top (pick|choice)|shortlist|prioriti[sz]e|go with|start with)\w*\b/i;
 const DOUBT = /\btoo (new|small|early|risky)\b|\bhesita|\bunproven\b/i;
+
+// Headings that turn down what is listed under them. PLAIN_NO leaves no doubt; the rest is asked about.
+const PLAIN_NO = /(\b(not|never|cannot)|n[’']t)\s+(\w+\s+){0,2}recommend/i;
+const REFUSING =
+  /\bdo(n[’']t| not) (buy|use|pick|bother|get)\b|\b(ruled out|rejected|excluded|unsuitable|not worth|pass on|(poor|bad|worst) (fits?|choices?|match(es)?|options?))\b/i;
 
 // The names one sentence recommends (yes), turns down (no), or mentions in a way that can be read
 // both ways (unsure).
@@ -197,19 +202,25 @@ function picksIn(sentence) {
     out.no.push(...namesIn(loser));
     rest = `${rest.slice(0, m.index)}, ${rest.slice(from + loser.length).replace(/^[;,]\s*/, '')}`;
   }
+  let last = null; // what the clause before said, which a bare name after it shares
+  let bare = []; // bare names before anything was said: "UKG, symplr and Deputy are not recommended"
   for (const clause of rest.split(CLAUSE)) {
     const names = namesIn(clause);
-    if (!names.length) continue;
     if (PICKING.test(clause)) {
       const kind = TURNED_DOWN.test(clause) ? 'no' : NEGATED.test(clause) || DOUBT.test(clause) ? 'unsure' : 'yes';
-      out[kind].push(...names);
-    } else {
+      out[kind].push(...names, ...bare);
+      bare = [];
+      last = kind;
+    } else if (names.length) {
       // "UKG, symplr and Deputy (small sites)": a name with hardly a word beside it carries on the list.
       let words = clause.replace(/\b(and|or|the)\b/gi, ' ');
       for (const [, re] of NAMES) words = words.replace(re, ' ');
-      out[(words.match(/[\w’']+/g) ?? []).length <= 2 ? 'yes' : 'unsure'].push(...names);
+      if ((words.match(/[\w’']+/g) ?? []).length > 2) out.unsure.push(...names);
+      else if (last) out[last].push(...names);
+      else bare.push(...names);
     }
   }
+  out.unsure.push(...bare);
   return out;
 }
 
@@ -246,6 +257,48 @@ function leadNames(line) {
     .filter(Boolean);
 }
 
+// How deep a heading sits: "## x" is 2, a line in bold or a short line on its own is 7, a list line that
+// opens a list of its own is 10 and up. null: not a heading.
+function headingLevel(raw, text, item, leads) {
+  const marks = raw.match(/^(#{1,6})\s/);
+  if (marks) return marks[1].length;
+  if (/^\s*\|/.test(raw)) return null;
+  const bold = /^\s*(?:[-*+•]\s+|\d+[.)]\s+)?\*\*[^*]+\*\*:?\s*$/.test(raw);
+  const opens = bold || /:$/.test(text);
+  if (item) return !leads.length && (opens || (/^\s*\d/.test(raw) && text.length <= 60)) ? 10 + item[1].length : null;
+  const intro = TURNED_DOWN.test(text) && /\b(following|these|below)\b[^.]*\.$/i.test(text);
+  return opens || intro || (text.length <= 100 && !/[.!;,]$/.test(text)) ? 7 : null;
+}
+
+// Follows the answer line by line and says whether a line sits under a heading that turns its list down:
+// null, or {title, sure}. sure is false when the founder has to read it.
+function refusals() {
+  let part = null;
+  return ({ text, level, item, depth, numbered, table, leads }) => {
+    if (part) {
+      const nested = depth > part.depth || (part.numbered && !numbered);
+      if (part.table ? !table : level === null && part.level >= 10 && item && !nested) part = null;
+      else if (level === null && !item && part.listed) part.sure = false; // a new paragraph after the list
+    }
+    const title = (table ? text.split('|')[0] : (sentences(text).at(-1) ?? '')).replace(/[:.]\s*$/, '').trim();
+    const opens = level !== null || (table && !leads.length && !part);
+    // A heading that names somebody is about them, not about what follows.
+    if (opens && !namesIn(title).length && (TURNED_DOWN.test(title) || REFUSING.test(title)))
+      part = { title, level: level ?? 99, depth, numbered, table, sure: PLAIN_NO.test(title), listed: false };
+    else if (level !== null && part) {
+      if (PICKING.test(title) && !NEGATED.test(title)) part = null;
+      else if (level === 7 && part.level === 7 && !part.listed)
+        part.sure = false; // a short line before the list
+      else if (level <= part.level) part = null;
+      else if (!leads.length) part.sure = false; // a part inside the refused part: it may be about something else
+    } else if (part && item) {
+      part.listed = true;
+      return part;
+    }
+    return part && leads.length ? part : null;
+  };
+}
+
 // {mentioned, recommended, unsure: [sentence], claims: [{text, wrong: [keys]}]}. unsure: what was said
 // about us when it can be read both as a recommendation and as none, for the founder to settle.
 export function readAnswer(answer) {
@@ -259,8 +312,13 @@ export function readAnswer(answer) {
     // A list line that is only a link is a source, not a choice.
     if (item && /^\s*(?:[-*+•]|\d+[.)])\s*\[[^\]]*\]\([^)]*\)\s*$/.test(raw)) continue;
     if (!text) continue;
+    const bare = text.replace(/^(?:[-+•]|\d+[.)]|\|)\s*/, '').trim();
+    const leads = item ? leadNames(bare) : [];
     lines.push({
-      text: text.replace(/^(?:[-+•]|\d+[.)]|\|)\s*/, '').trim(),
+      text: bare,
+      leads,
+      level: headingLevel(raw, bare, item, leads),
+      table: /^\s*\|/.test(raw),
       item: Boolean(item),
       depth: item ? item[1].length : 0,
       numbered: /^\s*(#|\d+[.)])/.test(raw),
@@ -272,15 +330,16 @@ export function readAnswer(answer) {
   const doubts = new Set(); // sentences about us that can be read two ways
   const against = new Set(); // sentences that turn us down
   const claims = [];
-  let avoid = false; // under a line such as "Tools to avoid:"
+  const refusedBy = refusals();
   let under = null; // the list line that opened a part about us
   for (const line of lines) {
-    const leads = line.item ? leadNames(line.text) : [];
-    if (!leads.length && (!line.item || line.numbered)) avoid = /:$/.test(line.text) && TURNED_DOWN.test(line.text);
+    const { leads } = line;
+    const part = refusedBy(line);
     const start = line.text.slice(0, 120);
-    const refused = avoid || TURNED_DOWN.test(start);
+    const refused = part || TURNED_DOWN.test(start);
     for (const name of leads)
-      if (name === US && (refused || DOUBT.test(start))) doubts.add(line.text.slice(0, 300));
+      if (name === US && part) (part.sure ? against : doubts).add(`${part.title}: ${line.text}`.slice(0, 300));
+      else if (name === US && (refused || DOUBT.test(start))) doubts.add(line.text.slice(0, 300));
       else (refused ? no : yes).add(name);
     if (under && !(line.item && (line.depth > under.depth || (under.numbered && !line.numbered)))) under = null;
     if (/^sources?\s*:/i.test(line.text)) continue;
@@ -463,6 +522,30 @@ function pagesIn(runs) {
 const NEED = 5; // finished Claude runs of a question before it can lead to a change
 const NOTHING = 'Nothing worth doing this month.';
 
+// Questions where one assistant puts us forward in most of its answers and another in none of a full set.
+// It is told, never turned into a page change: the same pages gave both results, so the cause is unknown.
+// Gemini gives one answer to a question, too few to start or end a gap, so it is only shown beside.
+export function gapsOf(runs) {
+  const out = [];
+  for (const q of QUESTIONS.filter((x) => x.kind === 'neutral')) {
+    const all = ASSISTANTS.map((x) => {
+      const own = runs.filter((r) => r.assistant === x.key && r.questionId === q.key && counts(r));
+      const c = measures(own).recommended;
+      return { label: x.label, ...c, full: x.runs >= 3 && c.of >= x.runs };
+    }).filter((x) => x.of);
+    if (!all.some((x) => x.full && x.yes > x.of / 2) || !all.some((x) => x.full && !x.yes)) continue;
+    const said = all.map(
+      (x, i) => `${x.label} ${i ? '' : 'recommended us '}in ${x.yes} of ${x.of}${i ? '' : ' answers'}`
+    );
+    out.push({
+      questionId: q.key,
+      question: q.text,
+      text: `For "${q.text}", ${said.slice(0, -1).join(', ')} and ${said.at(-1)}. Why is not known. Compare the pages each one linked to before you change anything.`,
+    });
+  }
+  return out;
+}
+
 // Led by the Claude runs: they are the one set with enough answers to read in a single month. What the
 // other assistants did is said beside it. Four different things can be wrong, and each needs a different
 // answer: our page came up and was not used; it was used and we were not recommended; it never came up;
@@ -470,6 +553,7 @@ const NOTHING = 'Nothing worth doing this month.';
 // live: the pages that exist. holds: page -> the day its measuring ends.
 export function suggestionOf({ runs, live, holds = new Map() }) {
   const none = (why) => ({ page: null, why });
+  const gaps = gapsOf(runs);
   const found = [];
   let ready = 0;
   let blind = 0;
@@ -525,7 +609,7 @@ export function suggestionOf({ runs, live, holds = new Map() }) {
       });
     else if (shown && q.choice && m.linked.yes >= 3) {
       if (m.recommended.of < NEED) waiting += 1;
-      else if (!m.recommended.yes) {
+      else if (!m.recommended.yes && !gaps.some((g) => g.questionId === q.key)) {
         const picked = namesCount(used)
           .filter((x) => x.recommended)
           .slice(0, 3)
@@ -565,6 +649,10 @@ export function suggestionOf({ runs, live, holds = new Map() }) {
   if (!found.length && waiting) return none('Say yes or no to the unclear answers below first.');
   if (!found.length && blind)
     return none('Claude did not show which pages it used in enough answers, so there is nothing to go on yet.');
+  if (!found.length && gaps.length)
+    return none(
+      'No page change to make yet. The assistants disagree about us, so look at that first: it is just below.'
+    );
   if (!found.length) return none(NOTHING);
   found.sort((a, b) => b.rank - a.rank);
   const free = found.find((f) => !holds.has(f.page));
@@ -725,6 +813,7 @@ export function auditView({
     comparedWith: last?.month ?? null,
     assistants,
     suggestion,
+    gaps: gapsOf(runs),
     unclear: unclearIn(runs),
     corrections,
     saidAboutUs: [...said.values()],
