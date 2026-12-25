@@ -491,12 +491,29 @@ test('a gap is read only from full sets of settled answers', () => {
   assert.equal(gaps([...saying('claude', 5, []), ...saying('chatgpt', 3, US_ONLY)]), 1, 'the other way round');
 });
 
-test('no page change is proposed for being recommended when another assistant already recommends us', () => {
-  const claude = five({ questionId: 'outsource', retrieved: [OURS], cited: [OURS] });
-  assert.equal(suggest(claude, withPage).page, '/blog/invented');
-  const s = suggest([...claude, ...saying('chatgpt', 3, US_ONLY)], withPage);
-  assert.equal(s.page, null);
-  assert.match(s.why, /disagree/);
+test('no page change is proposed on a question the assistants disagree about, whatever Claude did', () => {
+  const claudeDid = {
+    'linked to us, never recommended': { retrieved: [OURS], cited: [OURS] },
+    'found us, never linked': { retrieved: [OURS], cited: ['rival.example/x'] },
+    'never found us': { retrieved: ['rival.example/x'], cited: ['rival.example/x'] },
+  };
+  for (const [what, over] of Object.entries(claudeDid)) {
+    const claude = five({ questionId: 'outsource', ...over });
+    const allLive = { live: new Set([...withPage.live, a.questionOf('outsource').page]) };
+    assert.notEqual(suggest(claude, allLive).page, null, `${what}: alone, a change is suggested`);
+    const s = suggest([...claude, ...saying('chatgpt', 3, US_ONLY)], allLive);
+    assert.equal(s.page, null, what);
+    assert.match(s.why, /disagree/, what);
+  }
+});
+
+test('a disagreement on one question does not hide a change on another', () => {
+  const runs = [
+    ...five({ questionId: 'outsource', retrieved: ['rival.example/x'], cited: ['rival.example/x'] }),
+    ...saying('chatgpt', 3, US_ONLY),
+    ...five({ questionId: 'prn', retrieved: [OURS], cited: ['rival.example/x'] }),
+  ];
+  assert.equal(suggest(runs, withPage).questionId, 'prn');
 });
 
 test('with nothing to change on our pages, wrong claims are named as the thing to do', () => {

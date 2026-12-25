@@ -563,6 +563,8 @@ export function suggestionOf({ runs, live, holds = new Map() }) {
     const used = of('claude');
     if (used.length < NEED) continue;
     ready += 1;
+    // The assistants disagree about us here: find out why before any page change.
+    if (gaps.some((g) => g.questionId === q.key)) continue;
     const m = measures(used);
     if (q.choice && m.recommended.yes >= 3) continue; // already winning
     const all = pagesIn(used);
@@ -609,7 +611,7 @@ export function suggestionOf({ runs, live, holds = new Map() }) {
       });
     else if (shown && q.choice && m.linked.yes >= 3) {
       if (m.recommended.of < NEED) waiting += 1;
-      else if (!m.recommended.yes && !gaps.some((g) => g.questionId === q.key)) {
+      else if (!m.recommended.yes) {
         const picked = namesCount(used)
           .filter((x) => x.recommended)
           .slice(0, 3)
