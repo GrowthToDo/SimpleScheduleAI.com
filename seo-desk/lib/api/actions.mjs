@@ -220,7 +220,9 @@ export function itemAction(id, body) {
     out.freezes = (next.pages ?? [next.page]).map((p) => ({ page: p, until, untilText: longDate(until) }));
     out.freeze = out.freezes[0];
   }
-  if (body.action === 'done' && card?.source === 'plan') {
+  // A change taken from the monthly AI check has no row in the plan file to tick.
+  const fromAudit = model.data.local?.plan?.improve?.some((r) => r.fromAudit && `plan-improve-${r.page}` === key);
+  if (body.action === 'done' && card?.source === 'plan' && !fromAudit) {
     out.reminder = `In ${model.data.local?.plan?.file ?? 'the plan file in docs/seo'}, write "Done YYYY-MM-DD" in the row's last cell and tick it. The desk never edits that file.`;
   }
   return out;

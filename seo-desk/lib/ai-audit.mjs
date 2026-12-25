@@ -1,0 +1,586 @@
+// The monthly AI search check: ten fixed questions put to Claude, ChatGPT and Gemini once a month, to
+// see what they look up before they answer a buyer, which pages they use, how they describe us, and
+// one thing to do about it. Pure functions only; saving and running live in ai-audit-run.mjs.
+//
+// The rules that keep it honest:
+// - Four results, never mixed: found (our page came back in its searches), linked (the answer links to
+//   us), named (the answer says our name), recommended (the answer puts us forward as a choice).
+// - Three kinds of run, never mixed: neutral (memory off), personalized (a normal account chat) and
+//   diagnostic (the question names a vendor). Only neutral runs count.
+// - Assistants are never added together or averaged, and there is no overall score.
+// - A failed run is not a miss, and "not available" is not zero.
+// - Every reason is a hypothesis, and "nothing worth doing" is a valid result.
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+// ---------------------------------------------------------------- the questions and assistants
+
+// The last four are the frozen prompts of docs/seo/citation-shape-autopsy-2026-08.md, word for word.
+// Changing a question breaks the comparison with earlier months: add a new key instead.
+export const QUESTIONS = [
+  {
+    key: 'outsource',
+    text: 'Who can build the nurse schedule for a 25 bed hospital?',
+    page: '/blog/managed-service-vs-scheduling-software',
+  },
+  {
+    key: 'prn',
+    text: 'How should a 25 bed critical access hospital set up and schedule a PRN nurse pool?',
+    page: '/blog/prn-pool-critical-access-hospital',
+  },
+  {
+    key: 'excel',
+    text: 'We still build the nurse schedule in Excel. What should a small hospital move to?',
+    page: '/blog/switching-from-excel-to-nurse-scheduling-software',
+  },
+  {
+    key: 'callout',
+    text: 'A nurse calls out at 5 a.m. What is the fastest way for a small hospital to cover the shift?',
+    page: '/blog/how-to-handle-nurse-callouts',
+  },
+  {
+    key: 'cost',
+    text: 'What should a 25 bed hospital expect to pay for nurse scheduling?',
+    page: '/blog/nurse-scheduling-software-pricing',
+  },
+  {
+    key: 'texas',
+    text: 'What does Texas law require for hospital nurse staffing?',
+    page: '/blog/nurse-staffing-texas-2026',
+  },
+  {
+    key: 'best',
+    text: 'what is the best nurse scheduling software',
+    page: '/blog/best-nurse-scheduling-software-2026',
+  },
+  {
+    key: 'best-small',
+    text: 'best hospital staffing software for a small hospital',
+    page: '/blog/hospital-staff-scheduling-software-critical-access',
+  },
+  { key: 'ai', text: 'what is AI nurse scheduling and which tools do it', page: '/ai-nurse-scheduling' },
+  { key: 'qgenda', text: 'qgenda alternatives', page: '/blog/qgenda-alternatives', kind: 'diagnostic' },
+].map((q) => ({ kind: 'neutral', ...q }));
+const QUESTION = new Map(QUESTIONS.map((q) => [q.key, q]));
+export const questionOf = (key) => QUESTION.get(key) ?? null;
+
+// runs: how many times each question is asked in a month.
+export const ASSISTANTS = [
+  { key: 'claude', label: 'Claude', runs: 5, byHand: false },
+  { key: 'chatgpt', label: 'ChatGPT', runs: 3, byHand: true },
+  { key: 'gemini', label: 'Gemini', runs: 1, byHand: true },
+];
+const ASSISTANT = new Map(ASSISTANTS.map((a) => [a.key, a]));
+export const assistantOf = (key) => ASSISTANT.get(key) ?? null;
+
+export const US = 'SimpleScheduleAI';
+const OUR_SITE = 'simplescheduleai.com';
+const ourPage = (url) => (url === OUR_SITE ? '/' : url.startsWith(`${OUR_SITE}/`) ? url.slice(OUR_SITE.length) : null);
+const hasUs = (urls) => urls.some((u) => ourPage(u) !== null);
+
+// ---------------------------------------------------------------- names in an answer
+
+// Names that are also ordinary words are matched with their capital letter only.
+const NAMES = [
+  [US, /\bsimple ?schedule ?ai\b|\bSimpleSchedule\b/i],
+  ['QGenda', /\bqgenda\b/i],
+  ['ShiftWizard', /\bshiftwizard\b/i],
+  ['Smart Square', /\bsmart square\b/i],
+  ['symplr', /\bsymplr\b/i],
+  ['NurseGrid', /\bnursegrid\b/i],
+  ['M7 Health', /\bM7\b/],
+  ['Aladtec', /\baladtec\b/i],
+  ['UKG', /\bUKG\b|\bKronos\b/],
+  ['Deputy', /\bDeputy\b(?! [Dd]irector)/],
+  ['OnShift', /\bonshift\b/i],
+  ['Smartlinx', /\bsmartlinx\b/i],
+  ['Schedule360', /\bschedule ?360\b/i],
+  ['TCP', /\bTCP\b|\bTimeClock Plus\b/],
+  ['In-House Health', /\bin-?house health\b/i],
+  ['When I Work', /\bWhen I Work\b/],
+  ['API Healthcare', /\bAPI Healthcare\b/],
+  ['Lightning Bolt', /\bLightning Bolt\b/],
+  ['Amion', /\bamion\b/i],
+  ['Hospital IQ', /\bHospital IQ\b/],
+  ['Shiftboard', /\bshiftboard\b/i],
+  ['Connecteam', /\bconnecteam\b/i],
+  ['AMN Healthcare', /\bAMN\b/],
+  ['PerfectServe', /\bperfectserve\b/i],
+  ['CareRev', /\bcarerev\b/i],
+  ['ShiftMed', /\bshiftmed\b/i],
+  ['Medely', /\bmedely\b/i],
+  ['Homebase', /\bHomebase\b/],
+  ['Sling', /\bSling\b/],
+  ['Inovalon', /\binovalon\b/i],
+  ['Oracle Health', /\bOracle\b/],
+  ['Workday', /\bWorkday\b/],
+  ['Infor', /\bInfor\b/],
+  ['Nursa', /\bNursa\b/],
+  ['Clipboard Health', /\bClipboard Health\b/],
+];
+
+export const namesIn = (text) =>
+  NAMES.filter(([, re]) => re.test(text))
+    .map(([name]) => name)
+    .sort();
+
+// What the product does not do, so an answer that says it does is wrong. Prices are left out: two
+// listings show older ones on purpose (founder, 2026-12-24).
+const WRONG = [
+  { key: 'free-trial', re: /\bfree trial\b/i, why: 'There is no free trial.' },
+  { key: 'live-support', re: /\b24\s?[/x]\s?7\b/i, why: 'We do not offer support around the clock.' },
+  {
+    key: 'credentials',
+    re: /\b(track|verif|match|monitor|manag)\w*\b[^.]{0,40}\b(credential|licen[cs]|certification)/i,
+    why: 'We do not track licences, credentials or certifications.',
+  },
+  {
+    key: 'three-drafts',
+    re: /\bthree (\w+ )?(draft|version|option|schedule)(s|ed)?\b/i,
+    why: 'The app no longer makes three drafts.',
+  },
+  {
+    key: 'contacts-nurses',
+    re: /\b(texts?|texting|calls?|calling|messages|messaging|sms)\b[^.]{0,30}\b(nurses|staff)\b/i,
+    why: 'The app never calls or texts nurses.',
+  },
+];
+const WRONG_BY_KEY = new Map(WRONG.map((w) => [w.key, w]));
+const NEGATED = /\b(no|not|never|without|avoid|cannot|rather than|instead of)\b|n[’']t\b/i;
+// A choice line that turns the name down. Narrower than NEGATED: "a service, not just software" is no refusal.
+const TURNED_DOWN =
+  /\b(avoid|skip)\b|\b(not|n[’']t|never)\b[^.]{0,20}\b(recommend|fit|suit|right|ideal|choose|consider)/i;
+const PICKING = /\b(recommend|best fit|closest fit|top pick|shortlist|go with|start with)\w*\b/i;
+
+// How a sentence carries on about the one before it, without the name.
+const CARRIES_ON =
+  /^(it|its|it[’']s|they|their|the (service|product|app|tool|software|platform|company|vendor|team))\b/i;
+
+const plainLine = (s) =>
+  s
+    .replace(/!?\[([^\]]*)\]\((?:[^()]|\([^)]*\))*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/[*_`#>]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const sentences = (s) => s.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)|[.!?]+\S*/g)?.reduce(joinPieces, []) ?? [];
+// "24.5" and "simplescheduleai.com" hold a full stop that ends nothing: put such pieces back together.
+function joinPieces(out, piece) {
+  const last = out.at(-1);
+  if (last !== undefined && !/[.!?]$/.test(last)) out[out.length - 1] = last + piece;
+  else out.push(piece);
+  return out;
+}
+
+// The names a list line starts with: "UKG is...", or "CareRev (IRP+) or ShiftMed (Flex) are...".
+function leadNames(text) {
+  const head = text.split(/[:.](?:\s|$)|\s(?:is|are|has|offers?)\s/)[0];
+  const at0 = (s) => NAMES.find(([, re]) => s.search(re) === 0)?.[0];
+  if (!at0(head)) return [];
+  return head
+    .split(/\s+(?:or|and)\s+|\s*[/,]\s*/)
+    .map(at0)
+    .filter(Boolean);
+}
+
+// {mentioned, recommended, claims: [{text, wrong: [keys]}]}
+export function readAnswer(answer) {
+  const lines = [];
+  for (const line of String(answer ?? '').split('\n')) {
+    // "**1. Name**" is a numbered heading written in bold.
+    const raw = line.replace(/^(\s*)\*\*(\d+[.)])\s*/, '$1$2 **');
+    const text = plainLine(raw);
+    if (/^(sources?|references|citations)\s*:?$/i.test(text)) break; // the rest is a list of links
+    const item = raw.match(/^(\s*)(#{1,6}\s|[-*+•]\s|\d+[.)]\s|\|)/);
+    // A list line that is only a link is a source, not a choice.
+    if (item && /^\s*(?:[-*+•]|\d+[.)])\s*\[[^\]]*\]\([^)]*\)\s*$/.test(raw)) continue;
+    if (!text) continue;
+    lines.push({
+      text: text.replace(/^(?:[-+•]|\d+[.)]|\|)\s*/, '').trim(),
+      item: Boolean(item),
+      depth: item ? item[1].length : 0,
+      numbered: /^\s*(#|\d+[.)])/.test(raw),
+    });
+  }
+
+  const recommended = new Set();
+  const claims = [];
+  let under = null; // the list line that opened a part about us
+  for (const line of lines) {
+    const leads = line.item ? leadNames(line.text) : [];
+    if (!TURNED_DOWN.test(line.text.slice(0, 120))) for (const name of leads) recommended.add(name);
+    if (under && !(line.item && (line.depth > under.depth || (under.numbered && !line.numbered)))) under = null;
+    if (/^sources?\s*:/i.test(line.text)) continue;
+    const ourLine = leads.length === 1 && leads[0] === US;
+    let ours = false; // the sentence before was about us and nobody else
+    for (const s of sentences(line.text).map((x) => x.trim())) {
+      const names = namesIn(s);
+      ours = names.length ? names.length === 1 && names[0] === US : ourLine || (ours && CARRIES_ON.test(s));
+      if (PICKING.test(s) && !NEGATED.test(s)) for (const name of names) recommended.add(name);
+      // "(SimpleScheduleAI)" on its own is a source tag, not something said about us.
+      if (!/^\([^)]*\)\W*$/.test(s) && claims.length < 12 && (under || ours || names.includes(US)))
+        claims.push({
+          text: s.slice(0, 300),
+          wrong: NEGATED.test(s) ? [] : WRONG.filter((w) => w.re.test(s)).map((w) => w.key),
+        });
+    }
+    if (leads.includes(US)) under = line;
+  }
+  return { mentioned: namesIn(lines.map((l) => l.text).join('\n')), recommended: [...recommended].sort(), claims };
+}
+
+// ---------------------------------------------------------------- one run
+
+// chat: 'temporary' (memory off) or 'normal' (his own account, with memory).
+export function makeRun({ kept, questionId, assistant, chat = 'temporary', today, id }) {
+  const q = questionOf(questionId);
+  const personal = chat === 'normal';
+  const kind = q.kind === 'diagnostic' ? 'diagnostic' : personal ? 'personalized' : 'neutral';
+  const { mentioned, recommended, claims } = readAnswer(kept.text);
+  return {
+    id,
+    date: today,
+    assistant,
+    model: kept.model,
+    location: null, // no assistant says which place it answered for
+    memory: personal ? 'on' : 'off',
+    searchMode: kept.searchMode ?? null,
+    questionId,
+    question: q.text,
+    kind,
+    status: 'ok',
+    searches: kept.searches,
+    retrieved: kept.retrieved,
+    cited: kept.cited,
+    mentioned,
+    recommended,
+    claims,
+    // Our name in the FIRST search, before any result could have shown it: the chat may know the
+    // founder. The Claude runs have no memory at all, so it says nothing there.
+    setAside: assistant !== 'claude' && kind === 'neutral' && namesIn(kept.searches?.[0] ?? '').includes(US),
+  };
+}
+
+export const failedRun = ({ questionId, assistant, today, id, reason }) => ({
+  id,
+  date: today,
+  assistant,
+  questionId,
+  question: questionOf(questionId).text,
+  kind: questionOf(questionId).kind,
+  status: 'failed',
+  reason,
+});
+
+// ---------------------------------------------------------------- counting
+
+const isOk = (r) => r.status === 'ok';
+// The runs a question is judged by: neutral ones, or a vendor question's own kind.
+const counts = (r) => isOk(r) && !r.setAside && r.kind === questionOf(r.questionId)?.kind;
+const share = (runs, value) => {
+  const known = runs.map(value).filter((v) => v !== null);
+  return { yes: known.filter(Boolean).length, of: known.length };
+};
+const measures = (runs) => ({
+  found: share(runs, (r) => (r.retrieved ? hasUs(r.retrieved) : null)),
+  linked: share(runs, (r) => (r.cited ? hasUs(r.cited) : null)),
+  named: share(runs, (r) => r.mentioned.includes(US)),
+  recommended: share(runs, (r) => r.recommended.includes(US)),
+});
+
+export function tally(runs, { assistant, questionId }) {
+  const all = runs.filter((r) => r.assistant === assistant && r.questionId === questionId);
+  const used = all.filter(counts);
+  return {
+    ...measures(used),
+    finished: used.length,
+    failed: all.filter((r) => r.status === 'failed').length,
+    personal: all.filter((r) => isOk(r) && r.kind === 'personalized').length,
+    setAside: all.filter((r) => isOk(r) && r.setAside).length,
+  };
+}
+
+// 'up', 'down' or null (too small to read). Five runs: a move of four. Three runs: a move of two that
+// held for two months. One run: never.
+export function changeOf(assistant, cur, prev, before = null) {
+  const runs = assistantOf(assistant)?.runs ?? 0;
+  const enough = (c) => c && c.of >= runs;
+  const way = (d, need) => (d >= need ? 'up' : d <= -need ? 'down' : null);
+  if (runs >= 5) return enough(cur) && enough(prev) ? way(cur.yes - prev.yes, 4) : null;
+  if (runs < 3 || ![cur, prev, before].every(enough)) return null;
+  const now = way(cur.yes - before.yes, 2);
+  return now && now === way(prev.yes - before.yes, 2) ? now : null;
+}
+
+// ---------------------------------------------------------------- what they looked up
+
+const FILLER = new Set('a an and are best can do does for how in is of on or the to vs what which who with'.split(' '));
+const searchWords = (s) =>
+  new Set(
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .split(' ')
+      .filter((w) => w && !FILLER.has(w) && !/^20\d\d$/.test(w))
+      .map((w) => (w.length > 3 ? w.replace(/s$/, '') : w))
+  );
+const alike = (a, b) => {
+  const both = [...a].filter((w) => b.has(w)).length;
+  return both / (a.size + b.size - both || 1) >= 0.6;
+};
+
+// Searches that say the same thing, as one group: {label, runs, state}. before: last month's runs, or
+// null when there is no earlier month to compare with.
+export function searchGroups(runs, before) {
+  const groups = [];
+  const put = (list, field) => {
+    for (const r of list)
+      for (const s of r.searches ?? []) {
+        const w = searchWords(s);
+        let g = groups.find((x) => alike(x.words, w));
+        if (!g) groups.push((g = { label: s, words: w, now: new Set(), then: new Set() }));
+        g[field].add(r.id);
+      }
+  };
+  put(runs, 'now');
+  put(before ?? [], 'then');
+  return groups
+    .map((g) => ({
+      label: g.label,
+      runs: g.now.size,
+      state: before === null ? null : !g.now.size ? 'gone' : g.then.size ? 'again' : 'new',
+    }))
+    .sort((a, b) => b.runs - a.runs);
+}
+
+// The pages in one list of runs, each counted once per run: [{url, page, found, linked}].
+function pagesIn(runs) {
+  const pages = new Map();
+  const add = (url, field) => {
+    if (!pages.has(url)) pages.set(url, { url, page: ourPage(url), found: 0, linked: 0 });
+    pages.get(url)[field] += 1;
+  };
+  for (const r of runs) {
+    for (const u of new Set(r.retrieved ?? [])) add(u, 'found');
+    for (const u of new Set(r.cited ?? [])) add(u, 'linked');
+  }
+  return [...pages.values()].sort((a, b) => b.linked - a.linked || b.found - a.found || a.url.localeCompare(b.url));
+}
+
+// ---------------------------------------------------------------- the one suggestion
+
+const NEED = 5; // finished Claude runs of a question before it can lead to a change
+const NOTHING = 'Nothing worth doing this month.';
+
+// From the Claude runs only: they are the one set with enough answers to read in a single month.
+// live: the pages that exist. holds: page -> the day its measuring ends.
+export function suggestionOf({ runs, live, holds = new Map() }) {
+  const none = (why) => ({ page: null, why });
+  const found = [];
+  let ready = 0;
+  for (const q of QUESTIONS.filter((x) => x.kind === 'neutral')) {
+    const used = runs.filter((r) => r.assistant === 'claude' && r.questionId === q.key && counts(r));
+    if (used.length < NEED) continue;
+    ready += 1;
+    const ours = pagesIn(used).filter((p) => p.page && live.has(p.page));
+    const anyLink = used.some((r) => hasUs(r.cited ?? []));
+    const rival = pagesIn(used).find((p) => !p.page && p.linked > 0);
+    const instead = rival ? ` Instead it linked to ${rival.url} in ${plural(rival.linked, 'answer', 'answers')}.` : '';
+    const unused = ours.find((p) => p.found >= 3 && p.linked === 0);
+    const row = {
+      questionId: q.key,
+      question: q.text,
+      size: 'big',
+      test: `Next month's check: Claude links to the page in at least 4 of 5 answers. A real enquiry matters more than that.`,
+    };
+    if (unused && !anyLink)
+      found.push({
+        ...row,
+        rank: unused.found + 10,
+        page: unused.page,
+        finding: `For "${q.text}", Claude found ${unused.page} in ${unused.found} of ${used.length} answers and linked to it in none.${instead}`,
+        hypothesis:
+          'Hypothesis: the page comes up, but the plain answer to this question is not near the top, or has no source beside it.',
+        todo: `Answer "${q.text}" in two or three plain sentences near the top of the page, with the source beside each fact.`,
+      });
+    else if (!anyLink && !used.some((r) => hasUs(r.retrieved ?? [])) && live.has(q.page))
+      found.push({
+        ...row,
+        rank: 0,
+        page: q.page,
+        finding: `For "${q.text}", our site came up in none of ${used.length} answers.${instead}`,
+        hypothesis: 'Hypothesis: our page on this does not use the words Claude searches with.',
+        todo: `Check that the page answers "${q.text}" directly, in the words Claude searched with: ${searchGroups(
+          used,
+          null
+        )
+          .slice(0, 3)
+          .map((g) => `"${g.label}"`)
+          .join(', ')}.`,
+      });
+  }
+  if (!ready) return none('Needs five finished Claude answers to at least one question first.');
+  if (!found.length) return none(NOTHING);
+  found.sort((a, b) => b.rank - a.rank);
+  const free = found.find((f) => !holds.has(f.page));
+  if (!free) return none(`${NOTHING} The pages it points at are being measured, so they stay as they are.`);
+  return { ...free, rank: undefined };
+}
+
+// The accepted suggestions as rows of the plan, after the plan's own, so the week's one big and one
+// small change pick them up with every hold applied. A page the plan already has work for is left out.
+export function withAuditRows(plan, rows = []) {
+  if (!plan) return plan;
+  const taken = new Set((plan.improve ?? []).filter((r) => !r.done).map((r) => r.page));
+  const extra = rows
+    .filter((r) => r?.page && !taken.has(r.page))
+    .map((r) => ({
+      page: r.page,
+      search: '',
+      todo: r.todo,
+      size: r.size,
+      done: false,
+      measured: r.finding,
+      fromAudit: true,
+    }));
+  return extra.length ? { ...plan, improve: [...(plan.improve ?? []), ...extra] } : plan;
+}
+
+// ---------------------------------------------------------------- wrong claims
+
+export const claimKey = (text) =>
+  `said:${text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 80)}`;
+
+// statuses: key -> {status: 'wrong' | 'not-wrong' | 'fixed', on}. A fixed claim comes back when a later
+// run repeats it; one marked not wrong stays away.
+export function correctionsOf(runs, statuses = {}) {
+  const found = new Map();
+  for (const r of runs.filter(isOk))
+    for (const c of r.claims) {
+      const own = claimKey(c.text);
+      for (const key of c.wrong.length ? c.wrong : [own]) {
+        const s = statuses[key];
+        if (!c.wrong.length && !s) continue; // nobody has called it wrong
+        if (s?.status === 'not-wrong' || (s?.status === 'fixed' && r.date <= s.on)) continue;
+        if (!found.has(key))
+          found.set(key, {
+            key,
+            text: c.text,
+            why: WRONG_BY_KEY.get(key)?.why ?? 'You marked this as wrong.',
+            answers: 0,
+            assistants: new Set(),
+            about: new Set(), // pages about us: where a wrong claim usually comes from
+            other: new Set(),
+            lastSeen: r.date,
+          });
+        const f = found.get(key);
+        f.answers += 1;
+        f.assistants.add(assistantOf(r.assistant).label);
+        for (const u of r.cited ?? []) (ourPage(u) !== null || namedListing(u) ? f.about : f.other).add(u);
+        if (r.date > f.lastSeen) f.lastSeen = r.date;
+      }
+    }
+  return [...found.values()]
+    .map(({ about, other, ...f }) => ({
+      ...f,
+      assistants: [...f.assistants],
+      pages: [...(about.size ? about : other)].slice(0, 5),
+    }))
+    .sort((a, b) => b.answers - a.answers);
+}
+// A listing page about us on another site: the usual place a wrong claim comes from.
+const namedListing = (url) => /simple-?schedule/i.test(url);
+
+// ---------------------------------------------------------------- the whole view
+
+// runs: this month's. earlier: [{month, runs}], newest first. allRuns: every month's, for corrections.
+export function auditView({
+  month,
+  runs,
+  earlier = [],
+  allRuns = runs,
+  statuses = {},
+  live = new Set(),
+  holds = new Map(),
+  choice = null,
+}) {
+  const [last = null, before = null] = earlier;
+  const neutral = (list) => list.filter((r) => r.kind === 'neutral' && counts(r));
+  const assistants = ASSISTANTS.map((a) => {
+    const mine = runs.filter((r) => r.assistant === a.key);
+    const used = neutral(mine);
+    const then = last ? neutral(last.runs.filter((r) => r.assistant === a.key)) : null;
+    const pages = pagesIn(used);
+    return {
+      key: a.key,
+      label: a.label,
+      byHand: a.byHand,
+      perQuestion: a.runs,
+      answers: {
+        finished: mine.filter(counts).length,
+        target: a.runs * QUESTIONS.length,
+        failed: mine.filter((r) => r.status === 'failed').length,
+        personal: mine.filter((r) => isOk(r) && r.kind === 'personalized').length,
+        setAside: mine.filter((r) => isOk(r) && r.setAside).length,
+      },
+      totals: { ...measures(used), answers: used.length },
+      questions: QUESTIONS.map((q) => {
+        const t = tally(runs, { assistant: a.key, questionId: q.key });
+        const p = last && tally(last.runs, { assistant: a.key, questionId: q.key });
+        const b = before && tally(before.runs, { assistant: a.key, questionId: q.key });
+        const own = mine.filter((r) => r.questionId === q.key && counts(r));
+        const change = {};
+        for (const m of ['found', 'linked', 'named', 'recommended']) {
+          const c = changeOf(a.key, t[m], p?.[m], b?.[m]);
+          if (c) change[m] = c;
+        }
+        return {
+          key: q.key,
+          text: q.text,
+          kind: q.kind,
+          ...t,
+          change,
+          searches: searchGroups(own, null).map(({ label, runs: k }) => ({ label, runs: k })),
+          pages: pagesIn(own).slice(0, 12),
+          names: namesCount(own),
+          runs: mine
+            .filter((r) => r.questionId === q.key && isOk(r))
+            .map(({ id, date, model, kind }) => ({ id, date, model, kind })),
+        };
+      }),
+      searches: searchGroups(used, then),
+      foundNotLinked: pages.filter((p) => p.page && p.found > 0 && p.linked === 0),
+    };
+  });
+  const said = new Map();
+  for (const r of runs.filter(isOk))
+    for (const c of r.claims) {
+      const key = claimKey(c.text);
+      if (!c.wrong.length && !statuses[key] && !said.has(key))
+        said.set(key, { key, text: c.text, assistant: assistantOf(r.assistant).label });
+    }
+  return {
+    month,
+    comparedWith: last?.month ?? null,
+    assistants,
+    suggestion: choice ?? suggestionOf({ runs, live, holds }),
+    corrections: correctionsOf(allRuns, statuses),
+    saidAboutUs: [...said.values()],
+  };
+}
+
+function namesCount(runs) {
+  const out = new Map();
+  for (const r of runs)
+    for (const name of r.mentioned) {
+      const x = out.get(name) ?? { name, named: 0, recommended: 0 };
+      x.named += 1;
+      if (r.recommended.includes(name)) x.recommended += 1;
+      out.set(name, x);
+    }
+  return [...out.values()].sort((a, b) => b.recommended - a.recommended || b.named - a.named);
+}

@@ -59,6 +59,7 @@ const MAX_STRING = 2000;
 export const SIGNED_OUT =
   'Claude is not signed in on this Mac. Open the Claude app or run `claude` in a terminal and sign in, then try again.';
 export const TOO_SLOW = 'Claude took too long to answer. Try again.';
+export const STOPPED = 'You stopped it.';
 export const NOT_STARTED = 'Claude could not be started.';
 export const NO_ANSWER = 'Claude did not send an answer this time. Try again.';
 export const LIMIT = "You have reached your Claude plan's limit for now. Try again later.";
@@ -736,7 +737,9 @@ export function signalGroup(child, sig) {
 
 // Runs one question. On the time limit the whole group gets SIGTERM, then SIGKILL `hardKillMs`
 // later, and the promise settles only when the child has really exited, so the desk's
-// one-question lock is held until then.
+// one-question lock is held until then. The monthly AI check runs through here too, with its own
+// `args`, a `resultOf` that finds the result in its longer output, `keepOutput` to get that output
+// back, and a `signal` that stops the run the same way the time limit does.
 export function runClaude(
   { system, user },
   {
@@ -747,12 +750,17 @@ export function runClaude(
     cwd = askCwd(),
     env = askEnv(),
     kill = signalGroup,
+    args = claudeArgs(system),
+    resultOf = lastJson,
+    keepOutput = false,
+    signal = null,
   } = {}
 ) {
   return new Promise((resolve, reject) => {
     if (!bin) return reject(askError(NOT_STARTED));
+    if (signal?.aborted) return reject(askError(STOPPED));
     let settled = false;
-    let timedOut = false;
+    let ended = null; // why the run was ended early: the time limit, or a stop
     let exited = false;
     let hard = null;
     const settle = (fn, v) => {
@@ -760,12 +768,13 @@ export function runClaude(
       settled = true;
       clearTimeout(timer);
       clearTimeout(hard);
+      signal?.removeEventListener('abort', onStop);
       fn(v);
     };
     let child;
     try {
       fs.mkdirSync(cwd, { recursive: true });
-      child = spawn(bin, claudeArgs(system), {
+      child = spawn(bin, args, {
         cwd,
         env,
         shell: false,
@@ -783,30 +792,34 @@ export function runClaude(
     child.stderr?.on('data', (c) => {
       if (err.length < 64 * 1024) err += String(c);
     });
-    const timer = setTimeout(() => {
-      timedOut = true;
+    const endNow = (why) => {
+      if (ended || exited) return;
+      ended = why;
       kill(child, 'SIGTERM');
       hard = setTimeout(() => {
         if (!exited) kill(child, 'SIGKILL');
       }, hardKillMs);
-    }, timeoutMs);
+    };
+    const onStop = () => endNow(STOPPED);
+    const timer = setTimeout(() => endNow(TOO_SLOW), timeoutMs);
+    signal?.addEventListener('abort', onStop);
     // A timed-out run settles on exit (its pipes may stay open a moment longer); a normal one on
     // close, when all of its output is in.
     child.on('exit', () => {
       exited = true;
-      if (timedOut) settle(reject, askError(TOO_SLOW));
+      if (ended) settle(reject, askError(ended));
     });
     child.on('error', () => {
-      if (!timedOut) settle(reject, askError(NOT_STARTED));
+      if (!ended) settle(reject, askError(NOT_STARTED));
     });
     child.on('close', (code) => {
       exited = true;
-      if (timedOut) return settle(reject, askError(TOO_SLOW));
-      const j = lastJson(out);
+      if (ended) return settle(reject, askError(ended));
+      const j = resultOf(out);
       const failed = code !== 0 || !j || j.is_error === true;
       const text = typeof j?.result === 'string' ? j.result.trim() : '';
       if (failed || !text) return settle(reject, askError(failed ? failureOf(j, err) : NO_ANSWER));
-      settle(resolve, { text: text.slice(0, MAX_ANSWER_CHARS) });
+      settle(resolve, { text: text.slice(0, MAX_ANSWER_CHARS), ...(keepOutput ? { out } : {}) });
     });
     child.stdin?.on('error', () => {});
     child.stdin?.end(user);

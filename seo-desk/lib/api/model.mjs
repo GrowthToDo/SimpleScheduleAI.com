@@ -10,6 +10,8 @@ import { readJson, writeJson, dataDir } from '../store.mjs';
 import { SITE, THRESHOLDS, PRESETS, DEFAULT_MONEY_PAGES } from '../config.mjs';
 import { detectAll, RETIRED_TYPES } from '../rules.mjs';
 import { rank } from '../score.mjs';
+import { withAuditRows } from '../ai-audit.mjs';
+import { acceptedRows } from '../ai-audit-store.mjs';
 import {
   reconcile,
   loadItems,
@@ -212,6 +214,8 @@ export function buildModel() {
   // The Search Console end date is never later than the newest day its daily rows hold.
   snapObjs.gsc = capSnapshot(snapObjs.gsc);
   const data = Object.fromEntries(SOURCES.map((s) => [s, snapObjs[s]?.data ?? null]));
+  // The one page change a month the founder took from the AI check, after the plan's own rows.
+  if (data.local?.plan) data.local = { ...data.local, plan: withAuditRows(data.local.plan, acceptedRows()) };
   const settings = loadSettings();
   const brands = (() => {
     try {

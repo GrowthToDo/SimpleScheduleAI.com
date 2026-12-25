@@ -1,7 +1,8 @@
 // AI visibility: are AI assistants naming and citing us?
 //
 // One plain sentence from the data, four big numbers, the split by kind of question and by
-// assistant (GET /api/ai-visibility: counts only, never a share), the answers-over-time line, the money
+// assistant (GET /api/ai-visibility: counts only, never a share), the monthly AI search check (one
+// fold, ai-audit.js), the answers-over-time line, the money
 // keyword table, Google's own AI Overviews and AI Mode numbers from Search Console, visits that came
 // from AI assistants, the Search Console CSV import and the
 // paid citation check (confirm first, then poll the job and show its output).
@@ -12,6 +13,7 @@ import { filterChips, panelHead } from './panel.js';
 import { showFirst } from './show-more.js';
 import { jobBlock, tile, daysText } from './jobs.js';
 import { withSpendLine } from './spend.js';
+import { auditFold } from './ai-audit.js';
 
 const CSS = `
 .ai-chart { margin-top: 12px; }
@@ -40,11 +42,12 @@ export function keywordShare(row) {
 
 export async function render(el, ctx) {
   const { api, h, fmt } = ctx;
-  const [data, jobs, split] = await Promise.all([
+  const [data, jobs, split, audit] = await Promise.all([
     api.get('/api/ai'),
     api.get('/api/jobs'),
     // A failing split costs only its own section, never the whole page.
     api.get('/api/ai-visibility').catch(() => null),
+    api.get('/api/ai-audit').catch(() => null),
   ]);
   ctx.envelope(data);
 
@@ -141,6 +144,7 @@ export async function render(el, ctx) {
     ),
     googleAiSection(data.googleAi, ctx),
     splitSection(split, ctx),
+    auditFold(audit, ctx),
     trendSection(data, ctx),
     keywordSection(data, ctx),
     bingCopilotSection(data.bingCopilot, ctx),

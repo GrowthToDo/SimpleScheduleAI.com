@@ -504,7 +504,8 @@ function improveCard(row, frozen, today, opts = {}) {
     id: `plan-improve-${row.page}`,
     slot: 'page-edit',
     title: `Improve ${row.page}`,
-    measured: `The plan notes: ${plain(row.search)}.`.replace(/\.\.$/, '.'),
+    // A change taken from the monthly AI check says what that check found instead.
+    measured: row.measured ? plain(row.measured) : `The plan notes: ${plain(row.search)}.`.replace(/\.\.$/, '.'),
     action: plain(row.todo) || 'Improve the page as the plan describes.',
     test: DEFAULT_TEST,
     page: row.page,
