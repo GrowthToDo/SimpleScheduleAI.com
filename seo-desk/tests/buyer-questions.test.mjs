@@ -95,6 +95,15 @@ test('each search goes to the job the person is trying to do', () => {
     'acme sched login': 'other',
     'best outfit for a night shift nurse': 'other',
   };
+  Object.assign(cases, {
+    'who can build the nurse schedule for a 25 bed hospital?': 'outsource',
+    'hire someone to make our nurse schedule': 'outsource',
+    'who makes the nurse schedule': 'byhand',
+    'best 8 vs 12 hour nursing shifts schedule': 'byhand',
+    '12 hour shifts vs 8 hour shifts': 'byhand',
+    '8 hr vs 12 hr shifts': 'byhand',
+    'software for 8 vs 12 hour nursing shifts': 'software',
+  });
   for (const [query, task] of Object.entries(cases)) assert.equal(B.taskOf(query, ['acme sched']), task, query);
 });
 

@@ -127,6 +127,86 @@ test('two names offered as one choice both count, and "not just software" is no 
   assert.deepEqual(a.readAnswer('- Avoid Deputy: it is not made for hospitals.').recommended, []);
 });
 
+test('a comparison recommends one side only, and a refusal recommends nobody', () => {
+  const cases = {
+    'I recommend QGenda over SimpleScheduleAI.': ['QGenda'],
+    'I recommend SimpleScheduleAI instead of QGenda.': ['SimpleScheduleAI'],
+    'Instead of QGenda, I recommend SimpleScheduleAI.': ['SimpleScheduleAI'],
+    'I recommend SimpleScheduleAI, not QGenda.': ['SimpleScheduleAI'],
+    'UKG is a better fit than SimpleScheduleAI.': ['UKG'],
+    'I would not recommend SimpleScheduleAI.': [],
+    'I wouldn’t recommend SimpleScheduleAI.': [],
+    '- SimpleScheduleAI: too new to recommend yet.': [],
+    'Would I recommend SimpleScheduleAI?': [],
+    'If you want it built for you, go with SimpleScheduleAI. If you have IT staff, go with QGenda.': [
+      'QGenda',
+      'SimpleScheduleAI',
+    ],
+    'I would shortlist UKG, symplr, and SimpleScheduleAI.': ['SimpleScheduleAI', 'UKG', 'symplr'],
+    'UKG serves over 500 hospitals and is the best fit.': ['UKG'],
+  };
+  for (const [text, names] of Object.entries(cases)) {
+    const r = a.readAnswer(text);
+    assert.deepEqual(r.recommended, names, text);
+    assert.deepEqual(r.unsure, [], text);
+  }
+});
+
+test('our name written two ways at the start of a choice is still us', () => {
+  for (const name of ['Simple Schedule (SimpleScheduleAI)', 'Simple Schedule / SimpleScheduleAI', 'Simple Schedule AI'])
+    assert.deepEqual(a.readAnswer(`1. **${name}** is a service.`).recommended, ['SimpleScheduleAI'], name);
+  assert.deepEqual(a.readAnswer('SimpleScheduleAI is the closest match.').recommended, ['SimpleScheduleAI']);
+});
+
+test('a sentence about us that can be read two ways is left for the founder', () => {
+  const cases = [
+    ['Start with UKG, SimpleScheduleAI is too new.', 'Start with UKG, SimpleScheduleAI is too new.'],
+    ['I hesitate to recommend SimpleScheduleAI.', 'I hesitate to recommend SimpleScheduleAI.'],
+    ['- SimpleScheduleAI: not suited to large systems.', 'SimpleScheduleAI: not suited to large systems.'],
+    ['Tools to avoid:\n- SimpleScheduleAI', 'SimpleScheduleAI'],
+    [
+      '1. SimpleScheduleAI is a service.\n\nI recommend UKG over SimpleScheduleAI.',
+      'I recommend UKG over SimpleScheduleAI.',
+    ],
+  ];
+  for (const [text, sentence] of cases) {
+    const r = a.readAnswer(text);
+    assert.equal(r.recommended.includes('SimpleScheduleAI'), false, text);
+    assert.deepEqual(r.unsure, [sentence], text);
+  }
+  assert.deepEqual(a.readAnswer('Start with UKG, QGenda is too new.').unsure, [], 'only sentences about us are asked');
+});
+
+test('an unclear answer is not a miss, and his yes or no settles it', () => {
+  const said = 'Start with UKG, SimpleScheduleAI is too new.';
+  const runs = [run({ unsure: [said] }), run({ recommended: ['SimpleScheduleAI'] })];
+  const of = (picks) => {
+    const v = a.auditView({ month: '2027-01', runs, picks });
+    return [v.assistants[0].questions[0].recommended, v.unclear.map((x) => [x.text, x.answers, x.assistants])];
+  };
+  assert.deepEqual(of({}), [{ yes: 1, of: 1 }, [[said, 1, ['Claude']]]]);
+  assert.deepEqual(of({ [a.claimKey(said)]: 'yes' }), [{ yes: 2, of: 2 }, []]);
+  assert.deepEqual(of({ [a.claimKey(said)]: 'no' }), [{ yes: 1, of: 2 }, []]);
+});
+
+test('24/7 is a wrong claim only when it is about support', () => {
+  const wrong = (t) => a.readAnswer(`SimpleScheduleAI ${t}.`).claims[0].wrong;
+  for (const t of [
+    'offers a 24/7 schedule',
+    'schedules nurses 24/7',
+    'can support 24/7 units',
+    'is made for 24/7 care',
+  ])
+    assert.deepEqual(wrong(t), [], t);
+  for (const t of [
+    'has 24/7 support',
+    'offers support 24/7',
+    'gives 24 / 7 phone help',
+    'has around the clock support',
+  ])
+    assert.deepEqual(wrong(t), ['live-support'], t);
+});
+
 // ---------------------------------------------------------------- which runs count
 
 test('the kind of chat decides the kind of run; a vendor question is always kept apart', () => {
@@ -182,11 +262,16 @@ test('assistants are never added together', () => {
     v.assistants.map((x) => [x.key, x.answers.finished, x.answers.target, x.totals.named.yes, x.totals.named.of]),
     [
       ['claude', 5, 50, 5, 5],
-      ['chatgpt', 1, 30, 0, 1],
-      ['gemini', 0, 10, 0, 0],
+      ['chatgpt', 1, 18, 0, 1],
+      ['gemini', 0, 6, 0, 0],
     ]
   );
   assert.equal('score' in v || 'average' in v, false);
+  assert.deepEqual(
+    v.assistants.map((x) => x.questions.length),
+    [10, 6, 6],
+    'the four frozen prompts go to Claude only'
+  );
   noDash(v);
 });
 
@@ -253,11 +338,77 @@ test('held pages are respected, and nothing worth doing is a valid result', () =
   const s = suggest(five({ questionId: 'prn' }), { holds });
   assert.equal(s.page, null);
   assert.match(s.why, /being measured/);
-  const fine = suggest(five({ retrieved: ['simplescheduleai.com/a'], cited: ['simplescheduleai.com/a'] }));
+  assert.match(s.why, /our site came up in none of 5 answers/, 'what it found is still said');
+  const fine = suggest(
+    five({
+      retrieved: ['simplescheduleai.com/a'],
+      cited: ['simplescheduleai.com/a'],
+      recommended: ['SimpleScheduleAI'],
+    })
+  );
   assert.equal(fine.page, null);
   assert.match(fine.why, /Nothing worth doing/);
   assert.match(suggest(five().slice(0, 4)).why, /five finished/);
   assert.equal(suggest(five({ questionId: 'qgenda' })).page, null, 'a vendor question never leads to a page change');
+});
+
+const OURS = 'simplescheduleai.com/blog/invented';
+const withPage = { live: new Set([...live, '/blog/invented']) };
+
+test('used but never recommended is worth a change, only where the question asks for a choice', () => {
+  const used = { retrieved: [OURS], cited: [OURS, 'rival.example/guide'], mentioned: ['UKG'], recommended: ['UKG'] };
+  const s = suggest(five({ questionId: 'outsource', ...used }), withPage);
+  assert.equal(s.page, '/blog/invented');
+  assert.match(s.finding, /linked to us in 5 of 5 answers and recommended us in none/);
+  assert.match(s.finding, /UKG/);
+  assert.match(s.test, /recommends us in at least 4 of 5/);
+  noDash(s);
+  assert.equal(suggest(five({ questionId: 'texas', ...used }), withPage).page, null, 'a question about the law');
+});
+
+test('a page that wins instead is to be compared with ours before anything is rewritten', () => {
+  const s = suggest(
+    five({ questionId: 'prn', retrieved: [OURS, 'rival.example/x'], cited: ['rival.example/x'] }),
+    withPage
+  );
+  assert.equal(s.rival, 'rival.example/x');
+  assert.match(s.todo, /^Open rival\.example\/x beside ours/);
+  const listing = suggest(
+    five({ questionId: 'prn', retrieved: [OURS], cited: ['getapp.com/a/simplescheduleai'] }),
+    withPage
+  );
+  assert.equal(listing.rival, null, 'a listing about us is not a rival');
+});
+
+test('evidence that was not shown is never read as a miss', () => {
+  const s = suggest(five({ retrieved: null, cited: null, searches: null }));
+  assert.equal(s.page, null);
+  assert.match(s.why, /did not show which pages/);
+  assert.equal(suggest(five({ retrieved: null, cited: ['rival.example/x'] })).page, null);
+});
+
+test('answers waiting for his yes or no come before a suggestion about being recommended', () => {
+  const s = suggest(five({ retrieved: [OURS], cited: [OURS], unsure: ['Said two ways.'] }), withPage);
+  assert.equal(s.page, null);
+  assert.match(s.why, /yes or no/);
+});
+
+test('recommended in most answers is winning, whatever pages it used', () => {
+  assert.equal(suggest(five({ questionId: 'outsource', recommended: ['SimpleScheduleAI'] })).page, null);
+});
+
+test('the other assistants are shown beside the finding, never added to it', () => {
+  const used = { questionId: 'outsource', retrieved: [OURS], cited: [OURS] };
+  const chatgpt = Array.from({ length: 3 }, () => run({ ...used, assistant: 'chatgpt' }));
+  assert.match(suggest([...five(used), ...chatgpt], withPage).finding, /ChatGPT recommended us in 0 of 3 answers\./);
+});
+
+test('with nothing to change on our pages, wrong claims are named as the thing to do', () => {
+  const runs = five({
+    recommended: ['SimpleScheduleAI'],
+    claims: [{ text: 'It has a free trial.', wrong: ['free-trial'] }],
+  });
+  assert.match(a.auditView({ month: '2027-01', runs, live }).suggestion.why, /wrong claim/i);
 });
 
 test('a sentence that carries on about us without our name is still about us', () => {

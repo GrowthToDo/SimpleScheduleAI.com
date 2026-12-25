@@ -108,6 +108,7 @@ function body(data, ctx, pick, again) {
     { class: 'aa' },
     statusPart(data, ctx),
     suggestionPart(data, ctx, again),
+    unclearPart(data, ctx, again),
     correctionsPart(data, ctx, again),
     h(
       'div',
@@ -144,7 +145,7 @@ function statusPart(data, ctx) {
     h(
       'p',
       {},
-      `${when} The same ten questions go to each assistant every month, to see what it looks up, which pages it uses and what it says about us.`
+      `${when} Claude gets ten fixed questions every month, and ChatGPT and Gemini get the six buyer ones, to see what it looks up, which pages it uses and what it says about us.`
     ),
     muted(
       h,
@@ -164,6 +165,13 @@ function suggestionPart(data, ctx, again) {
     h('h3', {}, 'One thing to do this month'),
     h('p', {}, h('strong', {}, `${s.page}: `), s.todo),
     h('p', {}, s.finding),
+    s.rival
+      ? h(
+          'p',
+          {},
+          h('a', { href: `https://${s.rival}`, target: '_blank', rel: 'noopener noreferrer' }, 'Open their page')
+        )
+      : null,
     h('p', { class: 'muted small' }, s.hypothesis),
     h('p', { class: 'muted small' }, s.test),
     s.state
@@ -188,6 +196,41 @@ function suggestionPart(data, ctx, again) {
             'Skip this month'
           )
         )
+  );
+}
+
+// Sentences the desk will not guess about.
+function unclearPart(data, ctx, again) {
+  const { h, fmt } = ctx;
+  if (!data.unclear?.length) return null;
+  const say = (key, answer) => () => send(ctx, '/api/ai-audit/pick', { key, answer }, 'Saved.', again);
+  return h(
+    'div',
+    {},
+    h('h3', {}, `Does this recommend us? (${data.unclear.length})`),
+    muted(h, 'These can be read two ways, so they are not counted until you say.'),
+    h(
+      'ul',
+      { class: 'aa-list' },
+      data.unclear.map((u) =>
+        h(
+          'li',
+          {},
+          h('div', {}, `"${u.text}"`),
+          h(
+            'div',
+            { class: 'muted small' },
+            `Said by ${u.assistants.join(' and ')} in ${fmt.plural(u.answers, 'answer', 'answers')} to "${u.question}"`
+          ),
+          h(
+            'div',
+            { class: 'aa-row' },
+            h('button', { type: 'button', class: 'btn btn-small', onclick: say(u.key, 'yes') }, 'Yes, it does'),
+            h('button', { type: 'button', class: 'btn btn-small', onclick: say(u.key, 'no') }, 'No, it does not')
+          )
+        )
+      )
+    )
   );
 }
 
@@ -344,7 +387,8 @@ function questionRow(q, a, ctx, again) {
   const { h } = ctx;
   const cell = (m) => {
     const c = q[m.key];
-    const text = c.of ? `${c.yes} of ${c.of}` : 'not shown';
+    const waiting = m.key === 'recommended' && q.unclear;
+    const text = c.of ? `${c.yes} of ${c.of}` : waiting ? 'unclear' : 'not shown';
     const change = q.change[m.key];
     return h(
       'span',

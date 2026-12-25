@@ -202,6 +202,23 @@ test('a wrong claim is listed as a correction with where it may come from', asyn
   assert.deepEqual(ctx.calls[0], ['post', '/api/ai-audit/claim', { key: 'free-trial', status: 'fixed' }]);
 });
 
+test('an unclear sentence is asked about with a plain yes and no', async () => {
+  const ctx = makeCtx();
+  const said = 'Start with UKG, SimpleScheduleAI is too new.';
+  const el = draw(dataOf([run({ unsure: [said] })]), ctx);
+  assert.match(textOf(el), /Does this recommend us\?/);
+  assert.match(textOf(el), /Recommendedunclear/, 'not a miss while it waits');
+  await clickAsync(button(el, 'No, it does not'));
+  await settle();
+  assert.deepEqual(ctx.calls[0], ['post', '/api/ai-audit/pick', { key: audit.claimKey(said), answer: 'no' }]);
+});
+
+test('a rival page in the suggestion can be opened', () => {
+  const el = draw(dataOf(five()));
+  const link = walk(el).find((e) => e.tag === 'a' && /Open their page/.test(textOf(e)));
+  assert.equal(link.getAttribute?.('href') ?? link.href, 'https://rival.example/guide');
+});
+
 test('answers kept apart are said, never counted', () => {
   const el = draw(dataOf([run({ kind: 'personalized' }), run({ id: 'f', status: 'failed' })]));
   assert.match(textOf(el), /1 from your normal account/);

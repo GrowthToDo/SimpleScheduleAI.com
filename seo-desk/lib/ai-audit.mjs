@@ -15,6 +15,8 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 // ---------------------------------------------------------------- the questions and assistants
 
+// choice: the question asks what to buy or use, so an answer could recommend us.
+// claudeOnly: not asked by hand, which keeps the founder's monthly part to the six buyer questions.
 // The last four are the frozen prompts of docs/seo/citation-shape-autopsy-2026-08.md, word for word.
 // Changing a question breaks the comparison with earlier months: add a new key instead.
 export const QUESTIONS = [
@@ -22,6 +24,7 @@ export const QUESTIONS = [
     key: 'outsource',
     text: 'Who can build the nurse schedule for a 25 bed hospital?',
     page: '/blog/managed-service-vs-scheduling-software',
+    choice: true,
   },
   {
     key: 'prn',
@@ -32,6 +35,7 @@ export const QUESTIONS = [
     key: 'excel',
     text: 'We still build the nurse schedule in Excel. What should a small hospital move to?',
     page: '/blog/switching-from-excel-to-nurse-scheduling-software',
+    choice: true,
   },
   {
     key: 'callout',
@@ -52,14 +56,30 @@ export const QUESTIONS = [
     key: 'best',
     text: 'what is the best nurse scheduling software',
     page: '/blog/best-nurse-scheduling-software-2026',
+    choice: true,
+    claudeOnly: true,
   },
   {
     key: 'best-small',
     text: 'best hospital staffing software for a small hospital',
     page: '/blog/hospital-staff-scheduling-software-critical-access',
+    choice: true,
+    claudeOnly: true,
   },
-  { key: 'ai', text: 'what is AI nurse scheduling and which tools do it', page: '/ai-nurse-scheduling' },
-  { key: 'qgenda', text: 'qgenda alternatives', page: '/blog/qgenda-alternatives', kind: 'diagnostic' },
+  {
+    key: 'ai',
+    text: 'what is AI nurse scheduling and which tools do it',
+    page: '/ai-nurse-scheduling',
+    choice: true,
+    claudeOnly: true,
+  },
+  {
+    key: 'qgenda',
+    text: 'qgenda alternatives',
+    page: '/blog/qgenda-alternatives',
+    kind: 'diagnostic',
+    claudeOnly: true,
+  },
 ].map((q) => ({ kind: 'neutral', ...q }));
 const QUESTION = new Map(QUESTIONS.map((q) => [q.key, q]));
 export const questionOf = (key) => QUESTION.get(key) ?? null;
@@ -72,6 +92,7 @@ export const ASSISTANTS = [
 ];
 const ASSISTANT = new Map(ASSISTANTS.map((a) => [a.key, a]));
 export const assistantOf = (key) => ASSISTANT.get(key) ?? null;
+export const questionsFor = (assistant) => QUESTIONS.filter((q) => !(assistant.byHand && q.claudeOnly));
 
 export const US = 'SimpleScheduleAI';
 const OUR_SITE = 'simplescheduleai.com';
@@ -128,7 +149,12 @@ export const namesIn = (text) =>
 // listings show older ones on purpose (founder, 2026-12-24).
 const WRONG = [
   { key: 'free-trial', re: /\bfree trial\b/i, why: 'There is no free trial.' },
-  { key: 'live-support', re: /\b24\s?[/x]\s?7\b/i, why: 'We do not offer support around the clock.' },
+  {
+    key: 'live-support',
+    // Support around the clock, not a schedule that runs around the clock.
+    re: /(\b24\s?[/x]\s?7\b|\baround the clock\b)(?!\s+(schedul|shift|coverage|unit|staff|operation|care|hospital|nurs|roster|facilit|department))[^.]{0,30}\b(support|help|helpdesk|hotline|assistance|customer service)\b|\b(support|help|helpdesk|hotline|assistance|customer service)\s+(is\s+)?(available\s+)?(\b24\s?[/x]\s?7\b|\baround the clock\b)(?!\s+(schedul|shift|coverage|unit|staff|operation|care|hospital|nurs|roster|facilit|department))/i,
+    why: 'We do not offer support around the clock.',
+  },
   {
     key: 'credentials',
     re: /\b(track|verif|match|monitor|manag)\w*\b[^.]{0,40}\b(credential|licen[cs]|certification)/i,
@@ -147,10 +173,45 @@ const WRONG = [
 ];
 const WRONG_BY_KEY = new Map(WRONG.map((w) => [w.key, w]));
 const NEGATED = /\b(no|not|never|without|avoid|cannot|rather than|instead of)\b|n[’']t\b/i;
-// A choice line that turns the name down. Narrower than NEGATED: "a service, not just software" is no refusal.
+// Turns the name down. Narrower than NEGATED: "a service, not just software" is no refusal.
 const TURNED_DOWN =
-  /\b(avoid|skip)\b|\b(not|n[’']t|never)\b[^.]{0,20}\b(recommend|fit|suit|right|ideal|choose|consider)/i;
-const PICKING = /\b(recommend|best fit|closest fit|top pick|shortlist|go with|start with)\w*\b/i;
+  /\b(avoid|skip)\b|(\b(not|never)|n[’']t)\b[^.]{0,20}\b(recommend|fit|suit|right|ideal|choose|consider)|\btoo \w+ to (recommend|choose|consider)\b|\bhard to recommend\b/i;
+const PICKING =
+  /\b(recommend|best fit|better (fit|choice|option)|closest fit|(best|closest) match|top (pick|choice)|shortlist|prioriti[sz]e|go with|start with)\w*\b/i;
+const DOUBT = /\btoo (new|small|early|risky)\b|\bhesita|\bunproven\b/i;
+
+// The names one sentence recommends (yes), turns down (no), or mentions in a way that can be read
+// both ways (unsure).
+const COMPARES = /\b(?:over|instead of|rather than|ahead of|than)\s+|,?\s*\b(?:and |but )?not\s+/gi;
+const CLAUSE = /[;,]\s+|\s+(?:but|while|whereas|although|though|however|because|since)\s+/i;
+const startsWithName = (s) => NAMES.some(([, re]) => s.search(re) === 0);
+function picksIn(sentence) {
+  const out = { yes: [], no: [], unsure: [] };
+  if (!PICKING.test(sentence) || !namesIn(sentence).length || /\?\W*$/.test(sentence)) return out;
+  // Take out what the pick is compared with: "X over Y", "instead of Y, X", "X, not Y".
+  let rest = sentence;
+  for (const m of [...sentence.matchAll(COMPARES)].reverse()) {
+    const from = m.index + m[0].length;
+    if (!startsWithName(sentence.slice(from))) continue;
+    const loser = sentence.slice(from).split(CLAUSE)[0];
+    out.no.push(...namesIn(loser));
+    rest = `${rest.slice(0, m.index)}, ${rest.slice(from + loser.length).replace(/^[;,]\s*/, '')}`;
+  }
+  for (const clause of rest.split(CLAUSE)) {
+    const names = namesIn(clause);
+    if (!names.length) continue;
+    if (PICKING.test(clause)) {
+      const kind = TURNED_DOWN.test(clause) ? 'no' : NEGATED.test(clause) || DOUBT.test(clause) ? 'unsure' : 'yes';
+      out[kind].push(...names);
+    } else {
+      // "UKG, symplr and Deputy (small sites)": a name with hardly a word beside it carries on the list.
+      let words = clause.replace(/\b(and|or|the)\b/gi, ' ');
+      for (const [, re] of NAMES) words = words.replace(re, ' ');
+      out[(words.match(/[\w’']+/g) ?? []).length <= 2 ? 'yes' : 'unsure'].push(...names);
+    }
+  }
+  return out;
+}
 
 // How a sentence carries on about the one before it, without the name.
 const CARRIES_ON =
@@ -173,7 +234,9 @@ function joinPieces(out, piece) {
 }
 
 // The names a list line starts with: "UKG is...", or "CareRev (IRP+) or ShiftMed (Flex) are...".
-function leadNames(text) {
+function leadNames(line) {
+  // Listings call us "Simple Schedule", so an answer may write both names together.
+  const text = line.replace(/^Simple Schedule\s*[(/]\s*(Simple ?Schedule ?AI)\)?/i, '$1');
   const head = text.split(/[:.](?:\s|$)|\s(?:is|are|has|offers?)\s/)[0];
   const at0 = (s) => NAMES.find(([, re]) => s.search(re) === 0)?.[0];
   if (!at0(head)) return [];
@@ -183,7 +246,8 @@ function leadNames(text) {
     .filter(Boolean);
 }
 
-// {mentioned, recommended, claims: [{text, wrong: [keys]}]}
+// {mentioned, recommended, unsure: [sentence], claims: [{text, wrong: [keys]}]}. unsure: what was said
+// about us when it can be read both as a recommendation and as none, for the founder to settle.
 export function readAnswer(answer) {
   const lines = [];
   for (const line of String(answer ?? '').split('\n')) {
@@ -203,12 +267,21 @@ export function readAnswer(answer) {
     });
   }
 
-  const recommended = new Set();
+  const yes = new Set();
+  const no = new Set();
+  const doubts = new Set(); // sentences about us that can be read two ways
+  const against = new Set(); // sentences that turn us down
   const claims = [];
+  let avoid = false; // under a line such as "Tools to avoid:"
   let under = null; // the list line that opened a part about us
   for (const line of lines) {
     const leads = line.item ? leadNames(line.text) : [];
-    if (!TURNED_DOWN.test(line.text.slice(0, 120))) for (const name of leads) recommended.add(name);
+    if (!leads.length && (!line.item || line.numbered)) avoid = /:$/.test(line.text) && TURNED_DOWN.test(line.text);
+    const start = line.text.slice(0, 120);
+    const refused = avoid || TURNED_DOWN.test(start);
+    for (const name of leads)
+      if (name === US && (refused || DOUBT.test(start))) doubts.add(line.text.slice(0, 300));
+      else (refused ? no : yes).add(name);
     if (under && !(line.item && (line.depth > under.depth || (under.numbered && !line.numbered)))) under = null;
     if (/^sources?\s*:/i.test(line.text)) continue;
     const ourLine = leads.length === 1 && leads[0] === US;
@@ -216,7 +289,11 @@ export function readAnswer(answer) {
     for (const s of sentences(line.text).map((x) => x.trim())) {
       const names = namesIn(s);
       ours = names.length ? names.length === 1 && names[0] === US : ourLine || (ours && CARRIES_ON.test(s));
-      if (PICKING.test(s) && !NEGATED.test(s)) for (const name of names) recommended.add(name);
+      const picks = picksIn(s);
+      for (const name of picks.yes) yes.add(name);
+      for (const name of picks.no) no.add(name);
+      if (picks.unsure.includes(US)) doubts.add(s.slice(0, 300));
+      if (picks.no.includes(US)) against.add(s.slice(0, 300));
       // "(SimpleScheduleAI)" on its own is a source tag, not something said about us.
       if (!/^\([^)]*\)\W*$/.test(s) && claims.length < 12 && (under || ours || names.includes(US)))
         claims.push({
@@ -226,7 +303,19 @@ export function readAnswer(answer) {
     }
     if (leads.includes(US)) under = line;
   }
-  return { mentioned: namesIn(lines.map((l) => l.text).join('\n')), recommended: [...recommended].sort(), claims };
+  // Listed as a choice and turned down in the same answer is unclear; only turned down is a plain no.
+  const unsure = yes.has(US) ? [...doubts, ...against] : against.size ? [] : [...doubts];
+  const recommended = [...yes].filter((name) => (name === US ? !unsure.length : !no.has(name))).sort();
+  return { mentioned: namesIn(lines.map((l) => l.text).join('\n')), recommended, unsure, claims };
+}
+
+// Puts the founder's yes and no on the unclear sentences. picks: claimKey(sentence) -> 'yes' | 'no'.
+export function settle(run, picks = {}) {
+  if (!run.unsure?.length) return run;
+  const open = run.unsure.filter((text) => !picks[claimKey(text)]);
+  if (run.unsure.some((text) => picks[claimKey(text)] === 'yes'))
+    return { ...run, recommended: [...run.recommended, US], unsure: [] };
+  return { ...run, unsure: open };
 }
 
 // ---------------------------------------------------------------- one run
@@ -236,7 +325,7 @@ export function makeRun({ kept, questionId, assistant, chat = 'temporary', today
   const q = questionOf(questionId);
   const personal = chat === 'normal';
   const kind = q.kind === 'diagnostic' ? 'diagnostic' : personal ? 'personalized' : 'neutral';
-  const { mentioned, recommended, claims } = readAnswer(kept.text);
+  const { mentioned, recommended, unsure, claims } = readAnswer(kept.text);
   return {
     id,
     date: today,
@@ -254,6 +343,7 @@ export function makeRun({ kept, questionId, assistant, chat = 'temporary', today
     cited: kept.cited,
     mentioned,
     recommended,
+    unsure,
     claims,
     // Our name in the FIRST search, before any result could have shown it: the chat may know the
     // founder. The Claude runs have no memory at all, so it says nothing there.
@@ -285,7 +375,8 @@ const measures = (runs) => ({
   found: share(runs, (r) => (r.retrieved ? hasUs(r.retrieved) : null)),
   linked: share(runs, (r) => (r.cited ? hasUs(r.cited) : null)),
   named: share(runs, (r) => r.mentioned.includes(US)),
-  recommended: share(runs, (r) => r.recommended.includes(US)),
+  // Unclear until the founder settles it: neither a yes nor a miss.
+  recommended: share(runs, (r) => (r.recommended.includes(US) ? true : r.unsure?.length ? null : false)),
 });
 
 export function tally(runs, { assistant, questionId }) {
@@ -372,44 +463,94 @@ function pagesIn(runs) {
 const NEED = 5; // finished Claude runs of a question before it can lead to a change
 const NOTHING = 'Nothing worth doing this month.';
 
-// From the Claude runs only: they are the one set with enough answers to read in a single month.
+// Led by the Claude runs: they are the one set with enough answers to read in a single month. What the
+// other assistants did is said beside it. Four different things can be wrong, and each needs a different
+// answer: our page came up and was not used; it was used and we were not recommended; it never came up;
+// or something wrong is said about us (the corrections, below). What was not shown is never a miss.
 // live: the pages that exist. holds: page -> the day its measuring ends.
 export function suggestionOf({ runs, live, holds = new Map() }) {
   const none = (why) => ({ page: null, why });
   const found = [];
   let ready = 0;
+  let blind = 0;
+  let waiting = 0;
   for (const q of QUESTIONS.filter((x) => x.kind === 'neutral')) {
-    const used = runs.filter((r) => r.assistant === 'claude' && r.questionId === q.key && counts(r));
+    const of = (assistant) => runs.filter((r) => r.assistant === assistant && r.questionId === q.key && counts(r));
+    const used = of('claude');
     if (used.length < NEED) continue;
     ready += 1;
-    const ours = pagesIn(used).filter((p) => p.page && live.has(p.page));
-    const anyLink = used.some((r) => hasUs(r.cited ?? []));
-    const rival = pagesIn(used).find((p) => !p.page && p.linked > 0);
+    const m = measures(used);
+    if (q.choice && m.recommended.yes >= 3) continue; // already winning
+    const all = pagesIn(used);
+    const ours = all.filter((p) => p.page && live.has(p.page));
+    const rival = all.find((p) => !p.page && p.linked > 0 && !namedListing(p.url)) ?? null;
     const instead = rival ? ` Instead it linked to ${rival.url} in ${plural(rival.linked, 'answer', 'answers')}.` : '';
-    const unused = ours.find((p) => p.found >= 3 && p.linked === 0);
-    const row = {
-      questionId: q.key,
-      question: q.text,
-      size: 'big',
-      test: `Next month's check: Claude links to the page in at least 4 of 5 answers. A real enquiry matters more than that.`,
-    };
-    if (unused && !anyLink)
+    // The same measure for the others: shown beside, never added.
+    const beside = (key, verb) =>
+      ASSISTANTS.filter((x) => x.byHand)
+        .map((x) => [x.label, measures(of(x.key))[key]])
+        .filter(([, c]) => c.of)
+        .map(([label, c]) => ` ${label} ${verb} in ${c.yes} of ${plural(c.of, 'answer', 'answers')}.`)
+        .join('');
+    const add = ({ rank, page, measure, verb, finding, hypothesis, todo, goal }) =>
       found.push({
-        ...row,
-        rank: unused.found + 10,
+        rank,
+        page,
+        questionId: q.key,
+        question: q.text,
+        size: 'big',
+        rival: rival?.url ?? null,
+        finding: finding + beside(measure, verb),
+        hypothesis: `Hypothesis: ${hypothesis}`,
+        todo: rival
+          ? `Open ${rival.url} beside ours and note what it gives a buyer that ours does not: prices, pictures of the product, how a step is done, or what work stays with the manager. Add the one missing thing we can prove. ${todo}`
+          : todo,
+        test: `Next month's check: Claude ${goal} in at least 4 of 5 answers. A real enquiry matters more than that.`,
+      });
+    const seen = m.found.of >= NEED;
+    const shown = m.linked.of >= NEED;
+    if (!shown || !seen) blind += 1;
+    const unused = ours.find((p) => p.found >= 3 && p.linked === 0);
+    if (shown && unused && !m.linked.yes)
+      add({
+        rank: unused.found + 20,
         page: unused.page,
+        measure: 'linked',
+        verb: 'linked to us',
         finding: `For "${q.text}", Claude found ${unused.page} in ${unused.found} of ${used.length} answers and linked to it in none.${instead}`,
         hypothesis:
-          'Hypothesis: the page comes up, but the plain answer to this question is not near the top, or has no source beside it.',
+          'the page comes up, but the plain answer to this question is not near the top, or has no source beside it.',
         todo: `Answer "${q.text}" in two or three plain sentences near the top of the page, with the source beside each fact.`,
+        goal: 'links to the page',
       });
-    else if (!anyLink && !used.some((r) => hasUs(r.retrieved ?? [])) && live.has(q.page))
-      found.push({
-        ...row,
+    else if (shown && q.choice && m.linked.yes >= 3) {
+      if (m.recommended.of < NEED) waiting += 1;
+      else if (!m.recommended.yes) {
+        const picked = namesCount(used)
+          .filter((x) => x.recommended)
+          .slice(0, 3)
+          .map((x) => `${x.name} (${x.recommended})`);
+        add({
+          rank: m.linked.yes + 10,
+          page: ours.find((p) => p.linked)?.page ?? q.page,
+          measure: 'recommended',
+          verb: 'recommended us',
+          finding: `For "${q.text}", Claude linked to us in ${m.linked.yes} of ${m.linked.of} answers and recommended us in none.${
+            picked.length ? ` It recommended ${picked.join(', ')}.` : ''
+          }`,
+          hypothesis: 'the page is used for facts, but does not say plainly who we are for and what we do for them.',
+          todo: 'Say near the top which hospital we suit, what we do, and what stays with the manager, with proof for each.',
+          goal: 'recommends us',
+        });
+      }
+    } else if (seen && shown && !m.found.yes && !m.linked.yes && live.has(q.page))
+      add({
         rank: 0,
         page: q.page,
+        measure: 'found',
+        verb: 'found our site',
         finding: `For "${q.text}", our site came up in none of ${used.length} answers.${instead}`,
-        hypothesis: 'Hypothesis: our page on this does not use the words Claude searches with.',
+        hypothesis: 'our page on this does not use the words Claude searches with.',
         todo: `Check that the page answers "${q.text}" directly, in the words Claude searched with: ${searchGroups(
           used,
           null
@@ -417,13 +558,20 @@ export function suggestionOf({ runs, live, holds = new Map() }) {
           .slice(0, 3)
           .map((g) => `"${g.label}"`)
           .join(', ')}.`,
+        goal: 'finds our site',
       });
   }
   if (!ready) return none('Needs five finished Claude answers to at least one question first.');
+  if (!found.length && waiting) return none('Say yes or no to the unclear answers below first.');
+  if (!found.length && blind)
+    return none('Claude did not show which pages it used in enough answers, so there is nothing to go on yet.');
   if (!found.length) return none(NOTHING);
   found.sort((a, b) => b.rank - a.rank);
   const free = found.find((f) => !holds.has(f.page));
-  if (!free) return none(`${NOTHING} The pages it points at are being measured, so they stay as they are.`);
+  if (!free)
+    return none(
+      `Nothing to change this month. ${found[0].finding} But ${found[0].page} is still being measured, so leave it for now.`
+    );
   return { ...free, rank: undefined };
 }
 
@@ -498,17 +646,21 @@ const namedListing = (url) => /simple-?schedule/i.test(url);
 // ---------------------------------------------------------------- the whole view
 
 // runs: this month's. earlier: [{month, runs}], newest first. allRuns: every month's, for corrections.
+// statuses and picks: what the founder decided about claims and unclear sentences.
 export function auditView({
   month,
-  runs,
-  earlier = [],
-  allRuns = runs,
+  runs: raw,
+  earlier: rawEarlier = [],
+  allRuns = raw,
   statuses = {},
+  picks = {},
   live = new Set(),
   holds = new Map(),
   choice = null,
 }) {
-  const [last = null, before = null] = earlier;
+  const settled = (list) => list.map((r) => settle(r, picks));
+  const runs = settled(raw);
+  const [last = null, before = null] = rawEarlier.map((e) => ({ ...e, runs: settled(e.runs) }));
   const neutral = (list) => list.filter((r) => r.kind === 'neutral' && counts(r));
   const assistants = ASSISTANTS.map((a) => {
     const mine = runs.filter((r) => r.assistant === a.key);
@@ -522,13 +674,13 @@ export function auditView({
       perQuestion: a.runs,
       answers: {
         finished: mine.filter(counts).length,
-        target: a.runs * QUESTIONS.length,
+        target: a.runs * questionsFor(a).length,
         failed: mine.filter((r) => r.status === 'failed').length,
         personal: mine.filter((r) => isOk(r) && r.kind === 'personalized').length,
         setAside: mine.filter((r) => isOk(r) && r.setAside).length,
       },
       totals: { ...measures(used), answers: used.length },
-      questions: QUESTIONS.map((q) => {
+      questions: questionsFor(a).map((q) => {
         const t = tally(runs, { assistant: a.key, questionId: q.key });
         const p = last && tally(last.runs, { assistant: a.key, questionId: q.key });
         const b = before && tally(before.runs, { assistant: a.key, questionId: q.key });
@@ -543,6 +695,7 @@ export function auditView({
           text: q.text,
           kind: q.kind,
           ...t,
+          unclear: own.filter((r) => r.unsure?.length).length,
           change,
           searches: searchGroups(own, null).map(({ label, runs: k }) => ({ label, runs: k })),
           pages: pagesIn(own).slice(0, 12),
@@ -563,14 +716,34 @@ export function auditView({
       if (!c.wrong.length && !statuses[key] && !said.has(key))
         said.set(key, { key, text: c.text, assistant: assistantOf(r.assistant).label });
     }
+  const corrections = correctionsOf(allRuns, statuses);
+  const suggestion = choice ?? suggestionOf({ runs, live, holds });
+  if (!suggestion.page && corrections.length)
+    suggestion.why += ` There ${corrections.length === 1 ? 'is a wrong claim' : 'are wrong claims'} about us below: correct that first.`;
   return {
     month,
     comparedWith: last?.month ?? null,
     assistants,
-    suggestion: choice ?? suggestionOf({ runs, live, holds }),
-    corrections: correctionsOf(allRuns, statuses),
+    suggestion,
+    unclear: unclearIn(runs),
+    corrections,
     saidAboutUs: [...said.values()],
   };
+}
+
+// The sentences still waiting for a yes or no, each once.
+function unclearIn(runs) {
+  const out = new Map();
+  for (const r of runs.filter(counts))
+    for (const text of r.unsure ?? []) {
+      const key = claimKey(text);
+      const x = out.get(key) ?? { key, text, question: r.question, answers: 0, assistants: [] };
+      const label = assistantOf(r.assistant).label;
+      x.answers += 1;
+      if (!x.assistants.includes(label)) x.assistants.push(label);
+      out.set(key, x);
+    }
+  return [...out.values()];
 }
 
 function namesCount(runs) {

@@ -2,7 +2,8 @@
 // choices. Both sit in the data folder's state/, which git ignores and the desk's backup includes.
 //
 //   state/ai-audit-<YYYY-MM>.json   {runs: [...]}   (lib/ai-audit.mjs makeRun: never the answer itself)
-//   state/ai-audit.json             {claims: {key: {status, on}}, choices: {month: suggestion}}
+//   state/ai-audit.json             {claims: {key: {status, on}}, picks: {key: 'yes' | 'no'},
+//                                choices: {month: suggestion}}
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,7 +35,7 @@ export function auditMonths() {
 
 export function loadChoices() {
   const s = readJson(CHOICES, null) ?? {};
-  return { claims: s.claims ?? {}, choices: s.choices ?? {} };
+  return { claims: s.claims ?? {}, picks: s.picks ?? {}, choices: s.choices ?? {} };
 }
 export const saveChoices = (state) => writeJson(CHOICES, state);
 

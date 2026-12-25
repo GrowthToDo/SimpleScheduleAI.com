@@ -8,6 +8,7 @@
 //   POST /api/ai-audit/paste?question=&assistant=&chat=   one answer as plain text; cleaned, then forgotten
 //   POST /api/ai-audit/remove       {id}: take one saved answer out
 //   POST /api/ai-audit/claim        {key, status}: 'wrong', 'not-wrong' or 'fixed'
+//   POST /api/ai-audit/pick         {key, answer}: does an unclear sentence recommend us, 'yes' or 'no'
 //   POST /api/ai-audit/suggestion   {action: 'add' | 'skip', page}
 
 import crypto from 'node:crypto';
@@ -42,6 +43,7 @@ export function view(model, { runner, find }) {
     earlier,
     allRuns: months.flatMap(loadRuns),
     statuses: state.claims,
+    picks: state.picks,
     live: new Set((model.data.local?.livePages ?? []).map((p) => p.page)),
     holds: new Map(leaveAloneList(model).map((x) => [x.page, x.until])),
     choice: state.choices[month] ?? null,
@@ -81,6 +83,7 @@ export function makeAuditRoutes({ runner = makeRunner(), find = findClaude } = {
       const chat = q(ctx, 'chat');
       if (!question) throw bad('Pick one of the ten questions.');
       if (!assistant?.byHand) throw bad('Pick ChatGPT or Gemini.');
+      if (question.claudeOnly) throw bad(`That question is for only Claude, so ${assistant.label} does not need it.`);
       if (chat !== 'temporary' && chat !== 'normal') throw bad('Say which kind of chat it was.');
       let kept;
       try {
@@ -138,6 +141,18 @@ export function makeAuditRoutes({ runner = makeRunner(), find = findClaude } = {
       if (!known) throw fail(404, 'No saved answer says that.');
       const state = loadChoices();
       state.claims[key] = { status, on: deskToday() };
+      saveChoices(state);
+      return { ok: true };
+    }),
+    post('/api/ai-audit/pick', async (ctx) => {
+      const { key, answer } = await bodyOf(ctx);
+      if (answer !== 'yes' && answer !== 'no') throw bad('Say yes or no.');
+      const known = auditMonths()
+        .flatMap(loadRuns)
+        .some((r) => (r.unsure ?? []).some((text) => claimKey(text) === key));
+      if (!known) throw fail(404, 'No saved answer says that.');
+      const state = loadChoices();
+      state.picks[key] = answer;
       saveChoices(state);
       return { ok: true };
     }),

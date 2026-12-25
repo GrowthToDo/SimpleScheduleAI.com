@@ -398,3 +398,24 @@ test('the view says when the check is due, before anything has been asked', asyn
   assert.equal(r.json.claude.available, true);
   assert.equal(/[–—]/.test(r.text), false, 'no em or en dash');
 });
+
+test('an unclear sentence is asked about, and the answer is remembered', async () => {
+  reset();
+  const said = 'Start with UKG, SimpleScheduleAI is too new.';
+  await paste(said);
+  const [one] = (await call('GET', '/api/ai-audit')).json.unclear;
+  assert.equal(one.text, said);
+  assert.equal((await call('POST', '/api/ai-audit/pick', { key: one.key, answer: 'maybe' })).status, 400);
+  assert.equal((await call('POST', '/api/ai-audit/pick', { key: 'said:nothing', answer: 'yes' })).status, 404);
+  assert.equal((await call('POST', '/api/ai-audit/pick', { key: one.key, answer: 'no' })).status, 200);
+  const v = (await call('GET', '/api/ai-audit')).json;
+  assert.deepEqual(v.unclear, []);
+  assert.deepEqual(v.assistants.find((x) => x.key === 'chatgpt').questions[0].recommended, { yes: 0, of: 1 });
+});
+
+test('the four frozen prompts are for Claude only', async () => {
+  reset();
+  const r = await paste('An answer.', { question: 'best' });
+  assert.equal(r.status, 400);
+  assert.match(r.json.error, /only Claude/);
+});

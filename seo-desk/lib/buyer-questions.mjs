@@ -56,7 +56,7 @@ const SCHED = /\b(schedul\w*|roster\w*|staffing|shifts?)\b/;
 const RULES = [
   [
     'outsource',
-    /\b(outsourc\w*|done for you)\b|\b(schedul\w*|staffing) (services?|compan(y|ies)|firms?|consult\w*)\b|\bmanaged (nurse |staff )?schedul/,
+    /\b(outsourc\w*|done for you)\b|\b(schedul\w*|staffing) (services?|compan(y|ies)|firms?|consult\w*)\b|\bmanaged (nurse |staff )?schedul|\bwho (can|could|will|should i (pay|hire) to) (build|make|do|create|write|run)\b|\b(hire|pay|get) (someone|somebody|a company)\b/,
   ],
   [
     'cover',
@@ -76,6 +76,10 @@ const RULES = [
 const RULE = Object.fromEntries(RULES);
 const BY_HAND = /\b(grid|matrix|relief factor|self[- ]schedul\w*|rotations?|patterns?)\b/;
 
+// "8 vs 12 hour shifts" compares shift lengths, not products.
+const SHIFT_LENGTHS = /\b(8|10|12)\b[- ]?(h|hrs?|hours?)?\b.*\b(vs|versus)\b.*\b(8|10|12)[- ]?(h|hrs?|hours?)\b/;
+const PRODUCT = /\b(software|apps?|platforms?|tools?|systems?)\b/;
+
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // brands: the product and company names of the site's own list. A name alone is most often a customer
@@ -89,6 +93,7 @@ export function taskOf(query, brands = []) {
     if (RULE.cost.test(q)) return 'cost';
     return RULE.software.test(q) || rest.length >= 5 ? 'software' : 'other';
   }
+  if (SHIFT_LENGTHS.test(q) && !PRODUCT.test(q)) return 'byhand';
   for (const [task, re] of RULES) {
     if (!re.test(q)) continue;
     // "Software" or "cost" with nothing about schedules or staff is about something else.
