@@ -30,12 +30,12 @@ const principles = [
   {
     title: 'Clear handoffs',
     description:
-      'You get a review ready schedule, notes on conflicts and assumptions, and a simple validation summary for quick sign off.',
+      'You get a review-ready schedule, notes on conflicts and assumptions, and a simple validation summary for quick sign off.',
   },
 ];
 
 const whatWeDo = [
-  'A draft schedule our AI builds to your rules, so you start from done not blank',
+  'A draft schedule our AI builds to your rules, using the roster you already keep',
   'Coverage and rule conflicts checked before you see it, with any open shift named and explained',
   'A clean, review-ready version for you to approve',
 ];
@@ -63,8 +63,8 @@ const aboutBreadcrumbSchema = {
   <!-- Dark Hero -->
   <DarkHero
     badge="About Us"
-    title="Built for hospitals where the schedule never stops: an AI-native nurse scheduling service for Critical Access Hospitals in Texas"
-    subtitle={metadata.description}
+    title="An AI-native nurse scheduling service for small Texas hospitals"
+    subtitle="We help nurse managers get from a roster to a schedule they can post. Our AI builds the draft, our team checks it, and your manager decides what goes on the floor. <a href='#founders' class='whitespace-nowrap font-semibold text-sage underline underline-offset-4'>Meet the founders ↓</a>"
     actions={[
       { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
       { text: 'Book a call with our team', href: ctaLink, variant: 'secondary' },
@@ -91,16 +91,17 @@ const aboutBreadcrumbSchema = {
   <section class="bg-page">
     <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 text-center">
       <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">Why this is built for you</p>
-      <h2 class="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-        Why Critical Access Hospitals specifically
-      </h2>
-      <p class="mt-6 text-lg text-muted">
-        Most scheduling software was built for 500-nurse hospital systems and scaled down. We started with the 20-bed
-        hospital and built up. The nurse manager at a Critical Access Hospital is also the charge nurse, the compliance
-        officer, and the person who picks up the phone at 5 AM when someone calls out. She does not have time to learn
-        enterprise software or wait on a support ticket queue. That is the operating reality we designed for. Every hour
-        she loses to the phone tree is an hour off the floor, and the nurses notice who landed nights again. That is how
-        good nurses start leaving.
+      <h2 class="text-balance text-3xl font-bold tracking-tight sm:text-4xl">Why Critical Access Hospitals?</h2>
+      <p class="mt-6 font-heading text-2xl font-semibold">At 5 a.m., the callout goes to the nurse manager.</p>
+      <p class="mt-4 text-lg text-muted">
+        Most scheduling software was built for 500-nurse systems and scaled down. We started with a 20-bed hospital in
+        mind, where the person who answers that call may also be the charge nurse, track compliance and build the next
+        schedule in Excel.
+      </p>
+      <p class="mt-4 text-lg text-muted">
+        Every minute on the phone takes time away from the floor, and when the same nurses keep picking up nights, they
+        notice. For a callout, we send a ranked shortlist of qualified nurses. The manager chooses who to contact and
+        makes the call.
       </p>
     </div>
   </section>
@@ -159,7 +160,7 @@ const aboutBreadcrumbSchema = {
   </section>
 
   <!-- Founders -->
-  <section class="bg-white">
+  <section class="bg-white scroll-mt-[72px]" id="founders">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
       <div class="mx-auto mb-12 max-w-2xl text-center">
         <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">The team</p>
@@ -226,7 +227,6 @@ const aboutBreadcrumbSchema = {
           <a href="/contact" class="btn btn-primary"> Get your first schedule </a>
           <a href={ctaLink} class="btn-secondary-dark"> Book a call with our team </a>
         </div>
-        <p class="mt-6 text-sm text-gray-500">Simple process. Clear handoffs. Your final approval.</p>
       </div>
     </div>
   </section>

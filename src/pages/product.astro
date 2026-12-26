@@ -80,7 +80,7 @@ const softwareAppSchema = {
   <DarkHero
     badge="For 25-bed hospitals"
     title={'Next month\'s schedule <span class="text-sage">in minutes, not weekends</span>'}
-    subtitle="A fair schedule every cycle. Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses."
+    subtitle="Run scheduling in-house, with a fair schedule every cycle. Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses."
     actions={[
       { text: 'Try the interactive demo', href: '/simulator', variant: 'primary' },
       { text: 'Book a call with our team', href: ctaLink, variant: 'secondary' },
@@ -151,6 +151,29 @@ const softwareAppSchema = {
     </div>
   </section>
 
+  <!-- Jump links: a long page, most visitors want one part of it -->
+  <nav aria-label="On this page" class="border-b border-hairline bg-page">
+    <ul
+      class="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 py-4 text-sm font-semibold text-default sm:px-6 lg:px-8"
+    >
+      {
+        [
+          ['Watch it fill a week', '#demo'],
+          ['The three screens', '#tour'],
+          ['Nurse portal', '#portal'],
+          ['Setup', '#setup'],
+          ['Pricing', '#pricing'],
+        ].map(([label, href]) => (
+          <li>
+            <a href={href} class="hover:text-primary hover:underline hover:underline-offset-4">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
   <!-- PAS-lite: the spreadsheet this product replaces (problem/agitate, product voice) -->
   <section class="bg-page border-b border-hairline">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -187,6 +210,7 @@ const softwareAppSchema = {
 
   <!-- Solve: interactive demo moved up — on a self-serve page, the demo IS the argument -->
   <SchedulerDemoSection
+    id="demo"
     tagline=""
     title="Watch it fill a week"
     subtitle="A sample week fills under safety rules, right in your browser. No signup."
@@ -201,7 +225,7 @@ const softwareAppSchema = {
   <ProductFlow />
 
   <!-- See it work: rules set once, then three screens for every schedule, on sample data -->
-  <section class="bg-page">
+  <section class="bg-page scroll-mt-[72px]" id="tour">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -222,7 +246,7 @@ const softwareAppSchema = {
   </section>
 
   <!-- Nurse portal and manager screen: a leave request becomes an open shift -->
-  <section class="bg-sage/15">
+  <section class="bg-sage/15 scroll-mt-[72px]" id="portal">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -245,7 +269,7 @@ const softwareAppSchema = {
   </section>
 
   <!-- Guided setup: four-week visual timeline -->
-  <section class="bg-page">
+  <section class="bg-page scroll-mt-[72px]" id="setup">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -372,7 +396,7 @@ const softwareAppSchema = {
   </section>
 
   <!-- Pricing -->
-  <section class="bg-sage/15">
+  <section class="bg-sage/15 scroll-mt-[72px]" id="pricing">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Simple per-user pricing</h2>

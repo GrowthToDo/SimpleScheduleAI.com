@@ -1,73 +1,55 @@
 ---
 /**
- * ServiceFlow: what the service sends back, shown with the app's own screens (SERVICE mode).
- * The screens are static here: no client directive, so they render finished.
+ * ServiceFlow: the service in four steps, then what happens on a callout (SERVICE mode).
+ * Detail (the sample month, all 23 rules, the callout screen) lives on /how-it-works.
  */
-import SampleMonth from './tour/SampleMonth.svelte';
-import CalloutList from './tour/CalloutList.svelte';
-
-const checks = [
-  '10 hours of rest between shifts',
-  'A charge nurse where one is needed',
-  'Approved leave stays off',
-  'Weekends shared, with a limit',
+const steps = [
+  ['Send your roster', 'Your Excel file, time off and unit rules. No new accounts for your nurses.'],
+  [
+    'Our AI builds the draft',
+    'It fills your 12-hour day and night shifts, keeps rest between shifts and shares weekends across the team.',
+  ],
+  ['Our team checks it', 'Every draft is checked against 23 rules, then by a person, who flags any shift still open.'],
+  ['You approve', 'Ask for changes or give the go-ahead by email. Nothing posts without your approval.'],
 ];
-const card = 'overflow-hidden rounded-2xl border border-hairline bg-white';
 ---
 
 <section class="bg-sage/15">
   <div class="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16">
-    <h2 class="max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl" data-reveal>
-      You send the roster, we send back a checked schedule
-    </h2>
-
-    <div class={`mt-10 ${card}`} data-reveal>
-      <div class="px-4 pt-6 sm:px-6">
-        <h3 class="font-heading text-2xl font-semibold">Next month, filled fairly</h3>
-        <p class="mt-2 max-w-2xl text-lg text-muted">
-          Your own nurses first, with hours and weekends shared. Float and agency fill what is left.
-        </p>
-      </div>
-      <SampleMonth title="ICU, four weeks" />
+    <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+      <h2 class="max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+        You send the roster, we send back a checked schedule
+      </h2>
+      <a href="/how-it-works" class="font-semibold text-primary underline underline-offset-4">How it works</a>
     </div>
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-2" data-reveal>
-      <div class={`${card} p-4 sm:p-6`}>
-        <h3 class="font-heading text-2xl font-semibold">A short list when someone calls out</h3>
-        <p class="mt-2 text-lg text-muted">Up to 3 eligible nurses in under two minutes. Agency is always last.</p>
-        <div class="mt-5"><CalloutList compact action={['Choose', 'Your pick']} /></div>
-      </div>
-      <div class={`${card} flex flex-col p-4 sm:p-6`}>
-        <h3 class="font-heading text-2xl font-semibold">Checked twice before you see it</h3>
-        <p class="mt-2 text-lg text-muted">First against 23 rules, then by a person on our scheduling team.</p>
-        <ul class="mt-5 divide-y divide-[rgb(26_35_50/0.12)] border-y border-hairline">
-          {
-            checks.map((c) => (
-              <li class="flex items-center gap-3 py-3">
-                <span class="grid h-5 w-5 shrink-0 place-items-center rounded bg-primary text-white" aria-hidden="true">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                  </svg>
-                </span>
-                {c}
-              </li>
-            ))
-          }
-        </ul>
-        <a href="/how-it-works#compliance-rules" class="mt-4 font-semibold text-primary underline underline-offset-4"
-          >See all 23 rules</a
-        >
-      </div>
+    <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {
+        steps.map(([title, copy], i) => (
+          <li class="rounded-2xl border border-hairline bg-white p-6">
+            <span
+              class="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-semibold text-white"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <h3 class="mt-4 font-heading text-xl font-semibold">{title}</h3>
+            <p class="mt-2 text-muted">{copy}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-12 max-w-3xl" data-reveal>
+      <h3 class="font-heading text-2xl font-semibold sm:text-3xl">A nurse calls out. Who can take the shift?</h3>
+      <p class="mt-3 text-lg text-muted">
+        We send up to 3 eligible nurses in under two minutes, ranked with reasons. Your own nurses come first and agency
+        is always last. You choose who to call, and we send the updated schedule. If no one fits, we flag the gap and
+        your hospital decides how to cover it.
+      </p>
+      <a href="/simulator" class="mt-4 inline-block font-semibold text-primary underline underline-offset-4"
+        >Try a callout in the demo</a
+      >
     </div>
-    <p class="mt-6 text-center text-sm text-muted">Sample unit, names and hours. Nothing posts until you approve it.</p>
   </div>
 </section>

@@ -42,17 +42,19 @@ const ctaLink = 'https://cal.com/gautham-8bdvdx/30min';
   <section class="bg-page">
     <div class="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
       <div class="mb-10">
-        <p class="text-sm font-semibold uppercase tracking-widest text-primary mb-2">Talk to us</p>
-        <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-3">Contact</h1>
-        <p class="text-lg text-muted max-w-2xl">{metadata.description}</p>
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary mb-2">Contact</p>
+        <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-3">How does your unit schedule today?</h1>
+        <p class="text-lg text-muted max-w-2xl">
+          Tell us how you build the schedule now. A person replies within 24 hours with your onboarding plan and
+          timeline.
+        </p>
       </div>
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
         <div class="rounded-2xl border border-hairline bg-white p-6 dark:bg-slate-800 sm:p-8">
           <div class="mb-6">
             <h2 class="text-xl font-semibold">Get your first schedule</h2>
             <p class="mt-2 text-default">
-              Tell us about your unit and we will reply within 24 hours with your onboarding plan and timeline. If you
-              are not a fit, we will tell you quickly. Want a one-page overview to share internally? Just ask.
+              If you are not a fit, we will tell you quickly. Want a one-page overview to share internally? Just ask.
             </p>
           </div>
 
@@ -109,22 +111,20 @@ const ctaLink = 'https://cal.com/gautham-8bdvdx/30min';
             <p class="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               What to include in your message
             </p>
-            <ul class="mt-4 space-y-2">
+            <dl class="mt-4 space-y-4">
               {
                 [
-                  'Unit size and how many nurses work each 12-hour day and night shift',
-                  'How schedules are built today (Excel, paper, vendor tool)',
-                  'Rules that cause the most pain (coverage, overtime, fairness, time off)',
-                  'How often you publish schedules (weekly, biweekly, monthly)',
-                ].map((item) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-primary" />
-                    <span class="text-sm text-default">{item}</span>
-                  </li>
+                  ['Staffing', 'How many nurses work each 12-hour day and night shift?'],
+                  ['Routine', 'Do you use Excel, paper or software? How often do you post the schedule?'],
+                  ['Constraints', 'Which rules make coverage tricky? Think overtime, weekends and time off.'],
+                ].map(([label, prompt]) => (
+                  <div>
+                    <dt class="text-sm font-semibold text-default">{label}</dt>
+                    <dd class="mt-0.5 text-sm text-default/80">{prompt}</dd>
+                  </div>
                 ))
               }
-            </ul>
-            <p class="mt-4 text-sm text-muted">We will reply with a simple next step and a clear timeline.</p>
+            </dl>
           </div>
         </div>
       </div>
