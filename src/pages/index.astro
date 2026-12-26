@@ -7,8 +7,6 @@ import HeroStationBackdrop from '~/components/widgets/HeroStationBackdrop.astro'
 import PainStrip from '~/components/widgets/PainStrip.astro';
 import ServiceFlow from '~/components/widgets/ServiceFlow.astro';
 import SoftwareVsService from '~/components/widgets/SoftwareVsService.astro';
-import OnboardingStrip from '~/components/widgets/OnboardingStrip.astro';
-import BuiltForCAHs from '~/components/widgets/BuiltForCAHs.astro';
 import WeeklyPackage from '~/components/widgets/WeeklyPackage.astro';
 import RoleTabs from '~/components/widgets/RoleTabs.svelte';
 import FounderSection from '~/components/widgets/FounderSection.astro';
@@ -126,7 +124,7 @@ const faqSchema = {
 
     <Fragment slot="content">
       <p class="mt-3 text-center text-base text-default reveal-delay-3" data-reveal>
-        AI builds your schedule, our scheduling team checks it, you approve. No IT.
+        First schedule inside two weeks. Nothing to install.
         <a href="/how-it-works#files" class="ml-1 font-semibold text-primary underline underline-offset-4"
           >See a sample schedule</a
         >
@@ -204,18 +202,12 @@ const faqSchema = {
   </section>
 
   <!-- Category clarity: software vs service comparison -->
-  <SoftwareVsService classes={{ container: 'pt-12 md:pt-16' }} />
-
-  <!-- Getting started (objection: switching cost) -->
-  <OnboardingStrip classes={{ container: 'pb-12 md:pb-16' }} />
-
-  <!-- Built for CAHs -->
-  <BuiltForCAHs classes={{ container: 'py-12 md:py-16' }}>
-    <div slot="bg" class="absolute inset-0 bg-sage/15"></div>
-  </BuiltForCAHs>
+  <SoftwareVsService classes={{ container: 'py-12 md:py-16' }} />
 
   <!-- Founder Section -->
-  <FounderSection classes={{ container: 'pt-12 md:pt-16' }} />
+  <FounderSection classes={{ container: 'py-12 md:py-16' }}>
+    <div slot="bg" class="absolute inset-0 bg-sage/15"></div>
+  </FounderSection>
 
   <!-- FAQ -->
   <FAQs

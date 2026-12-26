@@ -1,0 +1,127 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import SchemaOrg from '~/components/common/SchemaOrg.astro';
+import DarkHero from '~/components/widgets/DarkHero.astro';
+import { FULL, OPEN } from '~/components/widgets/tour/sample-downloads.js';
+
+const metadata = {
+  title: 'Resources for Nurse Managers',
+  description:
+    'Free tools for small-hospital nurse scheduling: an Excel schedule template, a scheduling cost calculator, sample schedule files, an interactive demo and sourced staffing statistics.',
+};
+
+const tools = [
+  {
+    title: 'Free nurse schedule template',
+    text: 'A weekly Excel worksheet that checks coverage, overtime, rest and leave as you assign shifts.',
+    href: '/resources/nurse-schedule-template',
+  },
+  {
+    title: 'Scheduling cost calculator',
+    text: 'Put in your own overtime, agency and manager hours and see what scheduling costs you.',
+    href: '/roi',
+  },
+  {
+    title: 'Interactive demo',
+    text: 'Fill an ICU week, then work through a callout, a day-off request or a swap.',
+    href: '/simulator',
+  },
+  {
+    title: 'Rural nurse staffing statistics',
+    text: 'The numbers behind rural staffing, each with its source, plus the data to download.',
+    href: '/rural-hospital-nurse-staffing-statistics',
+  },
+];
+
+const reading = [
+  {
+    title: 'Critical Access Hospital scheduling',
+    text: 'How 25-bed hospitals handle nurse shifts, callout cover and Texas compliance without an IT department.',
+    href: '/critical-access-hospital-scheduling',
+  },
+  {
+    title: 'Nurse scheduling software',
+    text: 'What good software for a small hospital looks like, when self-serve tools fit and when a service is better.',
+    href: '/nurse-scheduling-software',
+  },
+  {
+    title: 'AI nurse scheduling',
+    text: 'What the AI works out, what it cannot judge, and how to check a draft before you post it.',
+    href: '/ai-nurse-scheduling',
+  },
+  { title: 'Blog', text: 'Coverage, scheduling rules and workload, written for nurse managers.', href: '/blog' },
+  { title: 'Articles', text: 'Policy and workforce news that affects small hospitals.', href: '/articles' },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://simplescheduleai.com' },
+    { '@type': 'ListItem', position: 2, name: 'Resources', item: 'https://simplescheduleai.com/resources' },
+  ],
+};
+
+const card = 'group block rounded-2xl border border-hairline bg-white p-6 transition-colors hover:border-primary/40';
+---
+
+<Layout metadata={metadata}>
+  <SchemaOrg slot="head" schema={[breadcrumbSchema]} />
+  <DarkHero
+    badge="Resources"
+    title="Tools for your next scheduling cycle"
+    subtitle="Start with a sample, check your numbers or try a staffing decision on a sample ICU roster."
+  />
+
+  <section class="bg-page">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Free tools</h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {
+          tools.map((t) => (
+            <a href={t.href} class={card}>
+              <h3 class="font-heading text-xl font-semibold group-hover:text-primary">{t.title}</h3>
+              <p class="mt-2 text-muted">{t.text}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-sage/15">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+        What does a finished schedule look like?
+      </h2>
+      <p class="mt-4 max-w-3xl text-lg text-muted">
+        Two sample packs from a sample ICU: a month where every shift is covered, and one where a night still has no
+        charge nurse and the manager summary says why. Each has the schedule PDF, the Excel workbook, the manager
+        summary and the change log.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href={FULL.zip} download class="btn-primary">Every shift covered (zip)</a>
+        <a href={OPEN.zip} download class="btn-secondary">One open shift (zip)</a>
+        <a href="/how-it-works#files" class="btn-tertiary">Preview the files</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-page">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Guides and reading</h2>
+      <ul class="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+        {
+          reading.map((r) => (
+            <li>
+              <a href={r.href} class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+                <span class="font-semibold group-hover:text-primary sm:w-80 sm:shrink-0">{r.title}</span>
+                <span class="text-muted">{r.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>

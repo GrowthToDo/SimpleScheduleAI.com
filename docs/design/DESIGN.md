@@ -47,8 +47,12 @@ unreachable; never required (check-blog WARNs only). Existing dark: code may rem
 - **Section bands:** those three pages alternate the ivory page with a soft green band, `bg-sage/15`,
   with `py-12 md:py-16`. Cards on a band are white. (`bg-primary/5` renders nothing: opacity modifiers
   work on `ink`, `ivory` and `sage` only.)
-- **Homepage:** short copy beside real app screens (`ServiceFlow`), then what changes by role
-  (`RoleTabs.svelte`). Say each thing once; detail belongs on `/how-it-works`.
+- **Homepage:** the service in four numbered steps plus a short callout paragraph (`ServiceFlow`, founder
+  2026-12-26: the four-week grid, callout screen and rule teaser left the home page), the four files, then
+  what changes by role (`RoleTabs.svelte`). Say each thing once; detail belongs on `/how-it-works`.
+- **Long pages:** `/how-it-works` and `/product` carry a row of jump links under the hero. On
+  `/how-it-works` the 23 rules show as two summaries with a "See all 23 rules" toggle; a link to
+  `#compliance-rules` opens it (founder 2026-12-26).
 - **Homepage motion:** the video under the headline (`StoryVideo`, silent until asked) and one moving
   piece below it, `HoursShift.svelte`, in the nurse manager tab. That one runs once, can be replayed, and
   holds still with reduced motion. The four sample files (`HomeFiles.svelte`)

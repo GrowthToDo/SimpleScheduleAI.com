@@ -54,8 +54,7 @@ const howItWorksBreadcrumbSchema = {
   <SchemaOrg slot="head" schema={[softwareAppSchema, howItWorksBreadcrumbSchema]} />
   <!-- Dark Hero -->
   <DarkHero
-    badge="Clear workflow. Predictable handoffs."
-    title="How it Works"
+    title="From your Excel roster to a schedule you can post"
     subtitle="Our AI builds your schedule. Our scheduling team checks every draft. Your manager approves. Scheduling drops from the 8 to 12 hours a week managers tell us it takes, to what we estimate is 1 to 2 hours of review."
     actions={[
       { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
@@ -63,8 +62,33 @@ const howItWorksBreadcrumbSchema = {
     ]}
   />
 
+  <!-- Jump links: the page is long, most visitors want one part of it -->
+  <nav aria-label="On this page" class="border-b border-hairline bg-page">
+    <ul
+      class="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-4 py-4 text-sm font-semibold text-default sm:px-6 lg:px-8"
+    >
+      {
+        [
+          ['A sample week', '#week'],
+          ['Files', '#files'],
+          ['Setup', '#setup'],
+          ['The 23 rules', '#compliance-rules'],
+          ['Callouts', '#callouts'],
+          ['If we slip', '#escalation'],
+          ['Questions', '#questions'],
+        ].map(([label, href]) => (
+          <li>
+            <a href={href} class="hover:text-primary hover:underline hover:underline-offset-4">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
   <!-- One week of the service, told once -->
-  <section class="bg-page">
+  <section class="bg-page scroll-mt-[72px]" id="week">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-3xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -100,7 +124,7 @@ const howItWorksBreadcrumbSchema = {
   </section>
 
   <!-- Setup: the objection scheduling software cannot answer -->
-  <section class="bg-page">
+  <section class="bg-page scroll-mt-[72px]" id="setup">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-3xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -112,30 +136,14 @@ const howItWorksBreadcrumbSchema = {
         </p>
       </div>
 
-      <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-0" data-reveal-group>
-        <div class="md:pr-12 lg:pr-16">
-          <h3 class="mb-4 font-heading text-xl font-semibold text-primary">What your team does</h3>
-          <ul class="divide-y divide-ink/10 border-t border-ink/10">
-            <li class="py-3.5 leading-relaxed text-default">Sends the staff roster you already keep, in Excel</li>
-            <li class="py-3.5 leading-relaxed text-default">
-              Answers questions about your unit rules once, in a kickoff call
-            </li>
-            <li class="py-3.5 leading-relaxed text-default">Reviews the first schedule and approves it</li>
-          </ul>
-          <p class="mt-4 text-sm text-muted">We configure your rules before your first cycle.</p>
-        </div>
-
-        <div class="md:border-l md:border-ink/10 md:pl-12 lg:pl-16">
-          <h3 class="mb-4 font-heading text-xl font-semibold">What your team never does</h3>
-          <ul class="divide-y divide-ink/10 border-t border-ink/10">
-            <li class="py-3.5 leading-relaxed text-default/80">Installs or maintains software</li>
-            <li class="py-3.5 leading-relaxed text-default/80">Trains staff on a new system</li>
-            <li class="py-3.5 leading-relaxed text-default/80">Assigns IT people to an integration or a go-live</li>
-          </ul>
-          <p class="mt-4 text-sm text-muted">
-            Scheduling software asks a hospital to run a rollout. We are not asking you to run anything.
-          </p>
-        </div>
+      <div class="mt-8 max-w-3xl" data-reveal>
+        <h3 class="mb-4 font-heading text-xl font-semibold text-primary">What your team does</h3>
+        <ol class="list-decimal space-y-3 pl-5 text-default marker:font-semibold marker:text-primary">
+          <li>Sends the staff roster you already keep, in Excel</li>
+          <li>Answers questions about your unit rules once, in a kickoff call</li>
+          <li>Reviews the first schedule and approves it</li>
+        </ol>
+        <p class="mt-4 text-sm text-muted">We configure your rules before your first cycle.</p>
       </div>
     </div>
   </section>
@@ -144,15 +152,16 @@ const howItWorksBreadcrumbSchema = {
   <ComplianceRules id="compliance-rules" classes={{ container: 'lg:px-8 py-12 md:py-16' }} />
 
   <!-- Callout workflow detail (the exception path) -->
-  <CalloutDetail classes={{ container: 'lg:px-8 py-12 md:py-16' }} />
+  <CalloutDetail id="callouts" classes={{ container: 'lg:px-8 py-12 md:py-16' }} />
 
   <!-- Escalation protocol: what happens when something goes wrong on our side -->
-  <EscalationPromise classes={{ container: 'lg:px-8 py-12 md:py-16' }}>
+  <EscalationPromise id="escalation" classes={{ container: 'lg:px-8 py-12 md:py-16' }}>
     <div slot="bg" class="absolute inset-0 bg-sage/15"></div>
   </EscalationPromise>
 
   <!-- FAQ -->
   <FAQs
+    id="questions"
     title="Questions about the process"
     items={[
       {

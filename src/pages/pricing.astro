@@ -11,12 +11,11 @@ const metadata = {
 
 const ctaLink = 'https://cal.com/gautham-8bdvdx/30min';
 
-// Retainer itemization: what the month buys, grouped so an administrator can
-// defend the renewal to their board. Groups: cycle runs / accountability /
-// changes included / paper trail.
+// Retainer itemization: what the month buys. Groups: schedule preparation /
+// callout support / changes included / records for your manager.
 const monthBuys = [
   {
-    title: 'The cycle runs',
+    title: 'Schedule preparation',
     items: [
       'AI-built schedule every cycle, checked by our scheduling team, approved by you',
       '23 scheduling rules checked automatically: 14 for safety, 9 for fairness',
@@ -24,9 +23,9 @@ const monthBuys = [
     ],
   },
   {
-    title: 'Someone is accountable',
+    title: 'Callout support',
     items: [
-      'Up to 3 ranked replacements, with reasons, when a nurse calls out or takes leave',
+      'Up to 3 ranked replacements, with reasons, when a nurse calls out or takes leave. Your manager contacts the nurse and confirms coverage',
       'A named contact with a written escalation protocol: coverage-blocking issues get a response within 1 hour in business hours, 3 hours after',
     ],
   },
@@ -38,9 +37,9 @@ const monthBuys = [
     ],
   },
   {
-    title: 'The paper trail',
+    title: 'Records for your manager',
     items: [
-      'A manager summary of what we did each cycle: schedules built, callouts covered, changes applied',
+      'A manager summary of what we did each cycle: schedules built, callouts reviewed, changes applied',
       'Hours past the 40-hour weekly FLSA overtime threshold flagged, and a change log of what changed and when',
       'Our team explains the records when a surveyor asks. They are not a CMS form or a PBJ export',
     ],
@@ -99,7 +98,7 @@ const pricingBreadcrumbSchema = {
   <DarkHero
     badge="One price per hospital, not per nurse."
     title="Simple pricing for Critical Access Hospitals"
-    subtitle="<strong class='text-ivory'>$1,000 a month</strong> for up to 20 nurses. <strong class='text-ivory'>$1,500 a month</strong> for 21 to 40, multi-unit rosters included. Rule changes, roster changes and callout shortlists are in the price. If a shift can't be covered, we reply within 1 hour in business hours, 3 hours after."
+    subtitle="Your roster size sets the rate. Both plans include the AI-built schedule, a check by our scheduling team and your manager's approval."
     actions={[{ text: 'Book a call with our team', href: ctaLink, variant: 'secondary' }]}
   />
 
@@ -130,15 +129,15 @@ const pricingBreadcrumbSchema = {
       </div>
 
       <p class="mt-6 text-center text-sm text-muted">
-        One price per hospital, billed monthly, cancel anytime. No per-nurse fees, no setup fees. If your roster size
-        changes, your plan adjusts at the next billing cycle. Rosters above 40 nurses or multi-facility groups,
-        <a href={ctaLink} class="text-primary underline">talk to us</a>.
+        Billed monthly. No setup or per-nurse fees. Cancel anytime. Roster changes take effect at the next billing
+        cycle. Above 40 nurses or more than one facility? <a href={ctaLink} class="text-primary underline">Talk to us</a
+        >.
       </p>
 
       <!-- What the month buys: retainer itemization -->
       <div class="mt-14">
-        <h2 class="font-heading text-2xl font-semibold">What the month buys</h2>
-        <p class="mt-2 text-muted">The checklist your administrator can put in front of the board at renewal.</p>
+        <h2 class="font-heading text-2xl font-semibold">What your hospital receives</h2>
+        <p class="mt-2 text-muted">Included with Core and Plus.</p>
         <div class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {
             monthBuys.map((group) => (
@@ -158,7 +157,7 @@ const pricingBreadcrumbSchema = {
         </div>
         <p class="mt-8 text-sm text-muted">
           Onboarding in 3 to 5 business days, no IT setup. The full escalation protocol, response times included, is
-          published on <a href="/how-it-works" class="text-primary underline">how it works</a>.
+          published on <a href="/how-it-works#escalation" class="text-primary underline">how it works</a>.
         </p>
       </div>
 
@@ -166,13 +165,12 @@ const pricingBreadcrumbSchema = {
       <div class="mt-12 border-t border-ink/10 pt-10 text-center">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">What it replaces</p>
         <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted dark:text-slate-300">
-          A nurse manager who spends <a href="/blog/nurse-manager-scheduling-time-breakdown" class="underline"
-            >8 to 12 hours a week</a
-          > building the schedule, working the callout phone tree, and tracking overtime is spending the equivalent of a
-          part-time salary on that work. At an illustrative $50/hr loaded rate, that is roughly $26,000 a year of leadership
-          time. That is time back for patient care, not cash off your budget, and we estimate 1 to 2 hours a week of review
-          remain. For overtime and agency costs, which are cash, try the
-          <a href="/roi" class="underline">cost calculator</a>.
+          Count manager time separately from overtime and agency spending. A nurse manager who spends
+          <a href="/blog/nurse-manager-scheduling-time-breakdown" class="underline">8 to 12 hours a week</a> on the schedule
+          is spending leadership time: at an illustrative $50 an hour, 10 hours a week is about $26,000 a year. That is time
+          back for patient care, not cash off your budget, and we estimate 1 to 2 hours a week of review remain. Overtime
+          and agency are the cash costs, and the <a href="/roi" class="underline">cost calculator</a>
+          counts those.
         </p>
       </div>
     </div>

@@ -21,6 +21,7 @@ export const headerData = {
     {
       text: 'Resources',
       links: [
+        { text: 'All resources', href: getPermalink('/resources') },
         { text: 'Cost Calculator', href: getPermalink('/roi') },
         { text: 'Nurse Scheduling Software', href: getPermalink('/nurse-scheduling-software') },
         { text: 'AI Nurse Scheduling', href: getPermalink('/ai-nurse-scheduling') },

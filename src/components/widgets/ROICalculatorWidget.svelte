@@ -295,7 +295,7 @@
       <li>
         <p class="text-sm font-semibold text-gray-900">Turnover</p>
         <p class="mt-1 text-sm text-default">
-          Weekends and holidays are shared evenly, so the same few nurses don't carry them.
+          Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses.
         </p>
       </li>
     </ul>

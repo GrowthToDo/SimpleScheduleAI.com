@@ -117,16 +117,35 @@ const competencyLevels = [
     <p class="mt-4 text-lg text-ivory/70">{subtitle}</p>
   </div>
 
-  <!-- Rule detail: two editorial columns, hairline-divided, no icons or boxes -->
+  <!-- The two groups, summarised; the full list opens on request (founder 2026-12-26) -->
   <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-    {/* 14 Safety Rules */}
     <div>
       <h3 class="font-heading text-2xl font-semibold text-ivory">14 safety rules</h3>
       <p class="mt-2 text-ivory/70">
         A schedule can post short of staff, a charge nurse, Level 4+ RN cover or the patient ratio only when each open
         gap is named with a reason. Any other safety rule break blocks posting.
       </p>
-      <ul class="mt-6 divide-y divide-white/10 border-t border-white/10">
+    </div>
+    <div class="lg:border-l lg:border-white/10 lg:pl-16">
+      <h3 class="font-heading text-2xl font-semibold text-ivory">9 fairness rules</h3>
+      <p class="mt-2 text-ivory/70">
+        The schedule works toward these. When one cannot be met, it is flagged so you can decide.
+      </p>
+    </div>
+  </div>
+
+  <details id="all-rules" class="group mt-12 border-t border-white/10">
+    <summary
+      class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-ivory [&::-webkit-details-marker]:hidden"
+    >
+      See all 23 rules
+      <span
+        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 text-lg leading-none text-sage transition-transform duration-200 group-open:rotate-45"
+        aria-hidden="true">+</span
+      >
+    </summary>
+    <div class="grid gap-10 pb-6 lg:grid-cols-2 lg:gap-16">
+      <ul class="divide-y divide-white/10 border-t border-white/10">
         {
           complianceRules.map((item) => (
             <li class="py-3">
@@ -136,25 +155,19 @@ const competencyLevels = [
           ))
         }
       </ul>
+      <div class="lg:border-l lg:border-white/10 lg:pl-16">
+        <ul class="divide-y divide-white/10 border-t border-white/10">
+          {fairnessGoals.map((goal) => <li class="py-3 text-ivory/90">{goal}</li>)}
+        </ul>
+        <p class="mt-5 text-sage">
+          Each flag says what was missed, so you can approve or adjust before the schedule posts.
+        </p>
+      </div>
     </div>
-
-    {/* 9 Fairness Goals */}
-    <div class="lg:border-l lg:border-white/10 lg:pl-16">
-      <h3 class="font-heading text-2xl font-semibold text-ivory">9 fairness rules</h3>
-      <p class="mt-2 text-ivory/70">
-        The schedule works toward these. When one cannot be met, it is flagged so you can decide.
-      </p>
-      <ul class="mt-6 divide-y divide-white/10 border-t border-white/10">
-        {fairnessGoals.map((goal) => <li class="py-3 text-ivory/90">{goal}</li>)}
-      </ul>
-      <p class="mt-5 text-sage">
-        Each flag says what was missed, so you can approve or adjust before the schedule posts.
-      </p>
-    </div>
-  </div>
+  </details>
 
   <!-- Competency level definitions -->
-  <details class="group mt-12 border-y border-white/10">
+  <details class="group border-y border-white/10">
     <summary
       class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-ivory [&::-webkit-details-marker]:hidden"
     >
@@ -178,3 +191,10 @@ const competencyLevels = [
     </dl>
   </details>
 </WidgetWrapper>
+
+<script is:inline>
+  if (location.hash === '#compliance-rules' || location.hash === '#all-rules') {
+    const rules = document.getElementById('all-rules');
+    if (rules) rules.open = true;
+  }
+</script>
