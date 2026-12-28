@@ -37,7 +37,7 @@ metadata:
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-A nurse staffing coordinator organizes nurse schedules and helps fill open shifts. On a Sunday at a 25-bed Critical Access Hospital without a coordinator, the director of nursing (DON) may be the person calling replacements.
+A nurse staffing coordinator organizes nurse schedules and helps fill open shifts. On a Sunday at a 25-bed Critical Access Hospital without a coordinator, the nurse manager or the director of nursing (DON) may be the person calling replacements.
 
 ## What Does a Nurse Staffing Coordinator Do?
 
@@ -57,21 +57,21 @@ The staffing coordinator organizes the schedule, the nurse manager oversees the 
 | Nurse manager or DON | Approve staffing decisions and oversee the team | Decide how to handle an uncovered shift and approve overtime if needed. |
 | Charge nurse         | Lead the shift and assess patient needs         | Confirm the type of nurse needed and report changes in care needs.      |
 
-See [nurse manager vs charge nurse](/blog/nurse-manager-vs-charge-nurse).
+Our guide to the [nurse manager and charge nurse roles](/blog/nurse-manager-vs-charge-nurse) explains who builds the schedule between those two roles.
 
 ## Does a Critical Access Hospital Need a Staffing Coordinator?
 
-As of December 2026, federal Critical Access Hospital staffing rules set coverage requirements without requiring a dedicated staffing coordinator. The DON or a designated employee may prepare schedules.
+As of December 2026, federal Critical Access Hospital staffing rules set coverage requirements without requiring a dedicated staffing coordinator. The DON, a nurse manager or another designated employee may prepare schedules.
 
 Under [42 CFR §485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631), a registered nurse, clinical nurse specialist, or licensed practical nurse must be on duty whenever the hospital has one or more inpatients.
 
-Under [26 TAC §505.41(o)(1)(A)](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41), Texas hospital nursing services must be under a chief nursing officer who is a registered nurse. See [Critical Access Hospital scheduling](/critical-access-hospital-scheduling) for coverage requirements and check local policies with your compliance lead.
+Under [26 TAC §505.41(o)(1)(A)](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41), Texas hospital nursing services must be under a chief nursing officer who is a registered nurse. Our guide to [Critical Access Hospital scheduling](/critical-access-hospital-scheduling) covers the other coverage requirements. Check local policies with your compliance lead.
 
 ## When Should a Small Hospital Hire a Staffing Coordinator?
 
 If schedule preparation is the main problem, consider administrative support, software or an outside team first.
 
-From interviews with more than 30 nurse managers, we estimate scheduling takes 8 to 12 hours a week, averaged across a four-week cycle. See our [scheduling time breakdown](/blog/nurse-manager-scheduling-time-breakdown). The weekly hours are an interview estimate, not a measured time study.
+From interviews with more than 30 nurse managers, we estimate scheduling takes 8 to 12 hours a week, averaged across a four-week cycle. Our [scheduling time breakdown](/blog/nurse-manager-scheduling-time-breakdown) shows where those hours go. The weekly hours are an interview estimate, not a measured time study.
 
 For comparison, assume a full-time coordinator works 40 hours a week.
 
@@ -97,22 +97,22 @@ Record the following in a simple spreadsheet:
 3. Schedule changes after posting.
 4. Time from callout to confirmed coverage, especially overnight.
 5. Overtime and agency hours, with incentive pay recorded separately.
-6. Rule problems, such as short rest or too many consecutive shifts.
+6. Shifts that broke your scheduling rules, such as too little rest between shifts or too many shifts in a row.
 7. Weekend and holiday assignments per nurse.
 
 If the coordinator has time to update staff availability, unit rules and schedule changes, [in-house software](/nurse-scheduling-software) is a reasonable choice. If the hospital tries [outside scheduling support](/blog/managed-service-vs-scheduling-software), repeat the same seven measurements over two cycles with similar patient numbers, staffing needs and callouts. Compare the hours returned, overnight coverage time and weekend and holiday assignments.
 
 ## How Does SimpleScheduleAI Support a Staffing Coordinator?
 
-SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas Critical Access Hospitals. For a coordinator or DON, the service takes over drafting the schedule and ranking callout replacements. The hospital sends its roster, approved time off and unit rules. Our AI builds the draft schedule and checks it against 23 rules: 14 safety rules, such as rest between shifts and unit qualifications, and 9 fairness rules, such as how weekends and holidays are shared. Our scheduling team then reviews the draft and flags any shift still open.
+SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas Critical Access Hospitals. For a coordinator, nurse manager or DON, the service takes over drafting the schedule and ranking callout replacements. The hospital sends its roster, approved time off and unit rules. Our AI builds the draft schedule and checks it against 23 rules. The 14 safety rules cover matters such as rest between shifts and placing only nurses trained for the unit. The 9 fairness rules cover matters such as how weekends and holidays are shared. Our scheduling team then reviews the draft and flags any shift still open.
 
 When the hospital reports a callout, our team sends up to three eligible replacements, ranked with reasons. The hospital's own nurses come first, with those who can cover without overtime ahead of those who would go into overtime. Agency nurses always come last. The coordinator, manager or DON calls the chosen nurse and confirms coverage. We send back the updated schedule. Every change is logged with what changed and when.
 
-The hospital sets staffing levels, confirms unit qualifications and approves every schedule before it posts. If nobody fits an open shift, the hospital decides whether to use agency staff, offer incentive pay or adjust coverage safely. **We are not the right fit if you want us to replace the person on site who manages staffing, payroll and staff relations**. Nursing leaders keep hiring, discipline, timekeeping, competency records and conversations with nurses about fairness. See [how it works](/how-it-works).
+The hospital sets staffing levels, confirms which nurses are trained for each unit and approves every schedule before it posts. If nobody fits an open shift, the hospital decides whether to use agency staff, offer incentive pay or adjust coverage safely. **We are not the right fit if you want us to replace the person on site who manages staffing, payroll and staff relations**. Nursing leaders keep hiring, discipline, timekeeping, competency records and conversations with nurses about fairness. [How it works](/how-it-works) walks through a scheduling week, from the files you send to the schedule you approve.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 border-l-4 border-amber-500 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 mb-2">Our Take</p>
-  <p class="text-sm text-slate-800 leading-relaxed m-0">If scheduling is the main problem, I would keep it with the DON and get scheduling help before hiring a coordinator. If the hospital needs someone for agency contracts, payroll corrections and early-morning staffing calls, that person is still needed on site. Pay for outside scheduling help only if time returned goes to other necessary work, or if overnight callout coverage time and weekend and holiday distribution improve enough to justify the cost. Otherwise, keep scheduling in-house.</p>
+  <p class="text-sm text-slate-800 leading-relaxed m-0">If scheduling is the main problem, I would keep it with the DON or nurse manager and get scheduling help before hiring a coordinator. If the hospital needs someone for agency contracts, payroll corrections and early-morning staffing calls, that person is still needed on site. Pay for outside scheduling help only if time returned goes to other necessary work, or if overnight callout coverage time and weekend and holiday distribution improve enough to justify the cost. Otherwise, keep scheduling in-house.</p>
 </div>
 
 ## What to Do This Week
@@ -120,7 +120,7 @@ The hospital sets staffing levels, confirms unit qualifications and approves eve
 1. Name the person who prepares the schedule and who approves it.
 2. Name a backup for staffing calls when that person is off.
 3. Record the seven measures above for two schedule cycles.
-4. List the other tasks your coordinator or DON could do with any time saved.
+4. List the other tasks your coordinator, nurse manager or DON could do with any time saved.
 5. Compare hiring, software and outside support against that workload.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">

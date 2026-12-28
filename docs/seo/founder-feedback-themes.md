@@ -69,6 +69,8 @@ When a table carries derived numbers, put the working in the table itself: one r
 (Founder 2026-11-09, Texas Medicaid expansion article: "most expansion adults must show 80 hours a month of work or similar activity" in a Key Takeaway: "this sentence reads weird. what are expansion adults?" A policy term of art from the statute ("expansion adults", "the expansion group") used as if the reader knew it. Fixed by saying who they are every time: "adults who get Medicaid through an expansion", and by spelling out "similar activity". The phrase now fails check-blog.)
 (Founder 2026-11-06, CARE rule article: "How did we get Staff hours saved each year number in table? I didnt understand. In fact all the calculation should be shown in the table only"; and a KT line packing a share comparison and a per-hospital average into one breath was "not easy to understand".)
 (Founder 2026-10-15, fair schedule post: "Signing off two more nurses brings the share to about 7 in 10: I didn't understand this. How?"; on counting a half-time nurse as half: "Is this practical? This how it works in real life?"; "if senior nurses are getting leaves, why would they push back?")
+Our own product vocabulary counts as jargon too: "rule problems", "short rest" and "unit qualifications" are how we talk about the scheduler, not how a nurse manager talks about her week. Say what happened: "shifts that broke your scheduling rules, such as too little rest between shifts or too many shifts in a row", "nurses trained for the unit".
+(Founder 2026-12-28, staffing coordinator post: "Rule problems, such as short rest or too many consecutive shifts: this is language very specific to us, use language that readers can easily understand".)
 **The excerpt takes one step only.** Answer the title directly and keep the snippet concise; avoid vague consequences or unnecessary repetition. (Staffing coordinator, 2026-12-28.) Say who stops doing what, and what happens to the others. Leave the roster assumptions for the body. ("Too difficult to understand" on "On an example roster of 11 nurses, with two on every 12-hour shift, the third yes to 'no weekends' puts everyone else on every other weekend", 2026-12-21. Now: "letting three stop working weekends can leave the other eight working every other weekend".)
 
 **T5. Simple sentences. If the founder asks what a passage means, a reader is already lost.**
@@ -109,6 +111,10 @@ a post about a home health visit schedule and a nurse shift schedule fails.
 clear that we are talking about nurse schedule. Check this for the whole blog."
 Fixed to "your home health agency's visit schedule and your hospital's nurse shift
 schedule"; 16 sentences changed in the sweep.)
+
+**T31. At a small hospital, name every role that can do the job.**
+Scheduling, callouts and staffing calls at a Critical Access Hospital can sit with the nurse manager, the DON or another designated employee. Do not write as if the DON is the only one ("the DON may be the person calling replacements"); name the nurse manager too, unless a source or the founder's answer names one role on purpose.
+(Founder 2026-12-28, staffing coordinator post: "director of nursing (DON) may be the person calling replacements: not necessary, nurse manager can also do this".)
 
 **T22. A rule with an exception needs the exception spelled out, not compressed.**
 Check: any sentence of the form "X does not count against Y, and it works both
@@ -277,6 +283,8 @@ For a link-only approval, link existing words without adding or rewriting a sent
 if no honest anchor exists, ask before making a copy change (2026-12-28).
 ("Why is the hyperlink on medicare cert and not critical access hospitals here?")
 ("example roster" in "Take our example roster of 11 nurses" linked to the staffing guide: "why is the hyperlink on example roster? giving wrong sense", 2026-12-21. Link the name of the guide, not a noun inside the example.)
+Never end a passage with a bare "See [page]." sentence. Put the link in a sentence that tells the reader what the page gives them: "Our guide to the nurse manager and charge nurse roles explains who builds the schedule between those two roles"; "How it works walks through a scheduling week, from the files you send to the schedule you approve".
+(Founder 2026-12-28, staffing coordinator post, on "See nurse manager vs charge nurse" and "See how it works": "can be framed in better way".)
 
 **T15. Internal link count matches live siblings.**
 Count unique `/blog/` links here and in two or three live same-type posts.

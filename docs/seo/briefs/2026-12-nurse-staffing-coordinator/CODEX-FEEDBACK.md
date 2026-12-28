@@ -36,3 +36,14 @@ Reviewed by Claude on the founder's request. Your revision is commit 5364c24a; t
 - Record a founder instruction as a durable rule only in his words and scope. If you think it should apply more widely, propose that to him instead of writing it in.
 - When removing content turns a gate red, fix the content so the gate passes honestly. Do not add text whose only job is to satisfy the gate.
 - Rewording the founder's own answers: keep his meaning. If plain-language rules force a change, change the words, not what he said.
+
+## Founder live review (28 December 2026, after the restore)
+
+The founder read the live post and gave four points. Claude applied them, and the durable lessons are now in `docs/seo/founder-feedback-themes.md` (T4, T14 and the new T31). Read those before your next draft.
+
+1. **Hero image:** approved.
+2. **Don't name only the DON.** "The director of nursing (DON) may be the person calling replacements" was wrong by omission: at a small hospital the nurse manager can do this too. Every place that named only the DON now names the nurse manager as well (theme T31).
+3. **No bare "See [page]." sentences.** "See nurse manager vs charge nurse" and "See how it works" tell the reader nothing about why to click. Each link now sits in a sentence that says what the page gives them (theme T14).
+4. **No internal vocabulary.** "Rule problems, such as short rest or too many consecutive shifts" is how we talk about the scheduler, not how a nurse manager talks. It now reads "Shifts that broke your scheduling rules, such as too little rest between shifts or too many shifts in a row". "Unit qualifications" became "nurses trained for the unit" for the same reason (theme T4).
+
+The common thread: read every sentence as the DON or nurse manager would hear it. If a phrase only makes sense to someone who knows our product or our checklists, rewrite it in the reader's words.
