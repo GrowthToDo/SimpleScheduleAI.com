@@ -5,42 +5,42 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:14.933Z",
+      "checkedAt": "2026-12-28T08:47:28.059Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:15.223Z",
+      "checkedAt": "2026-12-28T08:47:28.338Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:16.223Z",
+      "checkedAt": "2026-12-28T08:47:30.177Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:16.236Z",
+      "checkedAt": "2026-12-28T08:47:30.203Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:16.236Z",
+      "checkedAt": "2026-12-28T08:47:30.203Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:16.236Z",
+      "checkedAt": "2026-12-28T08:47:30.203Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:16.237Z",
+      "checkedAt": "2026-12-28T08:47:30.205Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:43:16.238Z",
+      "checkedAt": "2026-12-28T08:47:30.205Z",
       "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
     }
   },
@@ -95,9 +95,7 @@
       "publishDate": "2026-12-28T00:00:00Z",
       "postType": "tofu",
       "observations": {
-        "undefinedTerms": [
-          "AI-native"
-        ],
+        "undefinedTerms": ["AI-native"],
         "mondayActions": [
           "Confirm who prepares and approves the schedule",
           "Assign backup coverage for staffing calls",

@@ -10,3 +10,8 @@
 - Full publish-gate all blocking rows green on release candidate; bespoke local photo warning expected, body 1 word above band (clarity first). Founder image eyeball, IndexNow and GSC are post-live review stages not yet marked.
 - Full script tests 185/185 before the local flag flip and again on the final release revision before push. Astro actual build 317 pages; no HTML escaped div, candidate and both links verified 200 on loopback; rendered mobile/desktop images inspected; full GEO readiness review in GEO-ANALYSIS.md and raw geo-evidence.json.
 - Approval scope: publish only this article, minimal two inbound links, associated manifest/docs/hero/plan row after live confirmation. No unrelated staged or untracked files, no paid APIs. Do not submit indexing before founder live review.
+
+## Live verification
+
+- Published via c54c54a7, verified public HTTP 200 at 14:19 IST on 28 December 2026. Live HTML SHA-256 b976a303ec35e0305f9a4309c4f1094b462b3a5a7bdb15cbac7b323d9c4bc49a; verified canonical, index/follow, 1 H1, BlogPosting/Organization/BreadcrumbList/FAQPage, final 23-rule and overnight coverage language, blocked example absent. Both sibling pages HTTP 200 and link present. Change-log reports one publish and both edits.
+- GitHub Actions run 52259775335: both build jobs succeeded, check failed solely on .publish/nurse-staffing-coordinator.json Prettier formatting. Corrected manifest formatting in the tracking commit; no source content changes. Final source SHA unchanged: 5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa. Post-live founder/Claude review and image eyeball pending; IndexNow/GSC submission intentionally withheld.
