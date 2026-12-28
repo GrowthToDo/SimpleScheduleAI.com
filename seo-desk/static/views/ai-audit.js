@@ -1,5 +1,5 @@
 // The monthly AI search check: one folded section on the AI visibility page. Ten fixed questions go to
-// Claude (the desk asks them), ChatGPT and Gemini (the founder asks them and pastes each answer).
+// Claude, six of them to ChatGPT and Gemini. The desk asks them all; an answer can also be pasted by hand.
 //
 // From the top: where this month stands, the one suggestion, wrong claims to correct, then one
 // assistant at a time with four separate counts for each question. Assistants are never added up.
@@ -41,7 +41,9 @@ const CSS = `
 .aa-form .select { width: 100%; max-width: 100%; font-weight: 400; }
 .aa-form .input { font-weight: 400; }
 .aa-form ol { margin: 6px 0 0; padding-left: 20px; font-size: 14px; }
+.aa-more { margin-top: 10px; }
 .aa-more > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+.aa-more > .aa-form { margin-top: 10px; }
 @media (max-width: 760px) {
   .aa-q > summary { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px; }
   .aa-head { display: none; }
@@ -306,7 +308,7 @@ function assistantPart(data, ctx, pick, again) {
   return h(
     'div',
     { class: 'aa' },
-    a.byHand ? pasteForm(a, ctx, pick, again) : claudeRun(data, ctx, again),
+    a.byHand ? askedPart(a, data, ctx, pick, again) : claudeRun(data, ctx, again),
     h(
       'div',
       {},
@@ -329,26 +331,25 @@ function assistantPart(data, ctx, pick, again) {
   );
 }
 
-function claudeRun(data, ctx, again) {
+// Where a run stands, with Stop while it is working and `start` (a button, or null) when it is not.
+function runPart({ run, who, idle, status, stop, start }, ctx, again) {
   const { h, api } = ctx;
   const line = h('p', { class: 'muted' });
   const say = (r) => {
     const failed = r.failed ? ` ${r.failed} did not finish.` : '';
     line.replaceChildren(
       r.running
-        ? `Claude is working: ${r.done} of ${r.total} answers saved.${failed}${r.question ? ` Now asking: "${r.question}"` : ''}`
+        ? `${who}: ${r.done} of ${r.total} answers saved.${failed}${r.question ? ` Now asking: "${r.question}"` : ''}`
         : r.stopped
           ? `It stopped after ${r.done} of ${r.total}. ${r.stopped}`
-          : data.left
-            ? `${data.left} of 50 answers still to ask this month.`
-            : 'All 50 answers are in for this month.'
+          : idle
     );
   };
   const follow = async () => {
     // The page draws in the background first; a panel no longer on screen stops asking.
     if (!line.isConnected) return;
     try {
-      const r = await api.get('/api/ai-audit/status');
+      const r = await api.get(status);
       if (!r.running) return void (await again());
       say(r);
     } catch {
@@ -356,27 +357,28 @@ function claudeRun(data, ctx, again) {
     }
     setTimeout(follow, 4000);
   };
-  say(data.run);
-  if (data.run.running) {
-    const t = setTimeout(follow, 3000);
-    t?.unref?.(); // under node (the tests) a waiting timer must not hold the process open
-    return h(
-      'div',
-      {},
-      line,
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'btn btn-small',
-          onclick: () => send(ctx, '/api/ai-audit/stop', {}, null, async () => {}),
-        },
-        'Stop'
-      )
-    );
-  }
-  if (!data.claude.available) return h('div', {}, muted(h, data.claude.reason));
-  if (!data.left) return h('div', {}, line);
+  say(run);
+  if (!run.running) return h('div', {}, line, start);
+  const t = setTimeout(follow, 3000);
+  t?.unref?.(); // under node (the tests) a waiting timer must not hold the process open
+  return h(
+    'div',
+    {},
+    line,
+    h(
+      'button',
+      { type: 'button', class: 'btn btn-small', onclick: () => send(ctx, stop, {}, null, async () => {}) },
+      'Stop'
+    )
+  );
+}
+
+const startButton = (h, label, onclick) =>
+  h('button', { type: 'button', class: 'btn btn-primary btn-small', onclick }, label);
+
+function claudeRun(data, ctx, again) {
+  const { h } = ctx;
+  if (!data.run.running && !data.claude.available) return h('div', {}, muted(h, data.claude.reason));
   const start = async () => {
     const yes = await ctx.confirmBox({
       title: 'Ask Claude the ten questions?',
@@ -387,11 +389,56 @@ function claudeRun(data, ctx, again) {
     });
     if (yes) await send(ctx, '/api/ai-audit/run', { confirm: true }, 'Claude has started.', again);
   };
+  return runPart(
+    {
+      run: data.run,
+      who: 'Claude is working',
+      idle: data.left ? `${data.left} of 50 answers still to ask this month.` : 'All 50 answers are in for this month.',
+      status: '/api/ai-audit/status',
+      stop: '/api/ai-audit/stop',
+      start: data.left ? startButton(h, 'Ask Claude', start) : null,
+    },
+    ctx,
+    again
+  );
+}
+
+// ChatGPT and Gemini: one button for both, with pasting by hand folded under it.
+function askedPart(a, data, ctx, pick, again) {
+  const { h } = ctx;
+  const s = data.service;
+  const form = pasteForm(a, ctx, pick, again);
+  if (!s) return form; // the desk has not been restarted yet
+  const start = async () => {
+    const yes = await ctx.confirmBox({
+      title: 'Ask ChatGPT and Gemini?',
+      body:
+        `The desk will ask for ${s.left} answers through DataForSEO, as a visitor in the United States who is not signed in. Your own accounts are not used. It takes a few minutes.\n\n` +
+        `It costs about ${s.cost} from your DataForSEO balance. You can stop it at any time: answers already being asked are still paid for and saved.`,
+      confirmLabel: 'Ask them',
+    });
+    if (yes) await send(ctx, '/api/ai-audit/ask', { confirm: true }, 'ChatGPT and Gemini are being asked.', again);
+  };
   return h(
     'div',
     {},
-    line,
-    h('button', { type: 'button', class: 'btn btn-primary btn-small', onclick: start }, 'Ask Claude')
+    runPart(
+      {
+        run: s.run,
+        who: 'Asking ChatGPT and Gemini',
+        idle: s.left
+          ? `${s.left} of ${s.total} answers still to ask this month, about ${s.cost}.`
+          : `All ${s.total} answers are in for this month.`,
+        status: '/api/ai-audit/asked',
+        stop: '/api/ai-audit/ask-stop',
+        start: s.left ? startButton(h, 'Ask ChatGPT and Gemini', start) : null,
+      },
+      ctx,
+      again
+    ),
+    s.left && !s.run.running
+      ? h('details', { class: 'aa-more' }, h('summary', {}, 'Or paste an answer you asked for yourself'), form)
+      : null
   );
 }
 

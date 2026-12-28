@@ -1,5 +1,5 @@
 // The cleaner of the monthly AI search check. It turns one answer (pasted from ChatGPT or Gemini, or
-// the output of a Claude run) into five fields and forgets the rest:
+// the output of a Claude run, or a reply of DataForSEO) into five fields and forgets the rest:
 //
 //   {model, searches, retrieved, cited, text}
 //
@@ -13,6 +13,7 @@
 //
 //   cleanPaste(text, {question})   a paste; throws an error with `pasteError` and a fixed sentence
 //   readClaudeStream(out)          a Claude run's stream-json output, or null when it is not an answer
+//   readService(reply, assistant)  a DataForSEO reply for ChatGPT or Gemini, or null when it is no answer
 //   cleanUrl(u), cleanText(s)      one address, one piece of text
 //
 // Errors carry fixed sentences only: nothing from the paste is ever repeated in one.
@@ -311,5 +312,33 @@ export function readClaudeStream(out) {
     retrieved: shown === answered ? cleanUrls(retrieved) : null,
     cited: cleanUrls(linksIn(result.result)),
     text: cleanText(result.result),
+  };
+}
+
+// ---------------------------------------------------------------- a DataForSEO reply
+
+// The answer as the app shows it, less what nobody says in it: pictures and their captions, a source tag
+// (a link whose words are only an address), the follow up buttons under a Gemini answer, and the
+// backslashes that keep a dollar sign plain.
+const PICTURE = /!\[[^\]]*\]\([^)]*\)/g;
+const SOURCE_TAG = /\(?\[(?:[a-z0-9-]+\.)+[a-z]{2,}\]\([^)]*\)\)?/gi;
+const BUTTON = /^.+ -> .+$/gm;
+
+export function readService(reply, assistant) {
+  const task = reply?.tasks?.[0];
+  const r = task?.status_code === 20000 ? task.result?.[0] : null;
+  const raw = str(r?.markdown).replace(PICTURE, '');
+  if (!raw.trim()) return null;
+  const words = raw.replace(SOURCE_TAG, '').replace(/\\([$:~.()#+!|>-])/g, '$1');
+  const searches = cleanSearches(listOf(r.fan_out_queries).map(str));
+  const retrieved = cleanUrls(listOf(r.search_results).map((x) => str(x?.url)));
+  return {
+    model: cleanText(r.model, 60) || null,
+    // Gemini never shows these two, and ChatGPT only when it searched: "not available", not "none".
+    searches: searches.length ? searches : null,
+    retrieved: retrieved.length ? retrieved : null,
+    // The whole answer came back, so no link in it means none.
+    cited: cleanUrls([...listOf(r.sources).map((x) => str(x?.url)), ...linksIn(raw)]),
+    text: cleanText(assistant === 'gemini' ? words.replace(BUTTON, '') : words),
   };
 }

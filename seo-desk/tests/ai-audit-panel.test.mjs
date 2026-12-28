@@ -154,6 +154,58 @@ test('while Claude is working the panel shows how far it is and offers Stop', ()
   assert.equal(button(el, 'Ask Claude'), undefined);
 });
 
+const service = (over = {}) => ({
+  service: {
+    run: { running: false, total: 0, done: 0, failed: 0, stopped: null },
+    left: 24,
+    total: 24,
+    cost: '$0.10',
+    ...over,
+  },
+});
+
+test('one button asks ChatGPT and Gemini, and says what it costs before it asks', async () => {
+  for (const name of ['ChatGPT', 'Gemini']) {
+    const ctx = makeCtx();
+    const el = draw(dataOf([], {}, service()), ctx);
+    fireNow(button(el, name), 'click', {});
+    assert.match(textOf(el), /24 of 24 answers still to ask/);
+    await clickAsync(button(el, 'Ask ChatGPT and Gemini'));
+    await settle();
+    assert.match(ctx.calls[0][2], /about \$0\.10/);
+    assert.match(ctx.calls[0][2], /DataForSEO/);
+    assert.deepEqual(ctx.calls[1], ['post', '/api/ai-audit/ask', { confirm: true }]);
+  }
+});
+
+test('while ChatGPT and Gemini are being asked it shows how far it is; when all are in there is no button', () => {
+  const run = { running: true, total: 24, done: 7, failed: 1, stopped: null };
+  let el = draw(dataOf([], {}, service({ run })));
+  fireNow(button(el, 'ChatGPT'), 'click', {});
+  assert.match(textOf(el), /7 of 24 answers saved/);
+  assert.match(textOf(el), /1 did not finish/);
+  assert.ok(button(el, 'Stop'));
+  assert.equal(button(el, 'Ask ChatGPT and Gemini'), undefined);
+  el = draw(dataOf([], {}, service({ left: 0 })));
+  fireNow(button(el, 'Gemini'), 'click', {});
+  assert.match(textOf(el), /All 24 answers are in/);
+  assert.equal(button(el, 'Ask ChatGPT and Gemini'), undefined);
+});
+
+test('a run that stopped says why and can be carried on', () => {
+  const run = {
+    running: false,
+    total: 24,
+    done: 3,
+    failed: 3,
+    stopped: 'It failed three times in a row, so it stopped.',
+  };
+  const el = draw(dataOf([], {}, service({ run, left: 21 })));
+  fireNow(button(el, 'ChatGPT'), 'click', {});
+  assert.match(textOf(el), /stopped after 3 of 24.*three times in a row/);
+  assert.ok(button(el, 'Ask ChatGPT and Gemini'));
+});
+
 test('a paste goes out as plain text with its question, and the box is emptied at once', async () => {
   const ctx = makeCtx();
   const el = draw(dataOf([]), ctx);

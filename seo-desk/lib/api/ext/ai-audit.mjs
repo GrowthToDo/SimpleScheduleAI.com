@@ -1,10 +1,14 @@
 // The monthly AI search check on the AI visibility page. The questions, the counting and the rules are
-// in lib/ai-audit.mjs, the cleaner in lib/ai-audit-clean.mjs, the Claude runs in lib/ai-audit-run.mjs.
+// in lib/ai-audit.mjs, the cleaner in lib/ai-audit-clean.mjs, the Claude runs in lib/ai-audit-run.mjs,
+// ChatGPT and Gemini through DataForSEO in lib/ai-audit-service.mjs.
 //
 //   GET  /api/ai-audit              this month's view
 //   GET  /api/ai-audit/status       how far the Claude run is
 //   POST /api/ai-audit/run          {confirm: true}: ask Claude what is still missing this month
 //   POST /api/ai-audit/stop
+//   GET  /api/ai-audit/asked        how far the ChatGPT and Gemini run is
+//   POST /api/ai-audit/ask          {confirm: true}: ask ChatGPT and Gemini what is missing; costs money
+//   POST /api/ai-audit/ask-stop
 //   POST /api/ai-audit/paste?question=&assistant=&chat=   one answer as plain text; cleaned, then forgotten
 //   POST /api/ai-audit/remove       {id}: take one saved answer out
 //   POST /api/ai-audit/claim        {key, status}: 'wrong', 'not-wrong' or 'fixed'
@@ -23,11 +27,13 @@ import { cleanPaste } from '../../ai-audit-clean.mjs';
 import { assistantOf, auditView, claimKey, makeRun, questionOf } from '../../ai-audit.mjs';
 import { auditMonths, loadChoices, loadRuns, saveChoices, saveRuns } from '../../ai-audit-store.mjs';
 import { leftToAsk, makeRunner, newId } from '../../ai-audit-run.mjs';
+import { leftToAskService, makeAsker, priceOf, TOTAL } from '../../ai-audit-service.mjs';
+import { dollars } from '../../spend.mjs';
 
 const PASTE_MAX = 6 * 1024 * 1024; // a chat with its search results can be large
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
-export function view(model, { runner, find }) {
+export function view(model, { runner, asker, find }) {
   const month = monthOf(model.today);
   const months = auditMonths();
   const earlier = months
@@ -37,6 +43,7 @@ export function view(model, { runner, find }) {
   const state = loadChoices();
   const runs = loadRuns(month);
   const due = firstWorkingDay(month);
+  const toAsk = leftToAskService(runs).length;
   const v = auditView({
     month,
     runs,
@@ -57,12 +64,13 @@ export function view(model, { runner, find }) {
     today: model.today,
     run: runner.status(),
     left: leftToAsk(runs).length,
+    service: { run: asker.status(), left: toAsk, total: TOTAL, cost: dollars(priceOf(toAsk)) },
     claude: { available: Boolean(find()), reason: find() ? null : NOT_FOUND },
   };
 }
 
-export function makeAuditRoutes({ runner = makeRunner(), find = findClaude } = {}) {
-  const now = () => view(buildModel(), { runner, find });
+export function makeAuditRoutes({ runner = makeRunner(), asker = makeAsker(), find = findClaude } = {}) {
+  const now = () => view(buildModel(), { runner, asker, find });
   return [
     get('/api/ai-audit', now),
     get('/api/ai-audit/status', () => runner.status()),
@@ -77,7 +85,19 @@ export function makeAuditRoutes({ runner = makeRunner(), find = findClaude } = {
       runner.stop();
       return { ok: true };
     }),
+    get('/api/ai-audit/asked', () => asker.status()),
+    post('/api/ai-audit/ask', async (ctx) => {
+      if ((await bodyOf(ctx)).confirm !== true) throw bad('Say yes first: this costs money.');
+      const today = deskToday();
+      await asker.start(monthOf(today), today);
+      return asker.status();
+    }),
+    post('/api/ai-audit/ask-stop', () => {
+      asker.stop();
+      return { ok: true };
+    }),
     post('/api/ai-audit/paste', async (ctx) => {
+      if (asker.status().running) throw fail(409, 'The desk is asking right now. Paste after it has finished.');
       const question = questionOf(q(ctx, 'question'));
       const assistant = assistantOf(q(ctx, 'assistant'));
       const chat = q(ctx, 'chat');
@@ -160,7 +180,7 @@ export function makeAuditRoutes({ runner = makeRunner(), find = findClaude } = {
       const { action, page } = await bodyOf(ctx);
       if (action !== 'add' && action !== 'skip') throw bad('Say add or skip.');
       const model = buildModel();
-      const { month, suggestion: s } = view(model, { runner, find });
+      const { month, suggestion: s } = view(model, { runner, asker, find });
       if (s.state) throw fail(409, 'You have already decided on this month’s suggestion.');
       if (!s.page || s.page !== page) throw fail(409, 'The suggestion has changed. Reload the page.');
       if (action === 'add' && model.items?.[`plan-improve-${page}`]?.status === 'done')

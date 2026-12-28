@@ -16,7 +16,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 // ---------------------------------------------------------------- the questions and assistants
 
 // choice: the question asks what to buy or use, so an answer could recommend us.
-// claudeOnly: not asked by hand, which keeps the founder's monthly part to the six buyer questions.
+// claudeOnly: ChatGPT and Gemini get only the six buyer questions, which keeps the paid part small.
 // The last four are the frozen prompts of docs/seo/citation-shape-autopsy-2026-08.md, word for word.
 // Changing a question breaks the comparison with earlier months: add a new key instead.
 export const QUESTIONS = [
@@ -313,7 +313,9 @@ export function readAnswer(answer) {
     if (item && /^\s*(?:[-*+•]|\d+[.)])\s*\[[^\]]*\]\([^)]*\)\s*$/.test(raw)) continue;
     if (!text) continue;
     const bare = text.replace(/^(?:[-+•]|\d+[.)]|\|)\s*/, '').trim();
-    const leads = item ? leadNames(bare) : [];
+    // ChatGPT gives each choice as a name in bold on a line of its own, with its text below.
+    const alone = !item && /^\s*\*\*[^*]+\*\*:?\s*$/.test(raw);
+    const leads = item || alone ? leadNames(bare) : [];
     lines.push({
       text: bare,
       leads,
@@ -332,6 +334,7 @@ export function readAnswer(answer) {
   const claims = [];
   const refusedBy = refusals();
   let under = null; // the list line that opened a part about us
+  let headed = false; // the line before was a heading with only our name: the next one is about us
   for (const line of lines) {
     const { leads } = line;
     const part = refusedBy(line);
@@ -343,7 +346,8 @@ export function readAnswer(answer) {
       else (refused ? no : yes).add(name);
     if (under && !(line.item && (line.depth > under.depth || (under.numbered && !line.numbered)))) under = null;
     if (/^sources?\s*:/i.test(line.text)) continue;
-    const ourLine = leads.length === 1 && leads[0] === US;
+    const ourLine = (leads.length === 1 && leads[0] === US) || (headed && line.level === null && !leads.length);
+    headed = line.level !== null && leads.length === 1 && leads[0] === US;
     let ours = false; // the sentence before was about us and nobody else
     for (const s of sentences(line.text).map((x) => x.trim())) {
       const names = namesIn(s);
@@ -353,8 +357,12 @@ export function readAnswer(answer) {
       for (const name of picks.no) no.add(name);
       if (picks.unsure.includes(US)) doubts.add(s.slice(0, 300));
       if (picks.no.includes(US)) against.add(s.slice(0, 300));
-      // "(SimpleScheduleAI)" on its own is a source tag, not something said about us.
-      if (!/^\([^)]*\)\W*$/.test(s) && claims.length < 12 && (under || ours || names.includes(US)))
+      // Our name on its own, or "(SimpleScheduleAI)" as a source tag, says nothing about us.
+      if (
+        !/^(\([^)]*\)|simple ?schedule ?ai)\W*$/i.test(s) &&
+        claims.length < 12 &&
+        (under || ours || names.includes(US))
+      )
         claims.push({
           text: s.slice(0, 300),
           wrong: NEGATED.test(s) ? [] : WRONG.filter((w) => w.re.test(s)).map((w) => w.key),
@@ -380,7 +388,8 @@ export function settle(run, picks = {}) {
 // ---------------------------------------------------------------- one run
 
 // chat: 'temporary' (memory off) or 'normal' (his own account, with memory).
-export function makeRun({ kept, questionId, assistant, chat = 'temporary', today, id }) {
+// service: asked through DataForSEO, which answers for the United States and knows nobody.
+export function makeRun({ kept, questionId, assistant, chat = 'temporary', service = false, today, id }) {
   const q = questionOf(questionId);
   const personal = chat === 'normal';
   const kind = q.kind === 'diagnostic' ? 'diagnostic' : personal ? 'personalized' : 'neutral';
@@ -390,7 +399,7 @@ export function makeRun({ kept, questionId, assistant, chat = 'temporary', today
     date: today,
     assistant,
     model: kept.model,
-    location: null, // no assistant says which place it answered for
+    location: service ? 'United States' : null, // no assistant says which place it answered for
     memory: personal ? 'on' : 'off',
     searchMode: kept.searchMode ?? null,
     questionId,
@@ -405,8 +414,9 @@ export function makeRun({ kept, questionId, assistant, chat = 'temporary', today
     unsure,
     claims,
     // Our name in the FIRST search, before any result could have shown it: the chat may know the
-    // founder. The Claude runs have no memory at all, so it says nothing there.
-    setAside: assistant !== 'claude' && kind === 'neutral' && namesIn(kept.searches?.[0] ?? '').includes(US),
+    // founder. The Claude runs and the service have no memory at all, so it says nothing there.
+    setAside:
+      assistant !== 'claude' && !service && kind === 'neutral' && namesIn(kept.searches?.[0] ?? '').includes(US),
   };
 }
 
