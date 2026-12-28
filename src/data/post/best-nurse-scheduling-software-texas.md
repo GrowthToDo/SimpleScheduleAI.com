@@ -188,7 +188,7 @@ Setup is 100% remote and takes 3 to 5 business days. No IT involvement, no confi
 
 - Safety and fairness rules built into the scheduling logic from day one, no configuration required
 - 100% remote setup in 3 to 5 business days from an Excel roster upload
-- Callout coverage handled with a ranked, compliance-checked shortlist within minutes
+- Callout coverage handled with a ranked, compliance-checked shortlist from our team
 
 **Key limitations:**
 

@@ -125,13 +125,13 @@ What does not change is everything that depends on context the system cannot see
 
 ## Where Does AI Scheduling Have the Biggest Impact?
 
-The largest impact is not schedule construction. It is callout replacement, where AI scheduling turns a 20 to 30 minute manual scramble into a 2-minute ranked-list review. Consistent overtime enforcement and reduced construction time follow close behind. Fairness tracking and competency checks deliver steady but lower-magnitude gains because they prevent problems rather than recover visible hours.
+The largest impact is not schedule construction. It is callout replacement, where AI scheduling turns a 20 to 30 minute manual scramble into a ranked-list review. Consistent overtime enforcement and reduced construction time follow close behind. Fairness tracking and competency checks deliver steady but lower-magnitude gains because they prevent problems rather than recover visible hours.
 
 <div class="not-prose my-8 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6">
   <p class="text-center text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">Where AI Scheduling Helps Most, in Priority Order</p>
   <p class="text-center text-xs text-slate-500 dark:text-slate-400 mb-5">Practitioner prioritization from SimpleScheduleAI's work with Critical Access Hospitals. This is an operational judgment, not a ranking from a survey dataset.</p>
   <ol class="space-y-2 list-decimal list-inside text-sm text-slate-700 dark:text-slate-300">
-    <li><span class="font-semibold text-slate-900 dark:text-slate-100">Callout replacement ranking</span>, turns a 20 to 30 minute manual scramble into a 2-minute review.</li>
+    <li><span class="font-semibold text-slate-900 dark:text-slate-100">Callout replacement ranking</span>, turns a 20 to 30 minute manual scramble into a ranked-list review.</li>
     <li><span class="font-semibold text-slate-900 dark:text-slate-100">Consistent overtime enforcement</span>, flags thresholds before the schedule is posted.</li>
     <li><span class="font-semibold text-slate-900 dark:text-slate-100">Schedule construction time</span>, drops because rule-checking is automated.</li>
     <li><span class="font-semibold text-slate-900 dark:text-slate-100">Weekend and holiday fairness tracking</span>, prevents repeat unfair rotations.</li>
@@ -140,7 +140,7 @@ The largest impact is not schedule construction. It is callout replacement, wher
   </ol>
 </div>
 
-**Callout replacement ranking.** When a nurse calls out, an AI system generates a ranked list of available replacements cross-referenced against overtime thresholds and competency levels in under two minutes. The manual equivalent forces the nurse manager to check hours for each available nurse, verify credentials, and mentally rank the list while managing a patient floor. At a 25-bed CAH with multiple callout events most weeks, this is the single largest time recovery in the manager's week.
+**Callout replacement ranking.** When a nurse calls out, an AI system generates a ranked list of available replacements cross-referenced against overtime thresholds and competency levels. The manual equivalent forces the nurse manager to check hours for each available nurse, verify credentials, and mentally rank the list while managing a patient floor. At a 25-bed CAH with multiple callout events most weeks, this is the single largest time recovery in the manager's week.
 
 **Consistent overtime enforcement.** Traditional scheduling produces overtime surprises because no one can reliably track cumulative hours across a 14-day pay period while also building the grid. AI scheduling treats the [applicable FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) as a rule it checks in every schedule generation and every callout ranking, so the threshold is checked before an assignment is ever offered.
 
@@ -199,7 +199,7 @@ At a 25-bed hospital, traditional Excel scheduling costs the manager 8 to 12 hou
         <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="w-5 h-5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center shrink-0">2</span><span>AI builds the schedule, plus a lower-cost option when it saves</span></li>
         <li class="text-center text-slate-400 dark:text-slate-500 text-base leading-none">↓</li>
         <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="w-5 h-5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center shrink-0">3</span><span>Manager reviews + approves + posts</span></li>
-        <li class="text-center text-slate-500 text-xs leading-none mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 italic">Callouts: ranked shortlist surfaces in seconds</li>
+        <li class="text-center text-slate-500 text-xs leading-none mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 italic">Callouts: log it with our team, get a ranked shortlist</li>
       </ol>
     </div>
   </div>
@@ -321,7 +321,7 @@ One honest limitation: a managed AI scheduling service is not the right fit for 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">AI scheduling built for Critical Access Hospitals</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI applies constraint-aware scheduling to CAH nursing rosters, delivering a finished schedule inside two weeks and ranked callout replacements in under 2 minutes. Built to remove the computational scheduling burden from nurse managers who also take clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI applies constraint-aware scheduling to CAH nursing rosters, delivering a finished schedule inside two weeks and ranked callout replacements when a nurse calls out. Built to remove the computational scheduling burden from nurse managers who also take clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary px-6 py-3 text-white font-semibold transition-colors dark:bg-primary dark:hover:bg-primary/50">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

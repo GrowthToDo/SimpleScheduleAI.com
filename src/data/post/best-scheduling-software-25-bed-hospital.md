@@ -30,8 +30,8 @@ This guide compares 5 scheduling platforms specifically on fit for the 25-bed ro
 
 - A 25-bed hospital may run on a roster of 15 to 25 nurses across all units. Most enterprise scheduling software is engineered for rosters of 100-plus, which means the configuration burden does not scale down proportionally. How vendors signal those size floors is covered in [nurse scheduling software employee minimums](/blog/nurse-scheduling-software-minimum-employees).
 - The nurse manager at a 25-bed hospital may also take clinical shifts in addition to managing schedules. A tool that demands 8 to 12 hours per week of administrative scheduling time is not viable. That range is our own estimate from [more than 30 nurse manager interviews](/blog/nurse-manager-scheduling-time-breakdown).
-- Callout coverage is the highest-stakes daily task. With a pool of 15-25 nurses, a single callout can leave a shift without a charge-qualified nurse or short of the staff it needs. A ranked shortlist generated in under two minutes saves the manager from working down the roster by phone.
-- SimpleScheduleAI is purpose-built for 25-bed Critical Access Hospitals (CAHs). It handles draft scheduling, a ranked replacement list within two minutes of a callout, and a record of every schedule change as default behavior.
+- Callout coverage is the highest-stakes daily task. With a pool of 15-25 nurses, a single callout can leave a shift without a charge-qualified nurse or short of the staff it needs. A ranked shortlist of eligible nurses saves the manager from working down the roster by phone.
+- SimpleScheduleAI is purpose-built for 25-bed Critical Access Hospitals (CAHs). It handles draft scheduling, a ranked replacement list when a nurse calls out, and a record of every schedule change as default behavior.
 - For hospitals that prefer self-serve software, NurseGrid Manager is a self-serve scheduler for small teams, and its own pages name critical access hospitals. Aladtec is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. When I Work and Homebase are lower-cost general scheduling apps. Both document overtime warnings while you schedule, but neither documents hospital nursing rules such as a charge nurse on every shift.
 
 ## Table of Contents
@@ -68,7 +68,7 @@ Here is how the five platforms most commonly evaluated at 25-bed scale compare b
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-semibold text-primary align-top">SimpleScheduleAI</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Built for 25-bed CAHs</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Built for 25-bed CAHs; no CMS reports or PBJ files</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Ranked shortlist in 2 min</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Ranked shortlist from our team</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">$1,000 to $1,500 flat</td>
       </tr>
       <tr class="bg-slate-50 dark:bg-slate-800/40">
@@ -165,7 +165,7 @@ A 25-bed hospital has structurally different scheduling problems from a 200-bed 
 
 **Manager time savings:** A nurse manager at a 25-bed CAH who reclaims 8 hours per week from scheduling recovers 416 clinical hours per year. At an illustrative loaded rate of $55-70 per hour, that is $23,000-29,000 in recovered labor capacity annually. The scheduling tool needs to do this, not just assist with it.
 
-**Callout response speed:** At 25 beds, a single unexpected callout may not be absorbed by floating staff, because a small hospital may have no float pool. The manager needs a ranked shortlist of available replacements within two minutes, accounting for who is already at risk for overtime before they even pick up the phone.
+**Callout response speed:** At 25 beds, a single unexpected callout may not be absorbed by floating staff, because a small hospital may have no float pool. The manager needs a ranked shortlist of available replacements quickly, accounting for who is already at risk for overtime before they even pick up the phone.
 
 **Record of schedule changes:** No federal or Texas rule we found requires a log of schedule changes. Texas does require the nurse staffing committee to compare the staffing plan with actual staffing ([Texas Health and Safety Code 257.004](https://codes.findlaw.com/tx/health-and-safety-code/health-safety-sect-257-004/)). A change history is a practical way to answer what happened on a given night. A schedule edited in a spreadsheet keeps no history of who changed a shift, and software that logs every change keeps that answer on file. Our guide to the [nurse schedule audit trail](/blog/nurse-schedule-audit-trail) covers what to keep.
 
@@ -186,7 +186,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service designed from the star
 **Key advantages:**
 
 - Finished draft delivery: a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, so the manager reviews rather than building from scratch
-- Ranked replacement list: when a nurse calls out, the manager gets a shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out
+- Ranked replacement list: when a nurse calls out, the manager logs it with our team and gets a ranked shortlist. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out
 - Every schedule change is logged with what changed and when, and we can send you that record on request
 - Each nurse's hours are tracked against the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) by default
 - Excel-based roster upload, with onboarding in 3 to 5 business days and the first schedule inside two weeks
@@ -471,7 +471,7 @@ Most scheduling software solves for roster size. SimpleScheduleAI solves for the
 
 The service model is the structural difference. Rather than configuring software and maintaining it, the nurse manager at a 25-bed CAH sends a roster and preferences. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the manager approves one. In our [interviews with more than 30 nurse managers](/blog/nurse-manager-scheduling-time-breakdown), scheduling took 8 to 12 hours a week. Under the service, we estimate the manager's part is 1 to 2 hours a week of review.
 
-When a nurse calls out, the manager gets a ranked shortlist in under two minutes. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. The shortlist does not remove a nurse whose level is too low, so the final check stays with the person making the call. [Try the scheduling demo](/simulator).
+When a nurse calls out, the manager logs it with our team and gets a ranked shortlist. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. The shortlist does not remove a nurse whose level is too low, so the final check stays with the person making the call. [Try the scheduling demo](/simulator).
 
 Every schedule change is logged with what changed and when, and we can send you that record on request. The service does not produce CMS reports or PBJ files.
 
@@ -501,7 +501,7 @@ Some honest limitations. SimpleScheduleAI is not the right fit for hospitals ove
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Built specifically for 25-bed Critical Access Hospitals</p>
-    <p class="text-muted dark:text-slate-300 mt-1">AI builds your schedule, our scheduling team checks it, you approve. Callout shortlists in under 2 minutes, and a record of every change.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">AI builds your schedule, our scheduling team checks it, you approve. Ranked callout shortlists, and a record of every change.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

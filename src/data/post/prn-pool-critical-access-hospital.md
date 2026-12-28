@@ -138,7 +138,7 @@ When you ask a vendor about PRN support, ask about each row separately. A tool c
 
 SimpleScheduleAI is an AI-native nurse scheduling service: AI builds your schedule, our scheduling team checks it, you approve. The full cycle is on [how it works](/how-it-works). Each nurse's employment type, staff, per diem or agency, is part of the roster we set up at onboarding. Your PRN nurses never log in to anything.
 
-We track each PRN nurse's available dates from what your hospital sends us, including which PRN nurses have not sent theirs for the cycle. When the schedule is built, a PRN nurse is only placed on dates they offered; our [AI nurse scheduling](/ai-nurse-scheduling) guide explains how drafts are built. When a nurse calls out, you log it with our team and get a ranked shortlist in under two minutes, with straight-time candidates ahead of anyone who would go into overtime. You pick the nurse, and we update the schedule and send the corrected copy.
+We track each PRN nurse's available dates from what your hospital sends us, including which PRN nurses have not sent theirs for the cycle. When the schedule is built, a PRN nurse is only placed on dates they offered; our [AI nurse scheduling](/ai-nurse-scheduling) guide explains how drafts are built. When a nurse calls out, you log it with our team and get a ranked shortlist, with straight-time candidates ahead of anyone who would go into overtime. You pick the nurse, and we update the schedule and send the corrected copy.
 
 One honest limitation: we do not recruit, credential or orient PRN nurses. The pool is yours; we keep its dates and apply them. We also do not run a time clock or payroll.
 

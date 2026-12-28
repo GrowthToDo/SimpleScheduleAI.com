@@ -29,7 +29,7 @@ This guide compares 6 OnShift alternatives for a CAH that runs acute inpatient n
 
 - OnShift, a ShiftKey brand, was designed for long-term care and senior living workforce scheduling, and says so in its own words: "100% dedicated to the long-term post-acute care and senior living industry." Its caregiver engagement and shift-pickup model fits stable long-term care census patterns, which is a different operational model than acute care hospital nursing.
 - Before keeping OnShift, a Critical Access Hospital should ask three operational questions. How fast can a qualified replacement be confirmed during a callout? Does the schedule check hospital nursing rules, such as a charge nurse on every shift? And do those rules block a bad assignment, or only warn about it?
-- SimpleScheduleAI is the strongest alternative for a Texas Critical Access Hospital that wants the scheduling done for it. Every draft is checked against 14 safety rules, including charge coverage and ICU and ER competency, and callouts get a ranked shortlist in under two minutes with overtime risk shown.
+- SimpleScheduleAI is the strongest alternative for a Texas Critical Access Hospital that wants the scheduling done for it. Every draft is checked against 14 safety rules, including charge coverage and ICU and ER competency, and callouts get a ranked shortlist from our team with overtime risk shown.
 - For hospitals that want self-serve software, Aladtec fills open shifts by seniority and hours worked, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. SmartLinx, like OnShift, sells to senior care, and fits a hospital that also runs skilled nursing or assisted living beds.
 - QGenda is the right choice when the actual problem is consolidating physician and nursing scheduling onto one platform. UKG is the enterprise-tier option only when a parent health system mandates it and supplies the implementation resources.
 - General workforce tools such as [Deputy](/blog/deputy-alternatives-healthcare) and nurse-facing apps such as NurseGrid Manager solve narrower problems. Before relying on either as the primary scheduling system, ask each vendor to show how it handles charge coverage and skill mix.
@@ -166,7 +166,7 @@ SimpleScheduleAI runs on a different operating model from OnShift, a self-serve 
 
 **Key advantages:**
 
-- Callout shortlist in under two minutes, ranked so nurses who stay under 40 hours come first, with each nurse's competency level shown against the nurse who called out
+- Callout shortlist from our team, ranked so nurses who stay under 40 hours come first, with each nurse's competency level shown against the nurse who called out
 - Charge coverage, ICU and ER competency, and minimum rest are among the 14 safety rules checked on every draft before it reaches the nurse manager
 - Each nurse's running hours are tracked against the 40-hour weekly FLSA overtime threshold while the draft is built
 - Every schedule change is logged with what changed and when, and the record is available on request
@@ -444,7 +444,7 @@ The core difference is target environment and operating model. OnShift is a self
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Callout model</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Recommends replacements on work history, availability and cost</td>
-        <td class="py-3 text-primary">Ranked shortlist delivered in under 2 min</td>
+        <td class="py-3 text-primary">Ranked shortlist sent by our team</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Competency in callout</td>
@@ -504,7 +504,7 @@ For a hospital that is mostly acute care, the difference in what each product wa
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Built for what OnShift wasn't designed for</p>
-    <p class="text-muted dark:text-slate-300 mt-1">Ranked callout replacements in under two minutes, charge coverage and ICU and ER competency checked on every draft, and hours tracked against the 40-hour weekly FLSA overtime threshold. Built for Texas hospitals of 25 beds or fewer.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">Ranked callout replacements from our team, charge coverage and ICU and ER competency checked on every draft, and hours tracked against the 40-hour weekly FLSA overtime threshold. Built for Texas hospitals of 25 beds or fewer.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

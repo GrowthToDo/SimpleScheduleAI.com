@@ -228,11 +228,11 @@ Per diem scheduling has specific requirements that differ from full-time nurse s
 
 SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) designed for Critical Access Hospitals where per diem nurses are a structural component of the roster, not an exception. Per diem availability is tracked alongside full-time scheduling, including which PRN staff still owe their availability for the next cycle, and the system schedules and ranks against it. Replacement call lists cross-reference current-period hours against the 40-hour weekly FLSA overtime threshold before surfacing names. The nurse manager receives a list of available per diem nurses with nurses who would stay under overtime listed first.
 
-**Best for:** Critical Access Hospitals where per diem nurses fill a large share of weekly shift coverage and the nurse manager needs callout replacements identified in under two minutes with no manual overtime calculation.
+**Best for:** Critical Access Hospitals where per diem nurses fill a large share of weekly shift coverage and the nurse manager needs a ranked list of callout replacements with no manual overtime calculation.
 
 **Key advantages:**
 
-- Ranked replacement list generated in under two minutes, cross-referenced against FLSA overtime accumulation for each per diem nurse
+- Ranked replacement list from our team when a nurse calls out, cross-referenced against FLSA overtime accumulation for each per diem nurse
 - Per diem availability is maintained centrally, not through nurse self-reporting alone, reducing the lag between availability changes and scheduler visibility
 - Per diem shifts filled through a callout are recorded in the same audit trail as scheduled shifts, so the shift record lives in one place
 - Unit competency requirements are checked before a per diem placement is confirmed, so a nurse not cleared for that unit does not reach the confirmation step

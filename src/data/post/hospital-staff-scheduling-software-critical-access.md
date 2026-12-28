@@ -144,7 +144,7 @@ The honest version: if you have a dedicated scheduler or protected admin time an
 
 ## How Does SimpleScheduleAI Fit a Critical Access Hospital?
 
-SimpleScheduleAI is an AI-native, human-verified nurse scheduling service built specifically for Texas Critical Access Hospitals. The nurse manager submits a roster in Excel, the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our scheduling team checks them inside two weeks, she approves one, and the AI surfaces a ranked callout replacement list in under two minutes when a nurse calls out. Every schedule change is logged. See [how the process works](/how-it-works).
+SimpleScheduleAI is an AI-native, human-verified nurse scheduling service built specifically for Texas Critical Access Hospitals. The nurse manager submits a roster in Excel, the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our scheduling team checks them inside two weeks, she approves one, and when a nurse calls out, our team sends a ranked callout replacement list. Every schedule change is logged. See [how the process works](/how-it-works).
 
 It is not the right fit for every hospital, and the limitation matters. SimpleScheduleAI does not include a nurse-facing self-service mobile app for shift swaps or availability submission, and real-time direct schedule edits route through the service rather than happening instantly in a self-service interface. A hospital that requires nurse self-service or instant manager-side edits should evaluate self-serve platforms first.
 
@@ -190,7 +190,7 @@ Related operational guides: [How Small Rural Hospitals Without an IT Department 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Hospital staff scheduling, run for you</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI's AI builds your nurse schedules and our team checks them, records every schedule change in an audit trail, and delivers ranked callout replacement lists in under 2 minutes. Built for Texas Critical Access Hospitals with only limited IT and a nurse manager who also takes clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI's AI builds your nurse schedules and our team checks them, records every schedule change in an audit trail, and sends ranked callout replacement lists. Built for Texas Critical Access Hospitals with only limited IT and a nurse manager who also takes clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
