@@ -288,7 +288,7 @@
       <li>
         <p class="text-sm font-semibold text-gray-900">Agency</p>
         <p class="mt-1 text-sm text-default">
-          When someone calls out, you get a ranked list in under two minutes. Your own nurses come first. Agency comes
+          When someone calls out, log it with us and you get a ranked list within 1 hour in business hours and 3 hours after hours. Your own nurses come first. Agency comes
           last.
         </p>
       </li>
