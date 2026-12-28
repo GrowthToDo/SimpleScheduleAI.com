@@ -152,13 +152,21 @@ record the calls made and what was discussed." The system logs escalation STEPS;
 the four fields were who you called and what they said, which nothing captures.
 The inventory line was accurate; the leap from it was not.)
 
-**T6. Educational blogs are vendor-neutral, not a product pitch.**
-Founder 2026-12-28: no app or product discussion in educational blogs. Remove
-product-feature sections, service promises and sales copy from the editorial
-body; explain the reader's options, decision criteria and hospital responsibilities
-without vendor-specific claims. Retain ordinary source attribution, author bio,
-required site links and the existing standard navigation CTA only; no added sales
-claims. Explicitly approved vendor comparisons have their own rules (T18).
+**T6. Educational posts mention us only as attribution, plus one service section.**
+Founder 2026-12-28, corrected the same day: "remove product claims" means the
+self-serve app (product mode: /product, the per-user price, app features sold as
+software). It does NOT mean the service. An educational post keeps its one
+sanctioned "How SimpleScheduleAI ..." section near the end and the standard CTA
+with its free-assessment line. That section describes only the service, in
+service-mode wording from the capability inventory and the facts dossier: our AI
+builds the draft, our team checks it, the hospital approves it, the callout
+shortlist our team sends, and what stays with the hospital. Engine facts the
+service delivers (the 23 rules, the ranked callout list) count as service claims.
+No app features, app prices or self-serve setup. When the scope of a removal
+instruction is unclear, ask before removing more than was named.
+(Codex, staffing coordinator post, 2026-12-28: asked to remove product claims, it
+deleted the whole service section and the free-assessment line, and rewrote this
+theme to ban service content from every educational post.)
 "Our interviews" beats the company name. The opening
 (excerpt, Key Takeaways, intro) names neither us nor a competitor unless the post
 is about that vendor: the reader came for the topic, not a pitch.
