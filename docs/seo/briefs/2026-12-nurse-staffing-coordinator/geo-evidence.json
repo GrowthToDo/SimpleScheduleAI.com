@@ -1,144 +1,273 @@
 {
-  "url": "http://127.0.0.1:4359/blog/nurse-staffing-coordinator/",
+  "url": "http://127.0.0.1:51524/blog/nurse-staffing-coordinator/",
+  "sourceSha": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12",
   "httpStatus": 200,
-  "sourceSha": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa",
-  "httpSha": "f9f14576f50f0cfed48cc6b327e688634fac54cd5d4e83f76fa449211f4eb41b",
-  "buildSha": "f9f14576f50f0cfed48cc6b327e688634fac54cd5d4e83f76fa449211f4eb41b",
-  "escapedDiv": false,
-  "passages": [
-    {
-      "title": "Key Takeaways",
-      "first": 103,
-      "block": 103
-    },
-    {
-      "title": "Table of Contents",
-      "first": 53,
-      "block": 88
-    },
-    {
-      "title": "What Does a Nurse Staffing Coordinator Do?",
-      "first": 17,
-      "block": 69
-    },
-    {
-      "title": "How Does a Staffing Coordinator Differ From a Nurse Manager?",
-      "first": 32,
-      "block": 96
-    },
-    {
-      "title": "Does a Critical Access Hospital Need a Staffing Coordinator?",
-      "first": 28,
-      "block": 90
-    },
-    {
-      "title": "When Should a Small Hospital Hire a Staffing Coordinator?",
-      "first": 16,
-      "block": 184
-    },
-    {
-      "title": "How Can a Hospital Measure the Need for Scheduling Support?",
-      "first": 11,
-      "block": 129
-    },
-    {
-      "title": "How Does SimpleScheduleAI Support a Staffing Coordinator?",
-      "first": 69,
-      "block": 297
-    },
-    {
-      "title": "What to Do This Week",
-      "first": 50,
-      "block": 78
-    },
-    {
-      "title": "Frequently Asked Questions",
-      "first": 12,
-      "block": 130
-    },
-    {
-      "title": "Sources",
-      "first": 34,
-      "block": 82
-    }
-  ],
+  "httpSha": "34fdf71b3bc34192b9092cf608d3ac2e61a8d8803d46900e27a72969e40ad380",
+  "buildSha": "34fdf71b3bc34192b9092cf608d3ac2e61a8d8803d46900e27a72969e40ad380",
   "devices": [
     {
-      "label": "desktop",
-      "documentWidth": 1280,
+      "name": "desktop",
+      "width": 1280,
       "scrollWidth": 1280,
-      "tables": [
+      "title": "The Nurse Staffing Coordinator at a Critical Access Hospital — SimpleScheduleAI",
+      "description": "At a 25-bed hospital, building the nurse roster and arranging callout coverage may take only part of a full-time nurse staffing coordinator's week.\n",
+      "canonical": "https://simplescheduleai.com/blog/nurse-staffing-coordinator",
+      "robots": "index,follow",
+      "h1": [
+        "The Nurse Staffing Coordinator at a Critical Access Hospital"
+      ],
+      "schema": [
+        "Organization",
+        "BlogPosting",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "headings": [
+        "Key Takeaways",
+        "Table of Contents",
+        "What Does a Nurse Staffing Coordinator Do?",
+        "How Does a Staffing Coordinator Differ From a Nurse Manager?",
+        "Does a Critical Access Hospital Need a Staffing Coordinator?",
+        "When Should a Small Hospital Hire a Staffing Coordinator?",
+        "How Can a Hospital Measure the Need for Scheduling Support?",
+        "Which Staffing Decisions Stay With the Hospital?",
+        "What to Do This Week",
+        "Frequently Asked Questions",
+        "Sources"
+      ],
+      "passages": [
+        {
+          "heading": "Key Takeaways",
+          "first": 103,
+          "words": 103
+        },
+        {
+          "heading": "Table of Contents",
+          "first": 60,
+          "words": 95
+        },
+        {
+          "heading": "What Does a Nurse Staffing Coordinator Do?",
+          "first": 17,
+          "words": 75
+        },
+        {
+          "heading": "How Does a Staffing Coordinator Differ From a Nurse Manager?",
+          "first": 32,
+          "words": 107
+        },
+        {
+          "heading": "Does a Critical Access Hospital Need a Staffing Coordinator?",
+          "first": 28,
+          "words": 90
+        },
+        {
+          "heading": "When Should a Small Hospital Hire a Staffing Coordinator?",
+          "first": 16,
+          "words": 177
+        },
+        {
+          "heading": "How Can a Hospital Measure the Need for Scheduling Support?",
+          "first": 11,
+          "words": 135
+        },
+        {
+          "heading": "Which Staffing Decisions Stay With the Hospital?",
+          "first": 29,
+          "words": 138
+        },
+        {
+          "heading": "What to Do This Week",
+          "first": 54,
+          "words": 81
+        },
+        {
+          "heading": "Frequently Asked Questions",
+          "first": 12,
+          "words": 135
+        },
+        {
+          "heading": "Sources",
+          "first": 36,
+          "words": 84
+        }
+      ],
+      "table": [
         {
           "width": 720,
           "scroll": 720
         }
       ],
-      "hero": {
-        "src": "http://127.0.0.1:4359/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo_Z21n7ea.webp",
-        "loaded": true,
-        "alt": "If a director of nursing spends only part of the week on scheduling, hiring a full-time nurse staffing coordinator may leave hours to fill. Consider the rest of the staffing work before adding a position.\n",
-        "width": 900
-      },
-      "bodyHasText": true
+      "noProductSection": true,
+      "images": [
+        {
+          "loaded": true,
+          "src": "/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo.webp"
+        },
+        {
+          "loaded": false,
+          "src": "https://images.unsplash.com/photo-1691139601099-932c01ec198b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+        },
+        {
+          "loaded": false,
+          "src": "https://images.unsplash.com/photo-1584982751601-97dcc096659c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+        },
+        {
+          "loaded": false,
+          "src": "https://images.unsplash.com/photo-1700832082200-af7deeb63d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+        },
+        {
+          "loaded": true,
+          "src": "/_astro/rural-texas-02.DVxraezH.webp"
+        }
+      ]
     },
     {
-      "label": "mobile",
-      "documentWidth": 390,
+      "name": "mobile",
+      "width": 390,
       "scrollWidth": 390,
-      "tables": [
+      "title": "The Nurse Staffing Coordinator at a Critical Access Hospital — SimpleScheduleAI",
+      "description": "At a 25-bed hospital, building the nurse roster and arranging callout coverage may take only part of a full-time nurse staffing coordinator's week.\n",
+      "canonical": "https://simplescheduleai.com/blog/nurse-staffing-coordinator",
+      "robots": "index,follow",
+      "h1": [
+        "The Nurse Staffing Coordinator at a Critical Access Hospital"
+      ],
+      "schema": [
+        "Organization",
+        "BlogPosting",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "headings": [
+        "Key Takeaways",
+        "Table of Contents",
+        "What Does a Nurse Staffing Coordinator Do?",
+        "How Does a Staffing Coordinator Differ From a Nurse Manager?",
+        "Does a Critical Access Hospital Need a Staffing Coordinator?",
+        "When Should a Small Hospital Hire a Staffing Coordinator?",
+        "How Can a Hospital Measure the Need for Scheduling Support?",
+        "Which Staffing Decisions Stay With the Hospital?",
+        "What to Do This Week",
+        "Frequently Asked Questions",
+        "Sources"
+      ],
+      "passages": [
+        {
+          "heading": "Key Takeaways",
+          "first": 103,
+          "words": 103
+        },
+        {
+          "heading": "Table of Contents",
+          "first": 60,
+          "words": 95
+        },
+        {
+          "heading": "What Does a Nurse Staffing Coordinator Do?",
+          "first": 17,
+          "words": 75
+        },
+        {
+          "heading": "How Does a Staffing Coordinator Differ From a Nurse Manager?",
+          "first": 32,
+          "words": 107
+        },
+        {
+          "heading": "Does a Critical Access Hospital Need a Staffing Coordinator?",
+          "first": 28,
+          "words": 90
+        },
+        {
+          "heading": "When Should a Small Hospital Hire a Staffing Coordinator?",
+          "first": 16,
+          "words": 177
+        },
+        {
+          "heading": "How Can a Hospital Measure the Need for Scheduling Support?",
+          "first": 11,
+          "words": 135
+        },
+        {
+          "heading": "Which Staffing Decisions Stay With the Hospital?",
+          "first": 29,
+          "words": 138
+        },
+        {
+          "heading": "What to Do This Week",
+          "first": 54,
+          "words": 81
+        },
+        {
+          "heading": "Frequently Asked Questions",
+          "first": 12,
+          "words": 135
+        },
+        {
+          "heading": "Sources",
+          "first": 36,
+          "words": 84
+        }
+      ],
+      "table": [
         {
           "width": 342,
           "scroll": 342
         }
       ],
-      "hero": {
-        "src": "http://127.0.0.1:4359/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo_1OMTAi.webp",
-        "loaded": true,
-        "alt": "If a director of nursing spends only part of the week on scheduling, hiring a full-time nurse staffing coordinator may leave hours to fill. Consider the rest of the staffing work before adding a position.\n",
-        "width": 390
-      },
-      "bodyHasText": true
+      "noProductSection": true,
+      "images": [
+        {
+          "loaded": true,
+          "src": "/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo.webp"
+        },
+        {
+          "loaded": false,
+          "src": "https://images.unsplash.com/photo-1691139601099-932c01ec198b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+        },
+        {
+          "loaded": false,
+          "src": "https://images.unsplash.com/photo-1584982751601-97dcc096659c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+        },
+        {
+          "loaded": false,
+          "src": "https://images.unsplash.com/photo-1700832082200-af7deeb63d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+        },
+        {
+          "loaded": true,
+          "src": "/_astro/rural-texas-02.DVxraezH.webp"
+        }
+      ]
     }
   ],
-  "schema": [
+  "inbound": [
     {
-      "type": "Organization"
-    },
-    {
-      "type": "BlogPosting",
-      "date": "2026-12-28T00:00:00.000Z",
-      "headline": "The Nurse Staffing Coordinator at a Critical Access Hospital",
-      "image": "/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo.webp",
-      "author": "Pradeep Pandey"
-    },
-    {
-      "type": "BreadcrumbList"
-    },
-    {
-      "type": "FAQPage",
-      "faq": 3
-    }
-  ],
-  "canonical": "https://simplescheduleai.com/blog/nurse-staffing-coordinator",
-  "robots": "index,follow",
-  "h1": [
-    "The Nurse Staffing Coordinator at a Critical Access Hospital"
-  ],
-  "title": "The Nurse Staffing Coordinator at a Critical Access Hospital — SimpleScheduleAI",
-  "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\n# OpenAI\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\n# Anthropic\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\n# Perplexity\nUser-agent: PerplexityBot\nAllow: /\n\n# Google AI\nUser-agent: Google-Extended\nAllow: /\n\n# Apple\nUser-agent: Applebot-Extended\nAllow: /\n\n# Common Crawl (feeds most LLM training data)\nUser-agent: CCBot\nAllow: /\n\n# ByteDance / TikTok\nUser-agent: Bytespider\nAllow: /\n\nUser-agent: TikTokSpider\nAllow: /\n\n# Cohere\nUser-agent: cohere-ai\nAllow: /\n\n# AI2\nUser-agent: AI2Bot\nAllow: /\n\nSitemap: https://simplescheduleai.com/sitemap-index.xml\n",
-  "llmsStatus": 200,
-  "llmsPreview": "# SimpleScheduleAI\n\n> AI-native nurse scheduling service for Critical Access Hospitals\n> (CAHs, ≤25 beds) in Texas. The AI builds the schedule, our scheduling\n> team checks it, you approve. Checks overtime against the 40-hour week and ranks\n> callout replacements.\n\n## Product\n\nSimpleScheduleAI is a web-based scheduling service that helps nurse managers\nat small rural hospitals generate optimized n",
-  "rslStatus": 404,
-  "llmsFullStatus": 404,
-  "inbound": {
-    "how-to-handle-nurse-callouts": {
+      "slug": "how-to-handle-nurse-callouts",
       "status": 200,
-      "link": true
+      "linked": true
     },
-    "nurse-scheduling-software-implementation-time": {
+    {
+      "slug": "nurse-scheduling-software-implementation-time",
       "status": 200,
-      "link": true
+      "linked": true
     }
+  ],
+  "robots.txt": {
+    "status": 200,
+    "body": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\n# OpenAI\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\n# Anthropic\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\n# Perplexity\nUser-agent: PerplexityBot\nAllow: /\n\n# Google AI\nUser-agent: Google-Extended\nAllow: /\n\n# Apple\nUser-agent: Applebot-Extended\nAllow: /\n\n# Common Crawl (feeds most LLM training data)\nUser-agent: CCBot\nAllow: /\n\n# ByteDance / TikTok\nUser-agent: Bytespider\nAllow: /\n\nUser-agent: TikTokSpider\nAllow: /\n\n# Cohere\nUser-agent: cohere-ai\nAllow: /\n\n# AI2\nUser-agent: AI2Bot\nAllow: /\n\nSitemap: https://simplescheduleai.com/sitemap-index.xml\n"
   },
-  "appearsInSitemap": true
+  "llms.txt": {
+    "status": 200
+  },
+  "sitemap-index.xml": {
+    "status": 200,
+    "hasArticle": false
+  },
+  "sitemap-0.xml": {
+    "status": 200,
+    "hasArticle": true
+  },
+  "rsl.xml": {
+    "status": 404
+  }
 }

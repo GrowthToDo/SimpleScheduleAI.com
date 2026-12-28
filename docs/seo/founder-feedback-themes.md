@@ -69,7 +69,7 @@ When a table carries derived numbers, put the working in the table itself: one r
 (Founder 2026-11-09, Texas Medicaid expansion article: "most expansion adults must show 80 hours a month of work or similar activity" in a Key Takeaway: "this sentence reads weird. what are expansion adults?" A policy term of art from the statute ("expansion adults", "the expansion group") used as if the reader knew it. Fixed by saying who they are every time: "adults who get Medicaid through an expansion", and by spelling out "similar activity". The phrase now fails check-blog.)
 (Founder 2026-11-06, CARE rule article: "How did we get Staff hours saved each year number in table? I didnt understand. In fact all the calculation should be shown in the table only"; and a KT line packing a share comparison and a per-hospital average into one breath was "not easy to understand".)
 (Founder 2026-10-15, fair schedule post: "Signing off two more nurses brings the share to about 7 in 10: I didn't understand this. How?"; on counting a half-time nurse as half: "Is this practical? This how it works in real life?"; "if senior nurses are getting leaves, why would they push back?")
-**The excerpt takes one step only.** Say who stops doing what, and what happens to the others. Leave the roster assumptions for the body. ("Too difficult to understand" on "On an example roster of 11 nurses, with two on every 12-hour shift, the third yes to 'no weekends' puts everyone else on every other weekend", 2026-12-21. Now: "letting three stop working weekends can leave the other eight working every other weekend".)
+**The excerpt takes one step only.** Answer the title directly and keep the snippet concise; avoid vague consequences or unnecessary repetition. (Staffing coordinator, 2026-12-28.) Say who stops doing what, and what happens to the others. Leave the roster assumptions for the body. ("Too difficult to understand" on "On an example roster of 11 nurses, with two on every 12-hour shift, the third yes to 'no weekends' puts everyone else on every other weekend", 2026-12-21. Now: "letting three stop working weekends can leave the other eight working every other weekend".)
 
 **T5. Simple sentences. If the founder asks what a passage means, a reader is already lost.**
 Any sentence needing two reads gets split. Most-repeated feedback in the project.
@@ -152,9 +152,14 @@ record the calls made and what was discussed." The system logs escalation STEPS;
 the four fields were who you called and what they said, which nothing captures.
 The inventory line was accurate; the leap from it was not.)
 
-**T6. Educational posts mention us only as attribution.**
-Outside the sanctioned product sections, the brand appears only where a fact
-needs its source named. "Our interviews" beats the company name. The opening
+**T6. Educational blogs are vendor-neutral, not a product pitch.**
+Founder 2026-12-28: no app or product discussion in educational blogs. Remove
+product-feature sections, service promises and sales copy from the editorial
+body; explain the reader's options, decision criteria and hospital responsibilities
+without vendor-specific claims. Retain ordinary source attribution, author bio,
+required site links and the existing standard navigation CTA only; no added sales
+claims. Explicitly approved vendor comparisons have their own rules (T18).
+"Our interviews" beats the company name. The opening
 (excerpt, Key Takeaways, intro) names neither us nor a competitor unless the post
 is about that vendor: the reader came for the topic, not a pitch.
 ("Do we need to mention us in an educational blog?"; 2026-10-05, physician
@@ -260,6 +265,8 @@ A source named in the body but linked only in the Sources list fails.
 (NPG 12 named in KT with no link; the Flex Monitoring brief cited in prose with no link)
 
 **T14. Anchor the link on what the destination is about.**
+For a link-only approval, link existing words without adding or rewriting a sentence;
+if no honest anchor exists, ask before making a copy change (2026-12-28).
 ("Why is the hyperlink on medicare cert and not critical access hospitals here?")
 ("example roster" in "Take our example roster of 11 nurses" linked to the staffing guide: "why is the hyperlink on example roster? giving wrong sense", 2026-12-21. Link the name of the guide, not a noun inside the example.)
 

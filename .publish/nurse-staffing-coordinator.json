@@ -5,43 +5,43 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:28.059Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:02.421Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:28.338Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:02.858Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:30.177Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:03.748Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:30.203Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:03.761Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:30.203Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:03.761Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:30.203Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:03.761Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:30.205Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:03.763Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-28T08:47:30.205Z",
-      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+      "checkedAt": "2026-12-28T09:35:03.767Z",
+      "contentHash": "cd405c064b3aa28e0c792e52aa4cf920100981a1ff2c6f374182cffd69af8c12"
     }
   },
   "recorded": {
@@ -54,20 +54,20 @@
     "proofread": {
       "value": "READY",
       "setBy": "independent-proofread-agent",
-      "setAt": "2026-12-28T08:43:14.253Z",
-      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+      "setAt": "2026-12-28T09:34:55.657Z",
+      "contentHash": "61d098943ac1738747f73277a228180ec3ea68914417b339d6c0e6fddf324aa4"
     },
     "factCheck": {
       "value": "PASS",
       "setBy": "independent-factcheck-agent",
-      "setAt": "2026-12-28T08:43:14.393Z",
-      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+      "setAt": "2026-12-28T09:35:02.018Z",
+      "contentHash": "61d098943ac1738747f73277a228180ec3ea68914417b339d6c0e6fddf324aa4"
     },
     "founderApproval": {
       "value": "YES",
       "setBy": "founder",
-      "setAt": "2026-12-28T08:43:14.536Z",
-      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+      "setAt": "2026-12-28T09:35:02.177Z",
+      "contentHash": "61d098943ac1738747f73277a228180ec3ea68914417b339d6c0e6fddf324aa4"
     }
   },
   "overrides": [],
@@ -76,16 +76,16 @@
       "version": 1,
       "intent": "both",
       "parts": {
-        "comprehension": 98.5,
+        "comprehension": 100,
         "headings": 100,
         "actionability": 100,
         "attention": 72.7
       },
-      "overall": 93.6,
+      "overall": 94,
       "counts": {
         "sections": 11,
         "rereads": 0,
-        "undefinedTerms": 1,
+        "undefinedTerms": 0,
         "headingsAnswered": 11,
         "mondayActions": 6,
         "blockedActions": 0,
@@ -95,14 +95,14 @@
       "publishDate": "2026-12-28T00:00:00Z",
       "postType": "tofu",
       "observations": {
-        "undefinedTerms": ["AI-native"],
+        "undefinedTerms": [],
         "mondayActions": [
-          "Confirm who prepares and approves the schedule",
-          "Assign backup coverage for staffing calls",
-          "Start recording the seven measures across two schedule cycles",
-          "Identify other duties that could fill the remaining hours of a coordinator position",
-          "Compare the workload with hiring, software and outside support options",
-          "If trialling outside support, repeat the seven measurements across two cycles with similar patient numbers, staffing needs and callouts"
+          "Confirm who prepares and approves schedules",
+          "Assign a backup for staffing calls",
+          "Start tracking the seven measures across two schedule cycles",
+          "Identify other duties that could justify a dedicated coordinator",
+          "Compare hiring, software and outside support against actual workload",
+          "If trialling outside support, repeat measurements across comparable schedule cycles"
         ],
         "blockedActions": [],
         "sections": [
@@ -149,7 +149,7 @@
             "quitHere": false
           },
           {
-            "heading": "How Does SimpleScheduleAI Support a Staffing Coordinator?",
+            "heading": "Which Staffing Decisions Stay With the Hospital?",
             "rereadCount": 0,
             "answeredItsQuestion": true,
             "quitHere": false
@@ -174,8 +174,8 @@
           }
         ]
       },
-      "scoredAt": "2026-12-28T08:43:14.111Z",
-      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+      "scoredAt": "2026-12-28T09:34:55.487Z",
+      "contentHash": "61d098943ac1738747f73277a228180ec3ea68914417b339d6c0e6fddf324aa4"
     }
   }
 }

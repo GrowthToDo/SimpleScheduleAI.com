@@ -45,7 +45,7 @@
       "quitHere": false
     },
     {
-      "heading": "How Does SimpleScheduleAI Support a Staffing Coordinator?",
+      "heading": "Which Staffing Decisions Stay With the Hospital?",
       "rereadCount": 0,
       "answeredItsQuestion": true,
       "quitHere": false
@@ -69,16 +69,14 @@
       "quitHere": true
     }
   ],
-  "undefinedTerms": [
-    "AI-native"
-  ],
+  "undefinedTerms": [],
   "mondayActions": [
-    "Confirm who prepares and approves the schedule",
-    "Assign backup coverage for staffing calls",
-    "Start recording the seven measures across two schedule cycles",
-    "Identify other duties that could fill the remaining hours of a coordinator position",
-    "Compare the workload with hiring, software and outside support options",
-    "If trialling outside support, repeat the seven measurements across two cycles with similar patient numbers, staffing needs and callouts"
+    "Confirm who prepares and approves schedules",
+    "Assign a backup for staffing calls",
+    "Start tracking the seven measures across two schedule cycles",
+    "Identify other duties that could justify a dedicated coordinator",
+    "Compare hiring, software and outside support against actual workload",
+    "If trialling outside support, repeat measurements across comparable schedule cycles"
   ],
   "blockedActions": []
 }
