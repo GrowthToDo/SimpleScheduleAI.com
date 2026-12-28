@@ -679,9 +679,15 @@ export function suggestionOf({ runs, live, holds = new Map() }) {
 // small change pick them up with every hold applied. A page the plan already has work for is left out.
 export function withAuditRows(plan, rows = []) {
   if (!plan) return plan;
-  const taken = new Set((plan.improve ?? []).filter((r) => !r.done).map((r) => r.page));
-  const extra = rows
-    .filter((r) => r?.page && !taken.has(r.page))
+  const mine = rows.filter((r) => r?.page);
+  // A suggestion with its own open row in the plan file keeps that row's place. added: the founder added it.
+  const improve = (plan.improve ?? []).map((r) =>
+    !r.done && mine.some((x) => x.page === r.page) ? { ...r, added: true } : r
+  );
+  // One ticked done in the plan file since he added it is finished, so it does not come back.
+  const covered = (x) => improve.some((r) => r.page === x.page && (!r.done || (r.doneDate && r.doneDate >= x.on)));
+  const extra = mine
+    .filter((r) => !covered(r))
     .map((r) => ({
       page: r.page,
       search: '',
@@ -691,7 +697,7 @@ export function withAuditRows(plan, rows = []) {
       measured: r.finding,
       fromAudit: true,
     }));
-  return extra.length ? { ...plan, improve: [...(plan.improve ?? []), ...extra] } : plan;
+  return { ...plan, improve: [...improve, ...extra] };
 }
 
 // ---------------------------------------------------------------- wrong claims

@@ -459,6 +459,24 @@ function available(id, items, today) {
   return true;
 }
 
+// One line for each change the founder added from the monthly AI search check that is not in this week's
+// list: how many open changes of its size the plan holds before it. Without it the change looks lost.
+// shown: the ids of this week's cards.
+export function queuedAuditLines({ plan, items = {}, shown = [], today }) {
+  const idOf = (r) => `plan-improve-${r.page}`;
+  const open = (plan?.improve ?? []).filter((r) => !r.done && available(idOf(r), items, today));
+  return open
+    .filter((r) => (r.fromAudit || r.added) && !shown.includes(idOf(r)))
+    .map((r) => {
+      const size = planRowSize(r);
+      const before = open.slice(0, open.indexOf(r)).filter((x) => planRowSize(x) === size).length;
+      const turn = before
+        ? `${before} ${size} page ${before === 1 ? 'change comes' : 'changes come'} before it, and the plan takes one a week.`
+        : `It is next in line for a ${size} page change.`;
+      return `Waiting in your plan: the change to ${r.page} you added from the AI search check. ${turn}`;
+    });
+}
+
 // Who an idea is for, or why its search looks automated (buyer-questions.mjs), for the card's brief.
 const buyerOf = (o) => ({ ...(o.buyer ? { buyer: o.buyer } : {}), ...(o.automated ? { automated: o.automated } : {}) });
 
@@ -918,6 +936,7 @@ function askIndexCard(opps) {
     action: `In Search Console, run the URL inspection on ${listOf(pages)}, then press Request indexing.`,
     test: 'Judged by whether Search Console reports each page as indexed within 14 days.',
     page: pages.length === 1 ? pages[0] : null,
+    pages,
     isPageEdit: false,
     source: 'index',
     oppId: null,

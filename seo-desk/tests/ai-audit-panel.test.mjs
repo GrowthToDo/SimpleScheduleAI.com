@@ -111,7 +111,7 @@ test('the suggestion shows its evidence, says it is a hypothesis, and adds only 
   assert.match(textOf(el), /Claude found \/pricing in 5 of 5 answers and linked to it in none/);
   assert.match(textOf(el), /Hypothesis:/);
   assert.equal(ctx.calls.length, 0);
-  await clickAsync(button(el, 'Add to the week'));
+  await clickAsync(button(el, 'Add to my plan'));
   await settle();
   assert.deepEqual(ctx.calls[0], ['post', '/api/ai-audit/suggestion', { action: 'add', page: '/pricing' }]);
 });
@@ -126,8 +126,8 @@ test('a decided suggestion has no buttons', () => {
     state: 'added',
   };
   const el = draw(dataOf(five(), { choice }));
-  assert.match(textOf(el), /Added to the week/);
-  assert.equal(button(el, 'Add to the week'), undefined);
+  assert.match(textOf(el), /Added to your plan/);
+  assert.equal(button(el, 'Add to my plan'), undefined);
 });
 
 test('asking Claude is confirmed first and says it uses the plan, not money', async () => {
@@ -271,7 +271,7 @@ test('assistants that disagree are shown without a button to change a page', () 
   const el = draw(dataOf([...of('claude', 5, ['SimpleScheduleAI']), ...of('chatgpt', 3, [])]));
   assert.match(textOf(el), /Where the assistants disagree/);
   assert.match(textOf(el), /ChatGPT in 0 of 3/);
-  assert.doesNotMatch(textOf(el), /Add to the week/);
+  assert.doesNotMatch(textOf(el), /Add to my plan/);
 });
 
 test('data from before the desk restarts still draws', () => {

@@ -585,3 +585,29 @@ test('an accepted suggestion joins the plan after its own rows, once, and never 
   assert.equal(a.withAuditRows(plan, [{ ...row, page: '/blog/a' }]).improve.length, 1);
   assert.equal(a.withAuditRows(null, [row]), null);
 });
+
+test('an accepted suggestion given its own row in the plan keeps that place and is still known as his', () => {
+  const row = { page: '/blog/b', size: 'big', todo: 'Do it', finding: 'Seen.', on: '2026-12-28' };
+  const plan = {
+    improve: [
+      { page: '/blog/b', done: false },
+      { page: '/blog/a', done: false },
+    ],
+  };
+  const out = a.withAuditRows(plan, [row]).improve;
+  assert.deepEqual(
+    out.map((r) => [r.page, Boolean(r.added), Boolean(r.fromAudit)]),
+    [
+      ['/blog/b', true, false],
+      ['/blog/a', false, false],
+    ],
+    'fromAudit stays off, so Done still ticks its row in the plan file'
+  );
+});
+
+test('a suggestion ticked done in the plan does not come back; a change made before it does not hide it', () => {
+  const row = { page: '/blog/b', size: 'big', todo: 'Do it', finding: 'Seen.', on: '2026-12-28' };
+  const plan = (doneDate) => ({ improve: [{ page: '/blog/b', done: true, doneDate }] });
+  assert.equal(a.withAuditRows(plan('2027-01-12'), [row]).improve.length, 1);
+  assert.equal(a.withAuditRows(plan('2026-10-01'), [row]).improve.length, 2);
+});

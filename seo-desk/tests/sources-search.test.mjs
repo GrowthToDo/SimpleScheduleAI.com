@@ -278,6 +278,30 @@ test('index checks: at most 40 pages a run, never checked first, then the oldest
   assert.ok(firstDay.every((p) => order.includes(p)));
 });
 
+test('index checks: a page said to be missing from Google is asked about again on every run', () => {
+  const at = (d) => `2026-12-${d}T06:00:00.000Z`;
+  const rows = [
+    { page: '/a', verdict: 'indexed', checkedAt: at('20') },
+    { page: '/b', verdict: 'indexed', checkedAt: at('21') },
+    { page: '/c', verdict: 'not-indexed', checkedAt: at('26') },
+  ];
+  assert.deepEqual(pickPages(['/a', '/b', '/c'], rows, 2), ['/c', '/a']);
+});
+
+test('index checks: many missing pages take half a run at most, so every page still gets its turn', () => {
+  const row = (page, verdict, day) => ({ page, verdict, checkedAt: `2026-12-${day}T06:00:00.000Z` });
+  const missing = ['/m1', '/m2', '/m3', '/m4'].map((p) => row(p, 'not-indexed', '26'));
+  const rows = [row('/a', 'indexed', '20'), row('/b', 'indexed', '21'), ...missing];
+  assert.deepEqual(
+    pickPages(
+      rows.map((r) => r.page),
+      rows,
+      4
+    ),
+    ['/m1', '/m2', '/a', '/b']
+  );
+});
+
 test('index checks: pages no longer live are dropped, and never checked ones say so', async () => {
   const prev = prevIndex([
     { page: '/blog/gone', verdict: 'indexed', reason: '', lastCrawl: null, checkedAt: '2026-11-01T00:00:00Z' },
@@ -308,7 +332,7 @@ test('index checks: a quota error keeps what was checked, and nothing checked is
 });
 
 test('index checks: the old Search Console index table seeds the first run', async () => {
-  const seed = [{ page: '/blog/p0', verdict: 'not-indexed', reason: 'Crawled', lastCrawl: '2026-11-01' }];
+  const seed = [{ page: '/blog/p0', verdict: 'indexed', reason: '', lastCrawl: '2026-11-01' }];
   const snap = await pullIndex({
     today: '2026-11-10',
     livePages: live(45),
@@ -317,7 +341,7 @@ test('index checks: the old Search Console index table seeds the first run', asy
     session: fakeGsc(),
   });
   const p0 = snap.data.pages.find((r) => r.page === '/blog/p0');
-  assert.equal(p0.verdict, 'not-indexed', 'seeded and checked last, so not in this run');
+  assert.equal(p0.verdict, 'indexed', 'seeded and checked last, so not in this run');
   assert.equal(p0.checkedAt, '2026-11-09T06:00:00.000Z');
 });
 

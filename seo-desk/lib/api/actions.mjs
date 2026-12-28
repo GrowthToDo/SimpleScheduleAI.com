@@ -208,7 +208,13 @@ export function itemAction(id, body) {
       : card?.source === 'news'
         ? // A Newsroom story keeps the story itself, so a held or dropped card outlives the 14 day window.
           { kind: 'news', title: plain(card.title), isPageEdit: false, story: card.story ?? next.meta?.story ?? null }
-        : { kind: 'card', title: plain(card?.title ?? next.meta?.title ?? key), isPageEdit: Boolean(isPageEdit) },
+        : {
+            kind: 'card',
+            title: plain(card?.title ?? next.meta?.title ?? key),
+            isPageEdit: Boolean(isPageEdit),
+            // The pages of an "Ask Google to index" card, so the desk knows each was asked about.
+            ...(card?.source === 'index' && card.pages ? { pages: card.pages } : {}),
+          },
   };
   saveItems({ ...loadItems(), [key]: next });
   invalidate();

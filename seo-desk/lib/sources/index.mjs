@@ -1,8 +1,8 @@
 // Index checks: asks Search Console whether each live page is on Google. Its own source, so a
 // slow inspection never holds up the performance pulls.
 //
-// Each run inspects at most INDEX_PER_RUN pages, those never checked first and then the ones
-// checked longest ago, and carries every earlier result forward with the time it was checked.
+// Each run inspects at most INDEX_PER_RUN pages: those not on Google, those never checked, and then the
+// ones checked longest ago. It carries every earlier result forward with the time it was checked.
 // So the whole site is covered over a few mornings, and the job "Check every page on Google
 // now" runs this again and again until every page has a fresh answer.
 
@@ -39,12 +39,16 @@ export function oldestAnswerDay(rows) {
   return at.length ? String(at[0]).slice(0, 10) : null;
 }
 
-// The pages to check next: never checked first, then the oldest check, then by path.
+// The pages to check next: never checked first, then the oldest check, then by path. Pages last seen as
+// not on Google come before all of them and take half the run at most: the week asks the founder to act on
+// that answer, so it must not be days old (28 December 2026: Google had indexed a page two hours after the
+// check, and the desk still asked for it two days later).
 export function pickPages(livePaths, rows, cap = INDEX_PER_RUN) {
   const at = new Map((rows ?? []).map((r) => [r.page, r.checkedAt ?? '']));
-  return [...livePaths]
-    .sort((a, b) => (at.get(a) ?? '').localeCompare(at.get(b) ?? '') || a.localeCompare(b))
-    .slice(0, cap);
+  const missing = new Set((rows ?? []).filter((r) => r.verdict === 'not-indexed').map((r) => r.page));
+  const inTurn = [...livePaths].sort((a, b) => (at.get(a) ?? '').localeCompare(at.get(b) ?? '') || a.localeCompare(b));
+  const again = inTurn.filter((p) => missing.has(p)).slice(0, Math.ceil(cap / 2));
+  return [...again, ...inTurn.filter((p) => !again.includes(p))].slice(0, cap);
 }
 
 const notChecked = (page) => ({

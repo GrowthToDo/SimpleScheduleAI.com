@@ -182,7 +182,7 @@ function suggestionPart(data, ctx, again) {
           'p',
           { class: 'small' },
           s.state === 'added'
-            ? 'Added to the week. It waits behind the changes already in your plan.'
+            ? 'Added to your plan. It waits behind the changes already there. Your week page says how many.'
             : 'Skipped for this month.'
         )
       : h(
@@ -190,8 +190,8 @@ function suggestionPart(data, ctx, again) {
           { class: 'aa-row' },
           h(
             'button',
-            { type: 'button', class: 'btn btn-primary btn-small', onclick: decide('add', 'Added to the week.') },
-            'Add to the week'
+            { type: 'button', class: 'btn btn-primary btn-small', onclick: decide('add', 'Added to your plan.') },
+            'Add to my plan'
           ),
           h(
             'button',

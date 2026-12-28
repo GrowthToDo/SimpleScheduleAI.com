@@ -26,6 +26,7 @@ import {
   editThisWeek,
   verdictStateOf,
   indexRequestLines,
+  queuedAuditLines,
   researchDayCard,
 } from '../week.mjs';
 import { brief } from '../brief.mjs';
@@ -799,14 +800,22 @@ function auditSummary() {
   }
 }
 
-// The pages the founder has already asked Google to index, from his own notes in the change log (a
-// note that says he requested indexing): Map<page, the latest date>.
+// The pages the founder has already asked Google to index: Map<page, the latest date>. From his own notes
+// in the change log (a note that says he requested indexing) and from the "Ask Google to index" cards he
+// marked Done. Such a card's id changes with its set of pages, so the id alone cannot say he has asked.
 const INDEX_REQUEST_NOTE = /request(ed|ing)?\s+(google\s+)?(to\s+)?index|index(ing)?\s+request/i;
 export function indexRequestsOf(model) {
   const out = new Map();
+  const asked = (page, date) => {
+    if (!out.has(page) || out.get(page) < date) out.set(page, date);
+  };
   for (const e of model.edits ?? []) {
     if (e.kind !== 'manual' || !e.page || !e.date || !INDEX_REQUEST_NOTE.test(String(e.subject ?? ''))) continue;
-    if (!out.has(e.page) || out.get(e.page) < e.date) out.set(e.page, e.date);
+    asked(e.page, e.date);
+  }
+  for (const [id, item] of Object.entries(model.items ?? {})) {
+    if (!id.startsWith('ask-to-index:') || item?.status !== 'done' || !item.doneAt) continue;
+    for (const page of item.meta?.pages ?? [item.page]) if (page) asked(page, item.doneAt);
   }
   return out;
 }
@@ -1114,6 +1123,7 @@ export function weekView(model) {
         indexRequestsOf(model),
         model.today
       ),
+      ...queuedAuditLines({ plan: local.plan, items: model.items, shown: cards.map((c) => c.id), today: model.today }),
     ].filter(Boolean),
     standingLine:
       'Rankings, impressions and visits are not sales. Customers come through personal contacts. This page tracks how easy we are to find.',
