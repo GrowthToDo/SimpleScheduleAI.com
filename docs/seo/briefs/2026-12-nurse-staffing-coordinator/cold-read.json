@@ -1,0 +1,84 @@
+{
+  "icp": "Nurse manager at a 25-bed rural hospital, reading once on a phone between shifts",
+  "intent": "both",
+  "sections": [
+    {
+      "heading": "Key Takeaways",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Table of Contents",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Does a Nurse Staffing Coordinator Do?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does a Staffing Coordinator Differ From a Nurse Manager?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Does a Critical Access Hospital Need a Staffing Coordinator?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "When Should a Small Hospital Hire a Staffing Coordinator?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Can a Hospital Measure the Need for Scheduling Support?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "How Does SimpleScheduleAI Support a Staffing Coordinator?",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What to Do This Week",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Frequently Asked Questions",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    },
+    {
+      "heading": "Sources",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": true
+    }
+  ],
+  "undefinedTerms": [
+    "AI-native"
+  ],
+  "mondayActions": [
+    "Confirm who prepares and approves the schedule",
+    "Assign backup coverage for staffing calls",
+    "Start recording the seven measures across two schedule cycles",
+    "Identify other duties that could fill the remaining hours of a coordinator position",
+    "Compare the workload with hiring, software and outside support options",
+    "If trialling outside support, repeat the seven measurements across two cycles with similar patient numbers, staffing needs and callouts"
+  ],
+  "blockedActions": []
+}

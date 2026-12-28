@@ -81,7 +81,7 @@ All three failures share a cause: the decision was improvised at the moment of t
 
 A callout policy sets the rules before the emergency. Nurses who know the rules in advance are less likely to dispute how a specific coverage decision was handled. The policy should cover four things.
 
-**Notification requirements.** How much notice a nurse must give before a shift, who to notify (charge nurse on duty, manager, or a specific number), and how the notification is recorded. Set a specific window, for example at least two to four hours before shift start, and enforce it consistently.
+**Notification requirements.** How much notice a nurse must give before a shift, who to notify (charge nurse on duty, manager, or a specific number), and how the notification is recorded. Set a specific window, for example at least two to four hours before shift start, and enforce it consistently. Decide whether the nurse manager or a [nurse staffing coordinator](/blog/nurse-staffing-coordinator) will handle the calls and schedule updates.
 
 **Coverage expectations.** Whether nurses are expected to seek their own swap before notifying management, how the replacement search will run, and the order of escalation: unit roster first, then PRN pool, then agency if the hospital holds agency agreements.
 

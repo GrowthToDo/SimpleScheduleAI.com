@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "slug": "nurse-staffing-coordinator",
+  "collection": "post",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:14.933Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:15.223Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:16.223Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:16.236Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:16.236Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:16.236Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:16.237Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-28T08:43:16.238Z",
+      "contentHash": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-28T08:23:17.551Z",
+      "contentHash": "3a3dbd8a638969e022be23f934d7556d124454994b9c939b4211dc9ed755b6ee"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "independent-proofread-agent",
+      "setAt": "2026-12-28T08:43:14.253Z",
+      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "independent-factcheck-agent",
+      "setAt": "2026-12-28T08:43:14.393Z",
+      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-28T08:43:14.536Z",
+      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "both",
+      "parts": {
+        "comprehension": 98.5,
+        "headings": 100,
+        "actionability": 100,
+        "attention": 72.7
+      },
+      "overall": 93.6,
+      "counts": {
+        "sections": 11,
+        "rereads": 0,
+        "undefinedTerms": 1,
+        "headingsAnswered": 11,
+        "mondayActions": 6,
+        "blockedActions": 0,
+        "quitPoints": 3
+      },
+      "icp": "Nurse manager at a 25-bed rural hospital, reading once on a phone between shifts",
+      "publishDate": "2026-12-28T00:00:00Z",
+      "postType": "tofu",
+      "observations": {
+        "undefinedTerms": [
+          "AI-native"
+        ],
+        "mondayActions": [
+          "Confirm who prepares and approves the schedule",
+          "Assign backup coverage for staffing calls",
+          "Start recording the seven measures across two schedule cycles",
+          "Identify other duties that could fill the remaining hours of a coordinator position",
+          "Compare the workload with hiring, software and outside support options",
+          "If trialling outside support, repeat the seven measurements across two cycles with similar patient numbers, staffing needs and callouts"
+        ],
+        "blockedActions": [],
+        "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Table of Contents",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does a Nurse Staffing Coordinator Do?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does a Staffing Coordinator Differ From a Nurse Manager?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does a Critical Access Hospital Need a Staffing Coordinator?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "When Should a Small Hospital Hire a Staffing Coordinator?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Can a Hospital Measure the Need for Scheduling Support?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Support a Staffing Coordinator?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "Sources",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          }
+        ]
+      },
+      "scoredAt": "2026-12-28T08:43:14.111Z",
+      "contentHash": "d55142996703dcf5319011630806f4db873db581b9cc2947fbe331a819a2ba97"
+    }
+  }
+}

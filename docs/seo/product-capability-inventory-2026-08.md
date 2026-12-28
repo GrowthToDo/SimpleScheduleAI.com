@@ -50,7 +50,7 @@ code does not make it claimable in service copy.** Classify before you write.
 | PRN availability as a HARD constraint in generation | BOTH | Strong service claim: a per-diem nurse is never scheduled on a date they did not offer |
 | Manager records PRN availability on behalf of a nurse; missing-submission flag | BOTH | Service: our team keeps it current from what the hospital tells us. Product: the manager clicks |
 | Excel roster import, roster export, schedule export, audit CSV | BOTH | Service-critical: onboarding path in, and no data lock-in out |
-| Rules configuration (22 evaluators, weights, per-unit quotas) | BOTH | Service: "configured with you at onboarding". Product: "you edit them in the UI" |
+| Rules configuration (23 evaluators as of v1.41.9 (14 hard, 9 soft), weights, per-unit quotas) | BOTH | Service: "configured with you at onboarding". Product: "you edit them in the UI" |
 | Census and acuity tiers driving required staff | BOTH | Engine behaviour, claimable either way |
 | **Nurse portal (`/my`): nurse-reported callouts, leave requests, swap proposals, nurse-submitted PRN availability, in-app notifications** | **PRODUCT ONLY** | NEVER in service copy. Service mode has no nurse login; this is the exact mistake the founder flagged |
 | **Practice mode and the S0-S7 onboarding guide** | **PRODUCT ONLY** | Teaches a customer to operate the app. In service mode nobody needs to learn it |
@@ -262,9 +262,12 @@ Nurse API access is an explicit ordered allow-list in `src/lib/auth/roles.ts` (`
 
 ### 3.5 Rules configuration
 
+**Current count, code-verified 2026-12-28:** v1.41.9 at d0b622d registers 14 hard evaluators, including `unitQualificationRule`, and nine soft evaluators (23 total), in `src/lib/engine/rules/index.ts`. The August table is historical for this count.
+
+
 | Status | Capability | Evidence |
 | --- | --- | --- |
-| **SHIPPED** | 22 rule evaluators registered: **13 hard** (min-staff, charge-nurse, patient-ratio, rest-hours, max-consecutive, icu-competency, level1-preceptor, level2-supervision, no-overlapping-shifts, prn-availability, staff-on-leave, on-call-limits, max-hours-60) and **9 soft** (overtime-v2, weekend-count, consecutive-weekends, holiday-fairness, preference-match, float-penalty, charge-clustering, skill-mix, weekend-exempt). | `src/lib/engine/rules/index.ts` |
+| **SHIPPED** | 22 rule evaluators registered at the August 2026 snapshot: **13 hard** (min-staff, charge-nurse, patient-ratio, rest-hours, max-consecutive, icu-competency, level1-preceptor, level2-supervision, no-overlapping-shifts, prn-availability, staff-on-leave, on-call-limits, max-hours-60) and **9 soft** (overtime-v2, weekend-count, consecutive-weekends, holiday-fairness, preference-match, float-penalty, charge-clustering, skill-mix, weekend-exempt). | `src/lib/engine/rules/index.ts` |
 | **SHIPPED** | Managers can enable/disable rules and adjust soft-rule weights (0–10) from the UI. | `src/app/rules/page.tsx` → `PUT /api/rules/[id]` |
 | **SHIPPED** | `no-overlapping-shifts` is locked on and cannot be disabled. | `src/app/rules/page.tsx` — `const LOCKED_RULES = new Set(["no-overlapping-shifts"])` |
 | **SHIPPED** | Per-unit configuration of weekend quotas (a holiday quota field exists but no rule reads it; see "Holidays, nights and charge counts"), schedule period length, on-call limits, consecutive-weekend cap, OT approval threshold, absolute minimum staffing day/night, acuity extra-staff counts. | `unit` table in `src/db/schema.ts`; `src/app/settings/units/page.tsx` |

@@ -1,0 +1,144 @@
+{
+  "url": "http://127.0.0.1:4359/blog/nurse-staffing-coordinator/",
+  "httpStatus": 200,
+  "sourceSha": "5f58de5f20071565ba8866c6a48861e2558dc1244b595e41c05adbef06312caa",
+  "httpSha": "f9f14576f50f0cfed48cc6b327e688634fac54cd5d4e83f76fa449211f4eb41b",
+  "buildSha": "f9f14576f50f0cfed48cc6b327e688634fac54cd5d4e83f76fa449211f4eb41b",
+  "escapedDiv": false,
+  "passages": [
+    {
+      "title": "Key Takeaways",
+      "first": 103,
+      "block": 103
+    },
+    {
+      "title": "Table of Contents",
+      "first": 53,
+      "block": 88
+    },
+    {
+      "title": "What Does a Nurse Staffing Coordinator Do?",
+      "first": 17,
+      "block": 69
+    },
+    {
+      "title": "How Does a Staffing Coordinator Differ From a Nurse Manager?",
+      "first": 32,
+      "block": 96
+    },
+    {
+      "title": "Does a Critical Access Hospital Need a Staffing Coordinator?",
+      "first": 28,
+      "block": 90
+    },
+    {
+      "title": "When Should a Small Hospital Hire a Staffing Coordinator?",
+      "first": 16,
+      "block": 184
+    },
+    {
+      "title": "How Can a Hospital Measure the Need for Scheduling Support?",
+      "first": 11,
+      "block": 129
+    },
+    {
+      "title": "How Does SimpleScheduleAI Support a Staffing Coordinator?",
+      "first": 69,
+      "block": 297
+    },
+    {
+      "title": "What to Do This Week",
+      "first": 50,
+      "block": 78
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "first": 12,
+      "block": 130
+    },
+    {
+      "title": "Sources",
+      "first": 34,
+      "block": 82
+    }
+  ],
+  "devices": [
+    {
+      "label": "desktop",
+      "documentWidth": 1280,
+      "scrollWidth": 1280,
+      "tables": [
+        {
+          "width": 720,
+          "scroll": 720
+        }
+      ],
+      "hero": {
+        "src": "http://127.0.0.1:4359/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo_Z21n7ea.webp",
+        "loaded": true,
+        "alt": "If a director of nursing spends only part of the week on scheduling, hiring a full-time nurse staffing coordinator may leave hours to fill. Consider the rest of the staffing work before adding a position.\n",
+        "width": 900
+      },
+      "bodyHasText": true
+    },
+    {
+      "label": "mobile",
+      "documentWidth": 390,
+      "scrollWidth": 390,
+      "tables": [
+        {
+          "width": 342,
+          "scroll": 342
+        }
+      ],
+      "hero": {
+        "src": "http://127.0.0.1:4359/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo_1OMTAi.webp",
+        "loaded": true,
+        "alt": "If a director of nursing spends only part of the week on scheduling, hiring a full-time nurse staffing coordinator may leave hours to fill. Consider the rest of the staffing work before adding a position.\n",
+        "width": 390
+      },
+      "bodyHasText": true
+    }
+  ],
+  "schema": [
+    {
+      "type": "Organization"
+    },
+    {
+      "type": "BlogPosting",
+      "date": "2026-12-28T00:00:00.000Z",
+      "headline": "The Nurse Staffing Coordinator at a Critical Access Hospital",
+      "image": "/_astro/nurse-staffing-coordinator-pexels-18429459.DA3aReTo.webp",
+      "author": "Pradeep Pandey"
+    },
+    {
+      "type": "BreadcrumbList"
+    },
+    {
+      "type": "FAQPage",
+      "faq": 3
+    }
+  ],
+  "canonical": "https://simplescheduleai.com/blog/nurse-staffing-coordinator",
+  "robots": "index,follow",
+  "h1": [
+    "The Nurse Staffing Coordinator at a Critical Access Hospital"
+  ],
+  "title": "The Nurse Staffing Coordinator at a Critical Access Hospital — SimpleScheduleAI",
+  "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\n# OpenAI\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\n# Anthropic\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\n# Perplexity\nUser-agent: PerplexityBot\nAllow: /\n\n# Google AI\nUser-agent: Google-Extended\nAllow: /\n\n# Apple\nUser-agent: Applebot-Extended\nAllow: /\n\n# Common Crawl (feeds most LLM training data)\nUser-agent: CCBot\nAllow: /\n\n# ByteDance / TikTok\nUser-agent: Bytespider\nAllow: /\n\nUser-agent: TikTokSpider\nAllow: /\n\n# Cohere\nUser-agent: cohere-ai\nAllow: /\n\n# AI2\nUser-agent: AI2Bot\nAllow: /\n\nSitemap: https://simplescheduleai.com/sitemap-index.xml\n",
+  "llmsStatus": 200,
+  "llmsPreview": "# SimpleScheduleAI\n\n> AI-native nurse scheduling service for Critical Access Hospitals\n> (CAHs, ≤25 beds) in Texas. The AI builds the schedule, our scheduling\n> team checks it, you approve. Checks overtime against the 40-hour week and ranks\n> callout replacements.\n\n## Product\n\nSimpleScheduleAI is a web-based scheduling service that helps nurse managers\nat small rural hospitals generate optimized n",
+  "rslStatus": 404,
+  "llmsFullStatus": 404,
+  "inbound": {
+    "how-to-handle-nurse-callouts": {
+      "status": 200,
+      "link": true
+    },
+    "nurse-scheduling-software-implementation-time": {
+      "status": 200,
+      "link": true
+    }
+  },
+  "appearsInSitemap": true
+}
