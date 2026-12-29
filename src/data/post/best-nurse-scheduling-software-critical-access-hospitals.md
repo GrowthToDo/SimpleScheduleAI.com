@@ -109,10 +109,10 @@ Here is how all 10 tools compare on CAH fit before we go deeper. This guide cove
       </tr>
       <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">NurseGrid</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Nurse-facing shift communication layer</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Managers who build the schedule and share it by app</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Capterra: 4.2/5 (13; small sample)</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Days</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Not listed</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">$5 per staff member</td>
       </tr>
       <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">symplr Smart Square</td>
@@ -160,7 +160,7 @@ Here is how all 10 tools compare on CAH fit before we go deeper. This guide cove
   </table>
 </div>
 
-<p class="text-xs text-slate-500 dark:text-slate-400 mt-2 italic">Public Ratings show G2 and Capterra scores where available, with review counts in parentheses; "small sample" marks listings with fewer than 20 reviews. Best For reflects each vendor's own positioning. Setup Time reflects vendor-stated or industry-typical ranges. Pricing reflects publicly available figures only. Ratings and pricing verified 2026-06-06. All may have changed since.</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-2 italic">Public Ratings show G2 and Capterra scores where available, with review counts in parentheses; "small sample" marks listings with fewer than 20 reviews. Best For reflects each vendor's own positioning. Setup Time reflects vendor-stated or industry-typical ranges. Pricing reflects publicly available figures only. Ratings and pricing verified 2026-06-06; NurseGrid checked 2026-12-29. All may have changed since.</p>
 
 ## 1. [SimpleScheduleAI](/how-it-works)
 
@@ -269,42 +269,44 @@ ShiftWizard speaks hospital nursing natively, but it is still a self-serve platf
 
 <img src="/images/blog/best-nurse-scheduling-software-critical-access-hospitals/Nursegrid.webp" alt="NurseGrid nurse-facing scheduling app" width="1200" height="568" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-NurseGrid, owned by HealthStream, holds 4.2/5 on Capterra (13 reviews; small sample). It is built primarily as a nurse-facing mobile app for viewing schedules, setting availability, and picking up open shifts, with a manager tier that adds unit-level oversight (reviewed in [what NurseGrid Manager does and costs](/blog/what-is-nursegrid-manager)). Staff adoption tends to be high because nurses use the app on their own.
+NurseGrid, owned by HealthStream, holds 4.2/5 on Capterra (13 reviews; small sample). Nurses use its phone app to see their schedule, set availability, and pick up open shifts. NurseGrid Manager is the paid version for the hospital, and the nurse manager uses it to build, share and publish the schedule. See [what NurseGrid Manager does and costs](/blog/what-is-nursegrid-manager).
 
 > "Ease of loading schedules and posting open shifts."
 >
-> Inpatient Director, Hospital & Health Care, June 17, 2024, Capterra
+> Inpatient Director, June 2024, Capterra. The reviewer received a gift card.
 
-For a CAH weighing NurseGrid as a primary scheduling system, two reviewer-flagged issues matter most.
+For a CAH weighing NurseGrid as its main scheduling system, reviewers raise two issues: managers lost their phone app, and one reviewer found the price too high.
 
-**Best for:** Hospitals that want a staff-facing shift-communication layer alongside a primary scheduling system.
+**Best for:** Hospitals where the nurse manager will build the schedule and wants nurses to follow it on their phones.
 
 **Key advantages:**
 
-- High voluntary staff adoption through the nurse-facing app, with fast open-shift posting for coverage.
-- Free tier available for individual nurses.
+- The manager can set how many nurses each shift needs, and sees which shifts are short before publishing.
+- Nurses can pick up open shifts and request trades on their phones; the manager approves or denies trades.
+- Publishes its price, and the app is free for nurses.
 
 **Key limitations:**
 
-- Reviewers report the manager mobile app was removed, forcing desktop logins for edits.
+- The manager still builds the schedule. The [NurseGrid Manager help center](https://healthstreamhelp.mcoutput.com/nursegridmanager/Content/NG_Manager/ManagerLandingPage.htm) says a manager can mark a shift as overtime by hand. It does not describe checking hours against an overtime limit or checking unit training. Ask for a demo of each one you need.
+- The manager-facing mobile app is no longer available, so managers edit schedules in a web browser.
 
-  > "It no longer has the manager app so I have to login to desktop."
+  > "It no longer has the manager app so I have to login to desktop to make changes."
   >
-  > Chief Nursing Officer, Hospital & Health Care, June 13, 2024, Capterra
+  > Chief Nursing Officer, June 2024, Capterra
 
   > "they took away the Manager App for your phone."
   >
-  > Staffing Coordinator, Medical Practice, June 11, 2024, Capterra
+  > Staffing Coordinator, June 2024, Capterra
 
-- A reviewer from a small facility flagged cost.
+- One reviewer at a surgery center found the price too high.
 
   > "cost is too expensive for small centers."
   >
-  > Administrator, Hospital & Health Care, June 17, 2024, Capterra
+  > Administrator, June 2024, Capterra
 
-**Verdict:** A useful add-on for shift communication and open-shift posting, not a standalone primary scheduling engine for a CAH carrying active CMS obligations. Confirm which tier covers a schedule change log, FLSA tracking, and credential filtering before relying on it as the system of record.
+**Verdict:** A practical low-cost option if the nurse manager has time to build the schedule. Ask NurseGrid to show how it handles overtime and unit training, and how a manager shows what changed on a schedule and when.
 
-**Cost:** Free for individual nurses. Manager tier pricing available on request.
+**Cost:** $5 per staff member per month, with a free 30-day trial ([NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/)).
 
 ## 5. [symplr Smart Square](https://www.symplr.com)
 
@@ -503,7 +505,7 @@ Payroll Based Journal reporting is a [CMS requirement for long-term care facilit
 
 ## Which Is Right for Your Hospital?
 
-For a Critical Access Hospital, the decision comes down to one question before bed count: do you want to run scheduling yourself, or hand it off? The bed-size view below assumes you have ruled platforms in or out on the three CAH constraints first, and that you treat NurseGrid as a staff-facing add-on rather than a system of record, and CronShift as request-references-first until it has independent reviews.
+For a Critical Access Hospital, the decision comes down to one question before bed count: do you want to run scheduling yourself, or hand it off? The bed-size view below assumes you have ruled platforms in or out on the three CAH constraints first, and that you treat CronShift as request-references-first until it has independent reviews.
 
 <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
   <div class="rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950 p-5">
@@ -514,7 +516,7 @@ For a Critical Access Hospital, the decision comes down to one question before b
         <p class="font-semibold text-blue-800 dark:text-blue-300 text-xs">Want managed: SimpleScheduleAI</p>
       </div>
       <div class="rounded bg-green-100 dark:bg-green-900 border border-green-300 dark:border-green-700 px-3 py-2">
-        <p class="font-semibold text-green-800 dark:text-green-300 text-xs">Want self-serve: ShiftWizard, or Aladtec if TCP supports hospitals</p>
+        <p class="font-semibold text-green-800 dark:text-green-300 text-xs">Want self-serve: ShiftWizard, NurseGrid Manager, or Aladtec if TCP supports hospitals</p>
       </div>
       <div class="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2">
         <p class="text-slate-700 dark:text-slate-300 text-xs">Less likely to fit: symplr, QGenda, UKG, M7 Health</p>
@@ -532,7 +534,7 @@ For a Critical Access Hospital, the decision comes down to one question before b
         <p class="text-green-700 dark:text-green-400 text-xs">+ QGenda if physician scheduling needed</p>
       </div>
       <div class="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2">
-        <p class="text-slate-700 dark:text-slate-300 text-xs">Less likely to fit: UKG, NurseGrid</p>
+        <p class="text-slate-700 dark:text-slate-300 text-xs">Less likely to fit: UKG</p>
       </div>
     </div>
   </div>
@@ -567,7 +569,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for large multi-hos
 
 1. Write down which of these three constraints apply to you: only limited IT, a dual-role nurse manager who is also clinical, and no float pool. Having all three rules out the enterprise platforms here before you open a single demo.
 2. Pull the schedule for a past month, with every change and who actually worked, and time how long that takes. That number is the documentation burden any tool has to remove, and the baseline for the [ROI calculation](/roi).
-3. If you want to keep scheduling in-house, start with ShiftWizard, and ask TCP whether it would sell and support Aladtec for hospital nursing. Ask each for CAH-scale nursing references and a sample schedule change log.
+3. If you want to keep scheduling in-house, start with ShiftWizard and NurseGrid Manager, and ask TCP whether it would sell and support Aladtec for hospital nursing. Ask each for CAH-scale nursing references and a sample schedule change log.
 4. Ask any vendor on your shortlist one direct question: when a nurse calls out and we have no float pool, what does your system do in the next five minutes?
 5. If the weekly build and callout coverage are the real drain, [see how SimpleScheduleAI works](/how-it-works) and let us build a schedule against your actual roster to compare against what you do today.
 
@@ -598,7 +600,7 @@ At hospital scale, UKG implementation typically runs 6 to 18 months from contrac
 
 **Q: What is the cheapest nurse scheduling software for a critical access hospital?**
 
-ScheduleAnywhere lists a Basic plan from $25 per user per month. Aladtec's price is not published, so compare it once TCP gives you a quote. Check for a schedule change log and FLSA tracking before choosing on price, because doing either by hand takes hours the license price does not show.
+Of the published prices in this guide, NurseGrid Manager is the lowest per person, at $5 per staff member per month. ScheduleAnywhere lists a Basic plan from $25 per user per month. Aladtec's price is not published, so compare it once TCP gives you a quote. Check for a schedule change log and FLSA tracking before choosing on price, because doing either by hand takes hours the license price does not show.
 
 **Q: What is the difference between scheduling software and a managed scheduling service for a CAH?**
 
@@ -612,7 +614,7 @@ Scheduling software is a tool your nurse manager logs into, configures, and runs
 4. Rural health workforce data. [HRSA](https://www.hrsa.gov).
 5. Aladtec ratings: 4.5/5 on G2 (94 reviews), 4.6/5 on Capterra (17 reviews; small sample). Vendor: [tcpsoftware.com](https://www.tcpsoftware.com). Verified 2026-07-15.
 6. ShiftWizard ratings: 4.3/5 on G2, 4.4/5 on Capterra (723 reviews). Vendor: [healthstream.com](https://www.healthstream.com). Verified 2026-06-06.
-7. NurseGrid ratings: 4.2/5 on Capterra (13 reviews; small sample). Vendor: [nursegrid.com](https://www.nursegrid.com). Verified 2026-06-06.
+7. NurseGrid ratings: 4.2/5 on Capterra (13 reviews; small sample). Vendor: [NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/). Verified 2026-12-29.
 8. symplr Smart Square ratings: 4.5/5 on Capterra (19 reviews; small sample), verified 2026-11-03; two-time Best in KLAS (2025, 2026). Vendor: [symplr.com](https://www.symplr.com), verified 2026-06-06.
 9. QGenda ratings: 4.6/5 on G2 (164 reviews), 4.2/5 on Capterra (68 reviews). Vendor: [qgenda.com](https://www.qgenda.com). Verified 2026-06-06.
 10. ScheduleAnywhere ratings: 4.6/5 on Capterra (61 reviews). Vendor: [tcpsoftware.com](https://www.tcpsoftware.com). Verified 2026-06-06. Critical Access Hospital reference: "How Two Healthcare Facilities Improved Efficiency by Updating Their Scheduling Methods," a vendor-written case study published by AONL in April 2019, which describes Sarah D. Culbertson Memorial Hospital as "a 22-bed Critical Access Hospital." [aonl.org](https://www.aonl.org/system/files/media/file/2019/04/schedule-anywhere-casestudy.pdf). Verified 2026-09-22. TCP's own customer-story page for the hospital now redirects to its general resource library.

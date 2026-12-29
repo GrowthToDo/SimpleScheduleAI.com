@@ -262,25 +262,25 @@ See our full [Aladtec alternatives](/blog/aladtec-alternatives) post for a compl
 
 <img src="/images/blog/best-tcp-alternative-for-cah/Nursegrid.webp" alt="NurseGrid mobile-first nurse scheduling app" width="1200" height="568" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-[NurseGrid](/blog/nursegrid-alternatives) is positioned as a mobile-first nurse-facing app for per diem and shift-trading workflows. The NurseGrid Manager tier holds 4.2/5 on Capterra (13 reviews; small sample). It is generally a different category of tool from TCP TimeClock+: a nurse-facing scheduling layer rather than a full time-and-attendance and scheduling platform. CAHs evaluating NurseGrid as a primary scheduling system should confirm directly with NurseGrid sales which compliance and management capabilities are supported in their hospital tier.
+[NurseGrid](/blog/nursegrid-alternatives) is a phone app nurses use to see their schedule and pick up open shifts. [NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/) is the paid version for the hospital. The nurse manager uses it to build, share and publish the schedule. NurseGrid Manager holds 4.2/5 on Capterra (13 reviews; small sample).[10] If you use TimeClock+ to track hours for payroll, ask NurseGrid how you would track those hours.
 
-**Best for:** Facilities where mobile shift trading and nurse-facing schedule visibility are the primary need, often used alongside a separate primary scheduling or time tracking system.
+**Best for:** Critical Access Hospitals where the nurse manager will build the schedule and wants nurses to follow it on their phones.
 
 **Key advantages:**
 
-- Strong nurse-facing mobile experience for individual schedule viewing and shift trading
-- Easier to roll out to staff than self-serve enterprise platforms
-- Freemium tier for individual nurses
+- The manager can set how many nurses each shift needs, and sees which shifts are short before publishing
+- Nurses can pick up open shifts and request trades on their phones; the manager approves or denies trades
+- Publishes its price, and the app is free for nurses
 
 **Key limitations:**
 
-- Not designed as a primary scheduling and compliance record system for a CAH
+- The manager still builds the schedule. The [NurseGrid Manager help center](https://healthstreamhelp.mcoutput.com/nursegridmanager/Content/NG_Manager/ManagerLandingPage.htm) says a manager can mark a shift as overtime by hand. It does not describe checking hours against an overtime limit or checking unit training. Ask for a demo of each one you need
+- The manager-facing mobile app is no longer available, so managers edit schedules in a web browser (Capterra, June 2024)
 - Small review sample makes ratings less reliable as a signal
-- Limited credential and certification tracking for hospital compliance workflows
 
-**Verdict:** Right for facilities with primarily per diem shift management needs. Ask NurseGrid how a manager shows what changed on a schedule and when.
+**Verdict:** A practical TCP alternative if the nurse manager has time to build the schedule. Ask NurseGrid to show how it handles overtime and unit training, and how a manager shows what changed on a schedule and when.
 
-**Cost:** Pricing not listed publicly. Contact for a quote.
+**Cost:** $5 per staff member per month, with a free 30-day trial ([NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/)).
 
 ## SimpleScheduleAI
 
@@ -348,7 +348,7 @@ Four questions separate the platforms that will actually improve a CAH nurse man
 
 [9] Jeanne C., Administrative Coordinator, Aladtec review. Capterra, May 7, 2019.
 
-[10] NurseGrid Manager: 4.2/5 on Capterra (13 reviews; small sample). Vendor page: [nursegrid.com](https://www.nursegrid.com). Verified 2026-04-30.
+[10] NurseGrid Manager: 4.2/5 on Capterra (13 reviews; small sample). Vendor page: [NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/). Verified 2026-12-29.
 
 [11] CMS Conditions of Participation §485.635 for Critical Access Hospitals. [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
 
