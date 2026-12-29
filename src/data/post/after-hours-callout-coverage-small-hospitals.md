@@ -7,7 +7,7 @@ title: 'After-Hours Callout Coverage for Critical Access Hospitals'
 excerpt: >
   After-hours callout coverage at a small or Critical Access Hospital works
   best with a pre-ranked call list, a written escalation order, a standing
-  per-diem bench, and CMS-ready documentation. This guide shows the exact
+  per-diem bench, and a short record of each callout. This guide shows the exact
   process that replaces the 2 AM phone tree.
 image: https://images.unsplash.com/photo-1603398938378-e54eab446dde?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
 category: Healthcare Operations
@@ -24,7 +24,7 @@ metadata:
 ## Key Takeaways
 
 - A nurse calling out at 2 to 5 AM is one of the most disruptive scheduling events at a Critical Access Hospital, because there may be no float pool or staffing office to absorb it.
-- A workable callout process has four written parts: a pre-ranked call list, a fixed escalation order, a standing per-diem bench, and a documentation step that satisfies [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
+- A workable callout process has four written parts: a pre-ranked call list, a fixed escalation order, a standing per-diem bench, and a short record of who covered.
 - Ranking the call list by overtime exposure, credential match, and rotation fairness before the night shift starts converts a 40-minute phone tree into a 3-call sequence.
 - A per-diem bench of 4 to 6 cross-credentialed nurses, contacted on a fixed weekly cadence, is the difference between covering a 2 AM hole internally and paying agency premium rates.
 - A managed scheduling service removes the after-hours phone tree by maintaining the ranked list and the bench availability dates so the on-call charge nurse makes calls instead of building the list at 2 AM.
@@ -35,7 +35,7 @@ metadata:
 - [What Does an After-Hours Callout Actually Cost a Critical Access Hospital?](#what-does-an-after-hours-callout-actually-cost-a-critical-access-hospital)
 - [What Does a Workable After-Hours Callout Process Look Like?](#what-does-a-workable-after-hours-callout-process-look-like)
 - [How Do You Build a Ranked Callout Call List Before the Night Shift?](#how-do-you-build-a-ranked-callout-call-list-before-the-night-shift)
-- [What Documentation Does CMS §485.635 Require After a Callout?](#what-documentation-does-cms-485635-require-after-a-callout)
+- [What Should You Record After a Callout?](#what-should-you-record-after-a-callout)
 - [How Do You Prepare a Per-Diem Bench So You Are Not Calling an Agency?](#how-do-you-prepare-a-per-diem-bench-so-you-are-not-calling-an-agency)
 - [How Does SimpleScheduleAI Help with After-Hours Callouts?](#how-does-simplescheduleai-help-with-after-hours-callouts)
 - [What to Do This Week](#what-to-do-this-week)
@@ -129,7 +129,7 @@ The failure mode at most small hospitals is that the process lives in the nurse 
       <p class="text-xs font-bold text-white">4. Documentation</p>
     </div>
     <div class="px-4 py-3">
-      <p class="text-xs text-slate-700 dark:text-slate-300">Who called out, who was contacted, who covered, logged for CMS §485.635 review.</p>
+      <p class="text-xs text-slate-700 dark:text-slate-300">Who called out, who was contacted, who covered, logged when it happens.</p>
     </div>
   </div>
 </div>
@@ -148,17 +148,17 @@ The three ranking factors are not interchangeable, and the order matters:
 
 **Rotation fairness third.** Among nurses who are credentialed and not near overtime, the one who has been called least often this rotation goes to the top. This is the factor most likely to be skipped under pressure, and skipping it is what drives the "you always call me" resentment that erodes the bench over time. Building fairness into the list before the shift removes it as an in-the-moment judgment, the same fairness drift that lets [self-scheduling quietly concentrate nights on a few willing nurses](/blog/self-scheduling-problems-critical-access-hospital) when no one tracks it across cycles. For more on balancing fairness with cost, see how a [managed scheduling service](/blog/managed-service-vs-scheduling-software) handles the same tradeoff at review time.
 
-## What Documentation Does CMS §485.635 Require After a Callout?
+## What Should You Record After a Callout?
 
-[CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) requires a Critical Access Hospital to provide nursing services that meet the needs of its patients and to have policies governing those services. In practice, that means a callout must leave a record showing the unit remained adequately staffed and the substitution followed hospital policy. The record, not the verbal handoff, is what survives a survey.
+Record who called out, who covered and that the covering nurse was qualified. We found no CMS rule that says what to write down after a callout. [§485.635(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) requires nursing services that meet patients' needs, and [§485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever there is an inpatient. Texas also requires an RN on duty in each building with a nursing unit where patients are present ([26 TAC 505.41](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41)). A callout record is how you show that coverage still met these rules after the change.
 
-The Conditions of Participation for CAHs require nursing services to be furnished in accordance with written policies and under the direction of a qualified nurse, as set out in the [CMS State Operations Manual, Appendix W](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). A surveyor reviewing a flagged shift will ask how the open position was covered and whether the covering nurse was qualified for the assignment. If the answer lives only in someone's memory, that is a documentation gap.
+CMS's [surveyor handbook](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) tells surveyors to review staffing schedules against the hospital's own staffing policies, and to check that nurses are licensed and competent. A surveyor may ask how an open shift was covered and whether the covering nurse was qualified for the assignment. If the answer lives only in someone's memory, that is a documentation gap.
 
 The practical documentation set for one callout is short but must be consistent. Captured at the time, this is a 5-minute log. Reconstructed weeks later before a survey, it is hours of guesswork and a compliance exposure. The goal is a callout process that produces this record as a byproduct, not as a separate chore.
 
 <div class="not-prose my-8 rounded-xl border border-primary/30 dark:border-[#1A2332] bg-white dark:bg-slate-800 overflow-hidden">
   <div class="bg-[#1A2332] px-5 py-3">
-    <p class="text-sm font-bold text-white">CMS §485.635 Callout Documentation: 5-Item Log</p>
+    <p class="text-sm font-bold text-white">Callout Record: 5 Items to Log</p>
   </div>
   <div class="px-5 py-4">
     <ol class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-decimal list-inside">
@@ -168,7 +168,7 @@ The practical documentation set for one callout is short but must be consistent.
       <li>Name and credentials of the nurse who covered</li>
       <li>Resulting unit staffing for the shift</li>
     </ol>
-    <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">Logged in real time, this satisfies §485.635 review without separate survey prep.</p>
+    <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">Logged at the time, these five items show who covered the shift and that they were qualified. The list is our suggestion, not a CMS form.</p>
   </div>
 </div>
 
@@ -186,7 +186,7 @@ A per-diem bench only works if it is actively maintained, not assembled in a cri
 
 ## How Does SimpleScheduleAI Help with After-Hours Callouts?
 
-SimpleScheduleAI is an AI-native, human-verified nurse scheduling service for Critical Access Hospitals in Texas. It removes the 2 AM phone tree because your roster is set up with us at onboarding, per diem availability is tracked as it comes in, and the AI ranks against both. When a nurse calls out, the on-call charge nurse receives a replacement shortlist the AI has already sorted by overtime exposure, skill match, and rotation fairness, and makes calls instead of building the list. The callout and the replacement you pick are recorded in the same step; note who else you phoned yourself for [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) review. The pre-ranked shortlist pattern is the same one we cover in our broader piece on [AI nurse scheduling vs. traditional methods](/blog/ai-nurse-scheduling-vs-traditional).
+SimpleScheduleAI is an AI-native, human-verified nurse scheduling service for Critical Access Hospitals in Texas. It removes the 2 AM phone tree because your roster is set up with us at onboarding, per diem availability is tracked as it comes in, and the AI ranks against both. When a nurse calls out, the on-call charge nurse receives a replacement shortlist the AI has already sorted by overtime exposure, skill match, and rotation fairness, and makes calls instead of building the list. The callout and the replacement you pick are recorded in the same step; keep your own note of who else you phoned. The pre-ranked shortlist pattern is the same one we cover in our broader piece on [AI nurse scheduling vs. traditional methods](/blog/ai-nurse-scheduling-vs-traditional).
 
 Honest limitation: the service prepares and ranks the list, but a human at the hospital still places the calls and confirms the replacement. SimpleScheduleAI does not auto-dial nurses or fill the shift without a person deciding. For a small hospital, that human confirmation step is intentional, because the on-call charge nurse knows context the data does not. What changes is that the thinking and ranking are done before you start dialing, not worked out from memory at 2 AM.
 
@@ -206,7 +206,7 @@ One honest limitation: a managed callout shortlist is not the right fit for hosp
 1. **Build your ranked call list before the next night shift starts.** Pull your nursing roster, sort by overtime status this pay period, certification match, and rotation fairness. Print or share it with the on-call charge nurse before 7 PM. The 40-minute phone tree becomes a 3-call sequence when the ranking is done in advance.
 2. **Document your callout-coverage escalation order in writing.** Charge nurse → per-diem bench → cross-credentialed daytime staff → agency. Put it on one page, post it in the break room and in the charge nurse handoff binder. Verbal escalation orders fail at 3 AM.
 3. **Recruit and brief your per-diem bench this month.** Aim for 4 to 6 cross-credentialed nurses on a fixed weekly availability cadence. Confirm their certifications match your acute-coverage needs. A standing bench is the difference between paying agency premium and covering internally.
-4. **Audit your CMS §485.635 callout-documentation gaps.** Pull the last six months of callouts. For how many do you have a complete record of who was called, who declined or accepted, what time, and the credential match? Documentation gaps surface during CMS surveys, not when the callout happens.
+4. **Check your callout records for gaps.** Pull the last six months of callouts. For how many do you have a complete record of who was called, who declined or accepted, what time, and the credential match? A gap is easier to fix now than during a survey.
 5. **See how SimpleScheduleAI works if you are a Texas CAH.** The service produces the ranked call list and the timestamped record of every change, so the on-call charge nurse makes calls instead of building the list at 2 AM. Start at [how it works](/how-it-works).
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
@@ -228,7 +228,7 @@ Call in this order: internal staff who are credentialed, not near the overtime t
 
 **Does a callout need to be documented for CMS at a Critical Access Hospital?**
 
-Yes. Under [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), a CAH must furnish nursing services under written policies and keep records showing patients were adequately staffed. A callout record should capture who called out, who was contacted, who covered, their credentials, and the resulting staffing, captured at the time rather than reconstructed before a survey.
+We found no CMS rule that requires a callout log, but keep one anyway. Nursing services must meet patients' needs ([§485.635(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635)), and surveyors [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). A callout record should capture who called out, who was contacted, who covered, their credentials, and the resulting staffing, captured at the time rather than reconstructed before a survey.
 
 **How many nurses should a Critical Access Hospital keep on its per-diem bench?**
 

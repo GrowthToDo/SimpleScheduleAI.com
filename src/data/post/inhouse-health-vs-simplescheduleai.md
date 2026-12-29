@@ -63,15 +63,15 @@ There is no documented Critical Access Hospital or rural reference customer on t
 
 ## What Is SimpleScheduleAI?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas. The hospital uploads its staff roster as an Excel file. The SimpleScheduleAI team produces the schedule using AI, applies [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime rules, keeps a log of every schedule change (not a CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) report), and returns callout replacement shortlists ranked by overtime risk, with competency level shown. The nurse manager reviews and approves. There is nothing to configure and no platform for the hospital to operate.
+SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas. The hospital uploads its staff roster as an Excel file. The SimpleScheduleAI team produces the schedule using AI, applies [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime rules, keeps a log of every schedule change (not a CMS report), and returns callout replacement shortlists ranked by overtime risk, with competency level shown. The nurse manager reviews and approves. There is nothing to configure and no platform for the hospital to operate.
 
-The design assumption is a 25-bed hospital with limited IT and a nurse manager who also covers clinical shifts. [CMS regulations for Critical Access Hospitals](https://www.ecfr.gov/current/title-42/section-485.635) require documented staffing policies and records, and Texas hospitals must apply [federal FLSA overtime rules](https://www.dol.gov/agencies/whd/overtime) including the 8-and-80 option common in healthcare. SimpleScheduleAI keeps the posted schedule and a change log as part of the service. It does not produce CMS reports. It is honest to say what this is not: it is not a self-serve platform a hospital configures, it is currently focused on Texas CAHs, and it is a new service early-stage rather than an enterprise tool with a long reference list. For the operating model in detail, see [how it works](/how-it-works). For a broader category framing, our guide on [managed service versus scheduling software](/blog/managed-service-vs-scheduling-software) covers where each model fits.
+The design assumption is a 25-bed hospital with limited IT and a nurse manager who also covers clinical shifts. CMS surveyors are told to [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) at Critical Access Hospitals, and Texas hospitals must apply [federal FLSA overtime rules](https://www.dol.gov/agencies/whd/overtime) including the 8-and-80 option common in healthcare. SimpleScheduleAI keeps the posted schedule and a change log as part of the service. It does not produce CMS reports. It is honest to say what this is not: it is not a self-serve platform a hospital configures, it is currently focused on Texas CAHs, and it is a new service early-stage rather than an enterprise tool with a long reference list. For the operating model in detail, see [how it works](/how-it-works). For a broader category framing, our guide on [managed service versus scheduling software](/blog/managed-service-vs-scheduling-software) covers where each model fits.
 
 ## What Is the Core Difference Between These Two Models?
 
 In-House Health is software a hospital licenses and runs itself: a nurse leader configures it, feeds it data, and operates the AI scheduling workflow. SimpleScheduleAI is an AI-native nurse scheduling service: the vendor builds the schedule and keeps a log of schedule changes, and the nurse manager reviews and approves the output. The first sells a platform. The second sells the finished scheduling work.
 
-That difference decides who does the labor. With a self-operated AI platform, the AI accelerates the work, but a person inside the hospital owns configuration, data hygiene, exception handling, and audit documentation as staff turn over. That person needs time and some technical comfort. At a 25-bed Critical Access Hospital, the [CMS Conditions of Participation for CAHs](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F) require a specific staffing and documentation discipline, and the nurse manager who would own a platform is often also covering clinical shifts. A managed service moves that operating burden to the vendor. The hospital approves rather than administers. Neither model is universally better. The right one depends on whether your facility has the bandwidth to run a platform. For more on how an algorithm-driven approach changes the day-to-day work, see our guide to [how AI nurse scheduling works](/ai-nurse-scheduling).
+That difference decides who does the labor. With a self-operated AI platform, the AI accelerates the work, but a person inside the hospital owns configuration, data hygiene, exception handling, and audit documentation as staff turn over. That person needs time and some technical comfort. At a 25-bed Critical Access Hospital, the nurse manager who would own a platform is often also covering clinical shifts. A managed service moves that operating burden to the vendor. The hospital approves rather than administers. Neither model is universally better. The right one depends on whether your facility has the bandwidth to run a platform. For more on how an algorithm-driven approach changes the day-to-day work, see our guide to [how AI nurse scheduling works](/ai-nurse-scheduling).
 
 ## Who Is In-House Health Best For?
 
@@ -105,7 +105,7 @@ In-House Health's nurse-facing apps allow staff to view available shifts and set
 
 With SimpleScheduleAI, the nurse manager contacts the service and receives a ranked replacement list of available, qualified nurses. Each nurse's competency level is already on file. The documentation, who was scheduled, who called out, and who replaced them, is handled by the service. [Try the scheduling demo](/simulator).
 
-[42 CFR §485.635](https://www.ecfr.gov/current/title-42/section-485.635) requires Critical Access Hospitals to have an RN on duty or available on-site within 30 minutes at all times. Callout replacements must be documented with credentials at the time of the substitution, not reconstructed later. A replacement whose qualifications are not confirmed in the record is a documentation gap surveyors flag. At 5:30 a.m. with a 90-minute window, the difference between receiving a confirmed ranked list and building one yourself inside a platform is the gap that decides whether coverage gets documented correctly.
+At a Critical Access Hospital, a registered nurse, clinical nurse specialist or licensed practical nurse must be on duty whenever there is an inpatient ([42 CFR 485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631)). Texas goes further: an RN must be on duty in each building with a nursing unit where patients are present ([26 TAC 505.41](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41)). Record who covered a callout, and that the nurse was qualified, when it happens. We found no CMS rule that sets a format for that record, but surveyors [review staffing schedules and check nurses' licenses](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). At 5:30 a.m. with a 90-minute window, a ranked list that is already built leaves more time to make calls and record who covered.
 
 ## How Does SimpleScheduleAI Compare to In-House Health?
 
@@ -142,7 +142,7 @@ The clearest way to see the gap is across the operating model, not feature check
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">CAH-only focus by design</td>
       </tr>
       <tr class="align-top">
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-800 dark:text-slate-200">CMS §485.635 audit trail</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-800 dark:text-slate-200">Schedule change log</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Not documented on the product page; confirm with vendor</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Change log kept; no CMS-formatted report</td>
       </tr>
@@ -206,7 +206,7 @@ First, who builds and maintains the schedule each week, hospital staff or the ve
 
 Second, what does the hospital have to configure or connect before go-live, and who does that work? For a seed-stage platform without a published small-hospital onboarding path, get this in writing. If the realistic owner is a nurse manager with limited IT support, that changes the calculus regardless of how capable the AI is.
 
-Third, how is [CMS §485.635](https://www.ecfr.gov/current/title-42/section-485.635) documentation produced and kept current, and what happens to it as staff turn over? Ask each vendor to show a sample of the exact records a surveyor would see, not a description of them.
+Third, how are schedule records kept current, and what happens to them as staff turn over? Ask each vendor to show a sample of the records you would hand a surveyor, not a description of them.
 
 Fourth, can the vendor name a reference customer that matches your facility: a single Critical Access Hospital at 25 beds or fewer with no dedicated scheduler? Positioning aimed at larger nursing teams does not predict behavior at a 25-bed hospital. The staffing context is the variable that decides fit.
 
@@ -225,7 +225,7 @@ Write the answers down before any demo. A demo shows what the software can do. T
 2. Pull your current weekly scheduling hours and your nurse manager's clinical shift count. This number, not feature lists, decides whether operating a platform is realistic at your scale.
 3. If you are evaluating In-House Health, ask the vendor directly for any Critical Access Hospital or rural reference customers and how it handles FLSA overtime, since neither is documented on the product page.
 4. If you run a 25-bed Texas CAH with limited IT, ask SimpleScheduleAI to build one real schedule against your roster so you can compare the output, not the sales pitch.
-5. Compare the two on the operating model: ask each vendor, in writing, who maintains configuration and CMS §485.635 documentation as your staff changes. The answer separates a platform you run from a service that runs for you.
+5. Compare the two on the operating model: ask each vendor, in writing, who maintains the configuration and the schedule records as your staff changes. The answer separates a platform you run from a service that runs for you.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
@@ -244,7 +244,7 @@ Write the answers down before any demo. A demo shows what the software can do. T
 
 [4] CMS Conditions of Participation for Critical Access Hospitals. [eCFR, Title 42, Part 485, Subpart F](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F).
 
-[5] CMS §485.635 specific section. [eCFR](https://www.ecfr.gov/current/title-42/section-485.635).
+[5] CMS nursing services rule, 42 CFR §485.635(d). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635).
 
 [6] FLSA overtime guidance. [U.S. Department of Labor, Wage and Hour Division](https://www.dol.gov/agencies/whd/overtime).
 
@@ -280,7 +280,9 @@ In-House Health does not publish an onboarding timeline for small or rural hospi
 
 **What does CMS §485.635 require for nurse scheduling documentation?**
 
-[42 CFR §485.635](https://www.ecfr.gov/current/title-42/section-485.635) requires Critical Access Hospitals to document nursing care for each inpatient and maintain staffing policies reviewed at least biennially. Surveyors examine three records: the published schedule, time and attendance records showing who actually worked, and a credential log confirming qualifications at the time of each shift. Discrepancies between the scheduled nurse and the nurse who worked are the most common finding. The 24/7 RN requirement means callout replacements must be documented with credentials, not just names, at the time of the substitution.
+It does not require a specific scheduling document. [42 CFR §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) says nursing services must meet patients' needs, a registered nurse must provide or assign each patient's care, and each inpatient needs a current nursing care plan.
+
+CMS tells surveyors to [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) and check that nurses are licensed. Keep the posted schedule, a record of each change and your license files easy to find.
 
 ---
 

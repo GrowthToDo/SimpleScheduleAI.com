@@ -9,7 +9,7 @@ excerpt: >
   your records prove the required nurse was on duty and the on-call practitioner was
   available. A Critical Access Hospital can staff adequately and still draw a finding
   because it cannot produce that proof on request. This guide covers what §485.635
-  requires, the records a surveyor asks for, and how to keep them current without
+  requires, which records back up your staffing, and how to keep them current without
   adding hours to your week.
 image: https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
 category: Healthcare Operations
@@ -24,22 +24,22 @@ metadata:
   canonical: 'https://simplescheduleai.com/blog/how-to-stay-cms-compliant-nurse-scheduling'
 ---
 
-Your staffing is compliant. Your documentation might not be able to prove it. At a Critical Access Hospital, those are two different problems, and the second one is what fails a CMS survey.
+Your staffing is compliant. Your documentation might not be able to prove it. At a Critical Access Hospital, those are two different problems, and the second one can hurt you in a CMS survey.
 
-This guide covers what CMS actually evaluates in CAH nurse staffing, the three records a surveyor asks for, the gaps that draw findings, and how to keep the documentation current without adding hours to the nurse manager's week. For the record that shows how a schedule changed between publishing and being worked, see our guide to [schedule audit trails](/blog/nurse-schedule-audit-trail).
+This guide covers what CMS actually evaluates in CAH nurse staffing, the three records worth keeping ready, the gaps to close, and how to keep the documentation current without adding hours to the nurse manager's week. For the record that shows how a schedule changed between publishing and being worked, see our guide to [schedule audit trails](/blog/nurse-schedule-audit-trail).
 
 ## Key Takeaways
 
-- CMS Conditions of Participation for Critical Access Hospitals (§485.635) require that nursing services be "sufficient to meet the needs of patients." Surveyors evaluate this against your staffing records, not your policy statements.
-- Surveyors cite the records, not your intentions. A CAH can have the right nurse on every shift and still draw a finding if it cannot produce the schedule, the worked record, and the credential proof a surveyor asks for.
-- Three documents form the core of a defensible CMS staffing record: the published schedule, the time and attendance record (who actually worked), and a credential log (what qualifications each nurse held at the time of each shift).
-- The biggest compliance risk in nurse scheduling is a published schedule that shows coverage but does not match reality. If a nurse called out and was replaced, the replacement and their credentials must be documented. A schedule showing the original nurse's name and a payroll record showing someone else's is a discrepancy that surveyors notice.
+- The CMS rule for Critical Access Hospitals says "Nursing services must meet the needs of patients" (§485.635(d)). It does not require a particular staffing record. CMS tells surveyors to [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) and check them against your own staffing policies.
+- A CAH can have the right nurse on every shift and still struggle in a survey if it cannot show who worked and that each nurse was qualified.
+- We suggest keeping three records ready: the published schedule, the time and attendance record (who actually worked), and a credential log (what qualifications each nurse held at the time of each shift).
+- The biggest compliance risk in nurse scheduling is a published schedule that shows coverage but does not match reality. If a nurse called out and was replaced, record the replacement and their credentials. A schedule showing the original nurse's name and a payroll record showing someone else's is a discrepancy you would have to explain.
 - A scheduling system that logs every change, with what changed and when, removes most of the manual assembly. SimpleScheduleAI keeps that change record by default. Several general scheduling apps keep a change history too, so check how far back yours goes.
 
 ## Table of Contents
 
 - [What CMS §485.635 Actually Requires for Nurse Staffing?](#what-cms-485635-actually-requires-for-nurse-staffing)
-- [What Are the Three Documents CMS Surveyors Request?](#what-are-the-three-documents-cms-surveyors-request)
+- [Which Three Records Show Your Nurse Staffing?](#which-three-records-show-your-nurse-staffing)
 - [What Are the Common Compliance Gaps in Critical Access Hospital Nurse Scheduling?](#what-are-the-common-compliance-gaps-in-critical-access-hospital-nurse-scheduling)
 - [How Do You Build a Compliant Documentation System?](#how-do-you-build-a-compliant-documentation-system)
 - [What to Do When a Surveyor Arrives Unannounced?](#what-to-do-when-a-surveyor-arrives-unannounced)
@@ -47,7 +47,7 @@ This guide covers what CMS actually evaluates in CAH nurse staffing, the three r
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-CMS surveyors do not grade your staffing instincts. They grade your records. A CAH that has adequate nurses on every shift but cannot produce records showing who those nurses were, what their credentials were, and that the required emergency-care practitioner was available is in a worse position during a survey than a hospital with thinner coverage and complete, accurate records.
+CMS surveyors watch care, interview nurses and review records. A CAH can have adequate nurses on every shift and still have a hard survey if it cannot show who those nurses were, what their credentials were, and that the required emergency-care practitioner was available.
 
 The compliance work happens before the surveyor arrives, not when they walk through the door.
 
@@ -63,17 +63,17 @@ CMS Conditions of Participation for Critical Access Hospitals are codified at [4
 
 **Emergency-care availability, [§485.618(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618) [3]:** A doctor of medicine or osteopathy, physician assistant, nurse practitioner, or clinical nurse specialist with emergency-care training must be on call and available on site within 30 minutes, or within 60 minutes if the CAH is in a designated frontier or remote area. This 30-minute standard is an emergency-services requirement. It is not a rule that a registered nurse must be on call to back up every licensed-practical-nurse shift, which is a common misreading. For the emergency protocols surveyors now check under the same section, see our article on [CMS tag C-0896](/articles/cms-c-0896-emergency-protocols-critical-access-hospitals).
 
-**What surveyors document against:**
+**What your records should show:**
 
 - Patient care assignments are documented
 - Records show the required nurse was on duty whenever inpatients were present
 - The on-call emergency-care practitioner and the response-time commitment are recorded
 - Credential verification supports that staff delivering care were appropriately qualified
 
-The standard does not specify a minimum nurse-to-patient ratio, a gap we unpack fully in [safe staffing and nurse-to-patient ratios at a Critical Access Hospital](/blog/nurse-staffing-ratios-critical-access-hospital). CMS expects each CAH to set adequate staffing based on patient census and acuity, and to demonstrate through records that the required nurse was on duty and the required emergency-care practitioner was available during any period under review. For how long undetected understaffing can persist even under active oversight, see our analysis of the [St. Charles Hospital staffing violations](/articles/st-charles-staffing-violations-detection-gap).
+The standard does not specify a minimum nurse-to-patient ratio, a gap we unpack fully in [safe staffing and nurse-to-patient ratios at a Critical Access Hospital](/blog/nurse-staffing-ratios-critical-access-hospital). CMS tells surveyors to [review staffing schedules and daily census records](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf), and to ask how the hospital makes sure coverage is sufficient. For how long undetected understaffing can persist even under active oversight, see our analysis of the [St. Charles Hospital staffing violations](/articles/st-charles-staffing-violations-detection-gap).
 
 <div class="not-prose my-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-5">
-  <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">CMS §485.635: what surveyors evaluate in CAH nursing records</p>
+  <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">Records that back up your nurse staffing</p>
   <div class="space-y-2">
     <div class="rounded-lg bg-blue-600 dark:bg-blue-700 px-4 py-3">
       <p class="font-semibold text-sm text-white m-0">Staffing records: who was on duty, when</p>
@@ -92,12 +92,12 @@ The standard does not specify a minimum nurse-to-patient ratio, a gap we unpack 
       <p class="text-xs text-slate-200 m-0">Written patient care policies the records must match</p>
     </div>
   </div>
-  <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 m-0">Source: CMS Conditions of Participation for Critical Access Hospitals, 42 CFR §485.635, §485.631, and §485.618 (eCFR).</p>
+  <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 m-0">Our suggested records. The rules behind them are 42 CFR §485.635, §485.631, and §485.618 (eCFR).</p>
 </div>
 
-## What Are the Three Documents CMS Surveyors Request?
+## Which Three Records Show Your Nurse Staffing?
 
-When a CMS surveyor requests staffing records for a CAH, they ask for three categories of documentation covering the period under review:
+Keep the published schedule, the time and attendance record, and proof of each nurse's credentials. We found no fixed list of staffing documents from CMS. Its [surveyor handbook](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) [4] points surveyors to staffing schedules, nursing care plans, credentialing and training files, and quality reports. These three records together show who was scheduled, who worked and whether each nurse was qualified:
 
 **1. The published nursing schedule**
 
@@ -105,13 +105,13 @@ The schedule showing which nurses were assigned to each shift, including designa
 
 **2. Actual time and attendance records**
 
-Payroll or time clock records showing who actually worked each shift. These records should match the schedule except where documented callout events resulted in replacements.
+Payroll or time clock records showing who actually worked each shift. These records should match the schedule except where documented callout events resulted in replacements. The handbook does not name payroll records, but they settle any question about who was there.
 
 **3. Credential verification records**
 
 Evidence that nurses on duty during the survey period held the licenses and certifications required for their role. This includes: current RN or LVN license, ACLS or BLS certifications where required, and charge competency sign-off for charge-designated shifts.
 
-The surveyor is comparing these three documents. A mismatch between the schedule and the time and attendance record without a documented callout explanation is a finding. A time and attendance record showing a nurse on duty without a credential record confirming their license status is a finding.
+Compare the three yourself before a survey. If the schedule and the time record disagree and nothing explains why, you cannot easily show who covered the shift. If a nurse worked and you cannot show a current license, fix that first.
 
 <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
   <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
@@ -127,7 +127,7 @@ The surveyor is comparing these three documents. A mismatch between the schedule
     <p class="text-xs text-slate-600 dark:text-slate-400 m-0">License and certification status held at the time of each shift (RN/LVN license, ACLS/BLS, charge sign-off).</p>
   </div>
 </div>
-<p class="text-xs text-slate-500 dark:text-slate-400 mt-2 m-0">The three records a CMS surveyor cross-checks under 42 CFR §485.635 (eCFR).</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-2 m-0">Our suggested set of records. CMS does not prescribe this list.</p>
 
 ## What Are the Common Compliance Gaps in Critical Access Hospital Nurse Scheduling?
 
@@ -147,7 +147,7 @@ Fix: Credential expiration dates need to be tracked somewhere you actually check
 
 An overnight shift is covered by a licensed practical nurse on duty, which §485.631 permits federally, though a Texas hospital also has to satisfy the state RN-in-each-building rule above. What is missing here is the record showing that the required emergency-care practitioner, a physician, physician assistant, nurse practitioner, or clinical nurse specialist, was on call and available within the window §485.618 requires. The surveyor asks for that on-call record and it does not exist.
 
-Fix: For every shift, log the on-duty nurse and the on-call emergency-care practitioner: name, role, contact information, and the confirmed response-time commitment (30 minutes, or 60 in a designated frontier or remote area). This record must exist for every shift in the review period.
+Fix: For every shift, log the on-duty nurse and the on-call emergency-care practitioner: name, role, contact information, and the confirmed response-time commitment (30 minutes, or 60 in a designated frontier or remote area). CMS tells surveyors to review on-call schedules, so keep this record for every shift.
 
 **Gap 4: Documentation assembled during the survey**
 
@@ -161,7 +161,7 @@ A compliant documentation system does not require expensive software. It require
 
 **Component 1: A schedule binder (or equivalent digital folder)**
 
-Maintain a printed or digital copy of every published schedule. When callout replacements occur, annotate the schedule with the replacement nurse's name, credentials, and the time the replacement was confirmed. This binder covers the published + actual discrepancy that surveyors check.
+Maintain a printed or digital copy of every published schedule. When callout replacements occur, annotate the schedule with the replacement nurse's name, credentials, and the time the replacement was confirmed. This binder explains any difference between the published schedule and who worked.
 
 **Component 2: A credential master list**
 
@@ -182,7 +182,7 @@ For every shift, record the emergency-care practitioner on call (physician, phys
   </div>
   <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
     <p class="font-semibold text-sm text-green-800 dark:text-green-300 mb-2">3. On-call log</p>
-    <p class="text-xs text-slate-600 dark:text-slate-400 m-0">Emergency-care practitioner on call per shift, contact number, 30-minute response confirmed (60 in frontier or remote areas). Required by 485.618.</p>
+    <p class="text-xs text-slate-600 dark:text-slate-400 m-0">Emergency-care practitioner on call per shift, contact number, 30-minute response confirmed (60 in frontier or remote areas). Shows the 485.618 standard was met.</p>
   </div>
 </div>
 
@@ -190,7 +190,7 @@ One record sits outside the binder: your hospital's Medicare enrollment record. 
 
 ## What to Do When a Surveyor Arrives Unannounced?
 
-CMS surveys for CAHs can be unannounced. When a surveyor arrives, the compliance readiness checklist is:
+CMS surveys of Critical Access Hospitals are [unannounced](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). When a surveyor arrives, the compliance readiness checklist is:
 
 **Immediate response (first 30 minutes):**
 
@@ -203,7 +203,7 @@ CMS surveys for CAHs can be unannounced. When a surveyor arrives, the compliance
 1. Pull the schedule binder for the requested period.
 2. Pull the time and attendance records from payroll for the same period.
 3. Pull the credential master list.
-4. Pull the on-call log for any shifts where an LVN was on duty.
+4. Pull the on-call log for the same period.
 5. Note any discrepancies between the schedule and time and attendance records. Prepare a brief explanation for each: callout event, documented replacement, credentials confirmed.
 
 **Do not reconstruct documentation during the survey.** A document created in response to a surveyor request that is dated as if it were created prior carries significant risk. If documentation does not exist, acknowledge the gap factually and do not fabricate.
@@ -214,7 +214,7 @@ The documentation burden described above is manual unless your scheduling system
 
 Most general-purpose scheduling software (Deputy, When I Work, standard workforce tools) produces schedules and time tracking. Several document a history of shift changes, and some let you tag which staff hold which certification. Deputy sells credential expiry-date tracking as a paid HR add-on. None that we checked produces a CMS report or documents hospital nursing rules, such as a charge nurse on every shift. Our [comparison of five general scheduling apps](/blog/best-scheduling-software-25-bed-hospital#when-is-a-generic-scheduling-app-enough-for-a-small-hospital) has the details.
 
-Nursing-specific platforms such as NurseGrid Manager are better suited to healthcare but still require manual setup and maintenance to connect credential records to scheduling records in a format that satisfies CMS documentation requests.
+Nursing-specific platforms such as NurseGrid Manager are better suited to healthcare but still require manual setup and maintenance to connect credential records to scheduling records.
 
 [SimpleScheduleAI](/how-it-works) uses [AI nurse scheduling](/ai-nurse-scheduling) to build each schedule. Hard rules, such as a charge-qualified nurse on every shift and minimum rest between shifts, are checked before a schedule can be published. Every change after that, including each callout replacement, is logged with what changed and when, and we can send you that record on request. It is a change record, not a CMS report: the service produces no CMS-formatted documents and no PBJ files. To watch the AI check its rules as it builds a schedule, try the [scheduling simulator](/simulator). For the wider category, see our [nurse scheduling software](/nurse-scheduling-software) overview and the [critical access hospital scheduling](/critical-access-hospital-scheduling) guide.
 
@@ -224,14 +224,14 @@ Some honest limitations. SimpleScheduleAI is not the right fit for hospitals out
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
-  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">The hard part of CMS staffing compliance is not the nurse on the floor. It is proving, months later, that she was there and qualified. The fix is boring and it works: capture the schedule, the worked record, and the credential status the day each shift happens, not the week the surveyor calls. A managed service earns its place here only if it produces that record as a byproduct of building the schedule, so the proof exists before anyone asks for it.</p>
+  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">The hard part of CMS staffing compliance is not the nurse on the floor. It is proving, months later, that she was there and qualified. The fix is boring and it works: capture the schedule, the worked record, and the credential status the day each shift happens, not the week the surveyor calls. A managed service earns its place here only if it keeps the schedule record as a byproduct of building the schedule, so that part of the proof exists before anyone asks for it.</p>
 </div>
 
 ## What to Do This Week
 
 1. **Pull your staffing records for a recent month.** Can you produce the schedule, time and attendance, and credential records for every shift in that period? If assembling those three documents means a scramble across binders, payroll exports, and memory, your documentation system is not survey-ready.
 
-2. **Check your on-call log.** For every shift in the past 30 days, do you have a written record showing the emergency-care practitioner on call (physician, PA, NP, or CNS) and their confirmed response time? Under §485.618 that record is required, and a missing one is an active compliance gap.
+2. **Check your on-call log.** For every shift in the past 30 days, do you have a written record showing the emergency-care practitioner on call (physician, PA, NP, or CNS) and their confirmed response time? CMS tells surveyors to review on-call schedules under §485.618, so close any gap now.
 
 3. **Audit your credential master list for expirations.** Check ACLS and BLS expiration dates for all nurses currently on the schedule. Any nurse whose credentials have lapsed should be removed from eligible rotation for the shifts requiring those credentials.
 
@@ -250,7 +250,7 @@ Some honest limitations. SimpleScheduleAI is not the right fit for hospitals out
 
 **How far back do CMS surveyors request staffing records?**
 
-It depends on the survey type and what triggered it. A complaint investigation tends to focus on a specific recent period, while a recertification survey can look across the certification cycle. Because you cannot predict the window in advance, the practical standard is to keep complete, retrievable staffing records on a rolling basis rather than for a fixed number of days.
+We found no set look-back period for nurse schedules in CMS's [surveyor handbook](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). Because you cannot predict which dates a surveyor will ask about, keep complete staffing records that are easy to find, rather than aiming for a fixed number of days.
 
 **What happens if we had a staffing gap during the survey period?**
 
@@ -258,7 +258,7 @@ A staffing gap (a shift where minimum staffing was not maintained) is a serious 
 
 **Does CMS specify a minimum nurse-to-patient ratio for Critical Access Hospitals?**
 
-CMS does not specify a minimum nurse-to-patient ratio for CAHs. The standard is that nursing services be "sufficient to meet the needs of patients" as determined by each patient's plan of care. Surveyors evaluate this through documentation of patient acuity and the staffing levels provided, not against a fixed ratio. However, a CAH that routinely staffs a 25-bed unit with a single LVN and no on-duty RN on days with high-acuity patients is likely to receive a finding regardless of the absence of a specific ratio standard.
+CMS does not specify a minimum nurse-to-patient ratio for CAHs. The rule says "Nursing services must meet the needs of patients." Surveyors judge that by observing care, interviewing nurses and reviewing schedules and assignments. They have no fixed ratio to check against. However, a CAH that routinely staffs a 25-bed unit with a single LVN and no on-duty RN on days with high-acuity patients is likely to receive a finding regardless of the absence of a specific ratio standard.
 
 **Can a sole proprietor or administrator also serve as the charge nurse on the schedule for CMS documentation purposes?**
 
@@ -270,13 +270,15 @@ No. SimpleScheduleAI does not track credentials or license expiry dates. Keep th
 
 ## Sources
 
-[1] Centers for Medicare & Medicaid Services. Conditions of Participation: Provision of services (nursing services), 42 CFR §485.635(d). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635). Verified 2026-06-06.
+[1] Centers for Medicare & Medicaid Services. Conditions of Participation: Provision of services (nursing services), 42 CFR §485.635(d). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635). Verified 2026-12-29.
 
-[2] Centers for Medicare & Medicaid Services. Conditions of Participation: Staffing and staff responsibilities, 42 CFR §485.631(a)(5). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631). Verified 2026-06-06.
+[2] Centers for Medicare & Medicaid Services. Conditions of Participation: Staffing and staff responsibilities, 42 CFR §485.631(a)(5). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631). Verified 2026-12-29.
 
 [3] Centers for Medicare & Medicaid Services. Conditions of Participation: Emergency services, 42 CFR §485.618(d). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618). Verified 2026-06-06.
 
-**Methodology note:** Regulatory claims reference the CMS Conditions of Participation for Critical Access Hospitals (42 CFR Part 485, Subpart F), verified against the current eCFR text on 2026-06-06. SimpleScheduleAI keeps a record of every schedule change; the hospital retains responsibility for staffing decisions and final compliance.
+[4] Centers for Medicare & Medicaid Services. State Operations Manual, Appendix W: survey protocol and interpretive guidelines for Critical Access Hospitals. [CMS](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). Read 2026-12-29.
+
+**Methodology note:** Regulatory claims reference the CMS Conditions of Participation for Critical Access Hospitals (42 CFR Part 485, Subpart F), verified against the eCFR text on the dates listed above. SimpleScheduleAI keeps a record of every schedule change; the hospital retains responsibility for staffing decisions and final compliance.
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling service built for Critical Access Hospitals in Texas. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)

@@ -94,7 +94,7 @@ At a CAH without IT support, this configuration work falls to the nurse manager.
     </div>
     <ul class="px-4 py-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
       <li>Proactive OT flagging before schedule publishes</li>
-      <li>CMS <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635" class="underline">§485.635</a> audit trail documentation (not confirmed as built-in feature)</li>
+      <li>A log of every schedule change (not confirmed as built-in feature)</li>
       <li>Ranked replacement lists with constraint logic (requires Humanity Schedule add-on)</li>
       <li>Hospital-specific scheduling templates for CAH compliance</li>
     </ul>
@@ -123,7 +123,7 @@ What TCP TimeClock+ does not cover well for CAH nurse scheduling:
 
 - Hospital-specific credential-aware scheduling as a built-in workflow
 - Proactive overtime flagging before the schedule publishes (the platform surfaces hours; the manager must calculate risk manually)
-- CMS §485.635 audit trail documentation built into the scheduling workflow (not confirmed as a product feature; verify directly with TCP)
+- A log of every schedule change built into the scheduling workflow (not confirmed as a product feature; verify directly with TCP)
 - Ranked callout replacement lists that apply certification, overtime, and availability rules automatically (this is in TCP Humanity Schedule, not TimeClock+)
 
 These gaps matter most at understaffed CAHs where the nurse manager has no scheduling coordinator to absorb the manual work between the platform and the compliance record.
@@ -278,7 +278,7 @@ See our full [Aladtec alternatives](/blog/aladtec-alternatives) post for a compl
 - Small review sample makes ratings less reliable as a signal
 - Limited credential and certification tracking for hospital compliance workflows
 
-**Verdict:** Right for facilities with primarily per diem shift management needs. Not right for a CAH that needs a complete scheduling and compliance record with CMS documentation.
+**Verdict:** Right for facilities with primarily per diem shift management needs. Ask NurseGrid how a manager shows what changed on a schedule and when.
 
 **Cost:** Pricing not listed publicly. Contact for a quote.
 
@@ -309,16 +309,16 @@ SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve plat
 
 ## What Are the Four Questions to Ask Any TCP Alternative?
 
-Four questions should anchor every TCP TimeClock+ alternative evaluation at a Critical Access Hospital: how long until the first live schedule, who owns the configuration work, what does the callout coverage workflow look like at 5am under real constraints, and what CMS documentation does the system produce automatically. These questions reveal whether a platform solves the operational problem or just changes the tool the nurse manager uses to do the same work.
+Four questions should anchor every TCP TimeClock+ alternative evaluation at a Critical Access Hospital: how long until the first live schedule, who owns the configuration work, what does the callout coverage workflow look like at 5am under real constraints, and what schedule records does the system keep automatically. These questions reveal whether a platform solves the operational problem or just changes the tool the nurse manager uses to do the same work.
 
 Four questions separate the platforms that will actually improve a CAH nurse manager's scheduling situation from the ones that look promising in a demo but replicate the same operational burden with a different interface.
 
-| Ask this                                              | A good answer sounds like                                   | The answer that should worry you                                  |
-| ----------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
-| How long until my first operational schedule?         | Days for a managed service, weeks for a self-serve platform | Anything measured in months, which means an enterprise product    |
-| Who does the configuration work?                      | A named person on the vendor side, with hours quoted        | "Your team", without anyone quantifying what that costs you       |
-| What does the callout workflow look like at 5am?      | A walked-through scenario, step by step                     | A feature list, rather than the actual sequence a manager follows |
-| What CMS documentation does it produce automatically? | A sample audit trail you can look at                        | "We have compliance features"                                     |
+| Ask this                                          | A good answer sounds like                                   | The answer that should worry you                                  |
+| ------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| How long until my first operational schedule?     | Days for a managed service, weeks for a self-serve platform | Anything measured in months, which means an enterprise product    |
+| Who does the configuration work?                  | A named person on the vendor side, with hours quoted        | "Your team", without anyone quantifying what that costs you       |
+| What does the callout workflow look like at 5am?  | A walked-through scenario, step by step                     | A feature list, rather than the actual sequence a manager follows |
+| What schedule records does it keep automatically? | A sample change log you can look at                         | "We have compliance features"                                     |
 
 1. **How long until my first operational schedule?** The answer should be in days (managed service) or weeks (self-serve platform). Anything measured in months is an enterprise product not designed for CAH scale.
 
@@ -326,7 +326,7 @@ Four questions separate the platforms that will actually improve a CAH nurse man
 
 3. **What does the callout coverage workflow look like at 5am?** Walk through the specific scenario: a nurse calls out 2 hours before a shift. What does the manager do step by step? What does the platform or service provide, and what does the manager do by hand? Ask about constraints: overtime status, certification, fair distribution.
 
-4. **What CMS documentation does it produce automatically?** Ask to see a sample audit trail output. "We have compliance features" is not the same as automatically logged, timestamped change documentation that a CMS surveyor can review under §485.635.
+4. **What schedule records does it keep automatically?** Ask to see a sample change log. "We have compliance features" does not tell you whether you could show a CMS surveyor what changed on a schedule and when.
 
 ## Sources
 
@@ -365,7 +365,7 @@ Four questions separate the platforms that will actually improve a CAH nurse man
 
 1. **Clarify what TCP problem you are actually trying to solve.** Is it cost, configuration complexity, lack of CAH-specific compliance, or the absence of a managed delivery model? The right alternative depends on the actual gap, not on switching for the sake of switching.
 2. **Request a full data export from your current TCP product.** Roster with credentials, 12 months of schedule history, callout records, overtime calculations, and any custom rule configurations. The export format requires cleaning regardless of which alternative you choose.
-3. **Score three alternatives against your specific TCP gap.** Setup time in weeks, not months. FLSA overtime and CMS §485.635 built in by default. Callout shortlist generated automatically. No IT integration required. Willingness to pilot before contract.
+3. **Score three alternatives against your specific TCP gap.** Setup time in weeks, not months. FLSA overtime checks and a schedule change log built in by default. Callout shortlist generated automatically. No IT integration required. Willingness to pilot before contract.
 4. **Calculate total cost of ownership, not just license fee.** Subscription plus implementation labor plus ongoing maintenance labor plus the nurse manager's weekly scheduling hours at their loaded rate. Most TCP buyers underestimate the labor side. Use the [SimpleScheduleAI ROI calculator](/roi) to model the comparison.
 5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The managed service delivers a schedule each cycle without configuration, IT setup, or TCP-style implementation overhead. Start at [how it works](/how-it-works).
 
@@ -394,7 +394,7 @@ No. SimpleScheduleAI does not have a nurse-facing mobile app. Nurses at faciliti
 
 **What compliance documentation does a TCP TimeClock+ alternative need to produce for a CAH?**
 
-At minimum: an automatically maintained log of every schedule change with timestamp, who made the change, and the before and after state. This is what CMS surveyors request when reviewing staffing records under [§485.635](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals). Confirm any alternative produces this automatically, not through manual export.
+We found no CMS rule that requires a particular scheduling document. [§485.635(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) requires nursing services that meet patients' needs, and surveyors [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). In practice, look for a log of every schedule change that shows the time and the before and after state. Confirm any alternative keeps this log automatically.
 
 **What is the main scenario where staying with TCP TimeClock+ makes sense over switching?**
 

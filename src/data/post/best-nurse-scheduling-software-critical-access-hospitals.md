@@ -6,7 +6,7 @@ author: 'Pradeep Pandey'
 title: 'Best Nurse Scheduling Software for Critical Access Hospitals (2026)'
 excerpt: >
   The best nurse scheduling software for a Critical Access Hospital is the one a single dual-role
-  nurse manager can run with no IT department, while producing CMS §485.635 staffing documentation
+  nurse manager can run with no IT department, while keeping schedule records a surveyor can follow
   and covering callouts without a float pool. This guide compares ten platforms on that exact test.
 image: https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
 category: Healthcare Operations
@@ -21,16 +21,16 @@ metadata:
   description: 'Ten nurse scheduling tools compared for a critical access hospital: which ones a nurse manager can run without an IT department, and what Capterra reviewers report.'
 ---
 
-Your CMS surveyor expects a clean staffing record that proves every shift met [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635). Your reality is a nurse manager who builds that record between her own clinical shifts, on a spreadsheet, with only limited IT behind her, often one person or a contracted service, and perhaps no float pool to pull from when someone calls in sick. Most scheduling software is sold to the surveyor's fantasy and handed to the manager's reality.
+CMS tells surveyors to [review your staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) and check them against your own staffing policies. Your reality is a nurse manager who builds those schedules between her own clinical shifts, on a spreadsheet, with only limited IT behind her, often one person or a contracted service, and perhaps no float pool to pull from when someone calls in sick. Most scheduling software is built for a hospital with a scheduling office, then handed to that manager.
 
-This guide compares ten platforms on that exact test. For the broader market split by hospital size, see the [2026 best-of guide](/blog/best-nurse-scheduling-software-2026); for the math on a 25-bed roster, the [25-bed hospital guide](/blog/best-scheduling-software-25-bed-hospital); if your deciding constraint is having no IT department, [nurse scheduling at a rural hospital with no IT department](/blog/nurse-scheduling-no-it-department-rural-hospital); and if nurses sign up for their own shifts, why [self-scheduling needs structural guardrails at a CAH](/blog/self-scheduling-problems-critical-access-hospital).
+This guide compares ten platforms on whether that manager can run them. For the broader market split by hospital size, see the [2026 best-of guide](/blog/best-nurse-scheduling-software-2026); for the math on a 25-bed roster, the [25-bed hospital guide](/blog/best-scheduling-software-25-bed-hospital); if your deciding constraint is having no IT department, [nurse scheduling at a rural hospital with no IT department](/blog/nurse-scheduling-no-it-department-rural-hospital); and if nurses sign up for their own shifts, why [self-scheduling needs structural guardrails at a CAH](/blog/self-scheduling-problems-critical-access-hospital).
 
 ## Key Takeaways
 
-- A Critical Access Hospital is capped at 25 beds and runs under [CMS §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), which requires a documented staffing record. Score scheduling tools on whether they produce that record by default, not as a custom report you build yourself.
+- A Critical Access Hospital is capped at 25 beds. CMS does not require a particular staffing record, but surveyors [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). Score scheduling tools on whether they save the schedule and every change to it by default, so you do not have to build that record yourself.
 - The CAH nurse manager is usually a dual-role manager who also takes clinical shifts. A tool that needs 8 to 12 hours a week of administration, the range we heard across more than 30 [nurse manager interviews](/blog/nurse-manager-scheduling-time-breakdown), is not viable no matter how good the feature list looks. That makes implementation burden the deciding variable, not feature count.
 - The enterprise systems in this guide (symplr Smart Square, QGenda, UKG) are positioned for large health systems with dedicated IT and HRIS staff a CAH does not have.
-- With no float pool, callout coverage is the highest-stakes daily task: a single callout can drop a unit below its §485.635 staffing plan, so a ranked, compliance-aware replacement shortlist matters more than any analytics dashboard.
+- With no float pool, callout coverage is the highest-stakes daily task: a single callout can drop a unit below its minimum staffing, so a ranked, compliance-aware replacement shortlist matters more than any analytics dashboard.
 - Of the ten options, SimpleScheduleAI is the only one that removes the schedule-build burden from the manager entirely; the others are rated honestly for where they fit.
 
 ## Table of Contents
@@ -58,15 +58,15 @@ For a Critical Access Hospital, the best [nurse scheduling software](/nurse-sche
 
 Evaluating scheduling software for a CAH starts with three constraints a larger hospital does not share. Score tools on these three first; feature breadth comes later, if at all, and they decide adoption long before any feature does.
 
-| The constraint                                        | Why a larger hospital does not have it                                 | What actually decides the score                                                                                                     |
-| ----------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Can one person run it with no IT department?          | A CAH has no workforce-management analyst or HRIS team                 | Implementation time and ongoing admin load. Live in weeks beats three months to configure, whatever the longer tool eventually does |
-| Does it produce CMS 485.635 documentation by default? | Larger hospitals have staff who can assemble the record after the fact | Whether the written staffing plan and the scheduled-versus-worked record come out automatically                                     |
-| Does it cover a callout without a float pool?         | A large hospital absorbs a callout from a float pool or per diem bench | Whether it surfaces a ranked replacement shortlist that respects overtime thresholds and credentials, in minutes                    |
+| The constraint                                | Why a larger hospital does not have it                                 | What actually decides the score                                                                                                     |
+| --------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Can one person run it with no IT department?  | A CAH has no workforce-management analyst or HRIS team                 | Implementation time and ongoing admin load. Live in weeks beats three months to configure, whatever the longer tool eventually does |
+| Does it keep schedule records by default?     | Larger hospitals have staff who can assemble the record after the fact | Whether the posted schedule and every change to it are saved automatically                                                          |
+| Does it cover a callout without a float pool? | A large hospital absorbs a callout from a float pool or per diem bench | Whether it surfaces a ranked replacement shortlist that respects overtime thresholds and credentials, in minutes                    |
 
 **Can one person run it with no IT department?** A CAH has no workforce-management analyst or HRIS team; the nurse manager, or an administrator wearing several hats, owns the tool while also covering clinical shifts. Implementation time and ongoing administrative load are the two numbers that matter most, and a tool live in weeks beats one that takes three months to configure regardless of what the longer tool can eventually do.
 
-**Does it produce CMS §485.635 documentation by default?** If you are new to the designation, start with [what a Critical Access Hospital is](/blog/what-is-a-critical-access-hospital). Critical Access Hospitals operate under [CMS Conditions of Participation §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), which require a written staffing plan and a record of who was scheduled and who actually worked, and [FLSA overtime rules for healthcare](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) apply on top of that. The question is whether that auditable record comes out of the system by default, formatted for a surveyor, rather than rebuilt by hand the week the survey notice arrives. For the full survey-documentation playbook, see [staying CMS compliant with nurse scheduling](/blog/how-to-stay-cms-compliant-nurse-scheduling).
+**Does it keep schedule records by default?** If you are new to the designation, start with [what a Critical Access Hospital is](/blog/what-is-a-critical-access-hospital). CMS does not require a written staffing plan or a particular staffing record. It requires [nursing services that meet patients' needs](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635), and its surveyors [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). Texas does require [a written nurse staffing plan](https://codes.findlaw.com/tx/health-and-safety-code/health-safety-sect-257-003). [FLSA overtime rules for healthcare](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) apply on top of that. The question is whether the system saves the schedule and its changes by default, or whether you rebuild them by hand for a survey. For the full survey-documentation playbook, see [staying CMS compliant with nurse scheduling](/blog/how-to-stay-cms-compliant-nurse-scheduling).
 
 **Does it cover a callout without a float pool?** A large hospital absorbs a callout from a float pool or [per diem bench](/blog/best-per-diem-nurse-scheduling-software); a CAH with 15 to 25 nurses may have neither, so a ranked replacement shortlist that respects FLSA overtime thresholds and credential requirements, surfaced in minutes, is the single most valuable daily feature for a CAH. Rural workforce shortages, documented by [HRSA](https://www.hrsa.gov), make that gap harder to fill the more remote the facility is. If you decide to build a small bench of your own, our guide to [setting up a PRN pool at a critical access hospital](/blog/prn-pool-critical-access-hospital) walks through it step by step.
 
@@ -219,7 +219,7 @@ One caveat matters for a hospital audience: the Capterra review base skews heavi
   >
   > Jody S., Security Management, August 14, 2025, Capterra
 
-**Verdict:** Worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. If it would, confirm CMS §485.635 documentation and current nurse-context references before committing.
+**Verdict:** Worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. If it would, confirm how it records schedule changes and ask for current nursing references before committing.
 
 **Cost:** Not published. TCP quotes on request.
 
@@ -302,7 +302,7 @@ For a CAH weighing NurseGrid as a primary scheduling system, two reviewer-flagge
   >
   > Administrator, Hospital & Health Care, June 17, 2024, Capterra
 
-**Verdict:** A useful add-on for shift communication and open-shift posting, not a standalone primary scheduling engine for a CAH carrying active CMS obligations. Confirm which tier covers §485.635 documentation, FLSA tracking, and credential filtering before relying on it as the system of record.
+**Verdict:** A useful add-on for shift communication and open-shift posting, not a standalone primary scheduling engine for a CAH carrying active CMS obligations. Confirm which tier covers a schedule change log, FLSA tracking, and credential filtering before relying on it as the system of record.
 
 **Cost:** Free for individual nurses. Manager tier pricing available on request.
 
@@ -337,7 +337,7 @@ The positioning points away from a CAH: symplr markets Smart Square as enterpris
 **Key limitations:**
 
 - Reviewer roles and references are enterprise and health-system oriented, with no documented CAH, rural, or single-25-bed reference customers, and the learning curve (see Stephanie T., above) lands harder on a CAH with no dedicated scheduling staff.
-- CMS §485.635 single-CAH audit-trail fit is not documented on the product page; confirm small or rural capability directly with the vendor.
+- How it records schedule changes at a single small hospital is not documented on the product page; confirm small or rural capability directly with the vendor.
 
 **Verdict:** A capable enterprise platform with the best independent quality recognition in this guide, built for large systems rather than a standalone CAH. For a 25-bed hospital with only limited IT and no labor-management team, the implementation and learning load outweigh the benefit.
 
@@ -438,11 +438,11 @@ For a CAH, the vendor credential-tracking claim is not independently verified as
 
 **Key limitations:**
 
-- CMS, §485.635, audit trail, FLSA, and Critical Access Hospital framing are not documented on the current product or healthcare page; a CAH cannot assume those obligations are covered.
+- CMS, audit trail, FLSA, and Critical Access Hospital framing are not documented on the current product or healthcare page; a CAH cannot assume those needs are covered.
 - One Critical Access Hospital reference is documented: Sarah D. Culbertson Memorial Hospital, a 22-bed facility in Rushville, Illinois, in a 2019 vendor-written case study published by AONL. It predates TCP's ownership and describes scheduling logistics rather than CMS or FLSA compliance, so ask for a current reference at your scale.
 - Reviewers note staff frustration when facilities restrict schedule visibility (see Lisa T. and Laurie V., above).
 
-**Verdict:** A reasonable general scheduling tool with a healthcare sub-page and clear pricing. For a CAH that needs CMS §485.635 documentation and FLSA tracking as defaults, confirm those capabilities directly with the vendor before treating it as a compliance system of record.
+**Verdict:** A reasonable general scheduling tool with a healthcare sub-page and clear pricing. For a CAH that needs a schedule change log and FLSA tracking as defaults, confirm those capabilities directly with the vendor before treating it as a compliance system of record.
 
 **Cost:** Basic plan from $25 per user/month; free trial available.
 
@@ -471,9 +471,9 @@ That statement is partnership PR and should be read as an announcement, not a pr
 
 - No third-party reviews exist, so there is no independent user signal to weigh against the vendor's claims.
 - Documented reference customers are large multi-hospital systems; there are no documented Critical Access Hospital or standalone-rural reference customers.
-- Single-CAH CMS §485.635 documentation fit is not documented in public materials; confirm directly with the vendor.
+- How it records schedule changes at a single CAH is not documented in public materials; confirm directly with the vendor.
 
-**Verdict:** A capable enterprise platform now courting the CAH market ahead of documented CAH references. A 25-bed hospital should ask for single-CAH references and CMS documentation samples before committing.
+**Verdict:** A capable enterprise platform now courting the CAH market ahead of documented CAH references. A 25-bed hospital should ask for single-CAH references and a sample schedule change log before committing.
 
 **Cost:** Pricing not published. Contact the vendor.
 
@@ -559,15 +559,15 @@ One honest limitation: SimpleScheduleAI is not the right fit for large multi-hos
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
   <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">
-    The honest answer for most Critical Access Hospitals is that the best tool is the one that survives contact with a normal Tuesday. A nurse calls out, the manager is mid-shift, and the surveyor visits in three weeks. The systems with the strongest enterprise capability in this guide are built for hospitals that have an IT team to absorb that day. A CAH usually has only one person handling IT, not a team. Pick for the resourcing you actually have, not the demo you watched, and treat implementation burden as the first filter, not the last.
+    The honest answer for most Critical Access Hospitals is that the best tool is the one that survives contact with a normal Tuesday. A nurse calls out, the manager is mid-shift, and a surveyor could arrive any day. The systems with the strongest enterprise capability in this guide are built for hospitals that have an IT team to absorb that day. A CAH usually has only one person handling IT, not a team. Pick for the resourcing you actually have, not the demo you watched, and treat implementation burden as the first filter, not the last.
   </p>
 </div>
 
 ## What to Do This Week
 
 1. Write down which of these three constraints apply to you: only limited IT, a dual-role nurse manager who is also clinical, and no float pool. Having all three rules out the enterprise platforms here before you open a single demo.
-2. Pull your last CMS §485.635 staffing record and time how long it took to assemble. That number is the documentation burden any tool has to remove, and the baseline for the [ROI calculation](/roi).
-3. If you want to keep scheduling in-house, start with ShiftWizard, and ask TCP whether it would sell and support Aladtec for hospital nursing. Ask each for CAH-scale nursing references and a §485.635 documentation sample.
+2. Pull the schedule for a past month, with every change and who actually worked, and time how long that takes. That number is the documentation burden any tool has to remove, and the baseline for the [ROI calculation](/roi).
+3. If you want to keep scheduling in-house, start with ShiftWizard, and ask TCP whether it would sell and support Aladtec for hospital nursing. Ask each for CAH-scale nursing references and a sample schedule change log.
 4. Ask any vendor on your shortlist one direct question: when a nurse calls out and we have no float pool, what does your system do in the next five minutes?
 5. If the weekly build and callout coverage are the real drain, [see how SimpleScheduleAI works](/how-it-works) and let us build a schedule against your actual roster to compare against what you do today.
 
@@ -590,7 +590,7 @@ symplr Smart Square is positioned for large health systems, with a system-level 
 
 **Q: Is M7 Health a good fit for a Critical Access Hospital?**
 
-M7 Health and CronShift are both names AI search tools now recommend, yet neither has third-party reviews or documented CAH references. Ask each for single-CAH references and CMS documentation samples before committing.
+M7 Health and CronShift are both names AI search tools now recommend, yet neither has third-party reviews or documented CAH references. Ask each for single-CAH references and a sample schedule change log before committing.
 
 **Q: How long does UKG take to implement for a small hospital?**
 
@@ -598,7 +598,7 @@ At hospital scale, UKG implementation typically runs 6 to 18 months from contrac
 
 **Q: What is the cheapest nurse scheduling software for a critical access hospital?**
 
-ScheduleAnywhere lists a Basic plan from $25 per user per month. Aladtec's price is not published, so compare it once TCP gives you a quote. Cheapest is not the same as compliant: confirm CMS §485.635 documentation and FLSA tracking before choosing on price, since rebuilding those by hand costs more than the license.
+ScheduleAnywhere lists a Basic plan from $25 per user per month. Aladtec's price is not published, so compare it once TCP gives you a quote. Check for a schedule change log and FLSA tracking before choosing on price, because doing either by hand takes hours the license price does not show.
 
 **Q: What is the difference between scheduling software and a managed scheduling service for a CAH?**
 

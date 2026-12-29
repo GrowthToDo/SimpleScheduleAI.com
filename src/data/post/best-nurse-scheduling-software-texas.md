@@ -6,7 +6,7 @@ author: 'Pradeep Pandey'
 title: 'Best Nurse Scheduling Software for Texas Hospitals in 2026'
 excerpt: >
   Texas hospitals face a specific compliance environment: FLSA overtime including the healthcare
-  8-and-80 option, Texas HHSC licensing, and CMS §485.635 requirements for the state's 92 Critical
+  8-and-80 option, Texas HHSC licensing, and CMS rules for the state's 92 Critical
   Access Hospitals. This guide compares eight scheduling platforms on Texas compliance fit,
   implementation burden, and operational match for small and mid-size hospitals across the state.
 image: https://images.unsplash.com/photo-1755995083683-50d08cd83d09?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
@@ -60,7 +60,7 @@ Here is how all 8 platforms compare for Texas hospitals before we go deeper:
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="align-top text-left py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100">Platform</th>
         <th class="align-top text-left py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100">Texas Fit</th>
-        <th class="align-top text-left py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100">CMS §485.635 Ready</th>
+        <th class="align-top text-left py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100">Schedule Change Log</th>
         <th class="align-top text-left py-3 font-semibold text-slate-900 dark:text-slate-100">Cost/Month</th>
       </tr>
     </thead>
@@ -68,49 +68,49 @@ Here is how all 8 platforms compare for Texas hospitals before we go deeper:
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Built for TX CAHs</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No CMS reports</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes; no CMS reports</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$1,000-1,500 flat</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Aladtec</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Unclear; marketed to public safety agencies</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Adequate</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Quote only (not published)</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SmartLinx</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Good for TX community</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Good</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Not listed</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">QGenda</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Mid-market TX hospitals</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Moderate</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$500+</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">NurseGrid Manager</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Small TX hospitals; manager builds the schedule</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Not documented</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$5/user</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">OnShift</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">TX post-acute only</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Post-acute only</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Not listed</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Deputy</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Not for TX hospitals</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, on a paid add-on</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$4-6/user</td>
       </tr>
       <tr>
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">UKG</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">TX large systems only</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes (overkill)</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Not listed</td>
       </tr>
     </tbody>
@@ -131,7 +131,7 @@ Ask any vendor: "Can your platform track the healthcare 8-and-80 overtime calcul
 
 Texas has three distinct hospital tiers that map to different scheduling needs:
 
-- **Texas CAHs (25 beds or fewer, rural designation):** Need low implementation burden, CMS §485.635 compliance documentation, and a tool the nurse manager can operate without IT support.
+- **Texas CAHs (25 beds or fewer, rural designation):** Need low implementation burden, schedule records a surveyor can follow, and a tool the nurse manager can operate without IT support.
 - **Texas community hospitals (25-200 beds, non-CAH):** Need rule-based scheduling, credential tracking, and overtime controls. Mid-market platforms fit this tier.
 - **Texas regional systems (200+ beds):** Need EHR and HRIS integration, multi-facility management, and enterprise analytics. Enterprise platforms justify their cost at this scale.
 
@@ -169,9 +169,9 @@ Most Texas small hospitals that struggle with scheduling have purchased a tool f
   </div>
 </div>
 
-### Criterion 3: Does it produce documentation that satisfies Texas regulatory surveys?
+### Criterion 3: Does it keep records you can show Texas surveyors?
 
-Texas Critical Access Hospitals are surveyed by [Texas HHSC](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals) as well as CMS. State licensing documentation for hospital nursing staff and federal CMS requirements are not necessarily the same, so the scheduling tool you use should produce documentation that satisfies both. Confirm the exact overlap with your state surveyor rather than assuming one output covers the other.
+Texas Critical Access Hospitals are surveyed by [Texas HHSC](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals) as well as CMS. State licensing documentation for hospital nursing staff and federal CMS requirements are not necessarily the same, so the scheduling tool you use should keep records you can show to both. Confirm the exact overlap with your state surveyor rather than assuming one output covers the other.
 
 ## Which Are the 8 Best Options, Reviewed for Texas Hospitals?
 
@@ -391,7 +391,7 @@ OnShift is positioned as a workforce management platform for post-acute care, wi
 
 <img src="/images/blog/best-nurse-scheduling-software-texas/Deputy.webp" alt="Deputy workforce scheduling software" width="1200" height="566" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-Deputy is a general workforce scheduling platform used across retail, hospitality, food service, and healthcare. It holds 4.6/5 on G2 (1,400+ reviews) and 4.6/5 on Capterra (765 reviews), as of April 2026, across a large general workforce sample, and markets a healthcare segment page. Its healthcare page does not document CMS §485.635 audit-trail, FLSA overtime tracking including the healthcare 8-and-80 calculation, or credential constraints, so a licensed Texas facility should verify those directly with the vendor.
+Deputy is a general workforce scheduling platform used across retail, hospitality, food service, and healthcare. It holds 4.6/5 on G2 (1,400+ reviews) and 4.6/5 on Capterra (765 reviews), as of April 2026, across a large general workforce sample, and markets a healthcare segment page. Its healthcare page does not document support for CMS surveys, FLSA overtime tracking including the healthcare 8-and-80 calculation, or credential constraints, so a licensed Texas facility should verify those directly with the vendor.
 
 **Best for:** Texas healthcare practices and clinics with simple shift scheduling needs and the tightest budgets.
 
@@ -406,7 +406,7 @@ Deputy is a general workforce scheduling platform used across retail, hospitalit
 
 **Key limitations:**
 
-- CMS §485.635 audit-trail, FLSA overtime tracking including the healthcare 8-and-80 calculation, and credential tracking are not documented on the healthcare page. A Texas CAH evaluating Deputy as a primary scheduling system should confirm each capability and request reference customers at similar scale.
+- Support for CMS surveys, FLSA overtime tracking including the healthcare 8-and-80 calculation, and credential tracking are not documented on the healthcare page. A Texas CAH evaluating Deputy as a primary scheduling system should confirm each capability and request reference customers at similar scale.
 - Some reviewers report the app can be slow when loading shifts.
 
 > "Sometimes the app can be a bit slow or glitchy, especially when trying to load shifts. Also, some features are not very clear at first."
@@ -425,7 +425,7 @@ Deputy is a general workforce scheduling platform used across retail, hospitalit
 >
 > Jackie D., Practice Manager, Medical Practice, March 24, 2025, Capterra
 
-**Verdict:** Strongly rated as a general workforce scheduling tool. For a licensed Texas clinical environment, verify HIPAA, credential-tracking, FLSA 8-and-80 handling, and CMS audit-trail capabilities with the vendor before deciding.
+**Verdict:** Strongly rated as a general workforce scheduling tool. For a licensed Texas clinical environment, verify HIPAA, credential-tracking, FLSA 8-and-80 handling, and the schedule change log with the vendor before deciding.
 
 **Cost:** Approximately $4-$6/employee/month.
 
@@ -513,9 +513,11 @@ Texas hospitals operate under a layered compliance environment that generic sche
 
 **Texas Labor Code Chapter 62 (minimum wage, not overtime):** [Texas Labor Code Chapter 62](https://statutes.capitol.texas.gov/Docs/LA/htm/LA.62.htm) is a state minimum-wage statute; it contains no overtime provision, and §62.151 exempts employees already covered by the FLSA. In other words, Texas adds no state overtime layer on top of the federal rule, so a "Texas overtime" configuration is not a real requirement to shop for.
 
-**CMS §485.635 for Texas Critical Access Hospitals:** [CMS Conditions of Participation §485.635](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals) requires Texas Critical Access Hospitals to maintain a staffing plan, document compliance with that plan on each shift, and keep records that can be reviewed during a CMS survey or HHSC licensing inspection.
+**CMS rules for Texas Critical Access Hospitals:** [§485.635(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) requires nursing services that meet patients' needs. [§485.631(a)(5)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631) requires a registered nurse, clinical nurse specialist or licensed practical nurse on duty whenever there is an inpatient. Neither rule asks for a staffing plan or a particular staffing record. Surveyors do [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf), so keep yours accurate.
 
-**Texas HHSC hospital licensing:** [Texas Health and Human Services Commission (HHSC)](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals) licensing requirements for nursing staff documentation add a state layer on top of CMS requirements. Scheduling documentation must satisfy both.
+**Texas nurse staffing plan:** State law separately requires a written nurse staffing policy and plan ([Health and Safety Code 257.003](https://codes.findlaw.com/tx/health-and-safety-code/health-safety-sect-257-003)). Critical Access Hospitals are not exempt. Texas also requires an RN on duty in each building with a nursing unit where patients are present ([26 TAC 505.41](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41)).
+
+**Texas HHSC hospital licensing:** [Texas Health and Human Services Commission (HHSC)](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals) licensing requirements for nursing staff documentation add a state layer on top of CMS requirements. Keep schedule records you can show either surveyor.
 
 ## Which Software Fits Your Texas Hospital?
 
@@ -556,7 +558,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 
 1. Confirm your compliance baseline: does your current scheduling tool track the FLSA 8 and 80 healthcare worker overtime exemption correctly? If you are not sure, ask your payroll team.
 2. Pull your Texas HHSC licensing documentation requirements for nursing staff. Compare them against what your current scheduling tool actually produces.
-3. If you are a Texas CAH under 25 beds, request information from SimpleScheduleAI this week. If you have time to build the schedule yourself, try NurseGrid Manager's free 30-day trial, and ask TCP whether it would sell and support Aladtec for hospital nursing. Request the same information from each: how does the platform track the healthcare 8-and-80 overtime calculation, and what does CMS §485.635 audit output look like?
+3. If you are a Texas CAH under 25 beds, request information from SimpleScheduleAI this week. If you have time to build the schedule yourself, try NurseGrid Manager's free 30-day trial, and ask TCP whether it would sell and support Aladtec for hospital nursing. Request the same information from each: how does the platform track the healthcare 8-and-80 overtime calculation, and what does its log of schedule changes look like?
 4. If you are a Texas community hospital 50-200 beds, request demos from SmartLinx and QGenda. Ask each one specifically about Texas hospital customers and their compliance documentation for HHSC inspections.
 5. Calculate the weekly scheduling cost at your facility: nurse manager hours on scheduling multiplied by their effective hourly rate. That is the baseline ROI any tool needs to clear.
 
@@ -587,7 +589,7 @@ The FLSA healthcare worker exemption allows hospitals and residential care facil
 
 **Q: Does Texas HHSC require specific scheduling documentation from hospitals?**
 
-[Texas Health and Human Services Commission (HHSC)](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals) hospital licensing requires hospitals to maintain staffing records that demonstrate adequate nursing coverage. State licensing documentation and federal CMS documentation for Critical Access Hospitals are not necessarily identical, so confirm the specifics with your surveyor. Your scheduling tool should produce records that satisfy both federal CMS surveys and state HHSC licensing inspections. Ask any vendor for a sample output and compare it against the Texas HHSC hospital licensing standards for nursing staff.
+Texas requires a nurse staffing plan, which is different from a schedule record. [Texas hospital licensing rules](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41) say the written plan must set minimum staffing levels for patient care units. [Texas Health and Human Services Commission (HHSC)](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals) licenses hospitals in the state. State licensing documentation and federal CMS documentation for Critical Access Hospitals are not necessarily identical, so confirm the specifics with your surveyor. Your scheduling tool should keep records you can show in a CMS survey or a state HHSC inspection. Ask any vendor for a sample output and compare it against the Texas HHSC hospital licensing standards for nursing staff.
 
 ## Sources
 
@@ -603,6 +605,10 @@ The FLSA healthcare worker exemption allows hospitals and residential care facil
 10. CMS Conditions of Participation for Critical Access Hospitals (§485.635). [CMS](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals).
 11. Texas Health and Human Services Commission hospital licensing. [Texas HHSC](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals).
 12. Texas CAH count (92): Rural Health Information Hub, Texas state guide, 2026. [ruralhealthinfo.org](https://www.ruralhealthinfo.org/states/texas).
+13. CMS on-duty nurse rule for Critical Access Hospitals, 42 CFR §485.631(a)(5). [eCFR](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.631). Verified 2026-12-29.
+14. CMS State Operations Manual, Appendix W: survey guidance for Critical Access Hospitals. [CMS](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). Read 2026-12-29.
+15. Texas Health and Safety Code 257.003, nurse staffing policy and plan. [FindLaw](https://codes.findlaw.com/tx/health-and-safety-code/health-safety-sect-257-003).
+16. Texas hospital licensing rules, 26 TAC 505.41. [Cornell LII](https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-505-41).
 
 **Methodology note:** Reviewer quotes are reproduced verbatim from Capterra with the reviewer's name or role, date, and source shown. Ratings reflect the figures captured on the verification dates above and may have changed since. Documented product capabilities reference each vendor's own product page. Texas hospitals evaluating any specific platform should verify current capabilities directly with the vendor before deciding.
 

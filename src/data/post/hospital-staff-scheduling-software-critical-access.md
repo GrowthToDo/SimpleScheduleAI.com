@@ -25,7 +25,7 @@ This guide covers what hospital staff scheduling actually requires at 25-bed sca
 ## Key Takeaways
 
 - Most hospital staff scheduling software is built for facilities that have a full IT department and a person whose job is scheduling. A 25-bed Critical Access Hospital usually has only limited IT and no dedicated scheduler, so the evaluation criteria are different.
-- The three criteria that decide fit at CAH scale are setup without IT, the FLSA 8-and-80 overtime calculation, and CMS §485.635 staffing documentation that survives a survey.
+- The three criteria that decide fit at CAH scale are setup without IT, the FLSA 8-and-80 overtime calculation, and schedule records you can show a surveyor.
 - Callout coverage matters more than schedule building at a CAH because there is no agency pool to backfill a 3am sick call.
 - The structural problem is not which tool is best. It is that the nurse manager who would operate any tool also takes clinical shifts and has no protected scheduling hours.
 - A managed scheduling service removes the operate-the-software burden entirely. Self-serve software keeps it. The right choice depends on whether your nurse manager has spare administrative capacity.
@@ -47,7 +47,7 @@ This guide is written from the operations side, not the vendor side. The goal is
 
 ## What Is Hospital Staff Scheduling Software for a Critical Access Hospital?
 
-Hospital staff scheduling software is workforce technology that builds, publishes, and maintains clinical shift schedules and enforces rules around overtime, credentials, and coverage. Scheduling is one piece of the broader [healthcare workforce management for a CAH](/blog/healthcare-workforce-management-cah) picture, which also spans credential tracking, overtime control, and coverage planning. For a Critical Access Hospital, the relevant version is one a single nurse manager can run without IT support, that handles FLSA overtime correctly, and that produces staffing documentation a CMS surveyor will accept.
+Hospital staff scheduling software is workforce technology that builds, publishes, and maintains clinical shift schedules and enforces rules around overtime, credentials, and coverage. Scheduling is one piece of the broader [healthcare workforce management for a CAH](/blog/healthcare-workforce-management-cah) picture, which also spans credential tracking, overtime control, and coverage planning. For a Critical Access Hospital, the relevant version is one a single nurse manager can run without IT support, that handles FLSA overtime correctly, and that keeps schedule records you can show a CMS surveyor.
 
 The category is broad. It ranges from consumer shift apps adapted for clinics, to hospital nurse scheduling platforms, to enterprise workforce suites used by multi-hospital systems. A [Critical Access Hospital](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals) is a Medicare designation for a facility with 25 or fewer inpatient beds, and that scale changes the buying calculus entirely, which is why [nurse scheduling software for a small hospital](/blog/nurse-scheduling-software-small-hospital) is evaluated on different terms than an enterprise suite.
 
@@ -63,7 +63,7 @@ The failure pattern is consistent. The hospital implements the software, sees an
 
 ## What Should a Critical Access Hospital Evaluate Before Buying?
 
-A Critical Access Hospital should evaluate three things before buying any hospital staff scheduling software: whether it can be set up and maintained without an IT department, whether it handles the FLSA 8-and-80 overtime calculation, and whether it produces CMS §485.635 staffing documentation automatically. Everything else is secondary at this scale.
+A Critical Access Hospital should evaluate three things before buying any hospital staff scheduling software: whether it can be set up and maintained without an IT department, whether it handles the FLSA 8-and-80 overtime calculation, and whether it keeps schedule records automatically. Everything else is secondary at this scale.
 
 These three criteria filter out most of the market, which is the point. They are also the criteria most vendor demos skip, because the demo is optimized for buyers who have IT and dedicated schedulers.
 
@@ -71,7 +71,7 @@ These three criteria filter out most of the market, which is the point. They are
 
 **FLSA overtime under the 8-and-80 rule.** Hospitals can use the [FLSA 8-and-80 overtime system](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), which pays overtime after 8 hours in a day or 80 in a 14-day period rather than the standard 40-hour week. Generic scheduling tools default to the 40-hour rule. If the tool cannot model 8-and-80 without custom configuration, overtime miscalculations are baked in from day one.
 
-**CMS §485.635 documentation.** [CMS Condition of Participation §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) requires CAHs to maintain staffing records that demonstrate appropriate nursing coverage. Ask whether the tool produces this on demand or whether the nurse manager assembles it manually before each survey. Manual assembly is hours of work the software was supposed to remove.
+**Schedule records.** CMS does not require a particular staffing record. [§485.635(d)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) requires nursing services that meet patients' needs, and surveyors [review staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf). Ask whether the tool saves the schedule and every change to it, or whether the nurse manager rebuilds that record by hand for a survey. Manual assembly is hours of work the software was supposed to remove.
 
 ## How Do Common Scheduling Options Compare for a Critical Access Hospital?
 
@@ -166,7 +166,7 @@ Related operational guides: [How Small Rural Hospitals Without an IT Department 
 
 [6] Rural Health Information Hub. [ruralhealthinfo.org](https://www.ruralhealthinfo.org).
 
-**Methodology note:** No competitor capability is asserted as a feature absence. Where a tool's CMS §485.635 or FLSA 8-and-80 handling is not documented on its public product page, this post says to verify it with the vendor rather than claiming the capability is missing.
+**Methodology note:** No competitor capability is asserted as a feature absence. Where a tool's schedule records or FLSA 8-and-80 handling is not documented on its public product page, this post says to verify it with the vendor rather than claiming the capability is missing.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -181,9 +181,9 @@ Related operational guides: [How Small Rural Hospitals Without an IT Department 
 
 2. **Confirm whether she has protected administrative time or takes clinical shifts.** This single answer determines whether self-serve software or a managed service is the right category before you look at any product.
 
-3. **Ask every shortlisted vendor three questions.** Who configures and maintains this without IT, does it model the FLSA 8-and-80 rule, and does it produce CMS §485.635 documentation on demand.
+3. **Ask every shortlisted vendor three questions.** Who configures and maintains this without IT, does it model the FLSA 8-and-80 rule, and does it keep a record of every schedule change.
 
-4. **Request the compliance documentation in writing.** A vendor that cannot show how it handles CMS §485.635 staffing records at a CAH is not sized for a CAH.
+4. **Ask to see a sample schedule change log.** If a vendor cannot show one, plan on keeping that record yourself.
 
 5. **Request a free SimpleScheduleAI scheduling assessment.** Describe your weekly scheduling hours, how callouts are handled now, and how survey prep works today. Start at [how it works](/how-it-works).
 
