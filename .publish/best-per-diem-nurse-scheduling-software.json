@@ -59,9 +59,9 @@
     },
     "imageEyeball": {
       "value": "OK",
-      "setBy": "unchanged",
-      "setAt": "2026-08-10T10:53:54.154Z",
-      "contentHash": "8597a454fee8230e208f5b87460b8740c7f37706be95fd2144a94485ab6921f2"
+      "setBy": "founder",
+      "setAt": "2026-12-29T14:03:13.689Z",
+      "contentHash": "63c75ec69d78cbf35289462469d172f2fe6699c4a0ef886977ac1b14402755f9"
     },
     "founderApproval": {
       "value": "YES",
@@ -71,15 +71,15 @@
     },
     "indexNow": {
       "value": "DONE",
-      "setBy": "2026-08-10",
-      "setAt": "2026-08-10T10:53:56.294Z",
-      "contentHash": "8597a454fee8230e208f5b87460b8740c7f37706be95fd2144a94485ab6921f2"
+      "setBy": "unknown",
+      "setAt": "2026-12-29T14:03:50.861Z",
+      "contentHash": "63c75ec69d78cbf35289462469d172f2fe6699c4a0ef886977ac1b14402755f9"
     },
     "gscSitemap": {
       "value": "DONE",
-      "setBy": "2026-08-10",
-      "setAt": "2026-08-10T10:53:57.417Z",
-      "contentHash": "8597a454fee8230e208f5b87460b8740c7f37706be95fd2144a94485ab6921f2"
+      "setBy": "unknown",
+      "setAt": "2026-12-29T14:03:50.996Z",
+      "contentHash": "63c75ec69d78cbf35289462469d172f2fe6699c4a0ef886977ac1b14402755f9"
     },
     "founderQuestions": {
       "value": "WAIVED",

@@ -31,7 +31,7 @@ This guide compares four QGenda alternatives for a Critical Access Hospital, wit
 
 - QGenda holds 4.6/5 on G2 (164 reviews) and 4.2/5 on Capterra (68 reviews).[1] It is positioned primarily for physician scheduling at larger health systems and physician group practices.
 - The trade-offs CAH demos should probe most carefully on QGenda: setup time, fit at small-hospital scale, and pricing for facilities that only need nursing scheduling.
-- The main CAH-appropriate self-serve alternatives include [TCP](/blog/best-tcp-alternative-for-cah)/Aladtec (self-serve, marketed to public safety agencies), ShiftWizard (self-serve, hospital nursing focus), and NurseGrid Manager (nurse-facing, communication layer). A managed service is a fourth option for facilities where the nurse manager cannot sustain platform administration alongside clinical duties.
+- The main CAH-appropriate self-serve alternatives include [TCP](/blog/best-tcp-alternative-for-cah)/Aladtec (self-serve, marketed to public safety agencies), ShiftWizard (self-serve, hospital nursing focus), and NurseGrid Manager (self-serve, the manager builds the schedule and nurses follow it on a phone app). A managed service is a fourth option for facilities where the nurse manager cannot sustain platform administration alongside clinical duties.
 - For a CAH that needs a self-serve platform built specifically for hospital nurse scheduling, ShiftWizard is the strongest fit. For faster setup, TCP/Aladtec is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. For a 25-bed facility where the issue is scheduling labor rather than platform cost or design, SimpleScheduleAI handles the scheduling work rather than providing better tools to do it yourself.
 - If the goal is reducing nurse manager burden rather than just replacing the platform, a managed service addresses that more directly than a platform swap.
 
@@ -150,7 +150,7 @@ For a critical access hospital, scheduling requirements differ from what QGenda 
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">NurseGrid Manager</td>
-        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Nurse-facing app; staff coordination</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Managers who build the schedule and share it by app</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Capterra: 4.2/5 (13 reviews; small sample)</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Days</td>
       </tr>
@@ -166,7 +166,7 @@ For a critical access hospital, scheduling requirements differ from what QGenda 
 
 ## What Are the 4 Best QGenda Alternatives for Hospital Scheduling?
 
-The four strongest QGenda alternatives for a Critical Access Hospital are SimpleScheduleAI, TCP Scheduling (Aladtec), ShiftWizard, and NurseGrid Manager. SimpleScheduleAI and ShiftWizard address nurse scheduling specifically. Aladtec is a public safety scheduling tool with faster setup than QGenda. NurseGrid serves nurse-facing communication but is not a full scheduling platform replacement. The right fit depends on whether you need better nurse scheduling software or need the scheduling work done for you.
+The four strongest QGenda alternatives for a Critical Access Hospital are SimpleScheduleAI, TCP Scheduling (Aladtec), ShiftWizard, and NurseGrid Manager. SimpleScheduleAI and ShiftWizard address nurse scheduling specifically. Aladtec is a public safety scheduling tool with faster setup than QGenda. NurseGrid Manager lets the nurse manager build the schedule and share it to nurses' phones, but its help center does not describe overtime or unit training checks. The right fit depends on whether you need better nurse scheduling software or need the scheduling work done for you.
 
 ## 1. SimpleScheduleAI
 
@@ -291,22 +291,22 @@ Ask the demo to walk through mobile workflows from both manager and staff perspe
 
 <img src="/images/blog/qgenda-alternatives/Nursegrid.webp" alt="NurseGrid mobile-first nurse scheduling app" width="1200" height="568" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-NurseGrid Manager holds 4.2/5 on Capterra (13 reviews; small sample).[4] NurseGrid is built primarily as a nurse-facing app for individual nurses to view schedules, pick up open shifts, and communicate availability ([nursegrid.com](https://www.nursegrid.com)). The Manager tier extends this with unit-level oversight.
+NurseGrid Manager holds 4.2/5 on Capterra (13 reviews; small sample).[4] NurseGrid is built primarily as a nurse-facing app for individual nurses to view schedules, pick up open shifts, and communicate availability ([nursegrid.com](https://www.nursegrid.com)). The Manager tier lets the nurse manager build, share and publish the unit's schedule, and approve or deny shift trades ([NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/)).
 
-**Best for:** CAHs discovering they primarily need nurse-facing schedule communication rather than a full scheduling platform, and evaluating QGenda because of physician-scheduling mismatch rather than feature depth.
+**Best for:** CAHs where QGenda's physician focus is the mismatch, and the nurse manager will build the schedule and wants nurses to see it and pick up open shifts on their phones.
 
 **Key advantages:**
 
 - Strong nurse-facing mobile experience; nurses view schedules, mark availability, and request shift trades
 - Fast to deploy; most teams are operational within days
-- Lower cost than QGenda or ShiftWizard
+- Publishes its price: $5 per staff member per month
 
 **Key limitations:**
 
-- Not a primary scheduling system: NurseGrid does not build schedules, enforce credentials, track overtime, or generate CMS documentation
-- **Manager App Removed.** The manager-facing mobile app is no longer available, requiring desktop login for schedule edits (Capterra, June 2024).
+- The manager still builds the schedule. The [NurseGrid Manager help center](https://healthstreamhelp.mcoutput.com/nursegridmanager/Content/NG_Manager/ManagerLandingPage.htm) says a manager can mark a shift as overtime by hand. It does not describe checking hours against an overtime limit, blocking a nurse by certification or unit training, or producing CMS documentation. Ask for a demo of each one you need
+- **Manager App Removed.** The manager-facing mobile app is no longer available, so managers edit schedules in a web browser (Capterra, June 2024).
 
-  > "It no longer has the manager app so I have to login to desktop."
+  > "It no longer has the manager app so I have to login to desktop to make changes."
   >
   > Chief Nursing Officer, Hospital & Health Care, June 13, 2024, Capterra
 
@@ -314,9 +314,9 @@ NurseGrid Manager holds 4.2/5 on Capterra (13 reviews; small sample).[4] NurseGr
   >
   > Staffing Coordinator, Medical Practice, June 11, 2024, Capterra
 
-- For CAHs with active CMS obligations, NurseGrid cannot be the sole scheduling tool
+- If surveyors may ask for your staffing records, ask NurseGrid how a manager shows what changed on a schedule and when
 
-**Verdict:** Appropriate as a staff communication layer, not as a QGenda replacement for hospitals with active compliance requirements. If the primary unmet need is nurse-facing schedule visibility, NurseGrid is worth evaluating alongside a separate managed service for the compliance layer. See our deeper [NurseGrid alternatives guide for Critical Access Hospitals](/blog/nursegrid-alternatives).
+**Verdict:** A practical QGenda alternative if the nurse manager will build the schedule and mainly wants nurses to see it on their phones. Ask NurseGrid to show how it handles overtime and unit training before you rely on it for callouts. See our deeper [NurseGrid alternatives guide for Critical Access Hospitals](/blog/nursegrid-alternatives).
 
 **Cost:** $5 per staff member per month ([nursegrid.com](https://nursegrid.com/for-organizations/nursegrid-manager)).
 
@@ -439,7 +439,7 @@ For a full breakdown of [nurse scheduling software](/nurse-scheduling-software) 
 
 **What is the best alternative to QGenda?**
 
-It depends on which half of QGenda you are replacing. For physician shift and on-call scheduling, the established names are Lightning Bolt from PerfectServe, Amion from Doximity, and TigerConnect. For nurse scheduling at a small hospital, the four options in this guide fit better: SimpleScheduleAI for a service model built for critical access hospitals, TCP Scheduling or ShiftWizard for self-serve platforms, and NurseGrid Manager for a nurse-facing app. Consider TCP only if it confirms it supports hospital nursing.
+It depends on which half of QGenda you are replacing. For physician shift and on-call scheduling, the established names are Lightning Bolt from PerfectServe, Amion from Doximity, and TigerConnect. For nurse scheduling at a small hospital, the four options in this guide fit better: SimpleScheduleAI for a service model built for critical access hospitals, TCP Scheduling or ShiftWizard for self-serve platforms, and NurseGrid Manager for a manager who builds the schedule and shares it by phone app. Consider TCP only if it confirms it supports hospital nursing.
 
 **Is QGenda appropriate for a critical access hospital?**
 
