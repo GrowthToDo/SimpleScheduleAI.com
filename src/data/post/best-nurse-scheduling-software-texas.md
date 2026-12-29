@@ -91,9 +91,9 @@ Here is how all 8 platforms compare for Texas hospitals before we go deeper:
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">NurseGrid Manager</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Add-on layer only</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">Low</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Small TX hospitals; manager builds the schedule</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Not documented</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">$5/user</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">OnShift</td>
@@ -143,6 +143,7 @@ Most Texas small hospitals that struggle with scheduling have purchased a tool f
     <p class="mb-3 text-xs text-slate-500 dark:text-slate-400">Under 25 beds, rural</p>
     <ul class="mb-3 space-y-1 text-sm text-slate-800 dark:text-slate-200">
       <li>SimpleScheduleAI</li>
+      <li>NurseGrid Manager (manager builds the schedule)</li>
       <li>Aladtec (if TCP supports hospitals)</li>
     </ul>
     <p class="mb-0 text-xs text-slate-500 dark:text-slate-400">Priority: Texas compliance, low burden, fast setup</p>
@@ -196,7 +197,7 @@ Setup is 100% remote and takes 3 to 5 business days. No IT involvement, no confi
 - Specific to small hospitals under 50 beds. Not designed for larger Texas facilities.
 - A new service with no independent G2 or Capterra reviews yet. Ask for a walkthrough and a sample change log before deciding.
 
-**Verdict:** The strongest operational fit for a Texas CAH. For self-serve scheduling at this size, Aladtec is the alternative covered next. For larger Texas community hospitals, SmartLinx or QGenda are the better fit.
+**Verdict:** The strongest operational fit for a Texas CAH. For self-serve scheduling at this size, look at NurseGrid Manager, or Aladtec if TCP confirms it supports hospital nursing. For larger Texas community hospitals, SmartLinx or QGenda are the better fit.
 
 **Cost:** Flat $1,000/month for up to 20 nurses, $1,500/month for 21-40 nurses. No per-nurse fees, no setup fees.
 
@@ -321,48 +322,48 @@ QGenda is a mid-market scheduling platform that started in physician scheduling 
 
 **Cost:** Pricing not listed on website. Typically starts at $500+/month.
 
-### 5. [NurseGrid Manager](https://nursegrid.com)
+### 5. [NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/)
 
 <img src="/images/blog/best-nurse-scheduling-software-texas/Nursegrid.webp" alt="NurseGrid Manager scheduling app interface" width="1200" height="568" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-NurseGrid is a nurse-facing mobile app for shift communication and open shift posting, with a Manager tier that adds unit-level oversight. It holds 4.2/5 on Capterra (13 reviews; small sample), as of April 2026. It is not a full scheduling engine, so you still need a separate platform to build the actual schedule.
+NurseGrid is a phone app nurses use to see their schedule and pick up open shifts. NurseGrid Manager is the paid version for the hospital. The nurse manager uses it to build, share and publish the schedule. NurseGrid Manager holds 4.2/5 on Capterra (13 reviews; small sample), checked December 2026.
 
-For [Texas rural hospitals](/blog/rural-texas-hospital-nurse-scheduling-2026) with staff spread across large geographic areas, NurseGrid's mobile-first approach to open shift communication has practical value as an add-on layer.
+For [Texas rural hospitals](/blog/rural-texas-hospital-nurse-scheduling-2026) with staff spread across large geographic areas, it helps that nurses can see the schedule and open shifts on their phones.
 
-**Best for:** Texas hospitals that already have a scheduling platform and want a staff-facing communication layer.
+**Best for:** Small Texas hospitals where the nurse manager will build the schedule and wants nurses to follow it on their phones.
 
 **Key advantages:**
 
-- Nurses use the app voluntarily, which helps adoption
-- Mobile-first design works well for geographically dispersed Texas rural staff
-- Free tier for individual nurses
+- The manager can set how many nurses each shift needs, and sees which shifts are short before publishing
+- Nurses can pick up open shifts and request trades on their phones; the manager approves or denies trades
+- The app is free for nurses
 
 > "Ease of loading schedules and posting open shifts."
 >
-> Inpatient Director, Hospital & Health Care, June 17, 2024, Capterra
+> Inpatient Director, June 2024, Capterra. The reviewer received a gift card.
 
 **Key limitations:**
 
-- Not a scheduling engine and cannot replace a scheduling platform, with no Texas compliance documentation.
-- Multiple Capterra reviewers describe loss of manager-side mobile functionality. Verify current manager-app capability directly with the vendor.
+- The manager still builds the schedule. The [NurseGrid Manager help center](https://healthstreamhelp.mcoutput.com/nursegridmanager/Content/NG_Manager/ManagerLandingPage.htm) says a manager can mark a shift as overtime by hand. It does not describe checking hours against an overtime limit, the 8-and-80 calculation, unit training checks or CMS documentation. Ask for a demo of each one you need.
+- The manager-facing mobile app is no longer available, so managers edit schedules in a web browser (Capterra, June 2024).
 
-> "It no longer has the manager app so I have to login to desktop."
+> "It no longer has the manager app so I have to login to desktop to make changes."
 >
-> Chief Nursing Officer, Hospital & Health Care, June 13, 2024, Capterra
+> Chief Nursing Officer, June 2024, Capterra
 
 > "they took away the Manager App for your phone."
 >
-> Staffing Coordinator, Medical Practice, June 11, 2024, Capterra
+> Staffing Coordinator, June 2024, Capterra
 
-- Reviewers from smaller facilities have cited pricing as a barrier.
+- One reviewer at a surgery center found the price too high.
 
-> "cost is too expensive for small centers."
+> "cost is too expensive for small centers. We are not renewing ours."
 >
-> Administrator, Hospital & Health Care, June 17, 2024, Capterra
+> Administrator, June 2024, Capterra
 
-**Verdict:** A useful add-on for Texas rural facilities with dispersed staff. Not a standalone scheduling solution.
+**Verdict:** A practical low-cost option if the nurse manager has time to build the schedule. Ask NurseGrid to show how it handles overtime and unit training before you rely on it for callouts.
 
-**Cost:** Free for individual nurses. Manager pricing on request.
+**Cost:** $5 per staff member per month, with a free 30-day trial ([NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/)). The app is free for nurses.
 
 ### 6. [OnShift](https://www.onshift.com)
 
@@ -482,7 +483,7 @@ UKG is an enterprise workforce management suite covering scheduling, time and at
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">NurseGrid Manager</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Low (add-on only)</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Depends on the manager's time</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Low</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
@@ -520,11 +521,11 @@ Texas hospitals operate under a layered compliance environment that generic sche
 
 **Texas CAH (under 25 beds, rural):**
 
-Two options worth a look: SimpleScheduleAI (AI-native nurse scheduling service, safety and fairness rules built in) or Aladtec, if TCP confirms it supports hospital nursing (self-serve; confirm which overtime rules it handles). Skip everything else.
+Three options worth a look: SimpleScheduleAI (AI-native nurse scheduling service, safety and fairness rules built in), NurseGrid Manager if the nurse manager has time to build the schedule (self-serve; ask how it handles overtime), or Aladtec, if TCP confirms it supports hospital nursing (self-serve; confirm which overtime rules it handles). The other five are built mainly for larger hospitals or for other kinds of facility.
 
 **Texas small community hospital (25-75 beds, non-CAH):**
 
-SmartLinx for nursing scheduling, or Aladtec if TCP confirms it will support hospital nursing. Add QGenda if physician scheduling is a real need. NurseGrid as a communication add-on.
+SmartLinx for nursing scheduling, or Aladtec if TCP confirms it will support hospital nursing. Add QGenda if physician scheduling is a real need. NurseGrid Manager is worth a look if the nurse manager will build the schedule.
 
 **Texas regional hospital or health system (75-200 beds):**
 
@@ -538,7 +539,7 @@ Evaluate OnShift for the LTC unit alongside one of the above for the acute unit.
 
 SimpleScheduleAI was built specifically for Texas Critical Access Hospitals, not adapted from a general scheduling platform. The founders' background in hospital operations, including Apollo Hospitals, informed a product designed around what a 25-bed Texas CAH actually needs, not what a 300-bed suburban hospital needs.
 
-FLSA overtime threshold tracking, a log of every schedule change, charge nurse coverage logic for the rural Texas nursing workforce, and 100% remote implementation are defaults, not features you configure. The AI-native, done-for-you service model was chosen specifically because Texas rural nurse managers cannot realistically maintain a self-serve platform on top of clinical duties.
+FLSA overtime threshold tracking, a log of every schedule change, charge nurse coverage logic for the rural Texas nursing workforce, and 100% remote implementation are defaults, not features you configure. The AI-native, done-for-you service model was chosen specifically because many Texas rural nurse managers cannot realistically maintain a self-serve platform on top of clinical duties.
 
 Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule to you.
 
@@ -555,7 +556,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 
 1. Confirm your compliance baseline: does your current scheduling tool track the FLSA 8 and 80 healthcare worker overtime exemption correctly? If you are not sure, ask your payroll team.
 2. Pull your Texas HHSC licensing documentation requirements for nursing staff. Compare them against what your current scheduling tool actually produces.
-3. If you are a Texas CAH under 25 beds, request information from SimpleScheduleAI this week, and ask TCP whether it would sell and support Aladtec for hospital nursing. Request the same information from each: how does the platform track the healthcare 8-and-80 overtime calculation, and what does CMS §485.635 audit output look like?
+3. If you are a Texas CAH under 25 beds, request information from SimpleScheduleAI this week. If you have time to build the schedule yourself, try NurseGrid Manager's free 30-day trial, and ask TCP whether it would sell and support Aladtec for hospital nursing. Request the same information from each: how does the platform track the healthcare 8-and-80 overtime calculation, and what does CMS §485.635 audit output look like?
 4. If you are a Texas community hospital 50-200 beds, request demos from SmartLinx and QGenda. Ask each one specifically about Texas hospital customers and their compliance documentation for HHSC inspections.
 5. Calculate the weekly scheduling cost at your facility: nurse manager hours on scheduling multiplied by their effective hourly rate. That is the baseline ROI any tool needs to clear.
 
@@ -570,7 +571,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 
 **Q: Is Aladtec or SimpleScheduleAI better for a Texas Critical Access Hospital?**
 
-It depends on whether your nurse manager can own a scheduling platform. Aladtec is the self-serve option to check, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. It sets up fully remotely. Ask TCP to show how it handles the healthcare 8-and-80 calculation, because its pages do not mention it. SimpleScheduleAI tracks the 40-hour weekly FLSA overtime threshold and logs every schedule change with no configuration at the facility, the better fit when the nurse manager is clinically active and cannot maintain a software platform.
+It depends on whether your nurse manager can own a scheduling platform. Aladtec is a self-serve option, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. It sets up fully remotely. Ask TCP to show how it handles the healthcare 8-and-80 calculation, because its pages do not mention it. SimpleScheduleAI tracks the 40-hour weekly FLSA overtime threshold and logs every schedule change with no configuration at the facility, the better fit when the nurse manager is clinically active and cannot maintain a software platform.
 
 **Q: Is there a separate Texas state overtime law scheduling software has to handle?**
 
@@ -593,7 +594,7 @@ The FLSA healthcare worker exemption allows hospitals and residential care facil
 1. Aladtec by TCP ratings: 4.5/5 on G2 (94 reviews), 4.6/5 on Capterra (17 reviews; small sample). Vendor page: [aladtec.com](https://www.aladtec.com). Verified 2026-07-15.
 2. SmartLinx ratings: 4.5/5 on Capterra (6 reviews; small sample). Vendor page: [smartlinx.com](https://www.smartlinx.com). Verified 2026-04-30.
 3. QGenda ratings: 4.6/5 on G2 (164 reviews), 4.2/5 on Capterra (68 reviews). Vendor page: [qgenda.com](https://www.qgenda.com). Verified 2026-04-30.
-4. NurseGrid ratings: 4.2/5 on Capterra (13 reviews; small sample). Vendor page: [nursegrid.com](https://nursegrid.com). Verified 2026-04-30.
+4. NurseGrid ratings: 4.2/5 on Capterra (13 reviews; small sample). Vendor page: [NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/). Verified 2026-12-29.
 5. OnShift rating: 3.9/5 on Capterra. Vendor page: [onshift.com](https://www.onshift.com). Verified 2026-06-15.
 6. Deputy ratings: 4.6/5 on G2 (1,400+ reviews), 4.6/5 on Capterra (765 reviews). Vendor page: [deputy.com](https://www.deputy.com). Verified 2026-04-30.
 7. UKG (formerly Kronos): enterprise workforce management suite; no independent small-hospital reviews documented. Vendor page: [ukg.com](https://www.ukg.com). Verified 2026-04-30.
