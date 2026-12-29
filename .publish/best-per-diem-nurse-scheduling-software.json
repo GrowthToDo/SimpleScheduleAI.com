@@ -5,52 +5,57 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T10:53:43.988Z",
-      "contentHash": "0c7e04f04787953502a77bc0324145cefc17516c44a8b5eba551349d5e9217f2"
+      "checkedAt": "2026-12-29T13:57:37.732Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T10:53:47.919Z",
-      "contentHash": "0c7e04f04787953502a77bc0324145cefc17516c44a8b5eba551349d5e9217f2"
+      "checkedAt": "2026-12-29T13:57:38.020Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T10:53:49.631Z",
-      "contentHash": "0c7e04f04787953502a77bc0324145cefc17516c44a8b5eba551349d5e9217f2"
+      "checkedAt": "2026-12-29T13:57:39.926Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T10:53:49.688Z",
-      "contentHash": "0c7e04f04787953502a77bc0324145cefc17516c44a8b5eba551349d5e9217f2"
+      "checkedAt": "2026-12-29T13:57:39.953Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T10:53:50.038Z",
-      "contentHash": "0c7e04f04787953502a77bc0324145cefc17516c44a8b5eba551349d5e9217f2"
+      "checkedAt": "2026-12-29T13:57:40.021Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T10:53:50.039Z",
-      "contentHash": "0c7e04f04787953502a77bc0324145cefc17516c44a8b5eba551349d5e9217f2"
+      "checkedAt": "2026-12-29T13:57:40.021Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-08-10T10:53:50.041Z",
-      "contentHash": "0c7e04f04787953502a77bc0324145cefc17516c44a8b5eba551349d5e9217f2"
+      "checkedAt": "2026-12-29T13:57:40.023Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-29T13:57:40.027Z",
+      "contentHash": "d1f680eff13594a6c0ae8030a3c09338bc33b9b2041c1dde5858397e66089738"
     }
   },
   "recorded": {
     "factCheck": {
       "value": "PASS",
-      "setBy": "no-fact-changes",
-      "setAt": "2026-08-10T10:53:52.828Z",
-      "contentHash": "8597a454fee8230e208f5b87460b8740c7f37706be95fd2144a94485ab6921f2"
+      "setBy": "general-purpose",
+      "setAt": "2026-12-29T13:59:01.520Z",
+      "contentHash": "63c75ec69d78cbf35289462469d172f2fe6699c4a0ef886977ac1b14402755f9"
     },
     "proofread": {
       "value": "READY",
-      "setBy": "binary-contrast-sweep",
-      "setAt": "2026-08-10T10:53:51.371Z",
-      "contentHash": "8597a454fee8230e208f5b87460b8740c7f37706be95fd2144a94485ab6921f2"
+      "setBy": "feature-dev:code-reviewer",
+      "setAt": "2026-12-29T13:59:01.388Z",
+      "contentHash": "63c75ec69d78cbf35289462469d172f2fe6699c4a0ef886977ac1b14402755f9"
     },
     "imageEyeball": {
       "value": "OK",
@@ -61,8 +66,8 @@
     "founderApproval": {
       "value": "YES",
       "setBy": "founder",
-      "setAt": "2026-08-10T10:53:55.290Z",
-      "contentHash": "8597a454fee8230e208f5b87460b8740c7f37706be95fd2144a94485ab6921f2"
+      "setAt": "2026-12-29T13:59:50.262Z",
+      "contentHash": "63c75ec69d78cbf35289462469d172f2fe6699c4a0ef886977ac1b14402755f9"
     },
     "indexNow": {
       "value": "DONE",
@@ -75,7 +80,141 @@
       "setBy": "2026-08-10",
       "setAt": "2026-08-10T10:53:57.417Z",
       "contentHash": "8597a454fee8230e208f5b87460b8740c7f37706be95fd2144a94485ab6921f2"
+    },
+    "founderQuestions": {
+      "value": "WAIVED",
+      "setBy": "founder",
+      "setAt": "2026-12-29T13:59:50.116Z",
+      "contentHash": "63c75ec69d78cbf35289462469d172f2fe6699c4a0ef886977ac1b14402755f9"
     }
   },
-  "overrides": []
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 69.4,
+        "headings": 91.7,
+        "actionability": 50,
+        "attention": 91.7
+      },
+      "overall": 69.4,
+      "counts": {
+        "sections": 12,
+        "rereads": 13,
+        "undefinedTerms": 9,
+        "headingsAnswered": 11,
+        "mondayActions": 5,
+        "blockedActions": 5,
+        "quitPoints": 1
+      },
+      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-07-15T00:00:00Z",
+      "postType": "bofu",
+      "observations": {
+        "undefinedTerms": [
+          "FLSA",
+          "audit trail",
+          "confirmation step",
+          "projected overtime",
+          "AI-native",
+          "premium labor",
+          "Lite (used before it is named as a Deputy plan)",
+          "billed staff",
+          "TCP (in the FAQ, for readers who skip the Aladtec review)"
+        ],
+        "mondayActions": [
+          "Count last month's failed replacement calls: nurse not actually available, and nurse who went into overtime",
+          "Ask my top five per diem nurses whether their available dates are still right",
+          "Ask payroll for last quarter's per diem overtime",
+          "Start the NurseGrid Manager 30-day trial with my real per diem roster",
+          "Request a SimpleScheduleAI demo"
+        ],
+        "blockedActions": [
+          "Decide whether SimpleScheduleAI works for a 5 a.m. callout: no contact route, response time or statement of who phones the nurse",
+          "Budget for SimpleScheduleAI: unclear whether per diem nurses count toward the roster size, and no price above 40 nurses",
+          "Confirm I can buy SimpleScheduleAI outside Texas",
+          "Check SimpleScheduleAI's track record: no rating, review or reference, and no statement that there is none",
+          "Trust the overtime ranking: it uses scheduled hours, and the article does not say what happens when a nurse worked extra"
+        ],
+        "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Table of Contents",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does a Critical Access Hospital Need to Set Up a PRN Pool?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Quick Comparison: All 8 Platforms for Per Diem Scheduling",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How to Evaluate Per Diem Scheduling Software?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "The 8 Best Options, Reviewed for Per Diem Nurse Scheduling",
+            "rereadCount": 4,
+            "answeredItsQuestion": true,
+            "quitHere": true
+          },
+          {
+            "heading": "What Makes Per Diem Scheduling Uniquely Difficult?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Which Software Fits Your Per Diem Model?",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "How Does SimpleScheduleAI Handle Per Diem Nurses?",
+            "rereadCount": 2,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Sources",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-12-29T13:56:11.852Z",
+      "contentHash": "6713435ac3c04647593e4150d8325e2e42ee3213f66b303e98c014823f631096"
+    }
+  }
 }

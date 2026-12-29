@@ -106,6 +106,8 @@ before citing any rating.
 
 ## Aladtec (TCP Scheduling)
 
+**Recheck 2026-12-29 (per-diem comparison, supersedes conflicting older guidance):** Capterra [product 248403](https://www.capterra.com/p/248403/Aladtec/reviews/) 4.6/19 (listing updated Nov 30); G2 [Aladtec by TCP](https://www.g2.com/products/aladtec-by-tcp/reviews) 4.5/119. Supersede earlier counts. [Rotational scheduling](https://tcpsoftware.com/products/aladtec/rotational-scheduling/) re-read: can use hours worked, last overtime and seniority to fill shifts; qualified and available staff can be notified together or in rounds. Public-safety focus confirmed, no healthcare-specific 8-and-80 demonstration. No vendor price found. Amanda F. review now displays Oct 20, 2020 (older Oct 13 observation differs); use October 2020, Nurse Manager, gift-card disclosure. Do not infer current nursing fit from older reviews.
+
 **Product:** Self-serve scheduling platform. Parent company: TCP Software (acquired Aladtec **October 21, 2021** — verified 2026-09-15 against TCP's own press release, businesswire.com/news/home/20211021005270/en/TCP-Software-Acquires-Aladtec, and matching trade coverage in Firehouse/JEMS/Fire Apparatus Magazine). **A prior blog draft asserted "acquired in 2019" with a supporting Capterra blockquote ("Customer support quality declined after the TCP acquisition") attributed to "multiple reviewers" — neither the date nor the quote could be verified. Capterra sentiment is actually positive on support (4.6/5, most recent verified quote from Aug 2025 praises the support team). Do not use a support-decline narrative for Aladtec without a real, dated, verifiable quote. The verified, checkable post-acquisition change is positioning, not support: see below.**
 
 **DOMAIN MOVED, verified 2026-08-25.** `aladtec.com` now 308-redirects to
@@ -312,6 +314,8 @@ hands-on test; "not documented" never means "cannot".
 ---
 
 ## Deputy
+
+**Recheck 2026-12-29 (per-diem comparison, supersedes conflicting older guidance):** Capterra [product 167811](https://www.capterra.com/p/167811/Deputy/reviews/) 4.6/839 (listing updated Dec 18); G2 [Deputy](https://www.g2.com/products/deputy/reviews) 4.5/985. Supersede older counts. [Training requirements](https://help.deputy.com/hc/en-au/articles/4657753960463-Managing-training-requirements) documents expiry dates on training records, required area modules, recommendations, manager override with schedule warning. Do not conflate this with the paid HR add-on or imply a hard credential block. [Recommended staff](https://help.deputy.com/hc/en-au/articles/4688700112015-How-do-I-ensure-that-a-team-member-is-recommended-for-a-shift) covers training, availability and stress-profile limits; no documented projected overtime ranking in these pages. [Overtime warnings (beta)](https://help.deputy.com/hc/en-au/articles/15192896170895-How-do-I-turn-on-and-understand-overtime-warnings-on-the-schedule-BETA) re-read: supported library pay rates, optional location warnings, period overtime and manager override; verify plan and 8-and-80. [US pricing](https://www.deputy.com/pricing?country_code=US) Lite $5, Core $6.50, Pro $9 per billed user per month excluding tax; $30 minimum on monthly plans. [Portia A.](https://www.capterra.com/p/167811/Deputy/reviews/?page=3) nurse review shows Apr 10 versus Apr 8 in earlier observation, gift card; use April 2026.
 
 **Product:** General workforce scheduling platform. Retail, hospitality, food service, healthcare
 segment. Healthcare page: deputy.com/industry/healthcare.
@@ -771,6 +775,8 @@ No third-party review quotes collected; not applicable in the usual sense (Micro
 
 ## NurseGrid
 
+**Recheck 2026-12-29 (per-diem comparison, supersedes conflicting older guidance):** G2 [NurseGrid Manager](https://www.g2.com/products/nursegrid-manager/reviews) current December listing 4.9/6 (small sample), superseding historical July 4.6/5. Capterra 4.2/13 and official price $5/staff/month, 30-day trial retained. No new primary product capability asserted from G2 promotional description.
+
 **Product:** Nurse-facing scheduling app with manager tier. Mobile schedule viewing, availability,
 shift trades. Manager tier extends to unit-level oversight. Owned by HealthStream.
 
@@ -824,7 +830,7 @@ silence elsewhere is missing documentation, not a proven missing feature.
 - **Equity over time — NOT DOCUMENTED.** The running count is within one scheduling period, per
   position, per day. The only reporting topic in the whole Manager help TOC is "Exporting
   Schedules".
-- **Callout replacement — DOCUMENTED as availability-filtered, NOT qualification-ranked.** Verbatim:
+- **Callout replacement — DOCUMENTED as eligible staff listed on two tabs, NOT documented as overtime- or qualification-ranked.** Verbatim:
   "Eligible employees are listed on the Not Working and Available to Work tabs"
   (Filling_Open_Shifts). Call-off handling is manual: "If a staff member calls in sick, you can
   record their call-off."
@@ -856,9 +862,11 @@ silence elsewhere is missing documentation, not a proven missing feature.
 
 **Ratings (verified 2026-07-15):**
 
-- G2: 4.6/5 (5 reviews; small sample) — search-indicated
+- G2: 4.6/5 (5 reviews; small sample) — historical search-indicated; superseded 2026-12-29 by current 4.9/6 Manager listing.
 - Capterra: 4.2/5 (13 reviews; small sample), Product ID 254829 — page-verified (re-verified live via Playwright 2026-09-25: header "NurseGrid Manager 4.2 (13)", unchanged)
-- **CHANGED 2026-11-03 (verified live via Playwright):** header now reads "NurseGrid Manager 3.9 (13)"; Ease of use 4.0, Customer Service 4.2; "Last updated October 19th, 2026"; "Showing 1-13 of 13 available reviews". Use 3.9, not 4.2.
+- **CHANGED 2026-11-03 (verified live via Playwright):** header now reads "NurseGrid Manager 3.9 (13)"; Ease of use 4.0, Customer Service 4.2; "Last updated October 19th, 2026"; "Showing 1-13 of 13 available reviews". Historical instruction “Use 3.9, not 4.2” superseded on 2026-12-29 by the dated recheck below.
+
+**Recheck 2026-12-29:** The public [Capterra review listing](https://www.capterra.com/p/254829/NurseGrid/reviews/) returned 4.2 (13), last updated December 11, 2026, after the November 3 observation of 3.9 (13). Cite the dated 4.2 observation, not an undated change in quality. Nika S., Inpatient Director, reviewed June 2024; the public listing displays June 18 rather than the earlier June 17, and discloses a gift card. The official Manager product page confirms schedule creation, mobile shift pickup, approval of swaps, and $5 per staff member per month. No evidence of first-response automatic assignment, high adoption by per diem nurses, or overtime-ranked candidate selection.
 
 **Capterra URL (verified 2026-08-14):** https://www.capterra.com/p/254829/NurseGrid/reviews/ — product ID 254829 CONFIRMED, listing name is "NurseGrid Manager". Live rating 4.2/5 across 13 reviews.
 
@@ -941,6 +949,8 @@ signed up voluntary low census" (Reviewer, CNA, June 26, 2024, 4.0).
 
 ## OnShift (a ShiftKey brand)
 
+**Recheck 2026-12-29 (per-diem comparison, supersedes conflicting older guidance):** Capterra [product 122212](https://www.capterra.com/p/122212/OnShift/reviews/) 3.9/14 (updated Dec 8); G2 [OnShift](https://www.g2.com/products/onshift/reviews) 4.5/40. [Scheduling page](https://www.onshift.com/products/workforce-management-software/workforce-scheduling) documents replacement recommendations by availability, cost and work history plus automated approvals for staff not in overtime. This supersedes any earlier blanket claim of broadcast-only or first-in acceptance regardless of hours. Senior-care focus explicit; demonstrate projected overtime and hospital qualifications rather than asserting nursing-specific behavior. No vendor price on reviewed page.
+
 Full section added 2026-08-25 from an original product-page research pass; before that it was a
 ratings stub in the not-yet-in-dossier list. Vendor-owned domains only (onshift.com, shiftkey.com).
 
@@ -995,6 +1005,8 @@ comes at no additional cost for facilities using the ShiftKey and/or OnShift pla
 > David S., Staff Coordinator, Hospital & Health Care, March 20, 2019, Capterra (5.0-star review titled "A great scheduling tool "; Pros field; "out side" is the original spelling, keep as written; PAGE-VERIFIED via Playwright 2026-09-25). Review is from 2019 and the reviewer used the product less than 6 months; note the age when citing.
 
 ## QGenda
+
+**Recheck 2026-12-29 (per-diem comparison, supersedes conflicting older guidance):** Capterra [product 90628](https://www.capterra.com/p/90628/QGenda/reviews/) 4.2/68 (updated Nov 9). G2's [seller listing](https://www.g2.com/sellers/qgenda) identifies Advanced Scheduling for Providers 4.5/164; older G2 product page 4.6/164 is stale and provider-focused, not a nurse-scheduling rating. Do not use it as such. [Nurse scheduling page](https://www.qgenda.com/for-nurses/) re-read: visibility into availability, skills, hours and work targets; identify qualified staff and send mobile notifications; configurable overtime/pay rules. Specific projected overtime ordering not documented; pricing by quote, no supported $500 figure. Brandi D. [Capterra review](https://www.capterra.com/p/90628/QGenda/reviews/?page=3) displays Dec 14, 2023, rather than Dec 13; use December 2023, gift card, provider setup context.
 
 **Product:** Provider scheduling platform. Physician scheduling, on-call management,
 credentialing, time tracking, analytics. Customer base skews toward physician group practices
@@ -1101,7 +1113,7 @@ Canonical: `/solutions/nurse-and-staff-scheduling/` 301s to `/nurse-and-staff-sc
 
 - G2: 4.6/5 (164 reviews) — search-indicated
 - Capterra: 4.2/5 (68 reviews) — page-verified, Product ID 90628 (re-verified live via Playwright 2026-09-25: header "4.2 (68)", unchanged)
-- **CHANGED 2026-11-03 (verified live via Playwright):** reviews-page header now reads "QGenda 4 (68)"; Ease of use 4.1, Customer Service 4.2; "Last updated November 1st, 2026". The Capterra search-results card the same day showed "4.24 (68)". The two displays disagree; cite "4.0 (68)" from the listing header, or avoid citing a decimal.
+- **CHANGED 2026-11-03 (verified live via Playwright):** reviews-page header now reads "QGenda 4 (68)"; Ease of use 4.1, Customer Service 4.2; "Last updated November 1st, 2026". The Capterra search-results card the same day showed "4.24 (68)". The two displays disagreed at that time. **Superseded 2026-12-29:** current reviews page shows 4.2 (68); use the dated current reading.
 
 **Capterra URL (verified 2026-08-13):** https://www.capterra.com/p/90628/QGenda/reviews/ — the reviews path resolves; the host 403s automated checkers, so `check-links` reports it as "check" rather than broken. URL shape confirmed via search-result exact match, and the 4.2/68 rating plus the automation-hiccups theme were corroborated in the same pass.
 
@@ -1555,9 +1567,10 @@ hands-on test; "not documented" never means "cannot".
 
 ## SmartLinx
 
+**Recheck 2026-12-29 (per-diem comparison, supersedes conflicting older guidance):** Capterra reviews URL failed, but [product 154002](https://www.capterra.com/p/154002/SmartLinx/) displays actual aggregate 4.5/6 and full reviews, updated Nov 25; use product URL. Daniel C., CFO review shows Mar 17, 2021 rather than Mar 16, gift card. Use March 2021. G2 [SmartLinx](https://www.g2.com/products/smartlinx/reviews) 3.8/11 verified on current December listing. [Scheduler page](https://www.smartlinx.com/why-smartlinx/scheduler/) documents staff suggestions by availability, credentials, compliance and cost, overtime alerts and mobile shift requests. **Superseded later 2026-12-29:** SmartLinx's [labor-cost blog](https://www.smartlinx.com/resources/blog/the-hidden-drain-uncovering-and-plugging-the-leaks-in-your-long-term-care-labor-costs) describes a pre-sorted list using availability, projected hours, overtime status and pay rate. Exact order and hospital-specific workflow require demo. No hospital bed-count threshold established. Vendor scheduling page has no price; Capterra and G2 Basic list $3 with scope/period unconfirmed.
+
 **Product:** Workforce management platform for mid-size healthcare. Documented focus: long-term
-care, post-acute care, senior care, behavioral health. 50-200 bed range. Requires dedicated
-scheduling administrator and IT support for implementation.
+care, post-acute care, senior care, behavioral health. **Superseded 2026-12-29:** earlier 50-200 bed range and dedicated administrator/IT requirements were not supported by the current vendor pages; verify implementation needs in a demo.
 
 ### Charge-scheduling capability, from SmartLinx's own pages (verified 2026-08-25)
 
@@ -1584,7 +1597,7 @@ documentation is not evidence of absence of capability.
   equity is not in it: "scheduled versus worked hours, overtime trends, staffing levels, labor
   costs, and shift coverage" (/solutions/workforce-analytics/). The only "fairly" on the scheduling
   page is about pay rates, not shift distribution.
-- **Callout replacement — DOCUMENTED as qualification-filtered, broadcast-to-claim, NOT ranked.**
+- **Callout replacement — historical 2026-08-25 description, superseded 2026-12-29:** qualification-filtered and broadcast-to-claim documented here; the vendor labor-cost blog above now establishes pre-sorting. Do not claim NOT ranked.
   Verbatim: "When a call-out happens, the system identifies qualified, available staff with the
   ability to send a notification directly to their phone, so they can claim the open shift".
 
@@ -1808,6 +1821,8 @@ describe the scheduling features as basic. Do not conflate with TCP Aladtec (sep
 ---
 
 ## UKG (formerly Kronos)
+
+**Recheck 2026-12-29 (per-diem comparison, supersedes conflicting older guidance):** Capterra [UKG Pro product 480](https://www.capterra.com/p/480/UKG-Pro/) 4.3/791, and latest reviews page also 4.3/791 (Dec 14 listing). Prior stale cached 790 observation superseded; supersede Nov 3 4.1/739 observation without erasing it. G2 [UKG Pro](https://www.g2.com/products/ukg-pro/reviews) 4.3/2323. These assess whole suite, not nursing module. [Hospitals page](https://www.ukg.com/industry-solutions/healthcare/hospitals-and-health-systems) and [Clinical Scheduling Extensions](https://www.ukg.com/products/ukg-clinical-scheduling-extensions) re-read: Advanced Scheduler and clinical add-on, skills and licensure, availability and rule checking. [Self-scheduling help](https://communityfiles.ukg.com/support/KOL/OnlineHelp-WorkforceDimensions/en-us/Content/Employee/RequestSelfSchedulingMySchedule.htm) documents job and configured rules, hours limits. Qualification-aware, projected overtime ordering not established. No sourced $500-1200+ or deployment duration; quote and scope modules. Swaminathan review excerpt not freshly retrieved as quoted; retain historical evidence only.
 
 **Product:** Enterprise workforce management suite. Scheduling, time and attendance, HR, payroll,
 analytics. Built for large facilities with dedicated IT departments and HRIS staff. Capterra
@@ -2122,6 +2137,9 @@ _(ScheduleAnywhere, ScheduleForward, Shiftable, and EasyShifts were added as ful
 
 | Date       | Action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-29 | Follow-up comparison: SmartLinx vendor blog confirms pre-sorted list, replacing not-ranked guidance; Deputy optional beta overtime warnings verified; current UKG/Capterra 791 and SmartLinx G2 3.8/11 confirmed. Older QGenda and NurseGrid rating instructions superseded explicitly. | Codex |
+| 2026-12-29 | Per-diem Part B: refreshed all seven vendors from primary product/help pages and review listings; corrected Aladtec rules/public-safety framing, Deputy training expiry and override, OnShift recommendations/auto-approval, QGenda/UKG qualification-aware coverage and quote-only prices, SmartLinx senior-care capabilities. Updated Capterra/G2 counts with source distinctions; recorded historical review date discrepancies, no current G2 nurse-specific QGenda rating. | Codex |
+| 2026-12-29 | NurseGrid Manager: Capterra 4.2/13 (listing updated December 11); November 3 instruction superseded, prior reading retained. Official product page re-read: free 30-day trial, $5/staff/month, manager-built schedules, mobile open shifts, manager approval of trades. November help-topic records distinguish Not Working and Available to Work; assigned-versus-needed counts come from the software. No overtime or unit-specific ranking documented. Other vendor refresh was deferred at this stage; approved and completed later 2026-12-29, see Part B row. | Codex |
 | 2026-12-22 | Deputy training requirements and US pricing read; UKG on-premise end-of-life notice read (limited extension terms); NurseGrid Manager $5 per staff member per month re-confirmed on its Manager page; QGenda nurse page re-read, no charge or required-role language, block unchanged. Live posts corrected: Deputy capability claims, stale $4.50 Deputy price, stale $150-300 NurseGrid estimate. | Claude |
 | 2026-12-08 | **Schedule360 re-verified for the alternatives-page trial.** QGenda acquired Schedule360 2021-11-16 (HIT Consultant); KLAS lists it as QGenda Nurse & Staff Scheduling since 2022 (Best in KLAS 2021-2024, symplr Smart Square 2025). schedule360.us lapsed 2026-12-02 (whois; Namecheap parking page): every claim sourced only to it is retired. Capterra (5.0, 1 review, $5/mo flat) and SelectHub (100%, 2 reviews, $5/mo, analyst-curated pros/cons) re-read verbatim; the June 'Riddhiman Roy' attribution and paraphrased con 'quotes' corrected. G2 403, unverified. Founder decisions: name the QGenda rename, re-source without mentioning the lapse, mention the $5 listing as third-party. | Claude |
 | 2026-12-05 | Monthly `competitor-watch` + `sitemap-diff` run (December research day). 16 of 21 watched pages moved; no watched page changed a price or a CTA, and `m7health.com/pricing` and `inhouse.health/pricing` still 404. **NurseGrid homepage retitled and stripped of its meta description.** Title before: `Modern Tools for Nurses & Care Teams \| Nursegrid`; after: `Nursegrid: #1 Nurse App for Scheduling & Shift Management`. Meta description before: `Nursegrid is the #1 nurse scheduling app built by nurses, for nurses. Manage shifts, swap schedules, and grow your career with ease.`; after: none. H2s removed: `By nurses, for nurses`, `117,000+ App Store Reviews`, `#NurseLife Supported`, `Make it yours`, `Log in to:`; added: `Log in with:`, `Tools to keep everything moving forward`, `You’re there for others—we’re here for you`, `Get it all on the grid`. The sitemap moved with it: +17 / -77 URLs since 2026-11-01, new top-level sections `/for-organizations` (Manager, Talent, Promote) and `/for-nurses` (calendar, colleagues, jobs, app, learn, portfolio) plus `/plannery`. NurseGrid Manager page (https://nursegrid.com/for-organizations/nursegrid-manager, fetched 2026-12-05) re-confirmed: "$5 per month, per staff member.", "For teams of 2 to 250.", "Think critical access hospitals, hospital departments, surgery centers, clinics, and more.", CTA "Start a free trial"; pricing unchanged since 2026-09-08. **M7 Health sitemap +6 / -2:** new `/news/ascend-learning-acquires-m7-health` (headline "Ascend Learning Acquires M7 Health", September 21, 2026, "powering hundreds of hospitals and supporting tens of thousands of clinicians every day"; matches the 2026-11-03 entry, no leadership or brand change stated on the page), `/news/announcing-our-partnership-with-workday`, and four content pages (`/blogs/the-people-behind-the-product`, `/blogs/three-ways-to-send-fewer-shifts-to-an-agency`, `/resources/how-m7-became-ochsners-is-project-of-the-year-and-why-theyve-expanded`, `/resources/when-and-why-do-nurses-really-call-in`); six M7 pages (home, platform, implementation, who-we-help, roi-calculator, the CAH scheduling-software post) each grew +8 words, cause not identified. **In-House Health:** home re-read 2026-12-05, headline, "Schedule a Demo" CTA and the four tiles (incl. "2 Weeks to implement with immediate budget impact") unchanged from 2026-11-03; body hash moved on six pages, `/skilled-nursing` +59 words (1461 -> 1520). **Aladtec (TCP) home +199 words** (964 -> 1163), content not itemised (snapshot stores a hash only); `aladtec.com` sitemap still 403 to automated requests. **QGenda sitemap +6 / -1**, all credentialing, medical-staff-services, radiology and ambulatory webinars/datasheet, none nurse-scheduling or CAH. **ShiftWizard/HealthStream home -14 words, YouShift home body hash changed** (words unchanged), OnShift sitemap -1, SmartLinx and QGenda homepages unchanged. Source: `docs/seo/sitemap-snapshots/DIFFLOG.md`, `docs/seo/competitor-snapshots/WATCHLOG.md`, WebFetch of the three pages above. | Claude |
