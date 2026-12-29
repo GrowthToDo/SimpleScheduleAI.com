@@ -8,6 +8,7 @@ import { readJson, writeJson } from './store.mjs';
 import { addDays, daysBetween, mondayOf, todayIso } from './dates.mjs';
 import { SITE } from '../../scripts/lib/change-log-core.mjs';
 import { eligibility, editThisWeek, recentEditText, editSizeOf, planRowSize, nextMonday } from './lifecycle.mjs';
+import { planNotBefore } from './sources/plan-parser.mjs';
 import { longDate, longRange, plain } from './text.mjs';
 import { monthName } from './month.mjs';
 import { groupChanges, competitorWorries } from './competitor-changes.mjs';
@@ -459,8 +460,15 @@ function available(id, items, today) {
   return true;
 }
 
+// The plan's own date for a row ("Not before <date>") when that day has not come yet, else null.
+const waitsUntil = (row, today) => {
+  const from = planNotBefore(row);
+  return from && from > today ? from : null;
+};
+
 // One line for each change the founder added from the monthly AI search check that is not in this week's
-// list: how many open changes of its size the plan holds before it. Without it the change looks lost.
+// list: the date the plan holds it to, and how many open changes of its size come before it (one the plan
+// holds to a later date than this one does not). Without it the change looks lost.
 // shown: the ids of this week's cards.
 export function queuedAuditLines({ plan, items = {}, shown = [], today }) {
   const idOf = (r) => `plan-improve-${r.page}`;
@@ -469,11 +477,18 @@ export function queuedAuditLines({ plan, items = {}, shown = [], today }) {
     .filter((r) => (r.fromAudit || r.added) && !shown.includes(idOf(r)))
     .map((r) => {
       const size = planRowSize(r);
-      const before = open.slice(0, open.indexOf(r)).filter((x) => planRowSize(x) === size).length;
+      const from = waitsUntil(r, today);
+      const sooner = (x) => (waitsUntil(x, today) ?? today) <= (from ?? today);
+      const before = open.slice(0, open.indexOf(r)).filter((x) => planRowSize(x) === size && sooner(x)).length;
       const turn = before
         ? `${before} ${size} page ${before === 1 ? 'change comes' : 'changes come'} before it, and the plan takes one a week.`
-        : `It is next in line for a ${size} page change.`;
-      return `Waiting in your plan: the change to ${r.page} you added from the AI search check. ${turn}`;
+        : from
+          ? ''
+          : `It is next in line for a ${size} page change.`;
+      const wait = from ? `Your plan says to wait until ${longDate(from)}.` : '';
+      return [`Waiting in your plan: the change to ${r.page} you added from the AI search check.`, wait, turn]
+        .filter(Boolean)
+        .join(' ');
     });
 }
 
@@ -1093,6 +1108,12 @@ export function proposeTop5({
   const free = (page) => !page || !clashes(page);
   // The size a plan improvement was marked Done as (the founder's pick), else its row's tag.
   const doneSize = (r) => editSizeOf({ size: items?.[`plan-improve-${r.page}`]?.size ?? planRowSize(r) });
+  // A page whose open plan row says "Not before <date>" waits for that day, so the desk's own ideas leave
+  // it alone too. An idea the founder pinned still goes in.
+  const closed = (r) => ['done', 'ignored'].includes(items?.[`plan-improve-${r.page}`]?.status);
+  const planWaits = new Set(
+    (plan?.improve ?? []).filter((r) => !r.done && !closed(r) && waitsUntil(r, today)).map((r) => r.page)
+  );
   // At most one buyer idea a week. It only decides between the desk's own suggestions: a pinned item or
   // a plan row always comes first, and every hold applies to it like to any other edit.
   let buyerUsed = false;
@@ -1124,6 +1145,7 @@ export function proposeTop5({
       (r) =>
         !r.done &&
         planRowSize(r) === slot &&
+        !waitsUntil(r, today) &&
         open(`plan-improve-${r.page}`) &&
         free(r.page) &&
         ok({ isPageEdit: true, page: r.page, size: slot })
@@ -1138,7 +1160,7 @@ export function proposeTop5({
       why = WHY.planRow(slot);
     } else {
       // An edit aimed at a search that looks automated is never picked by the desk; it stays in All ideas.
-      const can = (o) => fits(o) && ok(o) && !o.automated;
+      const can = (o) => fits(o) && ok(o) && !o.automated && !planWaits.has(o.page);
       const forBuyer = buyerUsed ? null : ordered.find((o) => can(o) && o.buyer);
       const best = forBuyer ?? ordered.find((o) => can(o) && !o.buyer) ?? null;
       if (best) {

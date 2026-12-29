@@ -44,6 +44,22 @@ export function planRowSize(row) {
   return m && m[1].toLowerCase() === 'small' ? 'small' : 'big';
 }
 
+// The first day a plan improve row may go in ("Not before 2027-01-11" at the start of its text, after any
+// size tag), or null. Only the start counts: later text can mention an old date. Read from the text, so an
+// older snapshot's rows work too.
+const NOT_BEFORE = new RegExp(`^Not before\\s+${DATE_RE}`, 'i');
+export function planNotBefore(row) {
+  const m = NOT_BEFORE.exec(
+    String(row?.todo ?? '')
+      .trim()
+      .replace(SIZE_TAG, '')
+  );
+  if (!m) return null;
+  // A date that does not exist (2027-02-30) is a typing slip, so it holds nothing.
+  const d = new Date(`${m[1]}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === m[1] ? m[1] : null;
+}
+
 function parseImproveRow(cells) {
   const box = boxOf(cells[0] ?? '');
   const page = pageFrom(cells[1] ?? '');
