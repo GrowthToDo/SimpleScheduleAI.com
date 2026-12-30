@@ -189,7 +189,7 @@ SimpleScheduleAI's service runs nurse scheduling software we build and operate o
 
 **Verdict:** The right choice for a CAH where the dual-role nurse manager cannot realistically run a scheduling system alongside clinical work. If you want to manage scheduling in-house, consider SimpleScheduleAI's software below or one of the self-serve platforms in this guide. If you are a larger multi-site system, look at one of the enterprise systems below, or at Aladtec if TCP confirms it will support hospital nursing.
 
-**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees.
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
 
 **SimpleScheduleAI software:** For a hospital that wants to run scheduling itself, [SimpleScheduleAI's software](/product) uses the same AI engine and the same 23 automated rule checks (14 safety, 9 fairness). The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability. The software has no public reviews yet.
 

@@ -90,7 +90,7 @@ The SimpleScheduleAI service runs AI-native nurse scheduling software for the ho
 
 The design assumption behind it is narrow on purpose. It assumes nobody at the hospital wants to learn a scheduling platform. The hospital sends its roster as an Excel file, the rules are configured during onboarding, and each cycle a finished schedule arrives for the nurse manager to approve by email. Onboarding takes 3 to 5 business days and the first schedule arrives inside two weeks. After that we estimate the manager's weekly scheduling work is 1 to 2 hours of review.
 
-**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees and no setup fees, with the full breakdown on the [pricing page](/pricing).
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital and no setup fees, with the full breakdown on the [pricing page](/pricing).
 
 **SimpleScheduleAI software:** A hospital that wants to run scheduling itself can buy [SimpleScheduleAI's software](/product) instead, at $10 per user per month or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability.
 
