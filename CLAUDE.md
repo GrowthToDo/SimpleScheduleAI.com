@@ -2,7 +2,7 @@
 
 ## Product Context
 
-**SimpleScheduleAI**: AI nurse scheduling managed service for Critical Access Hospitals (CAHs, ≤25 beds), Texas. Audience: CAH Administrators/CEOs & Nurse Managers/DONs.
+**SimpleScheduleAI**: AI-native nurse scheduling for Critical Access Hospitals (CAHs, ≤25 beds), with Texas as the focus. Two ways to buy: the AI-native nurse scheduling service (our team builds and checks the schedule, flat price per hospital) and self-serve scheduling software at /product ($10 per user). Wording per offer: `docs/seo/positioning-registry.md`. Audience: CAH Administrators/CEOs & Nurse Managers/DONs.
 
 Founder Pradeep. Frame suggestions: hospital ops perspective, not generic tech.
 
