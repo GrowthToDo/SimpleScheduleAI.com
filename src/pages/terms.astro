@@ -4,10 +4,12 @@ import DarkHero from '~/components/widgets/DarkHero.astro';
 
 const metadata = {
   title: 'Terms of Service | SimpleScheduleAI',
-  description: 'The terms that govern your use of SimpleScheduleAI.com and our nurse scheduling service.',
+  description:
+    'The terms that govern your use of SimpleScheduleAI.com, our nurse scheduling service, and our nurse scheduling software.',
 };
 
-const effectiveDate = 'June 8, 2026';
+const effectiveDate = 'December 30, 2026';
+const supportEmail = 'support@simplescheduleai.com';
 ---
 
 <Layout metadata={metadata}>
@@ -22,30 +24,47 @@ const effectiveDate = 'June 8, 2026';
       <div class="mx-auto max-w-3xl space-y-10 text-default">
         <div>
           <h2 class="text-xl font-semibold">Agreement to these terms</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
-            By using SimpleScheduleAI.com or engaging with our scheduling service, you agree to these Terms of Service.
-            If you are using our service on behalf of a hospital or organization, you represent that you have authority
-            to bind that organization to these terms.
+            By using SimpleScheduleAI.com, engaging with our scheduling service, or subscribing to our scheduling
+            software, you agree to these Terms of Service. If you are using our service or software on behalf of a
+            hospital or organization, you represent that you have authority to bind that organization to these terms.
           </p>
         </div>
 
         <div>
           <h2 class="text-xl font-semibold">Who we are and what we do</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
-            SimpleScheduleAI provides an AI-native nurse scheduling service for Critical Access Hospitals. Our AI builds
-            draft schedules based on your inputs and constraints, our scheduling team validates those drafts for
-            coverage, gaps, and common failure points, and we return a clean, review-ready version for your team's
-            approval.
+            SimpleScheduleAI offers AI-native nurse scheduling for Critical Access Hospitals in two ways. You can hire
+            us to do the scheduling for you (the scheduling service). Or you can subscribe to our software and run the
+            scheduling yourself (the scheduling software).
           </p>
           <p class="mt-3 leading-relaxed">
-            We deliver this service on software we build and operate ourselves; we do not license software for your team
-            to operate. We are not a staffing agency, a healthcare provider, or an HR system. We do not publish,
-            implement, or finalize any schedule without your team's explicit approval.
+            In the scheduling service, our AI builds draft schedules based on your inputs and constraints, our
+            scheduling team validates those drafts for coverage, gaps, and common failure points, and we return a clean,
+            review-ready version for your team's approval.
+          </p>
+          <p class="mt-3 leading-relaxed">
+            We build and run the software ourselves. Service customers do not get logins: our team uses the software for
+            them. Software customers get their own logins to the same software. We are not a staffing agency, a
+            healthcare provider, or an HR system. In the scheduling service, we do not publish, implement, or finalize
+            any schedule without your team's explicit approval. In the scheduling software, your manager reviews and
+            approves every schedule before it is posted.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold">Which terms apply to you</h2>
+          <p class="mt-3 leading-relaxed">
+            Each section on this page says whether it applies to the scheduling service, the scheduling software, or
+            both. If your hospital uses both, every section applies.
           </p>
         </div>
 
         <div>
           <h2 class="text-xl font-semibold">The service engagement</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: the scheduling service</p>
           <p class="mt-3 leading-relaxed">
             The engagement is an AI-native nurse scheduling service. During the engagement:
           </p>
@@ -76,6 +95,9 @@ const effectiveDate = 'June 8, 2026';
 
         <div>
           <h2 class="text-xl font-semibold">Your responsibilities</h2>
+          <p class="mt-1 text-sm text-muted">
+            Applies to: the scheduling service. Software customers have their own list in the next section.
+          </p>
           <p class="mt-3 leading-relaxed">You are responsible for:</p>
           <ul class="mt-4 space-y-2">
             <li class="flex items-start gap-3">
@@ -103,53 +125,246 @@ const effectiveDate = 'June 8, 2026';
         </div>
 
         <div>
+          <h2 class="text-xl font-semibold">Scheduling software subscription</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: the scheduling software</p>
+
+          <h3 class="mt-6 text-lg font-semibold">What you get</h3>
+          <p class="mt-3 leading-relaxed">
+            The subscription gives your hospital the right to use our scheduling software for as long as you pay for it.
+            Your manager uses it in a web browser. There is nothing to install. Nurses get a portal that opens in the
+            browser on their phone. In the portal they can see their schedule, ask for leave or a shift swap, and, if
+            they work per diem, enter the days they are available. The software stays ours. You get the right to use it,
+            not ownership of it.
+          </p>
+
+          <h3 class="mt-6 text-lg font-semibold">Who counts as a user</h3>
+          <ul class="mt-4 space-y-2">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>Every nurse on your active roster is a user. That includes per diem nurses.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>Managers are free. They do not count as users.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>When you remove a nurse from the roster, they stop counting from the next month.</span>
+            </li>
+          </ul>
+
+          <h3 class="mt-6 text-lg font-semibold">Price and billing</h3>
+          <ul class="mt-4 space-y-2">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>You choose a monthly plan ($10 per user per month) or an annual plan ($100 per user per year).</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>The monthly plan is billed each month on the users on your roster that month.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >The annual plan is billed at the start of the year on the users on your roster that day. If you add
+                nurses later in the year, we charge for each one for the rest of that year.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>There are no setup fees.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >If a bill stays unpaid after we have reminded you, we may pause your access until it is paid. We will
+                tell you before we do.</span
+              >
+            </li>
+          </ul>
+
+          <h3 class="mt-6 text-lg font-semibold">Guided setup</h3>
+          <p class="mt-3 leading-relaxed">
+            Every subscription starts with a guided setup session. In it, we work with your manager to map your unit
+            rules into the software once. After setup, your manager runs the weekly scheduling cycle in the software.
+            Our team does not build or check your schedules under the subscription. That is what the scheduling service
+            is for.
+          </p>
+
+          <h3 class="mt-6 text-lg font-semibold">Your responsibilities</h3>
+          <p class="mt-3 leading-relaxed">When you use the software, you are responsible for:</p>
+          <ul class="mt-4 space-y-2">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >Keeping your roster and unit rules accurate and up to date. The software works from what you enter.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >Having your manager review and approve every schedule before it is posted. The software suggests; your
+                manager decides.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >Clinical and staffing decisions. These stay with your hospital, including whether a schedule meets
+                labor laws, union agreements, licensing requirements, and patient care standards.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >Deciding who gets a login and keeping logins secure. Each person uses their own login. Tell us right
+                away if you think someone else has used one.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>What your managers and nurses do in the software.</span>
+            </li>
+          </ul>
+
+          <h3 class="mt-6 text-lg font-semibold">Acceptable use</h3>
+          <p class="mt-3 leading-relaxed">Please do not:</p>
+          <ul class="mt-4 space-y-2">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>Enter patient health information. The software is for staff scheduling only.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>Share logins, or let people outside your hospital use the software.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>Resell the software, or copy it or try to rebuild it from how it works.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>Try to get around its security, or reach data that is not yours.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>Use it for anything unlawful.</span>
+            </li>
+          </ul>
+          <p class="mt-4 leading-relaxed">
+            If someone breaks these rules, we may suspend their login. We will tell your manager why.
+          </p>
+
+          <h3 class="mt-6 text-lg font-semibold">Support</h3>
+          <p class="mt-3 leading-relaxed">
+            Support is by email at
+            <a href={`mailto:${supportEmail}`} class="text-primary hover:underline">{supportEmail}</a>, during business
+            hours on business days. We do not offer round-the-clock support for the software. The callout response times
+            on our service pages are part of the scheduling service, not the subscription.
+          </p>
+
+          <h3 class="mt-6 text-lg font-semibold">Your data</h3>
+          <p class="mt-3 leading-relaxed">
+            Your hospital owns the staff data you put into the software and the schedules you make with it. We use that
+            data only to provide the software and to support you. We do not sell it or share it with advertisers. Our
+            <a href="/privacy" class="text-primary hover:underline">Privacy Policy</a> explains what the software stores
+            and who can see it.
+          </p>
+
+          <h3 class="mt-6 text-lg font-semibold">Availability</h3>
+          <p class="mt-3 leading-relaxed">
+            We work to keep the software running, but we do not guarantee uptime. We may take it offline for short
+            periods to update or fix it. Keep a way to reach your staff that does not depend on the software.
+          </p>
+
+          <h3 class="mt-6 text-lg font-semibold">Ending the subscription</h3>
+          <ul class="mt-4 space-y-2">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span>You can cancel a monthly plan at any time. It stops at the end of the month you have paid for.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >An annual plan runs to the end of the paid year. If you cancel early, you keep access until then, but
+                we do not refund the rest of the year.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >Before your subscription ends, you can ask us for a copy of your hospital's data. We will send it to
+                you as a spreadsheet.</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span
+                >After the subscription ends, we delete your hospital's data within 30 days. You can also ask us to
+                delete it sooner.</span
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
           <h2 class="text-xl font-semibold">Not medical, legal, or HR advice</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
             Nothing we produce constitutes medical advice, legal advice, or human resources guidance. Our scheduling
-            drafts are operational tools to reduce workload. Your clinical and administrative leadership is responsible
-            for ensuring schedules meet patient care standards and regulatory requirements.
+            drafts and our software are operational tools to reduce workload. Your clinical and administrative
+            leadership is responsible for ensuring schedules meet patient care standards and regulatory requirements.
           </p>
         </div>
 
         <div>
           <h2 class="text-xl font-semibold">No patient data</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
-            Do not share patient health information with us through this website or as part of the scheduling service.
-            Our service is scoped to nurse scheduling data only. We are not set up to serve as a HIPAA Business
-            Associate in the context of this website or the scheduling service.
+            Do not share patient health information with us through this website, as part of the scheduling service, or
+            in the scheduling software. Both offers are scoped to nurse scheduling data only. We are not set up to serve
+            as a HIPAA Business Associate in the context of this website, the scheduling service, or the scheduling
+            software.
           </p>
         </div>
 
         <div>
           <h2 class="text-xl font-semibold">Intellectual property</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
-            The content on this website, including copy, design, and tools, is owned by SimpleScheduleAI. You may not
-            reproduce or redistribute it without our permission. Scheduling drafts we produce for your organization
-            during the engagement are yours to use for your internal scheduling purposes.
+            The content on this website, including copy, design, and tools, is owned by SimpleScheduleAI, and so is the
+            software. You may not reproduce or redistribute it without our permission. Scheduling drafts we produce for
+            your organization during the engagement are yours to use for your internal scheduling purposes. So are the
+            schedules and data your team creates in the software.
           </p>
         </div>
 
         <div>
           <h2 class="text-xl font-semibold">Limitation of liability</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
             SimpleScheduleAI provides scheduling assistance in good faith based on the information you provide. We are
             not liable for scheduling errors that result from inaccurate inputs, failure to review our drafts, or
             decisions made outside our recommendations. Our total liability in any circumstances is limited to the fees
-            paid to us in the most recent 30 days.
+            paid to us for the most recent 30 days. For an annual software plan, that is one twelfth of the annual fee.
           </p>
         </div>
 
         <div>
           <h2 class="text-xl font-semibold">No warranties</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
-            This website and the scheduling service are provided as-is. We make no guarantees about uptime, error-free
-            operation, or specific scheduling outcomes. We will work diligently to deliver high-quality drafts, but
-            scheduling is complex and human judgment remains essential.
+            This website, the scheduling service, and the scheduling software are provided as-is. We make no guarantees
+            about uptime, error-free operation, or specific scheduling outcomes. We will work diligently to deliver
+            high-quality drafts and software, but scheduling is complex and human judgment remains essential.
           </p>
         </div>
 
         <div>
           <h2 class="text-xl font-semibold">Governing law</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
             These terms are governed by the laws of the State of Texas, without regard to conflict of law principles.
             Any disputes will be resolved in Texas.
@@ -158,9 +373,14 @@ const effectiveDate = 'June 8, 2026';
 
         <div>
           <h2 class="text-xl font-semibold">Changes to these terms</h2>
+          <p class="mt-1 text-sm text-muted">Applies to: both offers</p>
           <p class="mt-3 leading-relaxed">
             We may update these terms as the service evolves. Material changes will be reflected in an updated effective
             date. Continued use of the service after changes are posted constitutes acceptance of the revised terms.
+          </p>
+          <p class="mt-3 leading-relaxed">
+            For a paid software subscription, we will also email your manager before a material change takes effect.
+            Your price stays the same until the end of the month or year you have already paid for.
           </p>
         </div>
       </div>
