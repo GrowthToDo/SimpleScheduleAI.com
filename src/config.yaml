@@ -11,7 +11,7 @@ metadata:
   title:
     default: SimpleScheduleAI
     template: '%s — SimpleScheduleAI'
-  description: 'AI-native nurse scheduling service for Critical Access Hospitals in Texas. We build a compliant schedule each cycle; you approve.'
+  description: 'AI-native nurse scheduling for Critical Access Hospitals in Texas. Our team builds and checks each schedule for you, or your own team runs the software.'
   robots:
     index: true
     follow: true

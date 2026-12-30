@@ -29,7 +29,7 @@
       points: [
         'Approved leave stays off the schedule.',
         'Weekends have a limit: 3 in 6 weeks, unless your unit sets another.',
-        'They have nothing to install and no login to remember.',
+        'With the service, they have nothing to install and no login to remember.',
       ],
     },
   ];

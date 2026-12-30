@@ -11,6 +11,10 @@ export const headerData = {
       href: getPermalink('/how-it-works'),
     },
     {
+      text: 'Software',
+      href: getPermalink('/product'),
+    },
+    {
       text: 'Interactive Demo',
       href: getPermalink('/simulator'),
     },
@@ -39,12 +43,13 @@ export const headerData = {
 export const footerData = {
   links: [
     {
-      title: 'Product',
+      title: 'Scheduling',
       links: [
-        { text: 'How It Works', href: getPermalink('/how-it-works') },
+        { text: 'How the Service Works', href: getPermalink('/how-it-works') },
+        { text: 'Pricing', href: getPermalink('/pricing') },
+        { text: 'Scheduling Software', href: getPermalink('/product') },
         { text: 'Interactive Demo', href: getPermalink('/simulator') },
         { text: 'Get Started', href: getPermalink('/contact') },
-        { text: 'Pricing', href: getPermalink('/pricing') },
         { text: 'Scheduling Cost Calculator', href: getPermalink('/roi') },
       ],
     },

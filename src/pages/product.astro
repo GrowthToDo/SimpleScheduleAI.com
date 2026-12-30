@@ -9,12 +9,15 @@ import StoryVideo from '~/components/common/StoryVideo.astro';
 import PortalFlow from '~/components/widgets/PortalFlow.svelte';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import Header from '~/components/widgets/Header.astro';
+import { headerData } from '~/navigation';
 
 const metadata = {
-  title: 'Product Tour | AI Nurse Scheduling Software',
+  title: 'SimpleScheduleAI Nurse Scheduling App: $10 per User',
+  ignoreTitleTemplate: true,
   description:
-    'A fair schedule every cycle, without leaning on the same few nurses. Nurse scheduling software for hospitals of 25 beds or fewer.',
-  robots: { index: false, follow: true },
+    'AI-native nurse scheduling software your own team runs. $10 per user per month or $100 per year, managers free. Built for hospitals of 25 beds or fewer.',
+  robots: { index: false, follow: true }, // two-offer launch: remove at switch
   canonical: 'https://simplescheduleai.com/product',
 };
 
@@ -25,16 +28,16 @@ const tiers = [
     name: 'Monthly',
     price: '$10',
     cadence: 'per user / month',
-    roster: 'Every nurse and manager on the roster is a user',
-    note: 'Month to month, cancel anytime.',
+    roster: 'Every nurse on the active roster is a user. Managers are free.',
+    note: 'Billed each month. Cancel any time.',
     featured: false,
   },
   {
     name: 'Annual',
     price: '$100',
     cadence: 'per user / year',
-    roster: 'Every nurse and manager on the roster is a user',
-    note: 'Two months free against monthly billing.',
+    roster: 'Every nurse on the active roster is a user. Managers are free.',
+    note: 'Two months free against monthly billing. Runs to the end of the paid year.',
     featured: true,
   },
 ];
@@ -42,13 +45,15 @@ const tiers = [
 const softwareAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'SimpleScheduleAI',
+  '@id': 'https://simplescheduleai.com/product#software',
+  name: 'SimpleScheduleAI Nurse Scheduling Software',
+  provider: { '@id': 'https://simplescheduleai.com/#organization' },
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'Healthcare Scheduling Software',
   operatingSystem: 'Web',
   url: 'https://simplescheduleai.com/product',
   description:
-    'AI-native nurse scheduling software for critical access hospitals. Builds a fairness-optimized schedule draft, offers a cost-optimized option when it saves money, checks 23 rules, ranks callout replacements, tracks the 40-hour weekly FLSA overtime threshold, and exports Excel schedules.',
+    'AI-native nurse scheduling software that a hospital runs in-house, built for Critical Access Hospitals of 25 beds or fewer. Builds a fairness-optimized schedule draft, offers a cost-optimized option when it saves money, checks 23 rules, ranks callout replacements, tracks the 40-hour weekly FLSA overtime threshold, and exports Excel schedules.',
   audience: {
     '@type': 'Audience',
     audienceType: 'Nurse Managers, Directors of Nursing, CAH Administrators',
@@ -59,28 +64,59 @@ const softwareAppSchema = {
     '23 automated rule checks: 14 safety, 9 fairness',
     'Ranked callout replacement shortlist',
     'Excel roster upload',
-    'FLSA overtime threshold tracking',
+    '40-hour weekly FLSA overtime threshold tracking',
     'Change log of schedule changes',
   ],
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'USD',
-    lowPrice: '10',
-    highPrice: '100',
-    offerCount: '2',
-    description: 'Per-user pricing: $10 per user per month, or $100 per user per year',
-  },
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Monthly plan',
+      price: '10',
+      priceCurrency: 'USD',
+      url: 'https://simplescheduleai.com/product#pricing',
+      description: 'Every nurse on the active roster is a user; managers are free. Cancel any time.',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: '10',
+        priceCurrency: 'USD',
+        unitText: 'per user per month',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: '1', unitCode: 'MON' },
+      },
+    },
+    {
+      '@type': 'Offer',
+      name: 'Annual plan',
+      price: '100',
+      priceCurrency: 'USD',
+      url: 'https://simplescheduleai.com/product#pricing',
+      description:
+        'Every nurse on the active roster is a user; managers are free. Billed for the roster at the start of the year.',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: '100',
+        priceCurrency: 'USD',
+        unitText: 'per user per year',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: '1', unitCode: 'ANN' },
+      },
+    },
+  ],
 };
 ---
 
 <Layout metadata={metadata}>
   <SchemaOrg slot="head" schema={[softwareAppSchema]} />
+  <Header
+    slot="header"
+    {...headerData}
+    actions={[{ text: 'Try the interactive demo', href: '/simulator', variant: 'primary' as const }]}
+    isSticky
+  />
 
   <!-- Product hero -->
   <DarkHero
-    badge="For 25-bed hospitals"
+    badge="SimpleScheduleAI software, run it in-house"
     title={'Next month\'s schedule <span class="text-sage">in minutes, not weekends</span>'}
-    subtitle="Run scheduling in-house, with a fair schedule every cycle. Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses."
+    subtitle="Run scheduling in-house with the same AI engine as our scheduling service: $10 per user per month, live in about four weeks. Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses."
     actions={[
       { text: 'Try the interactive demo', href: '/simulator', variant: 'primary' },
       { text: 'Book a call with our team', href: ctaLink, variant: 'secondary' },
@@ -142,7 +178,7 @@ const softwareAppSchema = {
           ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Runs in the browser, nothing to install</span
         >
         <span class="flex items-center gap-2"
-          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Built for Texas Critical Access Hospitals</span
+          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Built for hospitals of 25 beds or fewer</span
         >
         <span class="flex items-center gap-2"
           ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>$10 per user per month, no setup fees</span
@@ -401,12 +437,14 @@ const softwareAppSchema = {
       <div class="max-w-2xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Simple per-user pricing</h2>
         <p class="mt-4 text-lg text-muted">
-          $10 per user per month, or $100 per user per year. Every nurse and manager on the roster is a user. No setup
-          fees.
+          $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem
+          included. Managers are free. No setup fees.
         </p>
         <p class="mt-3 text-base text-muted">
-          This price is for the software your own team runs. The service, where our team builds and checks every
-          schedule for you, is a separate offer priced per hospital: $1,000 or $1,500 a month by roster size.
+          This price is for the software your own team runs. <a href="/pricing" class="text-primary underline"
+            >The service</a
+          >, where our team builds and checks every schedule for you, is a separate offer priced per hospital: $1,000 or
+          $1,500 a month by roster size.
         </p>
       </div>
 
@@ -428,17 +466,23 @@ const softwareAppSchema = {
         }
       </div>
 
-      <p class="mt-6 text-center text-sm text-muted">
-        Billed to the facility, cancel anytime. Users are added or removed as your roster changes. Multi-facility
-        groups,
+      <p class="mx-auto mt-6 max-w-3xl text-center text-sm text-muted">
+        Billed to the facility. Users are added or removed as your roster changes, and someone removed stops counting
+        from the next month. The annual plan bills your roster at the start of the year; nurses added later are charged
+        for the rest of that year, and the plan runs to the end of the paid year with no partial refund. Monthly plans
+        cancel any time. Multi-facility groups,
         <a href={ctaLink} class="text-primary underline">talk to us</a>.
+      </p>
+      <p class="mt-4 text-center text-base text-default">
+        To start, <a href={ctaLink} class="font-semibold text-primary underline">book a call</a>. We schedule your
+        guided setup session, and you are live in about four weeks.
       </p>
     </div>
   </section>
 
   <!-- FAQ -->
   <FAQs
-    title="Questions about the product"
+    title="Questions about the software"
     items={[
       {
         title: 'How long does it take to get started?',
@@ -448,9 +492,14 @@ const softwareAppSchema = {
       {
         title: 'Do my nurses need to create accounts or download anything?',
         description:
-          'Nothing to download. Nurses get a portal built primarily for their phone, in the browser: see their schedule, request leave or a swap, and, for per-diem staff, keep availability current. When the manager approves a leave request, those shifts open up and the nurses who are eligible to cover them can put their names forward from the same portal.<br /><br />The manager approves every request and every pick from the schedule side and can still export an Excel schedule for the unit board.',
+          'Each nurse gets a login to a portal built primarily for their phone, in the browser, with nothing to download. Nurses see their schedule, request leave or a swap, and, for per-diem staff, keep availability current. When the manager approves a leave request, those shifts open up and the nurses who are eligible to cover them can put their names forward from the same portal.<br /><br />The manager approves every request and every pick from the schedule side and can still export an Excel schedule for the unit board.',
       },
 
+      {
+        title: 'What is the difference between the software and the service?',
+        description:
+          "Both use the same AI engine and the same 23 rule checks. The difference is who runs the schedule.<br /><br />With the software, your nurse manager runs the weekly cycle in the app. It costs $10 per user per month or $100 per user per year, managers are free, and you are live in about four weeks after a guided setup session.<br /><br />With the service, our scheduling team builds and checks every schedule, and your manager approves it. It is a flat $1,000 or $1,500 a month per hospital by roster size, with the first schedule inside two weeks. <a href='/pricing' class='text-primary underline'>Compare both on the pricing page</a>.",
+      },
       {
         title: "What happens when there's a call-out at 2AM?",
         description:
@@ -462,7 +511,7 @@ const softwareAppSchema = {
   <!-- Call to Action -->
   <CallToAction
     title="See a schedule build itself"
-    subtitle="$10 per user per month, or $100 per user per year. Cancel anytime."
+    subtitle="$10 per user per month, or $100 per user per year. Managers are free."
     actions={[
       { variant: 'primary', text: 'Try the interactive demo', href: '/simulator' },
       { variant: 'secondary', text: 'Book a call with our team', href: ctaLink },

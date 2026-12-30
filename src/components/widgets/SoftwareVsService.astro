@@ -39,7 +39,7 @@ const cols = 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
   <div class="max-w-2xl" data-reveal>
     <h2 class="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-      Excel and scheduling software still leave the work with you
+      Excel and typical scheduling software still leave the work with you
     </h2>
     <p class="mt-4 text-lg leading-relaxed text-muted">
       A spreadsheet won't tell you a shift has no charge nurse. Software will, once you set it up and run it.
@@ -51,8 +51,8 @@ const cols = 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0
     <div class={`hidden lg:grid ${cols} gap-x-8 pb-3`}>
       <div></div>
       <div class="font-medium text-muted">Excel</div>
-      <div class="font-medium text-muted">Scheduling software</div>
-      <div class="font-semibold text-primary">SimpleScheduleAI</div>
+      <div class="font-medium text-muted">Typical scheduling software</div>
+      <div class="font-semibold text-primary">SimpleScheduleAI service</div>
     </div>
 
     {
@@ -64,15 +64,21 @@ const cols = 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0
             {row.excel}
           </div>
           <div class="text-ink/70">
-            <span class="mr-1 text-sm text-muted lg:hidden">Software:</span>
+            <span class="mr-1 text-sm text-muted lg:hidden">Typical scheduling software:</span>
             {row.soft}
           </div>
           <div class="font-medium text-default">
-            <span class="mr-1 text-sm font-medium text-primary lg:hidden">SimpleScheduleAI:</span>
+            <span class="mr-1 text-sm font-medium text-primary lg:hidden">SimpleScheduleAI service:</span>
             {row.serv}
           </div>
         </div>
       ))
     }
   </div>
+
+  <p class="mt-6 text-sm text-muted" data-reveal>
+    Would your team rather run the schedule itself? <a href="/product" class="text-primary underline"
+      >SimpleScheduleAI software</a
+    > uses the same engine, at $10 per user per month.
+  </p>
 </WidgetWrapper>

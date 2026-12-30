@@ -27,11 +27,12 @@ const webSiteSchema = {
   url: 'https://simplescheduleai.com',
 };
 
-const softwareAppSchema = {
+const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
+  '@id': 'https://simplescheduleai.com/pricing#service',
   name: 'SimpleScheduleAI AI-Native Nurse Scheduling Service',
-  url: 'https://simplescheduleai.com',
+  url: 'https://simplescheduleai.com/how-it-works',
   serviceType: 'Nurse Scheduling',
   areaServed: { '@type': 'State', name: 'Texas' },
   offers: {
@@ -62,7 +63,7 @@ const faqSchema = {
       name: 'Do my nurses need to create accounts or download anything?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "No. Your staff never touches the software. You get a PDF and Excel file by Thursday. That's it.",
+        text: "With the service, no. Your staff never touches the software: you get a PDF and Excel file by Thursday. If your team runs SimpleScheduleAI software instead, nurses get a portal in their phone's browser for their schedule, leave and swap requests, with nothing to download.",
       },
     },
     {
@@ -94,7 +95,7 @@ const faqSchema = {
 ---
 
 <Layout metadata={metadata}>
-  <SchemaOrg slot="head" schema={[webSiteSchema, softwareAppSchema, faqSchema]} />
+  <SchemaOrg slot="head" schema={[webSiteSchema, serviceSchema, faqSchema]} />
   <!-- Hero Section -->
   <Hero
     actions={[
@@ -220,7 +221,8 @@ const faqSchema = {
       },
       {
         title: 'Do my nurses need to create accounts or download anything?',
-        description: "No. Your staff never touches the software. You get a PDF and Excel file by Thursday. That's it.",
+        description:
+          "With the service, no. Your staff never touches the software: you get a PDF and Excel file by Thursday.<br /><br />If your team runs <a href='/product' class='text-primary underline'>SimpleScheduleAI software</a> instead, nurses get a portal in their phone's browser for their schedule, leave and swap requests, with nothing to download.",
       },
       {
         title: 'What if we already have a scheduling system?',
@@ -248,7 +250,7 @@ const faqSchema = {
   <!-- Call to Action -->
   <CallToAction
     title="A checked, post-ready schedule every cycle"
-    subtitle="$1,000 to $1,500 a month, by roster size. One price per hospital, not per nurse."
+    subtitle="The service is $1,000 to $1,500 a month per hospital, by roster size."
     actions={[
       {
         variant: 'primary',
@@ -266,6 +268,12 @@ const faqSchema = {
       <p class="mt-6 text-pretty text-base leading-relaxed text-ivory/65">
         Month to month, flat by roster size. No long-term contract. If your team does not save real scheduling time, you
         walk away.
+      </p>
+      <p class="mt-4 text-pretty text-sm leading-relaxed text-ivory/65">
+        Would your team rather run the schedule itself? <a
+          href="/product"
+          class="font-semibold text-ivory underline underline-offset-4">See SimpleScheduleAI software</a
+        >, $10 per user per month.
       </p>
     </Fragment>
   </CallToAction>

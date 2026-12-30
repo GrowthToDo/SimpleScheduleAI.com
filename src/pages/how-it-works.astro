@@ -16,14 +16,15 @@ const metadata = {
     'How our AI-native nurse scheduling service works for Critical Access Hospitals in Texas: AI builds the schedule, our scheduling team checks it, your manager approves.',
 };
 
-const softwareAppSchema = {
+const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
+  '@id': 'https://simplescheduleai.com/pricing#service',
   name: 'SimpleScheduleAI AI-Native Nurse Scheduling Service',
   serviceType: 'Nurse Scheduling',
   areaServed: { '@type': 'State', name: 'Texas' },
   provider: { '@id': 'https://simplescheduleai.com/#organization' },
-  url: 'https://simplescheduleai.com',
+  url: 'https://simplescheduleai.com/how-it-works',
   description:
     'AI-native nurse scheduling service for Critical Access Hospitals. The AI builds a fairness schedule, offers a cheaper option when there is a real one, ranks callout replacements and tracks the 40-hour weekly FLSA overtime threshold.',
   audience: {
@@ -36,7 +37,7 @@ const softwareAppSchema = {
     lowPrice: '1000',
     highPrice: '1500',
     offerCount: '2',
-    description: 'Flat monthly price per facility, by roster size',
+    description: 'Flat monthly price per hospital, by roster size',
   },
 };
 
@@ -51,11 +52,12 @@ const howItWorksBreadcrumbSchema = {
 ---
 
 <Layout metadata={metadata}>
-  <SchemaOrg slot="head" schema={[softwareAppSchema, howItWorksBreadcrumbSchema]} />
+  <SchemaOrg slot="head" schema={[serviceSchema, howItWorksBreadcrumbSchema]} />
   <!-- Dark Hero -->
   <DarkHero
+    badge="AI-native nurse scheduling service"
     title="From your Excel roster to a schedule you can post"
-    subtitle="Our AI builds your schedule. Our scheduling team checks every draft. Your manager approves. Scheduling drops from the 8 to 12 hours a week managers tell us it takes, to what we estimate is 1 to 2 hours of review."
+    subtitle="With the service, our AI builds your schedule. Our scheduling team checks every draft. Your manager approves. Scheduling drops from the 8 to 12 hours a week managers tell us it takes, to what we estimate is 1 to 2 hours of review."
     actions={[
       { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
       { text: 'Book a call with our team', href: 'https://cal.com/gautham-8bdvdx/30min', variant: 'secondary' },
@@ -144,6 +146,11 @@ const howItWorksBreadcrumbSchema = {
           <li>Reviews the first schedule and approves it</li>
         </ol>
         <p class="mt-4 text-sm text-muted">We configure your rules before your first cycle.</p>
+        <p class="mt-3 text-sm text-muted">
+          Would your team rather run the schedule itself? <a href="/product" class="text-primary underline"
+            >SimpleScheduleAI software</a
+          > takes about four weeks to go live, with a guided setup session, and costs $10 per user per month.
+        </p>
       </div>
     </div>
   </section>
@@ -190,7 +197,7 @@ const howItWorksBreadcrumbSchema = {
   <!-- CTA -->
   <CallToAction
     title="Ready to test this in your hospital?"
-    subtitle="See if AI-built, human-checked scheduling reduces the workload on your team. Flat monthly pricing by roster size."
+    subtitle="See if AI-built, human-checked scheduling reduces the workload on your team. Flat monthly service pricing by roster size."
     actions={[
       { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
       { text: 'Try the interactive demo', href: '/simulator', variant: 'secondary' },

@@ -1,25 +1,42 @@
 # SimpleScheduleAI
 
-> AI-native nurse scheduling service for Critical Access Hospitals
-> (CAHs, ≤25 beds) in Texas. The AI builds the schedule, our scheduling
-> team checks it, you approve. Checks overtime against the 40-hour week and ranks
-> callout replacements.
+> AI-native nurse scheduling for Texas Critical Access Hospitals
+> (CAHs, 25 beds or fewer). One AI engine, two ways to buy: a scheduling
+> service where our team builds and checks every schedule, or software your
+> own team runs. Checks overtime against the 40-hour week and ranks callout
+> replacements.
 
-## Product
+## Two ways to buy
 
-SimpleScheduleAI is a web-based scheduling service that helps nurse managers
-at small rural hospitals generate optimized nurse schedules, handle last-minute
-callouts with ranked replacement shortlists, and keep a change log of schedule
-edits. It is not an EHR; it specializes exclusively in nurse
-workforce scheduling.
+### The service (our team runs it)
+
+- The AI builds the schedule, our scheduling team checks it, the nurse manager approves (and can edit before publishing).
+- Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. One price per hospital.
+- The service's published prices cover up to 40 nurses; larger rosters and multi-facility groups by quote.
+- Onboarding takes 3 to 5 business days; the first schedule arrives inside two weeks.
+- Callouts: up to 3 ranked replacements within 1 hour in business hours, 3 hours after hours.
+- Nurses do not log in to anything. Schedules come back as PDF and Excel files.
+- Pricing: https://simplescheduleai.com/pricing
+
+### The software (your team runs it)
+
+- The same engine as a web app the nurse manager runs in-house.
+- $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included; managers are free. No setup fees.
+- Priced per user, with no user cap and no minimum. Monthly plans cancel any time; the annual plan runs to the end of the paid year.
+- About 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once.
+- Callout shortlist of up to 3 eligible replacements in under two minutes.
+- Nurses get a portal in their phone's browser: schedule, leave and swap requests, per diem availability.
+- Software page: https://simplescheduleai.com/product
+
+SimpleScheduleAI is not an EHR; it specializes in nurse workforce scheduling.
 
 ## Who It's For
 
 - Nurse Managers and Directors of Nursing (DONs) at Critical Access Hospitals
 - CAH Administrators and Hospital CEOs focused on reducing labor costs
-- Texas hospitals with 25 beds or fewer and up to 40 nurses on the roster (larger rosters and multi-facility groups by quote)
+- Our focus is Texas Critical Access Hospitals with 25 beds or fewer; hospitals in other states are welcome
 
-## Core Features
+## Core Features (both offers)
 
 - Excel roster upload (no IT integration; Excel files out)
 - Two schedule options: Fairness Optimized, and Cost Optimized only when it saves at least $50 without covering less
@@ -33,7 +50,9 @@ workforce scheduling.
 ## Key Pages
 
 - [Home](https://simplescheduleai.com/)
-- [How It Works](https://simplescheduleai.com/how-it-works)
+- [How the Service Works](https://simplescheduleai.com/how-it-works)
+- [Scheduling Software](https://simplescheduleai.com/product)
+- [Interactive Demo](https://simplescheduleai.com/simulator)
 - [For Critical Access Hospitals](https://simplescheduleai.com/critical-access-hospital-scheduling)
 - [ROI Calculator](https://simplescheduleai.com/roi)
 - [Pricing](https://simplescheduleai.com/pricing)
@@ -48,6 +67,6 @@ workforce scheduling.
 ## Company
 
 - Founded: 2024
-- Location: Covina, CA (serving Critical Access Hospitals in Texas)
+- Location: Covina, CA (focused on Critical Access Hospitals in Texas)
 - Contact: support@simplescheduleai.com
 - LinkedIn: https://linkedin.com/company/simplescheduleai

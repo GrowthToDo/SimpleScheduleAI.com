@@ -50,7 +50,22 @@ const orgSchema = {
   name: 'SimpleScheduleAI',
   url: 'https://simplescheduleai.com',
   logo: 'https://simplescheduleai.com/icon-512.png',
-  description: 'AI-native nurse scheduling service for critical access hospitals in Texas.',
+  description:
+    'AI-native nurse scheduling for Texas Critical Access Hospitals, sold two ways: a scheduling service where our team builds and checks every schedule, or software your own team runs.',
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      name: 'SimpleScheduleAI AI-native nurse scheduling service',
+      itemOffered: { '@id': 'https://simplescheduleai.com/pricing#service' },
+      url: 'https://simplescheduleai.com/pricing',
+    },
+    {
+      '@type': 'Offer',
+      name: 'SimpleScheduleAI AI-native nurse scheduling software',
+      itemOffered: { '@id': 'https://simplescheduleai.com/product#software' },
+      url: 'https://simplescheduleai.com/product',
+    },
+  ],
   foundingDate: '2024',
   address: {
     '@type': 'PostalAddress',

@@ -4,12 +4,45 @@ import SchemaOrg from '~/components/common/SchemaOrg.astro';
 import DarkHero from '~/components/widgets/DarkHero.astro';
 
 const metadata = {
-  title: 'Pricing',
+  title: 'Pricing: Service and Software',
   description:
-    'Monthly pricing for the SimpleScheduleAI AI-native nurse scheduling service. One price per hospital, not per nurse, set by your roster size.',
+    'SimpleScheduleAI pricing. The scheduling service is $1,000 or $1,500 a month per hospital, by roster size. The software your own team runs is $10 per user per month.',
 };
 
 const ctaLink = 'https://cal.com/gautham-8bdvdx/30min';
+
+// The two offers side by side. Keep "no per-nurse fees" out of this block:
+// it sits next to the software's per-user price.
+const twoWays = [
+  {
+    name: 'SimpleScheduleAI service',
+    note: 'Details above',
+    href: undefined,
+    rows: [
+      [
+        'Who builds and checks',
+        'The AI builds each schedule, our scheduling team checks it, your nurse manager approves.',
+      ],
+      ['Price', '$1,000 a month up to 20 nurses, $1,500 for 21 to 40. One price per hospital.'],
+      ['Setup time', 'Onboarding in 3 to 5 business days, first schedule inside two weeks.'],
+      ['Best fit', 'A nurse manager who wants the schedule built for them.'],
+    ],
+  },
+  {
+    name: 'SimpleScheduleAI software',
+    note: 'See software pricing',
+    href: '/product#pricing',
+    rows: [
+      ['Who builds and checks', 'The AI builds each schedule in the app, your nurse manager checks and publishes it.'],
+      [
+        'Price',
+        '$10 per user per month, or $100 per user per year. Every nurse on the active roster is a user; managers are free.',
+      ],
+      ['Setup time', 'About four weeks to go live, with a guided setup session where we map your unit rules with you.'],
+      ['Best fit', 'A team that wants to run the schedule in-house.'],
+    ],
+  },
+];
 
 // Retainer itemization: what the month buys. Groups: schedule preparation /
 // callout support / changes included / records for your manager.
@@ -66,7 +99,9 @@ const tiers = [
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
+  '@id': 'https://simplescheduleai.com/pricing#service',
   name: 'SimpleScheduleAI AI-Native Nurse Scheduling Service',
+  url: 'https://simplescheduleai.com/how-it-works',
   description:
     'AI-native nurse scheduling service for Critical Access Hospitals in Texas. Flat monthly price per hospital by roster size.',
   provider: { '@id': 'https://simplescheduleai.com/#organization' },
@@ -96,8 +131,8 @@ const pricingBreadcrumbSchema = {
   <SchemaOrg slot="head" schema={[serviceSchema, pricingBreadcrumbSchema]} />
 
   <DarkHero
-    badge="One price per hospital, not per nurse."
-    title="Simple pricing for Critical Access Hospitals"
+    badge="Service: one price per hospital, not per nurse."
+    title="Service pricing for Critical Access Hospitals"
     subtitle="Your roster size sets the rate. Both plans include the AI-built schedule, a check by our scheduling team and your manager's approval."
     actions={[{ text: 'Book a call with our team', href: ctaLink, variant: 'secondary' }]}
   />
@@ -129,14 +164,15 @@ const pricingBreadcrumbSchema = {
       </div>
 
       <p class="mt-6 text-center text-sm text-muted">
-        Billed monthly. No setup or per-nurse fees. Cancel anytime. Roster changes take effect at the next billing
-        cycle. Above 40 nurses or more than one facility? <a href={ctaLink} class="text-primary underline">Talk to us</a
+        Service plans are billed monthly. No setup or per-nurse fees. Cancel anytime. Roster changes take effect at the
+        next billing cycle. Above 40 nurses or more than one facility? <a href={ctaLink} class="text-primary underline"
+          >Talk to us</a
         >.
       </p>
 
       <!-- What the month buys: retainer itemization -->
       <div class="mt-14">
-        <h2 class="font-heading text-2xl font-semibold">What your hospital receives</h2>
+        <h2 class="font-heading text-2xl font-semibold">What your hospital receives with the service</h2>
         <p class="mt-2 text-muted">Included with Core and Plus.</p>
         <div class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {
@@ -156,9 +192,46 @@ const pricingBreadcrumbSchema = {
           }
         </div>
         <p class="mt-8 text-sm text-muted">
-          Onboarding in 3 to 5 business days, no IT setup. The full escalation protocol, response times included, is
-          published on <a href="/how-it-works#escalation" class="text-primary underline">how it works</a>.
+          Onboarding in 3 to 5 business days, with nothing to install and no IT project. The full escalation protocol,
+          response times included, is published on <a href="/how-it-works#escalation" class="text-primary underline"
+            >how it works</a
+          >.
         </p>
+      </div>
+
+      <!-- Two ways to buy: the service on this page, the software on /product -->
+      <div class="mt-14">
+        <h2 class="font-heading text-2xl font-semibold">Two ways to buy</h2>
+        <p class="mt-2 text-muted">
+          The same AI engine and the same 23 rule checks. The difference is who runs the schedule.
+        </p>
+        <div class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {
+            twoWays.map((offer) => (
+              <div class="border-t border-ink/10 pt-5">
+                <h3 class="text-lg font-bold">{offer.name}</h3>
+                <dl class="mt-3 space-y-3">
+                  {offer.rows.map(([label, text]) => (
+                    <div>
+                      <dt class="text-sm font-semibold text-primary">{label}</dt>
+                      <dd class="text-default/80">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {offer.href ? (
+                  <a
+                    href={offer.href}
+                    class="mt-4 inline-block font-semibold text-primary underline underline-offset-4"
+                  >
+                    {offer.note}
+                  </a>
+                ) : (
+                  <p class="mt-4 text-sm text-muted">{offer.note}</p>
+                )}
+              </div>
+            ))
+          }
+        </div>
       </div>
 
       <!-- ROI framing -->
@@ -168,8 +241,8 @@ const pricingBreadcrumbSchema = {
           Count manager time separately from overtime and agency spending. A nurse manager who spends
           <a href="/blog/nurse-manager-scheduling-time-breakdown" class="underline">8 to 12 hours a week</a> on the schedule
           is spending leadership time: at an illustrative $50 an hour, 10 hours a week is about $26,000 a year. That is time
-          back for patient care, not cash off your budget, and we estimate 1 to 2 hours a week of review remain. Overtime
-          and agency are the cash costs, and the <a href="/roi" class="underline">cost calculator</a>
+          back for patient care, not cash off your budget, and with the service we estimate 1 to 2 hours a week of review
+          remain. Overtime and agency are the cash costs, and the <a href="/roi" class="underline">cost calculator</a>
           counts those.
         </p>
       </div>

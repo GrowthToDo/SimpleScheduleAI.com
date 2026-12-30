@@ -8,7 +8,7 @@
   import CalloutList from './tour/CalloutList.svelte';
 
   const SCREENS = [
-    { title: 'Set your rules', text: 'Your limits, your staffing numbers and what matters most. Come back only when a rule changes.' },
+    { title: 'Set your rules', text: 'Your limits, your staffing numbers and what matters most. We map them with you in a guided setup session. Come back only when a rule changes.' },
     { title: 'Build the draft', text: 'The app fills next month and checks it against your rules. The fair schedule is your draft.' },
     { title: 'Fill a callout', text: 'Up to 3 eligible nurses, ranked, with reasons. Nurses without overtime come first, agency last. You make the call.' },
     { title: 'Approve a swap', text: 'Two nurses agree on a swap from their phones. The app checks the safety rules, then you approve or deny it.' },
