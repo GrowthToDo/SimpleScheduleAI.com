@@ -70,7 +70,7 @@ The nurse manager retains decision authority in both models. She reviews and app
 
 Scheduling apps fail at Critical Access Hospitals for three structural reasons that most vendors do not mention in demos. CAHs have limited IT to configure the system, no dedicated scheduler to operate it week over week, and no compliance specialist to set up FLSA and CMS rules correctly at setup. Without all three, app configuration drifts as staff changes and the nurse manager stops having bandwidth to maintain it.
 
-CAHs face three structural constraints that make the self-serve app model consistently problematic:
+CAHs face three structural constraints that make the typical self-serve app hard to keep running:
 
 <div class="not-prose my-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
   <div class="rounded-lg border border-red-300 dark:border-red-700 bg-white dark:bg-slate-800 overflow-hidden">
@@ -100,6 +100,8 @@ CAHs face three structural constraints that make the self-serve app model consis
 </div>
 
 The practical result: CAHs that implement scheduling apps often see initial improvement followed by gradual drift back to spreadsheets as configuration erodes, staff turnover resets training, and the nurse manager stops having time to operate the system correctly. The exact cost of that spreadsheet drift, and what to count when measuring it, is broken down in [nurse scheduling software vs. Excel](/blog/nurse-scheduling-software-vs-excel).
+
+SimpleScheduleAI's own software is built around the first and third of these constraints. It runs in the browser with nothing to install, and its 23 rule checks come built in, with your unit's rules mapped once in a guided setup session. It does not solve the second constraint. Someone at the hospital still has to run the weekly scheduling cycle. If nobody has that time, the service is the better fit.
 
 ## How Does Each Model Affect the Nurse Manager's Week?
 
@@ -280,7 +282,7 @@ Self-serve scheduling software is the better fit when:
 
 **The hospital has strong preferences for schedule ownership.** Some nurse managers prefer to build the schedule themselves because they have detailed knowledge of interpersonal dynamics, float preferences, and clinical considerations that are difficult to communicate to a service. For these managers, software with good constraint-setting features is more appropriate than a managed service.
 
-**The hospital has IT resources.** Healthcare scheduling software requires setup, configuration, and ongoing maintenance. If the hospital has IT staff who can manage that process, the configuration burden is manageable and the software model delivers more control.
+**The hospital has IT resources.** Healthcare scheduling software requires setup, configuration, and ongoing maintenance. If the hospital has IT staff who can manage that process, the configuration burden is manageable and the software model delivers more control. SimpleScheduleAI's own software does not need IT staff, because it runs in the browser with nothing to install.
 
 ## When Is a Managed Service the Right Choice?
 
