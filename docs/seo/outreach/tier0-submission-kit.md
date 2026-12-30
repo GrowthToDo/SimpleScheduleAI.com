@@ -7,8 +7,10 @@ verbatim. Screenshots: `docs/seo/outreach/assets/01-04.png`. Logo: Route mark fr
 the site header / favicons. Submit from pradeep@. Log every submission in
 `../backlink-ledger.md`.
 
-> **Do not paste the copy below (2026-12-24).** It says 22 rules and three draft options, which are no
-> longer true. Use section 1 of `sprint-directory-kit-2026-11.md`. The pricing ruling still stands.
+> **Do not paste the copy below (2026-12-24, again 2026-12-30).** It says 22 rules, three draft options
+> and "no free trial", none of which is true now. Use the paste blocks in
+> `docs/seo/listings-update-guide.md` (written 2026-12-30 for the two-offer launch). The pricing ruling
+> still stands, with managers free.
 
 ## READ FIRST
 

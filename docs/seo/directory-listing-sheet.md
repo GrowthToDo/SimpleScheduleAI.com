@@ -6,6 +6,10 @@ Listings already created by founder. The open work is **not** creating listings,
 
 ## Canonical block (the truth — every listing must match this)
 
+> **Updated 2026-12-30 (two-offer launch).** The full paste blocks (app, service and company) live in
+> `docs/seo/listings-update-guide.md`. The block below now follows them: company fields name both
+> offers, app fields use /product and the 30-day free trial.
+
 ```
 Business name:   SimpleScheduleAI
 Website:         https://simplescheduleai.com
@@ -15,15 +19,15 @@ Founder:         Pradeep Pandey, Co-founder
 Founder profile: https://simplescheduleai.com/about/pradeep-pandey
 Founder LinkedIn: https://www.linkedin.com/in/pradeep-pandeyji/
 Company LinkedIn: https://www.linkedin.com/company/simplescheduleai
-Location/market: Texas, United States. Serves Critical Access Hospitals (25 or fewer beds).
-One-liner:       AI-native nurse scheduling software for Critical Access Hospitals
-                 in Texas. Runs in the browser, no installation and no integration
-                 project. $10 per user per month.
-Long description (<=300 chars):
-  SimpleScheduleAI is AI-native nurse scheduling software for Critical Access
-  Hospitals with 25 or fewer beds. It builds a fair schedule, checks it against
-  23 rules, and tracks the 40-hour weekly FLSA overtime threshold. Your manager
-  approves it. $10 per user per month, or $100 per user per year.
+Address:         440 N Barranca Ave #3696, Covina, CA 91723, United States
+Location/market: Focus on Texas Critical Access Hospitals; other states welcome.
+Company one-liner: AI-native nurse scheduling for Texas Critical Access Hospitals.
+App listing URL: https://simplescheduleai.com/product
+App medium description (296 chars):
+  SimpleScheduleAI is AI-native nurse scheduling software your own team runs.
+  It builds a fair schedule, checks it against 23 rules, ranks callout
+  replacements and tracks the 40-hour weekly FLSA overtime threshold. Your
+  manager approves it. $10 per user per month, managers free, 30-day free trial.
 ```
 
 **Mode note (this sheet is PRODUCT mode).** Software directories list products,

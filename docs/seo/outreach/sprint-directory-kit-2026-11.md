@@ -5,6 +5,11 @@ founder to submit or send; nothing has been submitted or sent. PRODUCT mode thro
 directories list products; see `docs/seo/directory-listing-sheet.md` and the product column of
 `docs/seo/positioning-registry.md`). Log each submission in `docs/seo/backlink-ledger.md`.
 
+> **Copy superseded 2026-12-30.** Paste from `docs/seo/listings-update-guide.md` (paste blocks), not
+> from section 1 below. Since the two-offer launch: managers are free (only nurses count as users),
+> the app has a 30-day free trial, the product URL is /product, and there is no 25-bed limit or
+> roster cap. Section 1 is kept as the record of what was submitted in November and December.
+
 **Honest expectation.** Most directory links are nofollow (measured in August: SaaSHub 1 dofollow,
 ITQlick, TopBestAlternatives and Elion nofollow). Their value is that the product appears on pages
 that rank for "nurse scheduling software" and that AI assistants read, plus entity consistency.
