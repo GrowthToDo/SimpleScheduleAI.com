@@ -20,6 +20,8 @@
  *   npm run check-blog -- --all                  — check every .md in src/data/post/
  *   npm run check-blog -- --live                 — check only draft: false posts
  *   npm run check-blog -- --draft                — check only draft: true posts
+ *   npm run check-blog -- --pages                — positioning WARNs over page and widget copy
+ *                                                  (WARN-only; combine with --all to run both)
  *
  * Exit codes:
  *   0  every checked file passes every hard gate
@@ -1496,12 +1498,18 @@ function check(file) {
   });
 
   // 12b. CTA requirement: a primary CTA (See pricing -> /pricing OR See how it
-  //      works -> /how-it-works) AND a secondary "Book a call with our team"
+  //      works -> /how-it-works OR, for a software-led post, See the software /
+  //      See the app -> /product) AND a secondary "Book a call with our team"
   //      with the canonical cal.com URL.
   const hasPricingCTA = /See pricing/i.test(bodyText) && /href=["']\/pricing/i.test(bodyText);
   const hasHowItWorksCTA = /See how it works/i.test(bodyText) && /href=["']\/how-it-works/i.test(bodyText);
-  if (!hasPricingCTA && !hasHowItWorksCTA) {
-    fail('Primary CTA missing: "See pricing" -> /pricing OR "See how it works" -> /how-it-works', 0, '');
+  const hasProductCTA = /See the (software|app)/i.test(bodyText) && /href=["']\/product["'#?]/i.test(bodyText);
+  if (!hasPricingCTA && !hasHowItWorksCTA && !hasProductCTA) {
+    fail(
+      'Primary CTA missing: "See pricing" -> /pricing OR "See how it works" -> /how-it-works OR "See the software" -> /product',
+      0,
+      ''
+    );
   }
   const hasBookCall = /Book a call with our team/i.test(bodyText);
   const hasBookingUrl = bodyText.includes(BOOKING_URL_FRAGMENT);
@@ -2169,10 +2177,13 @@ function check(file) {
     }
   }
 
-  // Positioning-registry drift (docs/seo/positioning-registry.md): product-mode
-  // phrase leaks into service-mode content, triad wording drift, novel
-  // we-do-X-for-you constructions, and retired "live demo" wording. All
-  // WARN-severity — judgment-adjacent phrasing, not deterministic defects.
+  // Positioning-registry drift (docs/seo/positioning-registry.md): software-only
+  // phrases in sentences that do not name the software, stale rule counts,
+  // mixed service/software pricing, "two minutes" for the service, Texas as a
+  // limit, an unscoped 40-nurse cap, triad wording drift, novel we-do-X-for-you
+  // constructions, and retired "live demo" wording. All WARN-severity:
+  // judgment-adjacent phrasing, not deterministic defects. The same rules run
+  // over page copy with --pages (checkPageCopy below).
   for (const v of checkPositioning(bodyText)) {
     warn(`Positioning drift [${v.id}]: ${v.message} -> docs/seo/${v.anchor}`, bodyOffset + v.line, v.text);
   }
@@ -2185,7 +2196,11 @@ function report(results) {
   let totalWarns = 0;
   for (const r of results) {
     const status = r.failures.length === 0 ? PASS : FAIL;
-    const draftTag = r.draft ? `${COLOR.dim}(draft)${COLOR.reset}` : `${COLOR.bold}(live)${COLOR.reset}`;
+    const draftTag = r.page
+      ? `${COLOR.dim}(page)${COLOR.reset}`
+      : r.draft
+        ? `${COLOR.dim}(draft)${COLOR.reset}`
+        : `${COLOR.bold}(live)${COLOR.reset}`;
     console.log(`\n${status} ${basename(r.file)} ${draftTag}`);
     if (r.failures.length === 0 && r.warnings.length === 0) {
       console.log(`  ${COLOR.dim}all checks pass${COLOR.reset}`);
@@ -2232,9 +2247,56 @@ function computeInboundCounts(files) {
   return inbound;
 }
 
+// Page copy (--pages): the positioning WARN rules over src/pages/**/*.astro and
+// src/components/widgets/*.{astro,svelte}. WARN-only, never a failure, so post
+// pass/fail is unchanged. Tags are stripped per line; imports and comment-only
+// lines are skipped. Copy that is the software's own skips serviceOnly rules.
+const PAGES_DIR = resolve(__dirname, '../src/pages');
+const WIDGETS_DIR = resolve(__dirname, '../src/components/widgets');
+// /product and the widgets only /product imports (checked 2026-12-30).
+const PRODUCT_COPY = new Set([
+  'src/pages/product.astro',
+  'src/components/widgets/ProductFlow.astro',
+  'src/components/widgets/PortalFlow.svelte',
+  'src/components/widgets/ScreenTour.svelte',
+]);
+
+function collectPageFiles() {
+  const pages = readdirSync(PAGES_DIR, { recursive: true })
+    .filter((f) => f.endsWith('.astro'))
+    .map((f) => resolve(PAGES_DIR, f));
+  const widgets = readdirSync(WIDGETS_DIR)
+    .filter((f) => /\.(astro|svelte)$/.test(f))
+    .map((f) => resolve(WIDGETS_DIR, f));
+  return [...pages, ...widgets].sort();
+}
+
+function checkPageCopy(path) {
+  const rel = path.slice(resolve(__dirname, '..').length + 1);
+  const text = readFile(path)
+    .map((l) => (/^\s*(import\s|\/\/|\/?\*|<!--)/.test(l) ? '' : l.replace(/<[^>]+>/g, ' ')))
+    .join('\n');
+  const offer = PRODUCT_COPY.has(rel) ? 'product' : 'service';
+  const warnings = checkPositioning(text, { offer }).map((v) => ({
+    rule: `Positioning drift [${v.id}]: ${v.message} -> docs/seo/${v.anchor}`,
+    lineNo: v.line,
+    snippet: v.text,
+  }));
+  return { file: path, draft: false, page: true, failures: [], warnings };
+}
+
 function collectFiles(args) {
   const flags = new Set(args.filter((a) => a.startsWith('--')));
   const paths = args.filter((a) => !a.startsWith('--'));
+  if (
+    flags.has('--pages') &&
+    paths.length === 0 &&
+    !flags.has('--all') &&
+    !flags.has('--live') &&
+    !flags.has('--draft')
+  ) {
+    return [];
+  }
   if (flags.has('--all') || flags.has('--live') || flags.has('--draft')) {
     const all = readdirSync(POSTS_DIR)
       .filter((f) => f.endsWith('.md'))
@@ -2253,6 +2315,7 @@ function collectFiles(args) {
     console.error('  npm run check-blog -- --all     check every post');
     console.error('  npm run check-blog -- --live    check only live posts');
     console.error('  npm run check-blog -- --draft   check only drafts');
+    console.error('  npm run check-blog -- --pages   positioning WARNs over page copy (never fails)');
     process.exit(2);
   }
   return paths.map((p) => resolve(p));
@@ -2261,6 +2324,9 @@ function collectFiles(args) {
 const args = process.argv.slice(2);
 const files = collectFiles(args);
 const results = files.map(check);
+// TODO (audit 2026-12-30 section 2 step 3 item 5, after the posts are fixed):
+// FAIL a SimpleScheduleAI sentence saying "not software", "not self-serve" or
+// "no nurse-facing app" without the word "service".
 
 // Corpus-level orphan check: a per-file gate cannot see inbound links, so this
 // runs only when checking the whole set (--all/--live/--draft, >3 files). A
@@ -2282,5 +2348,9 @@ if (files.length > 3) {
   }
 }
 
-const fails = report(results);
+const fails = files.length > 0 || !args.includes('--pages') ? report(results) : 0;
+if (args.includes('--pages')) {
+  console.log(`\n${COLOR.bold}Page copy (WARN-only, never fails):${COLOR.reset}`);
+  report(collectPageFiles().map(checkPageCopy));
+}
 process.exit(fails > 0 ? 1 : 0);
