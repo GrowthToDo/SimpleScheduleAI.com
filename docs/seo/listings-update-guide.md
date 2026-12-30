@@ -66,10 +66,10 @@ Source: `docs/seo/two-offer-audit-2026-12-30.md` section 6. Quotes there date fr
 | 6 | Crunchbase | Company | Not readable automatically | Company text; website = homepage |
 | 7 | LinkedIn company page | Company | Not checked | Company text in About; tagline "AI-native nurse scheduling for Texas Critical Access Hospitals" |
 | 8 | Wellfound | Company, labelled as the service | "SimplescheduleAI"; "AI-powered nurse scheduling managed service" | Fix the spelling; company one-liner without "managed service" (stale-ok: quotes the live listing) |
-| 9 | BuildVoyage | App | "22 automated rule checks" | 23 (14 safety, 9 fairness); add the service line |
+| 9 | BuildVoyage | App | "22 automated rule checks" | 23 (14 safety, 9 fairness); add the service line (stale-ok: quotes the live listing) |
 | 10 | F6S | Company (unverified) | Location "Texas City, TX" | Company text; location Covina, CA |
 | 11 | SoftwareSuggest, Exafol, ebool | App | Not found or unverified | Check when live |
-| 12 | ITQlick, TopBestAlternatives, Elion, SoftwareWorld, TechnologyCounter | App (assumed) | Old copy: "22 automated rule checks", "three scored draft options", "Nurses need no accounts" | Check each; app text plus the service line where editable |
+| 12 | ITQlick, TopBestAlternatives, Elion, SoftwareWorld, TechnologyCounter | App (assumed) | Old copy: "22 automated rule checks", "three scored draft options", "Nurses need no accounts" | Check each; app text plus the service line where editable (stale-ok: quotes the live listing) |
 | 13 | Product Hunt | Maker profile only | Launch deferred | At launch: app text, link /product |
 | keep | SourceForge, Slashdot, AlternativeTo | Service | n/a | Keep as they are |
 | 14 | GoodFirms | Service with pilot | Offers a 2-month free pilot | Change to the 30-day free pilot, counted from the first schedule |
@@ -207,7 +207,7 @@ contract." (It said 2 months; founder 2026-12-30: 30 days everywhere.)
 
 "managed service" as our label; a pilot or trial of any other length; "unlimited users"; "Texas
 only" or "not for other states"; credential or licence expiry tracking; "8-and-80"; CMS or PBJ
-documents; customer, pilot or outcome claims; "three drafts" or "22 rule checks"; "no per-nurse
+documents; customer, pilot or outcome claims; "three drafts" or "22 rule checks"; "no per-nurse <!-- stale-ok: list of things never to say -->
 fees" on an app listing; em-dashes.
 
 ## The sweep (next)

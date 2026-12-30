@@ -70,6 +70,9 @@ appearing for deep queries shows a "better" position with no real gain.
   desk's Monthly report page): step 7 judges past edits, step 3 runs
   `gsc-diagnose`.
 
+**Holds:** before proposing any live-post edit, check `docs/seo/change-log/` for an active hold. The
+two-offer launch holds discretionary live-post edits until 2027-01-27.
+
 ## Common mistakes
 
 - Judging an edit before day 30 (28 days of data plus 2 days of GSC lag).

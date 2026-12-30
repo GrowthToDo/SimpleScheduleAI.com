@@ -24,6 +24,12 @@ const TERMS = [
     re: /\bthe managed[- ]service (delivers|uses|builds|checks|sends|handles|runs|works|is designed)\b|how the managed[- ]service works|nurse scheduling managed[- ]service/i,
     why: '"managed service" as our own label',
   },
+  { re: /\b22 (automated rule checks|rule checks)\b/i, why: 'the app checks 23 rules (14 safety + 9 fairness)' },
+  {
+    re: /every week or two and refresh|stale dates = ai citation penalty|keep `?dateModified`? current/i,
+    why: 'dates move only on a real, verified edit (theme T12); never refresh for freshness',
+  },
+  { re: /134-167 word/i, why: 'no word-count capsule target; answer first in 40 to 70 words (writing-rules)' },
 ];
 // "Under two minutes" is a /product claim only (founder ruling 2026-12-28).
 const TWO_MIN = /\bunder (two|2) minutes\b/i;
@@ -35,6 +41,8 @@ const TWO_MIN_ALLOWED = new Set([
 
 const GUIDANCE = [
   'CLAUDE.md',
+  'AGENTS.md',
+  'docs/seo/aeo-publish-gate.md',
   'docs/seo/positioning-registry.md',
   'docs/seo/facts-dossier.md',
   'docs/seo/pre-publish-checklist.md',
@@ -59,7 +67,8 @@ function walk(dir, exts, out = []) {
 }
 
 function files() {
-  const skills = walk('.claude/skills', ['.md']);
+  // Both agents' skill folders: Claude's .claude/skills and Codex's .agents/skills.
+  const skills = [...walk('.claude/skills', ['.md']), ...walk('.agents/skills', ['.md'])];
   const site = walk('src', ['.astro', '.ts', '.md', '.mdx', '.json']);
   return [...new Set([...GUIDANCE.filter((f) => fs.existsSync(f)), ...skills, ...site])];
 }

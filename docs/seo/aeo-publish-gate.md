@@ -42,7 +42,7 @@ Main agent
 ### What "pass" means at the geo gate
 
 - Question-style H2s covering the primary buyer questions (we already do this)
-- Each major H2 has a 134-167 word self-contained answer block ("content capsule") — this is the AEO citability target
+- Each major H2 opens with a direct, self-contained answer (40 to 70 words, per `writing-rules.md`), then the detail. Do not pad sections toward a word-count "capsule" target (see the router's Part 0)
 - Sources hyperlinked to primary (CMS, DOL, HRSA, ANA, eCFR)
 - Attribution density: at least one cited source per 200-300 words
 - Entity presence implicit: brand mentions consistent, SimpleScheduleAI named, founder credentials present

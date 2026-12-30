@@ -20,11 +20,11 @@ export const RECORDED_FIELDS = [
   'indexNow',
   'gscSitemap',
 ];
-// imageEyeball moved out of the commit-blocking set 2026-08-24 (founder workflow
-// change): blogs go live without a localhost preview, the founder reviews the
-// LIVE page, and imageEyeball is recorded from that review. It gates
-// IndexNow/GSC submission (process rule in publish-pipeline.md), not the commit.
-export const BLOCKING_RECORDED = ['founderQuestions', 'proofread', 'factCheck', 'founderApproval'];
+// imageEyeball blocks the commit again from 2026-12-30 (founder decision): the
+// founder checks the hero image on the local build BEFORE approving, so a post
+// cannot go live without it. (2026-08-24 to 2026-12-30 it was checked on the
+// live page after the push.)
+export const BLOCKING_RECORDED = ['founderQuestions', 'proofread', 'factCheck', 'imageEyeball', 'founderApproval'];
 
 // founderQuestions (added 2026-11-17) records that the brief's founder questions
 // were answered or waived. It is set BEFORE drafting, so it is a verdict on the

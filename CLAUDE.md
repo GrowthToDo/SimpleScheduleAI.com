@@ -4,6 +4,8 @@
 
 **SimpleScheduleAI**: AI-native nurse scheduling for Critical Access Hospitals (CAHs, ≤25 beds), with Texas as the focus. Two ways to buy: the AI-native nurse scheduling service (our team builds and checks the schedule, flat price per hospital) and self-serve scheduling software at /product ($10 per user). Wording per offer: `docs/seo/positioning-registry.md`. Audience: CAH Administrators/CEOs & Nurse Managers/DONs.
 
+**Reading scope:** Keep the full publishing pipeline, applicable SEO skill and founder-feedback pass. For the facts dossier and positioning registry, search for the relevant topic or product-truth heading and read that section with its source, date and exceptions. Do not load the entire dossier for routine work. Historical material is in docs/seo/archive/; open it only for an explicit history question. Read only the SEO Desk route for the question. Use current source facts, not archived examples.
+
 Founder Pradeep. Frame suggestions: hospital ops perspective, not generic tech.
 
 ## Key File Locations
@@ -31,7 +33,7 @@ Founder Pradeep. Frame suggestions: hospital ops perspective, not generic tech.
 - Quote in dossier + verification date >60 days old → fetch fresh, verify verbatim, update dossier
 - Competitor not in dossier → fetch live, add new section to dossier, then use
 
-After adding new verified data from a live fetch, always update the dossier maintenance log before closing the session.
+After adding new verified data from a live fetch, always update the maintenance log at the end of `competitor-dossier.md` before closing the session. (Facts dossier changes are logged in `docs/seo/logs/facts-dossier-log.md`.)
 
 ## Rules
 
@@ -39,7 +41,7 @@ After adding new verified data from a live fetch, always update the dossier main
 - **Newsroom / trendjacking articles:** Load `.claude/skills/trendjacking-articles.md` before writing, editing, re-timing, or QA-ing any `/articles` piece (`src/data/article/*`). It encodes the relevance gradient, the citable-hook rule, accuracy guardrails, and the draft-then-publish flow; it pairs with `docs/seo/articles-trendjacking-plan.md`.
 - **Competitor content:** Load `.claude/skills/competitor-reviews.md` before Key Limitations, reviewer quotes, or feature comparisons. The skill will direct you to the dossier first.
 - **Code/dev work:** Load `.claude/skills/project-dev.md` for tech stack, pages, schema, coding standards.
-- **Search performance:** Load `.claude/skills/seo-analyst.md` before reading Search Console or GA4 data, diagnosing a traffic change, deciding to refresh, retitle or merge pages, or judging whether an edit to a live post worked. Weekly (about 10 minutes): `npm run change-log -- due`.
+- **Search performance:** Load `.claude/skills/seo-analyst.md` before reading Search Console or GA4 data, diagnosing a traffic change, deciding to refresh, retitle or merge pages, or judging whether an edit to a live post worked. Weekly (about 10 minutes): `npm run change-log -- due`. **Current hold:** no discretionary edits to live posts until 2027-01-27 (`docs/seo/change-log/2026-12-30-two-offer-launch.md`, "Measurement hold").
 - **Editing or creating a skill:** Load `.claude/skills/skill-authoring.md` before touching anything in `.claude/skills/`. It carries this repo's conventions: the router plus reference-file split, the test for what belongs in a skill versus a doc under `docs/`, and the insert-inside-the-existing-structure rule that two real regressions came from breaking.
 - **Launch/marketing video:** Load `.claude/skills/programmatic-brand-video.md` (a product-agnostic Remotion method, also installed globally) before creating, re-timing, re-formatting, or QA-ing a product video. SSAI's video project lives at `ssai-launch-video/` (separate from this repo); its specifics are in the skill's "Worked example" section.
 - **Checklist execution:** Every checklist item must be verified with evidence — no mental checks, no assumptions. Mechanical rules are delegated to scripts (run the gate; never re-check a green row by hand); judgment items are verified by grep-quoting the text or running the required lookup (web search, file read, live fetch). If blocked or uncertain, ask before skipping or guessing. Doc authority and conflicts: `docs/seo/GOVERNANCE.md` (scripts > dossier > skill > checklist).
@@ -64,7 +66,7 @@ Main agent only: read known files, edit, write, compose answer, spawn subagents.
 
 The pipeline is manifest-enforced. Load `.claude/skills/publish-pipeline.md` before writing, gating, or publishing any post/article — it maps every phase to the `.publish/<slug>.json` manifest field that `npm run publish-gate` must show green. The pre-commit hook blocks a `draft: false` flip whose manifest is not green. First command on any publish session: `npm run publish-gate <slug> -- --status`.
 
-Phase order (details in the skill): research brief -> draft (skills + facts dossier) -> mechanical gate -> inbound links -> proofread agent (post-type reference matrix) -> fact-check agent (new facts only) -> human image eyeball -> founder approval -> commit (hook verifies) -> push -> IndexNow/GSC.
+Phase order (details in the skill): research brief -> draft (skills + facts dossier) -> mechanical gate -> inbound links -> proofread agent (post-type reference matrix) -> fact-check agent (new facts; on live-post edits also every changed claim and all claims in edited paragraphs) -> themes pass -> full GEO review on a local build -> founder image check on the local build -> founder approval -> test:scripts -> commit (hook verifies) -> push -> founder live review -> IndexNow/GSC only on his separate go-ahead.
 
 ## Operating Model (permanent, model-agnostic)
 
@@ -102,7 +104,7 @@ Website-repo specifics on top of the ladder:
 - **Lessons from Codex reviews (2026-12-30), the ones no script can catch.**
   Codex reviewed the two-offer launch three times and found real errors each
   time. The repeatable ones are now checks (check-blog 12a1b and the hard
-  self-label and "pre-launch" rules; `scripts/tests/stale-terms.test.mjs`).
+  self-label and retired-status rules; `scripts/tests/stale-terms.test.mjs`).
   The rest are habits:
   1. **A count comes from a command, every time.** "All 150 posts were edited
      today" was 82; "expect 152 files" was 150. Before writing any number into a
@@ -110,7 +112,7 @@ Website-repo specifics on top of the ladder:
   2. **A wording change is a repo sweep, not a line fix.** When a status, label or
      offer term changes, grep every variant across src/, public/, the current
      guidance docs, the skills and the listings copy, and fix every hit in one
-     pass. Fixing only the reported lines left "pre-launch" and "the managed
+     pass. Fixing only the reported lines left the retired status word and "the managed
      service" in live posts after they had been "fixed". If a new phrase
      can come back, add it to `stale-terms.test.mjs`.
   3. **A gate rule parses structure and gets adversarial fixtures first.** Write

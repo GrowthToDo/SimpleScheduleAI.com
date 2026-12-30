@@ -168,9 +168,11 @@ test('ALL GREEN names the non-blocking rows still open', () => {
   gate(root, ['subject', '--set', 'proofread=READY']);
   gate(root, ['subject', '--set', 'factcheck=NOT_REQUIRED']);
   let r = gate(root, ['subject', '--set', 'founder-approval=YES']);
+  // imageEyeball blocks the commit since 2026-12-30 (founder checks the image before approving).
+  assert.doesNotMatch(r.out, /ALL GREEN/);
+  r = gate(root, ['subject', '--set', 'image-eyeball=OK']);
   assert.match(r.out, /ALL GREEN/);
-  assert.match(r.out, /Still open \(does not block the commit\): imageEyeball, indexNow, gscSitemap/);
-  gate(root, ['subject', '--set', 'image-eyeball=OK']);
+  assert.match(r.out, /Still open \(does not block the commit\): indexNow, gscSitemap/);
   gate(root, ['subject', '--set', 'indexnow=DONE']);
   r = gate(root, ['subject', '--set', 'gsc-sitemap=DONE']);
   assert.doesNotMatch(r.out, /Still open/);

@@ -204,9 +204,9 @@ make no quantified claim about its effect.
 Article + BreadcrumbList + conditional FAQPage. Keep on-page facts accurate and
 let the layout handle structured data; do not chase FAQ/HowTo rich results.
 
-**Content freshness**: stale content tends to be cited less in AI engines.
-Update time-sensitive content every week or two and refresh the `dateModified`
-field in your Article/BlogPosting schema.
+**Content freshness**: update a post when its facts change, not on a calendar. `dateModified`
+(and `updateDate`) carry the real date of a substantive, verified edit; never change dates only to
+look fresh (founder-feedback theme T12, and any measurement hold in the launch change log).
 
 **Evidence density rule**: Replace marketing language with specific data points
 and third-party validation. AI systems are trust verification engines - vague

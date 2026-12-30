@@ -15,7 +15,7 @@ description: Tech stack, key pages, schema injection pattern, and coding standar
 
 ## Key Pages
 
-`/`, `/how-it-works`, `/pilot`, `/roi`, `/about`, `/contact`, `/blog`, `/simulator`, `/critical-access-hospital-scheduling`, `/nurse-scheduling-software`
+`/`, `/how-it-works`, `/pricing`, `/product`, `/roi`, `/about`, `/contact`, `/blog`, `/simulator`, `/critical-access-hospital-scheduling`, `/nurse-scheduling-software`
 
 ## Schema Architecture
 

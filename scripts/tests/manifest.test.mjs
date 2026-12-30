@@ -99,6 +99,7 @@ test('founderQuestions: blocks until ANSWERED or WAIVED, and a post edit does no
   for (const f of MECHANICAL_FIELDS) setMechanical(m, f, 'PASS', h);
   setRecorded(m, 'proofread', 'READY', 'code-reviewer', h);
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', h);
+  setRecorded(m, 'imageEyeball', 'OK', 'founder', h);
   setRecorded(m, 'founderApproval', 'YES', 'founder', h);
   assert.equal(manifestStatus(m, h).green, false); // founderQuestions missing
   assert.throws(() => setRecorded(m, 'founderQuestions', 'MAYBE', 'founder', h), /Accepted: ANSWERED, WAIVED/);

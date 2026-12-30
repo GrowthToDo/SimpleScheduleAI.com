@@ -226,7 +226,7 @@ Apply these while drafting. The founder's quotes and the before-and-after wordin
 3. Add FAQ sections with FAQPage schema to every high-intent page.
 4. Let the Astro layout auto-inject JSON-LD (Article + BreadcrumbList + conditional FAQPage); never hand-add or stack schema.
 5. Allow ALL legitimate AI crawlers in robots.txt.
-6. Keep `dateModified` current in all Article/BlogPosting schemas.
+6. `dateModified` in Article/BlogPosting schemas is the real date of the last substantive, verified edit (never bumped for freshness).
 7. Build entity profiles on LinkedIn, Crunchbase, G2, Capterra.
 8. Update llms.txt whenever a feature, pricing, or key page changes.
 9. Track AI Share of Voice monthly.

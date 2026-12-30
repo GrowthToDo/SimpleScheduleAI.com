@@ -9,9 +9,7 @@
 
 ## PART 5 — STRUCTURED DATA (JSON-LD SCHEMA)
 
-SUPERSEDED: schema is auto-injected (Article + BreadcrumbList + conditional FAQPage). Never hand-add or stack JSON-LD. This library is background only.
-
-Implement ALL of these on the appropriate pages. Place JSON-LD in `<head>`.
+Blog and article schema is auto-injected (Article + BreadcrumbList + conditional FAQPage). Never hand-add or stack JSON-LD in posts. Examples are reference material for auditing existing page markup. Check the actual layout and page before proposing changes.
 Validate at: https://search.google.com/test/rich-results
 
 ### 5.1 Organization Schema (Global — every page)
@@ -205,7 +203,7 @@ rules are built for Texas (see the comment in `src/layouts/Layout.astro`).
 }
 ```
 
-**CRITICAL**: Keep `dateModified` current. Stale dates = AI citation penalty.
+**CRITICAL**: Use the real date of a substantive verified edit for `dateModified`; never change dates solely for freshness.
 
 ### 5.6 BreadcrumbList Schema (All inner pages)
 

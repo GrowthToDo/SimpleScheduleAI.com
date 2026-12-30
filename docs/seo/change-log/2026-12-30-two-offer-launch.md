@@ -7,8 +7,17 @@ Baseline for judging it: `docs/seo/data/two-offer-baseline-2026-12/` (90 days of
 2026-12-28, GA4 lead events, lead-tracker counts).
 
 Treat 2026-12-30 as a change date for every page below. Judge at 28 days and again at 6 to 8
-weeks against the baseline. IndexNow and GSC were not submitted with the deploy; they wait for a
-separate founder go.
+weeks against the baseline. IndexNow and GSC were submitted later the same day on the founder's
+go (see "Indexing" below).
+
+## Measurement hold: no discretionary live-post edits until 2027-01-27
+
+All 150 live posts and articles changed on 2026-12-30 (82 two-offer edits plus the free-start line in
+every file). Make no further discretionary edits to live posts until 2027-01-27 or later, and respect
+any longer hold on a single page. A factual correction may go ahead only with founder approval and a
+logged exception note. Never reset a measurement window silently. Judge the same-day launch edits as
+one combined change, not as separate results. Both agents read this section: it is the single home of
+the hold.
 
 ## What changed site-wide
 

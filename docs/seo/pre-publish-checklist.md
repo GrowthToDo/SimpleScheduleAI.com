@@ -351,7 +351,8 @@ vendor-skeptical, and often reading at 8 PM on a phone._
       returns zero matches (Astro blank-line escape bug).
 - [ ] `public/robots.txt` still allows all AI crawlers; no PHI-capturing forms or HIPAA-violating
       tracking introduced.
-- [ ] **AEO citability gate:** run `/seo geo <preview URL>` after build, before push; back-edit
+- [ ] **AEO citability gate:** run the full `/seo geo <local preview URL>` on the local build, before
+      the founder's approval and the push (pipeline phase 8a); back-edit
       flagged passages (workflow: [aeo-publish-gate.md](./aeo-publish-gate.md)). Most-likely
       flagged: the "How SimpleScheduleAI helps" block.
 
@@ -373,13 +374,13 @@ re-runs. Only the founder authorizes the `draft: false` flip, on explicit instru
 
 ## After publishing
 
-- [ ] Submit URL to Google Search Console -> URL Inspection -> Request Indexing; after deploy run
-      `npm run indexnow` (ChatGPT Search and Copilot lean on the Bing index).
+- [ ] IndexNow and Search Console ONLY on the founder's separate go-ahead (founder 2026-12-30),
+      never automatically after deploy or after his live review. Then run `npm run indexnow` and
+      resubmit the GSC sitemap (ChatGPT Search and Copilot lean on the Bing index).
 - [ ] Query the target keyword in Perplexity and ChatGPT to baseline AI visibility; add to the
       AEO tracking spreadsheet (monthly cadence).
-- [ ] **Weekly money-lane citation check** (adopted 2026-06-12): run the ChatGPT scraper on the 3
-      money queries (best-for-CAH, managed-vs-software, no-IT-department); record cited domains in
-      `docs/seo/aeo-tracking.md`; a newly-cited vendor goes into the dossier within the week.
+- [ ] **Citation check:** run `npm run llm-citations` on its usual cadence (it replaced the old
+      weekly ChatGPT-scraper check); a newly-cited vendor goes into the dossier within the week.
 - [ ] Post excerpt + link on LinkedIn company page; update AI Share of Voice tracking if this
       targets a monitored query.
 - [ ] **Drift baseline (new pillars/guides only):** `/seo drift baseline <live URL>` so weekly
