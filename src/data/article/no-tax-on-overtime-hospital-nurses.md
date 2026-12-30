@@ -21,12 +21,12 @@ metadata:
 
 ## Key Takeaways
 
-- **The 2026 W-2 includes a new overtime entry.** The W-2 is the annual wage and tax statement a hospital gives employees. Payroll lists the extra overtime pay federal law requires in [Box 12, under the label TT](https://www.irs.gov/instructions/iw2w3).
+- **The 2026 W-2 includes a new overtime entry.** The W-2 is the annual wage and tax statement a hospital gives employees. Payroll lists the extra overtime pay federal law requires in [Box 12 with code TT](https://www.irs.gov/instructions/iw2w3).
 - **The deduction covers the extra premium required by federal overtime law.** At time and a half, only the extra half of the hourly rate counts.
 - **The workweek matters.** Under the 40-hour rule, 36 hours in each of two weeks gives no overtime. Working 48 hours in one week and 24 in the next gives eight overtime hours.
 - **Some hospitals use 8 and 80 instead.** Under the optional federal arrangement, overtime applies after eight hours in a workday and after 80 hours in a 14-day period.
 - **Check the pay rate.** Night or weekend shift differentials can increase the regular rate (the hourly figure used to calculate overtime).
-- **Review overtime before W-2s go out.** Check worked hours with payroll before the hospital finalizes the forms. Payroll must file the W-2s with the Social Security Administration and give employees their copies by February 1, 2027.
+- **Review overtime before W-2s go out.** The nurse manager should check worked hours with payroll before the hospital finalizes the forms. Payroll must file the W-2s with the Social Security Administration and give employees their copies by February 1, 2027.
 
 ## Table of Contents
 
@@ -109,7 +109,7 @@ The [Department of Labor's health care overtime guidance](https://www.dol.gov/ag
 
 1. Her regular rate is $40 + $4 = $44 an hour.
 2. Half of $44 is $22. Multiply by eight overtime hours: $176.
-3. If payroll calculates the premium from $40 instead of $44, it pays $160. The difference is $176 - $160 = $16 owed.
+3. If payroll calculates the premium from $40 instead of $44, it pays $160. The difference is $176 - $160 = $16 still owed to the nurse.
 
 If payroll pays the missing $16 in 2026, the qualifying premium for that week totals $176. If payroll pays the correction in January 2027, the additional $16 belongs on the 2027 W-2. The figures are illustrative, not a customer result.
 
@@ -134,7 +134,7 @@ If a nurse disputes the amount, give payroll four things:
 1. **Hours actually worked in each workweek.** Use timecards and timekeeping corrections. Include work in another department of the same hospital. The [DOL guidance on two jobs for the same employer](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) explains how to combine the hours and calculate overtime if the jobs have different rates.
 2. **Dates of changed shifts.** List callout pickups, swaps, late clock-outs and missed meal breaks. The [Department of Labor's health care hours-worked guidance](https://www.dol.gov/agencies/whd/fact-sheets/53-healthcare-hours-worked) explains which time counts.
 3. **Hours paid at a rate set by hospital policy.** Identify double time, extra-shift incentives and other premiums. Ask payroll to separate any portion exceeding the federal overtime obligation.
-4. **Shift pay and bonuses from those weeks.** Payroll needs the applicable night and weekend differentials and nondiscretionary bonuses to calculate the regular rate correctly.
+4. **Shift pay and bonuses from those weeks.** Payroll needs the applicable night and weekend differentials and any bonuses the hospital promised for meeting conditions to calculate the regular rate correctly.
 
 Payroll should work out the reported amount again. A mistake caught before the W-2 is finalized can be fixed before release. If the hospital finds an error after issuing and filing the W-2, it must correct the form. [Question 11 of the IRS fact sheet](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf) says to file a corrected wage and tax statement (Form W-2c) and give the nurse a copy promptly.
 
@@ -149,7 +149,7 @@ The nurse cannot replace a missing qualifying overtime amount with her own calcu
 
 1. **Confirm your payroll deadline.** Hospitals generally have until February 1, 2027 to file W-2s with the Social Security Administration and give employees their copies. Find out when your hospital closes its year-end payroll review.
 2. **Confirm each employee's overtime arrangement.** Identify which nurses use the weekly rule, which use 8 and 80, and which are exempt from federal overtime requirements.
-3. **Review all overtime weeks for the 2026 W-2.** List all workweeks with more than 40 hours on the timecards, even if payroll shows no overtime. Check the schedule changes that moved hours across workweeks, then compare premiums due and paid.
+3. **Review all overtime weeks for the 2026 W-2.** The nurse manager lists all workweeks with more than 40 hours on the timecards, even if payroll shows no overtime. The manager also checks the schedule changes that moved hours across workweeks. Payroll then compares the premiums due with the premiums paid.
 4. **Review the extra pay with payroll.** Ask which part of the premium qualifies and check whether the regular rate includes the applicable shift differentials.
 5. **Resolve discrepancies before release.** Give payroll the timecards, shift changes, extra pay and bonuses for the weeks with discrepancies. From January onward, review just the timekeeping and schedule exceptions each pay period.
 
