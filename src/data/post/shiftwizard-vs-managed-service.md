@@ -181,7 +181,7 @@ The two operating models differ on who configures the system, who builds each sc
       <tr class="bg-slate-50 dark:bg-slate-900">
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Staff-facing mobile app</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Yes (varies by platform)</td>
-        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Varies by service; SimpleScheduleAI does not have one</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Varies by service; SimpleScheduleAI's service does not have one</td>
       </tr>
       <tr class="bg-white dark:bg-slate-800">
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Direct platform control</td>
@@ -235,9 +235,9 @@ The honest answer for many CAHs is "items 1, 3, and 4 favor a managed service; i
 
 SimpleScheduleAI is an AI-native nurse scheduling service built for Critical Access Hospitals in Texas where the nurse manager takes clinical shifts and cannot sustain weekly scheduling construction. Setup takes 3 to 5 business days from an Excel roster upload. Every schedule change is logged; the service does not produce CMS reports. Callout replacement lists are pre-ranked by skill match and overtime status. The AI builds the schedule and our scheduling team checks it, so the nurse manager approves rather than builds. There is no staff-facing mobile app. See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
 
-<img src="/images/blog/shiftwizard-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/shiftwizard-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native [nurse scheduling service](/how-it-works) for Critical Access Hospitals in Texas. We are not a self-serve scheduling platform; we are not positioned as a head-to-head replacement for ShiftWizard.
+SimpleScheduleAI's service is an AI-native [nurse scheduling service](/how-it-works) for Critical Access Hospitals in Texas. The service is not a self-serve scheduling platform, and it is not positioned as a head-to-head replacement for ShiftWizard. SimpleScheduleAI also sells [self-serve software](/product) for hospitals that want to run scheduling themselves, with a guided setup session.
 
 SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. What we offer instead:
 
@@ -247,7 +247,7 @@ SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. Wh
 
 SimpleScheduleAI is the right choice for a CAH where the nurse manager has concluded that the self-serve scheduling model takes more weekly time than her role can absorb, and where seeing a real schedule built on her own roster matters more than aggregate vendor reviews.
 
-It is not the right choice if staff-facing self-service mobile features are a hard requirement; we currently focus on the manager-facing scheduling workflow and do not have a staff-facing app. For more on the operating model, see [how SimpleScheduleAI works](/how-it-works), our [nurse scheduling software hub](/nurse-scheduling-software), and the compliance requirements that shape [critical access hospital scheduling](/critical-access-hospital-scheduling). For the broader treatment of how AI-built nurse schedules work, see [AI nurse scheduling](/ai-nurse-scheduling).
+The service is not the right choice if staff-facing self-service mobile features are a hard requirement; the service focuses on the manager-facing scheduling workflow, and nurses have nothing to log into. Our software has a phone-browser nurse portal for schedules, leave and swap requests, and per diem availability, with the manager approving each request. For more on the operating model, see [how SimpleScheduleAI works](/how-it-works), our [nurse scheduling software hub](/nurse-scheduling-software), and the compliance requirements that shape [critical access hospital scheduling](/critical-access-hospital-scheduling). For the broader treatment of how AI-built nurse schedules work, see [AI nurse scheduling](/ai-nurse-scheduling).
 
 ## Sources
 
@@ -293,7 +293,7 @@ With a self-serve platform, the nurse manager opens the platform, checks current
 
 **Is SimpleScheduleAI cheaper than ShiftWizard?**
 
-ShiftWizard is quote-based and does not publish list pricing. SimpleScheduleAI publishes its price: a flat monthly price by roster size, $1,000/month for up to 20 nurses and $1,500/month for 21 to 40 nurses, with no per-nurse fees and no setup fees. The relevant comparison is still total cost of ownership, meaning software cost plus the nurse manager's operating time. A service bundles both into one fee; a platform separates them.
+ShiftWizard is quote-based and does not publish list pricing. SimpleScheduleAI publishes its service price: a flat monthly price by roster size, $1,000/month for up to 20 nurses and $1,500/month for 21 to 40 nurses, with no per-nurse fees and no setup fees. The relevant comparison is still total cost of ownership, meaning software cost plus the nurse manager's operating time. A service bundles both into one fee; a platform separates them.
 
 **Can I use both ShiftWizard for staff communication and SimpleScheduleAI for scheduling?**
 

@@ -116,7 +116,7 @@ Once you strip the market down, a small hospital is really choosing between thre
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">No license cost, high time cost</td>
       </tr>
       <tr class="align-top">
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Self-serve scheduling software</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Self-serve scheduling software (e.g., SimpleScheduleAI software)</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Days to weeks of configuration</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Post a shift or shortlist; depends on the tool</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Your nurse manager or a dedicated admin</td>
@@ -124,7 +124,7 @@ Once you strip the market down, a small hospital is really choosing between thre
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Often quote-only, per-seat minimums</td>
       </tr>
       <tr class="align-top">
-        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Operated-for-you service (e.g., SimpleScheduleAI)</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Operated-for-you service (e.g., SimpleScheduleAI service)</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Excel roster upload; first schedule inside two weeks</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">Ranked, overtime-aware replacement shortlist</td>
         <td class="border border-slate-300 dark:border-slate-600 px-3 py-2 text-slate-600 dark:text-slate-300">The service builds it; your manager approves</td>
@@ -139,9 +139,9 @@ Once you strip the market down, a small hospital is really choosing between thre
 
 ## How SimpleScheduleAI Fits This Checklist
 
-SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service: the AI builds the schedule, our scheduling team checks it, you approve. It is built for the operated-for-you path above, and for the small-hospital reality this checklist scores against. You send your roster as an Excel file, your first schedule arrives inside two weeks, and when a nurse calls out the team surfaces a ranked shortlist of qualified staff who are not already past the 40-hour weekly FLSA overtime threshold. The service is currently focused on Texas, home to [92 critical access hospitals](https://www.ruralhealthinfo.org/states/texas). See [how it works](/how-it-works) for the full flow, or watch the AI build a schedule and a callout shortlist live in the [interactive simulator](/simulator).
+SimpleScheduleAI's service is an [AI-native nurse scheduling](/ai-nurse-scheduling) service: the AI builds the schedule, our scheduling team checks it, you approve. It is built for the operated-for-you path above, and for the small-hospital reality this checklist scores against. You send your roster as an Excel file, your first schedule arrives inside two weeks, and when a nurse calls out the team surfaces a ranked shortlist of qualified staff who are not already past the 40-hour weekly FLSA overtime threshold. The service is currently focused on Texas, home to [92 critical access hospitals](https://www.ruralhealthinfo.org/states/texas). See [how it works](/how-it-works) for the full flow, or watch the AI build a schedule and a callout shortlist live in the [interactive simulator](/simulator).
 
-One honest limitation: SimpleScheduleAI is not the right fit for a hospital that wants to configure and run scheduling in-house, for a large multi-site system, or for facilities outside Texas. If that describes you, a self-serve platform or an enterprise suite will serve you better, and we would rather say so up front.
+One honest limitation: SimpleScheduleAI is not the right fit for a large multi-site system, and an enterprise suite will serve that system better. If your hospital wants to configure and run scheduling in-house, the service is not the fit, but our [self-serve software](/product) is, and so are other self-serve platforms. Our focus is Texas Critical Access Hospitals; hospitals in other states are welcome, though their state's own staffing laws are not built into the rule checks. We would rather say all of that up front.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -160,7 +160,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for a hospital that
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a small hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. No IT setup. The AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service. No IT setup. The AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-sm text-muted mt-4 mb-0"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

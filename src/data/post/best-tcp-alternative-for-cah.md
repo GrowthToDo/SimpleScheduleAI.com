@@ -17,7 +17,7 @@ tags:
   - critical-access-hospital-scheduling
 metadata:
   canonical: 'https://simplescheduleai.com/blog/best-tcp-alternative-for-cah'
-  description: 'Best TCP TimeClock+ alternatives for Critical Access Hospitals. Compare ShiftWizard, Aladtec by TCP, NurseGrid, and SimpleScheduleAI managed service to find the right fit for your CAH.'
+  description: 'Best TCP TimeClock+ alternatives for Critical Access Hospitals. Compare ShiftWizard, Aladtec by TCP, NurseGrid, and the SimpleScheduleAI service to find the right fit for your CAH.'
 ---
 
 TCP Software sells three products: TimeClock+, Humanity Schedule, and Aladtec. If your CAH runs one of them, the right TCP alternative depends on which gap you are trying to close. The gap might be unified time and attendance, deeper scheduling, or a tool built for hospital nursing at small scale.
@@ -28,8 +28,8 @@ This guide compares the alternatives for a Critical Access Hospital that does no
 
 - The best TCP TimeClock+ alternative depends on one question: do you want better scheduling software to build schedules yourself, or do you want the scheduling work done for you?
 - For better self-serve software, [ShiftWizard](/blog/shiftwizard-alternatives) is the strongest hospital-specific option: purpose-built for nurse scheduling, modern interface, comparable setup time.
-- For structural burden reduction, SimpleScheduleAI is the managed service alternative: a specialist builds, the nurse manager approves, and the first schedule arrives inside two weeks.
-- TCP TimeClock+ has a staff-facing mobile app for clocking in, viewing schedules, and requesting time off. SimpleScheduleAI does not. This is the main reason to stay with TCP over a managed service.
+- For structural burden reduction, SimpleScheduleAI's service is the managed alternative: a specialist builds, the nurse manager approves, and the first schedule arrives inside two weeks.
+- TCP TimeClock+ has a staff-facing mobile app for clocking in, viewing schedules, and requesting time off. SimpleScheduleAI's service does not, and that gap is the main reason to stay with TCP over a managed service. SimpleScheduleAI's software has a phone-browser nurse portal for schedules, leave and swap requests, and per diem availability, but no time clock.
 - TCP Software owns three separate products: TimeClock+ (time and attendance), Humanity Schedule (advanced scheduling), and Aladtec (scheduling that TCP markets to public safety agencies). This post covers TimeClock+ specifically.
 
 ## Table of Contents
@@ -140,9 +140,9 @@ Switching from TCP TimeClock+ to another self-serve platform makes sense when th
 
 ## Scenario 2: Scheduling Work Done for You
 
-If the goal is structural burden reduction rather than a better tool, **SimpleScheduleAI** is the managed service alternative to TCP TimeClock+. It does not replace TCP with a different platform; it replaces the self-serve model entirely. The AI generates the weekly schedule; a scheduling specialist handles configuration and roster maintenance and checks the schedule, and the nurse manager reviews drafts and approves. Our breakdown of [TCP scheduling software versus a managed service](/blog/tcp-scheduling-software-vs-managed-service) lays out that model difference in full.
+If the goal is structural burden reduction rather than a better tool, **SimpleScheduleAI's service** is the managed alternative to TCP TimeClock+. The service does not replace TCP with a different platform; it replaces the self-serve model entirely. The AI generates the weekly schedule; a scheduling specialist handles configuration and roster maintenance and checks the schedule, and the nurse manager reviews drafts and approves. Our breakdown of [TCP scheduling software versus a managed service](/blog/tcp-scheduling-software-vs-managed-service) lays out that model difference in full.
 
-The trade-off is the staff-facing experience: TCP TimeClock+ has a nurse-facing mobile app for clocking in, schedule viewing, and time-off requests. SimpleScheduleAI does not. The full SimpleScheduleAI profile, including limitations, is in the comparison section below.
+The trade-off is the staff-facing experience: TCP TimeClock+ has a nurse-facing mobile app for clocking in, schedule viewing, and time-off requests. SimpleScheduleAI's service does not. The full SimpleScheduleAI profile, including limitations, is in the comparison section below.
 
 <div class="not-prose my-8">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -150,7 +150,7 @@ The trade-off is the staff-facing experience: TCP TimeClock+ has a nurse-facing 
       <tr class="bg-slate-100 dark:bg-slate-700">
         <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-900 dark:text-slate-100 align-top">Dimension</th>
         <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-900 dark:text-slate-100 align-top">TCP TimeClock+</th>
-        <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-900 dark:text-slate-100 align-top">SimpleScheduleAI</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-900 dark:text-slate-100 align-top">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -284,9 +284,9 @@ See our full [Aladtec alternatives](/blog/aladtec-alternatives) post for a compl
 
 ## SimpleScheduleAI
 
-<img src="/images/blog/best-tcp-alternative-for-cah/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/best-tcp-alternative-for-cah/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve platform. The AI generates the weekly schedule; a scheduling specialist handles configuration and roster maintenance and checks the schedule. The nurse manager reviews drafts and approves. This is the only option in this list that does not require the nurse manager to operate scheduling software on an ongoing basis.
+SimpleScheduleAI's service is an AI-native nurse scheduling service, not a self-serve platform. The AI generates the weekly schedule; a scheduling specialist handles configuration and roster maintenance and checks the schedule. The nurse manager reviews drafts and approves. This is the only option in this list that does not require the nurse manager to operate scheduling software on an ongoing basis.
 
 **Best for:** CAH nurse managers who want the scheduling work handled rather than a better tool to do the work themselves.
 
@@ -299,11 +299,13 @@ SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve plat
 
 **Key limitations:**
 
-- No nurse-facing mobile app; staff receive schedules through the facility's existing communication method
+- With the service, there is no nurse-facing app; staff receive schedules through the facility's existing communication method
 - Less direct platform control than self-serve tools; the nurse manager approves but does not build
 - Not appropriate if staff self-service features are a hard requirement
 
-**Verdict:** Right choice if scheduling labor is the primary burden. Wrong choice if nurses using an app to view schedules or submit availability is a priority. [Try the scheduling demo](/simulator), or [see how the managed service works](/how-it-works).
+**Verdict:** Right choice if scheduling labor is the primary burden. Wrong choice if nurses using an app to view schedules or submit availability is a priority. [Try the scheduling demo](/simulator), or [see how the service works](/how-it-works).
+
+**SimpleScheduleAI software:** For a hospital that wants a better self-serve tool rather than a service, [SimpleScheduleAI's software](/product) runs the same AI engine and the same 23 automated rule checks (14 safety, 9 fairness). The nurse manager runs the weekly cycle. The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. Nurses get a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability. The software has no time clock and no public reviews yet.
 
 **Cost:** Starting pricing available at [how it works](/how-it-works).
 
@@ -371,7 +373,7 @@ Four questions separate the platforms that will actually improve a CAH nurse man
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Switching off TCP at CAH scale</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI delivers the scheduling outputs TCP buyers needed without the configuration burden. Flat monthly pricing. No IT integration. No commitment.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI delivers the scheduling outputs TCP buyers needed without the configuration burden. Flat monthly pricing for the service. No IT integration. No commitment.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>
@@ -390,7 +392,7 @@ Switching to a managed service is the fastest path: 3 to 5 business days of onbo
 
 **Does SimpleScheduleAI replace TCP TimeClock+'s staff-facing features?**
 
-No. SimpleScheduleAI does not have a nurse-facing mobile app. Nurses at facilities using SimpleScheduleAI receive schedules through the facility's existing communication method (email, group text, posted schedule). If nurse-facing self-service features are important, a hybrid approach, or a platform with a nurse app, is the right fit.
+Not with the service. SimpleScheduleAI's service has no nurse-facing app, and nurses at service hospitals receive schedules through the facility's existing communication method (email, group text, posted schedule). SimpleScheduleAI's software has a phone-browser nurse portal for schedules, leave and swap requests, and per diem availability, but no time clock. If nurse-facing self-service features are important, a hybrid approach, or a platform with a nurse app, is the right fit.
 
 **What compliance documentation does a TCP TimeClock+ alternative need to produce for a CAH?**
 

@@ -34,7 +34,7 @@ This guide compares four M7 Health alternatives on that axis, with honest limita
 - For a hospital that wants to keep running its own software, ShiftWizard is the strongest hospital-nursing fit. It also holds the largest independent review base here: 4.3/5 on G2 across 405 reviews, 4.4/5 on Capterra across 723. Its reviewers report a three-month average implementation, which is hospital hours rather than vendor hours.
 - TCP Scheduling (Aladtec) is the simpler option for a small facility that wants a self-serve rotation tool and does not need nursing-specific rules. It is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. It rates well, at 4.5/5 on G2 across 94 reviews and 4.6/5 on Capterra across just 17, but its Capterra reviewers are mostly fire and EMS rather than hospital nursing.
 - In-House Health is worth a look if you already own a scheduling system and want an automation layer on top rather than a replacement. It has no public reviews on G2 or Capterra and no published rural reference customers.
-- At a 25-bed hospital, the person who would run the software is usually the nurse manager, who is also taking clinical shifts. SimpleScheduleAI does the scheduling work instead of handing that person a better tool to do it with. Setup takes 3 to 5 business days, and the first schedule arrives inside two weeks.
+- At a 25-bed hospital, the person who would run the software is usually the nurse manager, who is also taking clinical shifts. SimpleScheduleAI's service does the scheduling work instead of handing that person a better tool to do it with. Setup takes 3 to 5 business days, and the first schedule arrives inside two weeks.
 - M7 itself has no usable third-party reviews. Its Capterra listing exists but shows 0 reviews, and no G2 listing surfaced, so every performance figure it publishes is a vendor claim rather than verified data.[1]
 
 ## Table of Contents
@@ -53,7 +53,7 @@ This guide compares four M7 Health alternatives on that axis, with honest limita
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-For a 25-bed hospital, the best M7 Health alternatives are the ones that match how much scheduling work your staff can absorb after go-live. ShiftWizard is the strongest self-serve hospital-nursing platform. TCP Scheduling (Aladtec) is the lighter self-serve option for a facility without nursing-specific rules. In-House Health suits a hospital adding automation to a system it already owns. SimpleScheduleAI is the option for a facility where nobody has the hours to own a platform at all.
+For a 25-bed hospital, the best M7 Health alternatives are the ones that match how much scheduling work your staff can absorb after go-live. ShiftWizard is the strongest self-serve hospital-nursing platform. TCP Scheduling (Aladtec) is the lighter self-serve option for a facility without nursing-specific rules. In-House Health suits a hospital adding automation to a system it already owns. SimpleScheduleAI's service is the option for a facility where nobody has the hours to own a platform at all.
 
 ## What Is M7 Health Built For?
 
@@ -127,11 +127,18 @@ The table below sorts the five platforms on the axis that decides a small hospit
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Not published</td>
       </tr>
       <tr>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Texas Critical Access Hospitals, 25 beds or fewer</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">We do; you approve</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Pre-launch, no customer reviews</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">$1,000 to $1,500 a month by roster size</td>
+      </tr>
+      <tr>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Texas Critical Access Hospitals that want to run scheduling themselves</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Your nurse manager runs the software, after a guided setup</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">New, no customer reviews</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">$10 per user per month; managers free</td>
       </tr>
       <tr>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">In-House Health</td>
@@ -160,22 +167,23 @@ The table below sorts the five platforms on the axis that decides a small hospit
 
 ## What Are the 4 Best M7 Health Alternatives?
 
-The four strongest M7 Health alternatives for a small hospital are SimpleScheduleAI, In-House Health, ShiftWizard, and TCP Scheduling (Aladtec). ShiftWizard is the established hospital-nursing platform with a real review base. TCP Scheduling comes from public safety and is the lightest to stand up. In-House Health layers automation onto a system you already run. SimpleScheduleAI is the one that takes the scheduling work off the hospital entirely. Which fits depends on how many hours your staff can give the schedule after the vendor's setup help ends.
+The four strongest M7 Health alternatives for a small hospital are SimpleScheduleAI, In-House Health, ShiftWizard, and TCP Scheduling (Aladtec). ShiftWizard is the established hospital-nursing platform with a real review base. TCP Scheduling comes from public safety and is the lightest to stand up. In-House Health layers automation onto a system you already run. SimpleScheduleAI's service is the one that takes the scheduling work off the hospital entirely. Which fits depends on how many hours your staff can give the schedule after the vendor's setup help ends.
 
 Which one to shortlist depends on what you want taken off the nurse manager’s desk.
 
 | If this is what you need                                                    | Shortlist                                                                       |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| The schedule built and checked for you, at a Texas critical access hospital | SimpleScheduleAI                                                                |
+| The schedule built and checked for you, at a Texas critical access hospital | SimpleScheduleAI service                                                        |
 | An automation layer on top of a scheduling system you already run           | In-House Health                                                                 |
 | An established platform aimed at mid-market hospitals and systems           | ShiftWizard                                                                     |
 | Strong handling of complex rotating shift patterns                          | TCP Scheduling (Aladtec), whose background is public safety rather than nursing |
+| AI-built drafts your own nurse manager runs, at a published per-user price  | SimpleScheduleAI software                                                       |
 
 ## 1. SimpleScheduleAI
 
 <img src="/images/blog/m7-health-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is [nurse scheduling software](/nurse-scheduling-software) we build and operate ourselves, delivered as a service: the AI builds the schedule, our scheduling team checks it, your nurse manager approves it. It is built for Texas Critical Access Hospitals of 25 beds or fewer.
+SimpleScheduleAI's service runs [nurse scheduling software](/nurse-scheduling-software) we build and operate ourselves: the AI builds the schedule, our scheduling team checks it, your nurse manager approves it. It is built for Texas Critical Access Hospitals of 25 beds or fewer.
 
 What separates this from every other option here is the delivery model rather than the feature set. You send a roster and your weekly inputs. You get a post-ready schedule, and a ranked replacement shortlist when someone calls out. Nobody at the hospital configures rules, maintains the system, or learns an admin console. How the drafts get built is covered in [how AI nurse scheduling works](/ai-nurse-scheduling), and you can watch a week get built in the [interactive simulator](/simulator).
 
@@ -189,18 +197,20 @@ SimpleScheduleAI is pre-launch, so there are no customer reviews on G2 or Capter
 - Excel roster upload, with no payroll or HRIS integration required
 - Charge coverage is one of the compliance rules every draft is checked against
 - Onboarding runs 3 to 5 business days, with your first schedule inside two weeks
-- Flat monthly pricing, published, banded by roster size
+- Flat monthly service pricing, published, banded by roster size
 
 **Key limitations:**
 
-- Texas only, and 25 beds or fewer
+- Focused on Texas Critical Access Hospitals of 25 beds or fewer; hospitals in other states are welcome, but their state's staffing laws are not built in
 - Pre-launch, so there are no customer references yet
 - No payroll or HRIS integration
-- Not right for a hospital that wants to run and configure its own platform
+- The service is not right for a hospital that wants to run its own platform; our self-serve software is
 
 **Verdict:** The strongest fit when the constraint is scheduling labor rather than software quality. If your nurse manager cannot name a successor for the configuration work, no amount of vendor onboarding closes that gap. A delivery model that removes the work answers it more directly than a better tool does. [See how it works](/how-it-works).
 
-**Cost:** $1,000 a month up to 20 nurses, $1,500 for 21 to 40.
+**Cost (service):** $1,000 a month up to 20 nurses, $1,500 for 21 to 40.
+
+**SimpleScheduleAI software:** For a hospital that wants to run scheduling itself, [SimpleScheduleAI's software](/product) uses the same AI engine and the same 23 automated rule checks (14 safety, 9 fairness). The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability.
 
 ## 2. In-House Health
 
@@ -311,7 +321,7 @@ Four situations, and they are all real.
 
 Both now sell to small hospitals, so the difference is not the buyer. It is what each one takes off the plate.
 
-M7 makes the tool good and helps you run it well. SimpleScheduleAI runs it instead of you, and hands your nurse manager a draft to approve.
+M7 makes the tool good and helps you run it well. SimpleScheduleAI's service runs it instead of you, and hands your nurse manager a draft to approve.
 
 <div class="not-prose overflow-x-auto my-8">
   <table class="min-w-full table-fixed break-words align-top text-sm border border-slate-200 dark:border-slate-700">
@@ -319,7 +329,7 @@ M7 makes the tool good and helps you run it well. SimpleScheduleAI runs it inste
       <tr>
         <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">Question</th>
         <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">M7 Health</th>
-        <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">SimpleScheduleAI</th>
+        <th class="px-3 py-2 text-left font-semibold border-b border-slate-200 dark:border-slate-700">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -362,7 +372,7 @@ M7 makes the tool good and helps you run it well. SimpleScheduleAI runs it inste
   </table>
 </div>
 
-Two limits decide whether SimpleScheduleAI fits your hospital. **We are not right for a hospital that wants to run and configure its own platform**, and we do not integrate with payroll or HRIS. Rosters move by Excel, in and out.
+Two limits decide whether SimpleScheduleAI's service fits your hospital. **The service is not right for a hospital that wants to run and configure its own platform**, though our self-serve software is, and neither offer integrates with payroll or HRIS. Rosters move by Excel, in and out.
 
 Read our full head-to-head on [M7 Health vs SimpleScheduleAI](/blog/m7-health-vs-simplescheduleai) for the longer version of this comparison. For the category question underneath it, compare [a managed service against scheduling software](/blog/managed-service-vs-scheduling-software). And if you are still building a shortlist rather than replacing a specific platform, our roundup of the [best nurse scheduling software for critical access hospitals](/blog/best-nurse-scheduling-software-critical-access-hospitals) rates ten options on the same test.
 
@@ -383,7 +393,7 @@ Read our full head-to-head on [M7 Health vs SimpleScheduleAI](/blog/m7-health-vs
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Built for 25 beds, not 47 hospitals</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is nurse scheduling software we build and operate ourselves. You send the roster, we build and check the schedule, your nurse manager approves it.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI's service runs nurse scheduling software we build and operate ourselves. You send the roster, we build and check the schedule, your nurse manager approves it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

@@ -52,7 +52,7 @@ At a critical access hospital, a scheduling gap is a patient safety event and a 
 <div class="not-prose my-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
   <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5">
     <p class="text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400 mb-1">Self-serve platforms</p>
-    <p class="text-sm text-slate-700 dark:text-slate-300 m-0">Aladtec, NurseGrid, SmartLinx. The nurse manager operates the tool. Setup time varies; ask each vendor. Small-hospital fit: depends on whether the manager has scheduling bandwidth.</p>
+    <p class="text-sm text-slate-700 dark:text-slate-300 m-0">Aladtec, NurseGrid, SmartLinx, and SimpleScheduleAI's own software. The nurse manager operates the tool. Setup time varies; ask each vendor. Small-hospital fit: depends on whether the manager has scheduling bandwidth.</p>
   </div>
   <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5">
     <p class="text-xs font-semibold uppercase tracking-wide text-red-700 dark:text-red-400 mb-1">Enterprise WFM suites</p>
@@ -64,7 +64,7 @@ At a critical access hospital, a scheduling gap is a patient safety event and a 
   </div>
   <div class="rounded-xl border-2 border-cyan-300 dark:border-cyan-700 bg-cyan-50 dark:bg-slate-800 p-5">
     <p class="text-xs font-semibold uppercase tracking-wide text-cyan-700 dark:text-cyan-300 mb-1">AI-native scheduling services</p>
-    <p class="text-sm text-slate-700 dark:text-slate-300 m-0">SimpleScheduleAI. The AI builds the schedule, our scheduling team checks it, you approve. 3 to 5 business days of onboarding, first schedule inside two weeks, no IT. Small-hospital fit: strong, it removes the operational burden rather than relocating it.</p>
+    <p class="text-sm text-slate-700 dark:text-slate-300 m-0">SimpleScheduleAI's service. The AI builds the schedule, our scheduling team checks it, you approve. 3 to 5 business days of onboarding, first schedule inside two weeks, no IT. Small-hospital fit: strong, it removes the operational burden rather than relocating it.</p>
   </div>
 </div>
 
@@ -74,7 +74,7 @@ At a critical access hospital, a scheduling gap is a patient safety event and a 
 
 **Healthcare-specific shift marketplaces** focus on filling open shifts with [per-diem](/blog/what-is-per-diem-nursing) or agency nurses. They solve coverage gaps from external labor, not how to optimize scheduling your core staff. They can complement a scheduling platform but should not replace one.
 
-**AI-native scheduling services** (SimpleScheduleAI) are not software platforms the hospital operates. The AI builds the schedule, our scheduling team checks it, and the nurse manager approves the output. The hospital never runs a tool; it reviews finished schedules.
+**AI-native scheduling services** (such as SimpleScheduleAI's service) are not software platforms the hospital operates. The AI builds the schedule, our scheduling team checks it, and the nurse manager approves the output. The hospital never runs a tool; it reviews finished schedules.
 
 ## What Small Hospitals Should Prioritize When Evaluating?
 
@@ -133,7 +133,9 @@ Several patterns reliably indicate that a medical scheduling software vendor is 
 
 ## How Does SimpleScheduleAI Fit Into This Landscape?
 
-Most of the four categories ask a small hospital to buy a tool and then supply the labor to run it. SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling): the AI builds the draft schedule, our scheduling team checks it against your rules, and the nurse manager approves the result. That places it in the fourth column of the chart above, the one built to remove the operational work rather than move it onto the manager's desk.
+Most of the four categories ask a small hospital to buy a tool and then supply the labor to run it. SimpleScheduleAI's main offer is an [AI-native nurse scheduling service](/ai-nurse-scheduling): the AI builds the draft schedule, our scheduling team checks it against your rules, and the nurse manager approves the result. That places the service in the fourth column of the chart above, the one built to remove the operational work rather than move it onto the manager's desk.
+
+SimpleScheduleAI also sells [self-serve software](/product) for hospitals that want to run scheduling themselves, and the software sits in the first column. The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once.
 
 For a critical access hospital, that distinction is the whole decision. A self-serve platform can be an excellent fit when a nurse manager is comfortable with software and has regular time each week to run it. When that time does not exist, the same platform becomes shelfware, a license nobody opens because the manager is already covering callouts by phone. The service model matters most precisely where scheduling bandwidth is thinnest, which is the common state at a 25-bed facility with no dedicated staffing coordinator.
 
@@ -166,7 +168,7 @@ Category labels only get you to a shortlist. To separate a tool that will actual
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Not sure which category fits your hospital?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is an AI-native nurse scheduling service built specifically for critical access hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with no IT involvement. Book a call to see how it compares to a self-serve platform for your roster.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI's AI-native nurse scheduling service is built specifically for critical access hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with no IT involvement. Book a call to see how it compares to a self-serve platform for your roster.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -175,15 +177,15 @@ Category labels only get you to a shortlist. To separate a tool that will actual
 
 **How much does medical scheduling software cost for a small hospital?**
 
-Some self-serve platforms publish per-user pricing and others quote on request, so check each vendor's pricing page or ask for a written quote. Enterprise WFM suites rarely publish prices; ask for a written quote that names any implementation fee. SimpleScheduleAI is $1,000 a month for up to 20 nurses and $1,500 a month for 21 to 40 nurses, with no per-nurse or setup fees.
+Some self-serve platforms publish per-user pricing and others quote on request, so check each vendor's pricing page or ask for a written quote. Enterprise WFM suites rarely publish prices; ask for a written quote that names any implementation fee. SimpleScheduleAI's service is $1,000 a month for up to 20 nurses and $1,500 a month for 21 to 40 nurses, with no per-nurse or setup fees. SimpleScheduleAI's software is $10 per user per month, or $100 per user per year, and managers are free.
 
 **Can medical scheduling software integrate with our payroll system?**
 
-Some platforms advertise payroll exports, so confirm that your payroll system is supported before committing. SimpleScheduleAI does not connect to payroll systems: you get the schedule as PDF and Excel files your payroll team can work from.
+Some platforms advertise payroll exports, so confirm that your payroll system is supported before committing. SimpleScheduleAI does not connect to payroll systems. The service sends the schedule as PDF and Excel files, and the software exports it to Excel, so your payroll team works from a file either way.
 
 **How long does it take to implement medical scheduling software at a 25-bed CAH?**
 
-Self-serve platforms leave the configuration to your team, so their timelines vary; ask each vendor for one in writing. SimpleScheduleAI onboards in 3 to 5 business days and the first schedule arrives inside two weeks, because the service team handles configuration.
+Self-serve platforms leave the configuration to your team, so their timelines vary; ask each vendor for one in writing. SimpleScheduleAI's service onboards in 3 to 5 business days and the first schedule arrives inside two weeks, because the service team handles configuration. SimpleScheduleAI's software takes about four weeks to go live, with a guided setup session.
 
 **What is the difference between medical scheduling software and an AI-native scheduling service?**
 

@@ -651,7 +651,7 @@ The bed counts above set the same problem for every hospital on the list. Under 
 
 A hospital averaging 22.6 beds covers that floor from a small roster. One resignation or one badly placed callout is felt immediately, because there may be no second unit to borrow from and no [float pool](/blog/what-is-a-float-pool-nurse) to draw on. It also means the regulatory minimum does not move with the census. One inpatient obliges the same minimum licensed cover as twenty-five do, so the floor never drops below a single licensed nurse on duty. What a hospital actually staffs sits above that floor, and that does move with the census. The staffing models that fit a roster this size are compared in [nurse staffing models](/blog/nurse-staffing-models), and the callout half of it in [how to handle nurse callouts](/blog/how-to-handle-nurse-callouts).
 
-SimpleScheduleAI is an AI-native nurse scheduling service built for hospitals on this list. We build the schedule, our scheduling team checks it, and your nurse manager approves it. **We are not right for a hospital that wants software it configures and runs itself.**
+SimpleScheduleAI's service is an AI-native nurse scheduling service built for hospitals on this list. We build the schedule, our scheduling team checks it, and your nurse manager approves it. **The service is not right for a hospital that wants software it configures and runs itself**, but our [self-serve software](/product) is, with a guided setup session.
 
 See [how AI nurse scheduling works](/ai-nurse-scheduling), [how it works](/how-it-works), or the wider picture in [critical access hospital scheduling](/critical-access-hospital-scheduling) and [nurse scheduling software](/nurse-scheduling-software).
 
@@ -672,7 +672,7 @@ See [how AI nurse scheduling works](/ai-nurse-scheduling), [how it works](/how-i
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Built for the hospitals on this list</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is a nurse scheduling service for Texas critical access hospitals. Flat monthly pricing, no per-nurse fees.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI runs a nurse scheduling service for Texas critical access hospitals. Flat monthly pricing for the service, with no per-nurse fees.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

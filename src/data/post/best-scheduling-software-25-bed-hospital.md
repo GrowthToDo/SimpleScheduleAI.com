@@ -65,11 +65,18 @@ Here is how the five platforms most commonly evaluated at 25-bed scale compare b
     </thead>
     <tbody class="bg-white dark:bg-slate-900">
       <tr>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-semibold text-primary align-top">SimpleScheduleAI</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-semibold text-primary align-top">SimpleScheduleAI service</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Built for 25-bed CAHs</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Built for 25-bed CAHs; no CMS reports or PBJ files</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Ranked shortlist from our team</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">$1,000 to $1,500 flat</td>
+      </tr>
+      <tr>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-semibold text-primary align-top">SimpleScheduleAI software</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Built for 25-bed CAHs; the manager runs the software</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Same 23 automated rule checks as the service; no CMS reports or PBJ files</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">Ranked shortlist in the app; the manager contacts the nurse</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 align-top">$10 per user; managers free</td>
       </tr>
       <tr class="bg-slate-50 dark:bg-slate-800/40">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100 align-top">Aladtec</td>
@@ -179,7 +186,7 @@ A 25-bed hospital has structurally different scheduling problems from a 200-bed 
 
 <img src="/images/blog/best-scheduling-software-25-bed-hospital/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling dashboard for 25-bed critical access hospital" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service designed from the start for 25-bed Critical Access Hospitals. The nurse manager sends the roster in Excel with preferences and constraints. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the first schedule arrives inside two weeks. The manager approves one before it posts. Under the service, we estimate the manager's weekly scheduling work is 1 to 2 hours of review.
+The SimpleScheduleAI service is AI-native nurse scheduling designed from the start for 25-bed Critical Access Hospitals. The nurse manager sends the roster in Excel with preferences and constraints. The AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. Our team checks them, and the first schedule arrives inside two weeks. The manager approves one before it posts. Under the service, we estimate the manager's weekly scheduling work is 1 to 2 hours of review.
 
 **Best for:** Critical Access Hospitals at or below 25 beds with a nurse manager who also takes clinical shifts and cannot afford 8+ hours per week on scheduling overhead.
 
@@ -195,14 +202,16 @@ SimpleScheduleAI is an AI-native nurse scheduling service designed from the star
 
 - Because the service builds the drafts, the nurse manager receives draft schedules rather than building them directly; less real-time cell-by-cell control than self-serve software
 - Not designed for hospitals with complex multi-department or physician scheduling beyond nursing (our guide to [physician and medical-staff scheduling](/blog/physician-medical-staff-scheduling-small-hospital) covers the provider half)
-- No staff-facing mobile app: nurses do not view schedules or submit shift trades directly through SimpleScheduleAI. Pair with a separate communication tool if nurse-facing self-service is a priority
+- No staff-facing app with the service: nurses do not view schedules or submit shift trades directly through the service. Pair the service with a separate communication tool if nurse-facing self-service is a priority, or look at SimpleScheduleAI's software below, which has a phone-browser nurse portal
 - It does not track credentials or certification expiry dates, and the callout shortlist shows each nurse's competency level without removing anyone whose level is too low
 
-**Verdict:** For a 25-bed CAH where the nurse manager takes shifts and scheduling is eating clinical hours, SimpleScheduleAI is the only tool on this list that builds the schedule for you and checks it against hospital nursing rules. See [how it works](/how-it-works) or the [managed service vs scheduling software](/blog/managed-service-vs-scheduling-software) comparison for the operating-model breakdown.
+**Verdict:** For a 25-bed CAH where the nurse manager takes shifts and scheduling is eating clinical hours, SimpleScheduleAI's service is the only option on this list that builds the schedule for you. The service also checks it against hospital nursing rules. See [how it works](/how-it-works) or the [managed service vs scheduling software](/blog/managed-service-vs-scheduling-software) comparison for the operating-model breakdown.
 
 **Ratings:** New service; no public G2 or Capterra reviews yet.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+
+**SimpleScheduleAI software:** For a hospital that wants to run scheduling itself, [SimpleScheduleAI's software](/product) uses the same AI engine and the same 23 automated rule checks (14 safety, 9 fairness). The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability. The software has no public reviews yet.
 
 ### 2. [Aladtec](https://www.aladtec.com)
 
@@ -389,7 +398,7 @@ As of November 2026, none of the five documents a rule that every shift has a ch
 - Your rules come down to who is qualified for which unit and who is close to 40 hours.
 - You check charge coverage and skill mix by eye before you post.
 
-**It falls short if** every draft has to be checked against charge, skill mix and rest rules, and the person checking is also working clinical shifts. That checking is the work a nurse scheduling product or service is built to take over. Most generic apps include a nurse-facing phone app and a time clock, and SimpleScheduleAI has neither.
+**It falls short if** every draft has to be checked against charge, skill mix and rest rules, and the person checking is also working clinical shifts. That checking is the work a nurse scheduling product or service is built to take over. Most generic apps include a nurse-facing phone app and a time clock. SimpleScheduleAI's service has neither, and SimpleScheduleAI's software has a phone-browser nurse portal but no time clock.
 
 If your nurses already have Microsoft Teams licenses, our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers the Shifts app that comes with Teams.
 
@@ -444,7 +453,7 @@ The decision comes down to two operational questions: does the nurse manager als
       <tr>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-3 text-slate-800 dark:text-slate-200 align-top">Nurse manager also covers clinical shifts</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-3 text-slate-800 dark:text-slate-200 align-top">Managed service is acceptable</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-3 font-semibold text-primary align-top">SimpleScheduleAI, best fit</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-3 font-semibold text-primary align-top">SimpleScheduleAI service, best fit</td>
       </tr>
       <tr class="bg-slate-50 dark:bg-slate-800/40">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-3 text-slate-800 dark:text-slate-200 align-top">Nurse manager also covers clinical shifts</td>
@@ -477,7 +486,7 @@ Every schedule change is logged with what changed and when, and we can send you 
 
 For Texas CAHs, the 40-hour weekly FLSA overtime threshold is applied by default. Texas adds no state overtime layer on top of the federal rule. The service does not support the optional FLSA 8-and-80 method, so a hospital that uses it should say so before onboarding.
 
-Some honest limitations. SimpleScheduleAI is not the right fit for hospitals over 50 beds or for facilities with dedicated scheduling coordinators. It also does not suit organizations that want to operate self-serve software under their own control rather than approve drafts the service builds. It has no nurse-facing mobile app and no time clock, and it does not track credentials or certification expiry dates.
+Some honest limitations. The service is not the right fit for hospitals over 50 beds or for facilities with dedicated scheduling coordinators. If your hospital wants to run scheduling itself rather than approve drafts the service builds, the service is not the fit, but our self-serve software is. The service has no nurse-facing app and no time clock, and neither offer tracks credentials or certification expiry dates.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -537,7 +546,7 @@ Some honest limitations. SimpleScheduleAI is not the right fit for hospitals ove
 
 **Is Aladtec or SimpleScheduleAI better for a 25-bed hospital?**
 
-It depends on how much direct control the nurse manager wants over the scheduling process. Aladtec is a self-serve tool that gives the manager full control once it is configured, but the manager does the setup and builds each schedule. It is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. SimpleScheduleAI is an AI-native nurse scheduling service: the manager sends preferences and receives finished draft schedules, and we estimate the weekly work is 1 to 2 hours of review. For a dual-role nurse manager who also takes clinical shifts, that usually matters more than direct control.
+It depends on how much direct control the nurse manager wants over the scheduling process. Aladtec is a self-serve tool that gives the manager full control once it is configured, but the manager does the setup and builds each schedule. It is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. SimpleScheduleAI's service is an AI-native nurse scheduling service: the manager sends preferences and receives finished draft schedules, and we estimate the weekly work is 1 to 2 hours of review. For a dual-role nurse manager who also takes clinical shifts, that usually matters more than direct control.
 
 **Does When I Work work for nurse scheduling at a 25-bed hospital?**
 
@@ -553,7 +562,7 @@ Homebase is free for one location with up to 10 employees. Among the per-user pl
 
 **What is the difference between scheduling software and a managed scheduling service for a 25-bed hospital?**
 
-Scheduling software gives the nurse manager tools to build and manage schedules. A managed scheduling service builds the schedules for the nurse manager. At a 25-bed hospital where the manager takes clinical shifts, the distinction matters: software cuts only part of that time because the manager still builds every schedule, while a managed service removes the build entirely. SimpleScheduleAI is an AI-native nurse scheduling service. Aladtec, NurseGrid, When I Work, and Homebase are all self-serve software platforms.
+Scheduling software gives the nurse manager tools to build and manage schedules. A managed scheduling service builds the schedules for the nurse manager. At a 25-bed hospital where the manager takes clinical shifts, the distinction matters: software cuts only part of that time because the manager still builds every schedule, while a managed service removes the build entirely. SimpleScheduleAI offers both: an AI-native nurse scheduling service and self-serve software. Aladtec, NurseGrid, When I Work, and Homebase are all self-serve software platforms.
 
 ---
 

@@ -35,7 +35,7 @@ This guide compares four Schedule360 alternatives for a Critical Access Hospital
 - Public reviews are thin: Capterra shows one review[3], and SelectHub reports two from two review sites[4]. Schedule360 won [Best in KLAS](https://klasresearch.com/best-in-klas-ranking/scheduling-nurse-and-staff/2021/29) for nurse and staff scheduling in 2021, and the product won again from 2022 to 2024 as QGenda Nurse & Staff Scheduling. In 2025, symplr's Smart Square won and QGenda scored 79.5. The KLAS results are the strongest independent signal available for a CAH evaluator.[2]
 - In a Schedule360 demo, ask how CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) documentation is produced and whether overtime is checked against the 40-hour [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) workweek before the schedule publishes. Also ask how much configuration work falls on a single nurse manager.
 - The main CAH-appropriate alternatives include ShiftWizard (self-serve, hospital nursing focus), TCP/Aladtec (self-serve, marketed to public safety agencies), and NurseGrid Manager (self-serve, the manager builds the schedule and nurses follow it on a phone app). A managed service is a fourth option for facilities where the nurse manager cannot sustain platform administration alongside clinical duties.
-- For a CAH that needs the scheduling work done, not better tools to do it themselves, SimpleScheduleAI handles the schedule build, the callout coverage, and a schedule change log as part of a managed service for Texas Critical Access Hospitals.
+- For a CAH that needs the scheduling work done, not better tools to do it themselves, SimpleScheduleAI's service handles the schedule build, the callout coverage, and a schedule change log for Texas Critical Access Hospitals.
 
 ## Table of Contents
 
@@ -53,7 +53,7 @@ This guide compares four Schedule360 alternatives for a Critical Access Hospital
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-For a 25-bed Critical Access Hospital, the best Schedule360 alternatives drop the large-system focus and fit nurse scheduling that a single nurse manager can run. ShiftWizard is the strongest self-serve hospital-nursing fit. TCP/Aladtec sets up faster, if TCP will support it for hospital nursing. SimpleScheduleAI handles the scheduling work as a managed service when platform administration is the real constraint.
+For a 25-bed Critical Access Hospital, the best Schedule360 alternatives drop the large-system focus and fit nurse scheduling that a single nurse manager can run. ShiftWizard is the strongest self-serve hospital-nursing fit. TCP/Aladtec sets up faster, if TCP will support it for hospital nursing. SimpleScheduleAI's service handles the scheduling work for you when platform administration is the real constraint.
 
 For a 25-bed CAH evaluating Schedule360, the question is whether a platform sold to large hospital systems is configured for a facility with one nurse manager, limited IT, and an active CMS §485.635 audit obligation.
 
@@ -189,11 +189,17 @@ For a critical access hospital, scheduling requirements differ from what a large
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Capterra: 4.2/5 (13 reviews; small sample)</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Days</td>
       </tr>
-      <tr class="align-top">
-        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI</td>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Texas Critical Access Hospitals</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">3 to 5 business days</td>
+      </tr>
+      <tr class="align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Texas Critical Access Hospitals that want to run scheduling themselves</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">About 4 weeks</td>
       </tr>
     </tbody>
   </table>
@@ -205,11 +211,11 @@ The four strongest Schedule360 alternatives for a Critical Access Hospital are S
 
 ## 1. SimpleScheduleAI
 
-We make SimpleScheduleAI, so weigh this entry with that in mind. SimpleScheduleAI does not suit a hospital that wants to run and configure its own scheduling system, or a large health system that wants one scheduling platform across several hospitals.
+We make SimpleScheduleAI, so weigh this entry with that in mind. SimpleScheduleAI's service does not suit a hospital that wants to run and configure its own scheduling system, though our self-serve software, described below, does. Neither offer suits a large health system that wants one scheduling platform across several hospitals.
 
-<img src="/images/blog/schedule360-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI managed nurse scheduling service for Texas Critical Access Hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/schedule360-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for Texas Critical Access Hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [nurse scheduling software](/nurse-scheduling-software) service built specifically for Texas Critical Access Hospitals. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a specialist handles setup from an Excel roster upload (3 to 5 business days), checks each draft, and maintains the system as the roster and policies change. For the broader category framing, see our comparison of [managed service vs. scheduling software](/blog/managed-service-vs-scheduling-software).
+SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is an AI-native [nurse scheduling software](/nurse-scheduling-software) service built specifically for Texas Critical Access Hospitals. Unlike a self-serve platform, the service requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a specialist handles setup from an Excel roster upload (3 to 5 business days), checks each draft, and maintains the system as the roster and policies change. For the broader category framing, see our comparison of [managed service vs. scheduling software](/blog/managed-service-vs-scheduling-software).
 
 [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking and a log of every schedule change are built into the default service rather than configuration the nurse manager has to maintain. The service does not produce [CMS CoP §485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports. See [how it works](/how-it-works) for the weekly cadence. See the AI build a schedule and the compliance checks run live in the [interactive simulator](/simulator).
 
@@ -226,13 +232,15 @@ SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It
 **Key limitations:**
 
 - Managed service model means the nurse manager receives draft schedules rather than building them directly; less real-time control than a self-serve platform like Schedule360
-- No staff-facing mobile app; if nurse self-service features are a priority, a hybrid approach with a separate communication tool is worth evaluating
+- With the service, there is no staff-facing app; if nurse self-service features are a priority, a hybrid approach with a separate communication tool is worth evaluating, or SimpleScheduleAI's software, which has a phone-browser nurse portal
 - Texas focus only; the service is built for Texas hospitals today
 - Not designed for the large health systems and pharmacy chains that Schedule360 served
 
-**Verdict:** The strongest alternative for a Texas Critical Access Hospital where the nurse manager is the only person managing scheduling and cannot sustain a platform configuration burden alongside clinical duties. SimpleScheduleAI eliminates both the implementation project and the ongoing configuration overhead that a broad healthcare-scheduling platform creates at small-hospital scale. See [how it works](/how-it-works).
+**Verdict:** The strongest alternative for a Texas Critical Access Hospital where the nurse manager is the only person managing scheduling and cannot sustain a platform configuration burden alongside clinical duties. SimpleScheduleAI's service eliminates both the implementation project and the ongoing configuration overhead that a broad healthcare-scheduling platform creates at small-hospital scale. See [how it works](/how-it-works).
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+
+**SimpleScheduleAI software:** For a hospital that wants to run scheduling itself, [SimpleScheduleAI's software](/product) uses the same AI engine and the same 23 automated rule checks (14 safety, 9 fairness). The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability.
 
 ## 2. ShiftWizard
 
@@ -378,7 +386,7 @@ Schedule360 is worth keeping if:
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:35%">Schedule360</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -447,7 +455,7 @@ Schedule360 is worth keeping if:
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Need a Scheduling System Built for a 25-Bed Hospital?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built specifically for Texas Critical Access Hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA overtime threshold tracking and a schedule change log are included by default. See how it works to understand how the transition works for your facility.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI's service is built specifically for Texas Critical Access Hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA overtime threshold tracking and a schedule change log are included by default. See how it works to understand how the transition works for your facility.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a> or <a href="/roi" class="text-primary underline">work out what scheduling costs you now →</a></p>
 </div>

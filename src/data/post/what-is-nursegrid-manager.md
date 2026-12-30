@@ -262,7 +262,7 @@ Five questions settle whether NurseGrid Manager can be the hospital's only sched
 
 ## How Does SimpleScheduleAI Compare to NurseGrid Manager?
 
-SimpleScheduleAI is AI-native nurse scheduling software, delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. In practice that means the hospital sends its roster and rules once, and a finished schedule comes back each cycle for the manager to approve by email. It is built for Texas critical access hospitals. The difference from NurseGrid Manager is who builds the schedule. With NurseGrid Manager the nurse manager builds it and the tool shows her where it is short. With SimpleScheduleAI the schedule arrives built, and we estimate the manager's weekly job is 1 to 2 hours of review.
+The SimpleScheduleAI service runs AI-native nurse scheduling software for the hospital: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. In practice that means the hospital sends its roster and rules once, and a finished schedule comes back each cycle for the manager to approve by email. It is built for Texas critical access hospitals. The difference from NurseGrid Manager is who builds the schedule. With NurseGrid Manager the nurse manager builds it and the tool shows her where it is short. With SimpleScheduleAI the schedule arrives built, and we estimate the manager's weekly job is 1 to 2 hours of review.
 
 Put the five demo questions above to SimpleScheduleAI and the answers are these. Charge coverage is a rule configured at onboarding, and a charge shift that cannot be filled is named before the schedule posts. The callout shortlist is ranked, straight-time first. Per-nurse weekend, night and holiday counts are sent on request, counted from the schedules the service built. Nothing is edited on a phone, because the manager approves by email and the service makes the change.
 
@@ -272,7 +272,7 @@ Put the five demo questions above to SimpleScheduleAI and the answers are these.
       <tr class="bg-slate-100">
         <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-slate-900 align-top" style="width:28%">Question</th>
         <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-slate-900 align-top" style="width:36%">NurseGrid Manager</th>
-        <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-blue-700 align-top" style="width:36%">SimpleScheduleAI</th>
+        <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-blue-700 align-top" style="width:36%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -309,7 +309,7 @@ Put the five demo questions above to SimpleScheduleAI and the answers are these.
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Nurse-facing app</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Yes, free; the vendor positions the Manager tier as the way to schedule into it</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">None. Nurses never log into anything; the posted schedule arrives as PDF and Excel</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">None with the service. Nurses never log into anything; the posted schedule arrives as PDF and Excel</td>
       </tr>
       <tr class="bg-slate-50">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Setup</td>
@@ -330,11 +330,11 @@ Put the five demo questions above to SimpleScheduleAI and the answers are these.
   </table>
 </div>
 
-The price gap is real and it buys a different thing. NurseGrid Manager at $125 a month for 25 staff is a tool the manager operates. SimpleScheduleAI's flat price covers the building, the checking, and the weekly changes, which is why the number to compare it against is the manager's hours rather than the license. The [ROI calculator](/roi) does that comparison on your own roster size and pay rate.
+The price gap is real and it buys a different thing. NurseGrid Manager at $125 a month for 25 staff is a tool the manager operates. SimpleScheduleAI's flat service price covers the building, the checking, and the weekly changes, which is why the number to compare it against is the manager's hours rather than the license. The [ROI calculator](/roi) does that comparison on your own roster size and pay rate.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. See [pricing](/pricing).
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. See [pricing](/pricing).
 
-One honest limitation: SimpleScheduleAI is not the right fit for a hospital whose nurses want to pick up and swap shifts in an app. It is also not the fit for a hospital outside Texas or a roster above 40 nurses. There is no nurse-facing app and no open-shift pickup, by design; the schedule is delivered to the manager and posted the way the hospital already posts it. A hospital that wants both can keep the free NurseGrid app as the place nurses see their shifts and use the service to build them. For the rest of the operating model, see [how SimpleScheduleAI works](/how-it-works), the [nurse scheduling software](/nurse-scheduling-software) hub, the rules that shape [critical access hospital scheduling](/critical-access-hospital-scheduling), and how [AI nurse scheduling](/ai-nurse-scheduling) builds a draft.
+One honest limitation: the service is not the right fit for a hospital whose nurses want to pick up and swap shifts in an app. The service's published prices cover rosters up to 40 nurses. Our focus is Texas Critical Access Hospitals; hospitals in other states are welcome to talk to us too. The service has no nurse-facing app and no open-shift pickup, by design; the schedule is delivered to the manager and posted the way the hospital already posts it. A hospital that wants both can keep the free NurseGrid app as the place nurses see their shifts and use the service to build them. SimpleScheduleAI also sells [self-serve software](/product) for hospitals that want to run scheduling themselves. The software's phone-browser nurse portal shows each nurse the schedule and takes leave and swap requests and per diem availability, and the manager approves every request. For the rest of the operating model, see [how SimpleScheduleAI works](/how-it-works), the [nurse scheduling software](/nurse-scheduling-software) hub, the rules that shape [critical access hospital scheduling](/critical-access-hospital-scheduling), and how [AI nurse scheduling](/ai-nurse-scheduling) builds a draft.
 
 ## Sources
 
@@ -404,7 +404,7 @@ Yes, if the free app is where nurses like to see their shifts. SimpleScheduleAI 
 
 **Which is cheaper, NurseGrid Manager or SimpleScheduleAI?**
 
-On the license line, NurseGrid Manager: $125 a month for 25 staff against $1,000 a month flat for up to 20 nurses. The two prices buy different things. NurseGrid Manager is a tool the manager builds the schedule in. SimpleScheduleAI's price covers building, checking and weekly changes, so the fair comparison adds the manager's building hours to the NurseGrid side.
+On the license line, NurseGrid Manager: $125 a month for 25 staff against SimpleScheduleAI's service at $1,000 a month flat for up to 20 nurses. The two prices buy different things. NurseGrid Manager is a tool the manager builds the schedule in. SimpleScheduleAI's service price covers building, checking and weekly changes, so the fair comparison adds the manager's building hours to the NurseGrid side.
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy (Operations and Marketing). His work focuses on workforce optimization and scheduling operations for Critical Access Hospitals and other small rural facilities._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)

@@ -62,7 +62,7 @@ Its named reference customers are Ochsner Health, which M7 says is rolling the p
 
 ## What Is SimpleScheduleAI?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for a single Critical Access Hospital of 25 beds or fewer, in Texas, where the nurse manager also takes clinical shifts, IT is limited, and there is no dedicated scheduler. It is a service, not software the hospital runs itself.
+SimpleScheduleAI is an AI-native nurse scheduling service for a single Critical Access Hospital of 25 beds or fewer, in Texas, where the nurse manager also takes clinical shifts, IT is limited, and there is no dedicated scheduler. The service is not software you run. SimpleScheduleAI also sells [self-serve software](/product) for hospitals that want to run scheduling themselves, with a guided setup session.
 
 The hospital sends a roster in Excel, and the service builds and maintains the schedule. The nurse manager receives schedule drafts for review and gets a ranked callout replacement list from our team. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime tracking is built in rather than configured. A Critical Access Hospital is a federally designated facility capped at 25 inpatient beds under [CMS Conditions of Participation](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals), and [HRSA rural health workforce data](https://www.hrsa.gov/rural-health) shows these hospitals run lean, with no slack staffing and no back-office layer. See exactly [how the managed service works](/how-it-works). For the broader category context, compare [a managed service against scheduling software](/blog/managed-service-vs-scheduling-software).
 
@@ -132,7 +132,7 @@ The honest comparison is not feature by feature. It is model against model. M7 H
       <tr class="border-b-2 border-slate-200 dark:border-slate-700 align-top">
         <th class="text-left py-3 pr-3 font-semibold text-slate-900 dark:text-slate-100" style="width:24%">Dimension</th>
         <th class="text-left py-3 pr-3 font-semibold text-slate-900 dark:text-slate-100" style="width:38%">M7 Health</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:38%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:38%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -189,7 +189,7 @@ The honest comparison is not feature by feature. It is model against model. M7 H
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-3 font-medium text-slate-900 dark:text-slate-100">Pricing</td>
         <td class="py-3 pr-3 text-slate-600 dark:text-slate-400">Not listed publicly; contact vendor</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">Flat monthly managed-service pricing</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Flat monthly service pricing</td>
       </tr>
     </tbody>
   </table>
@@ -265,13 +265,13 @@ Write the answers down before any demo. A demo shows what the software can do. T
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Built for one Critical Access Hospital, not a 47-hospital system</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, logs every schedule change, and sends ranked callout replacement lists. No IT, no configuration, no enterprise rollout.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI's service builds your nurse schedules, logs every schedule change, and sends ranked callout replacement lists. No IT, no configuration, no enterprise rollout.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
 
-For more context, see how [AI nurse scheduling](/ai-nurse-scheduling) works as a managed service for small hospitals.
+For more context, see how [AI nurse scheduling](/ai-nurse-scheduling) works as a service for small hospitals.
 
 ## Sources
 
@@ -295,7 +295,7 @@ For more context, see how [AI nurse scheduling](/ai-nurse-scheduling) works as a
 
 **Is M7 Health or SimpleScheduleAI better for a critical access hospital?**
 
-For a standalone Critical Access Hospital of 25 beds or fewer, SimpleScheduleAI is the closer fit because it is an AI-native nurse scheduling service that needs no IT, no scheduler, and no configuration. M7 Health positions itself for health systems and names enterprise reference customers like Ochsner and ScionHealth. Match the model to your facility's actual staffing.
+For a standalone Critical Access Hospital of 25 beds or fewer, SimpleScheduleAI's service is the closer fit because the service needs no IT, no scheduler, and no configuration. M7 Health positions itself for health systems and names enterprise reference customers like Ochsner and ScionHealth. Match the model to your facility's actual staffing.
 
 **Does M7 Health work for a small or rural hospital?**
 
@@ -305,9 +305,9 @@ M7 Health's public positioning is nurse scheduling and labor optimization for he
 
 No. Figures like more than 60% less administrative scheduling time are M7's own published numbers for large health-system deployments, not independently audited. M7's Capterra listing currently shows no user reviews, so there are no third-party reviews to corroborate them. Ask M7 for the methodology and a reference customer at your size before relying on these figures.
 
-**Why does SimpleScheduleAI use a managed service model instead of software?**
+**Why does SimpleScheduleAI lead with a service instead of software?**
 
-A 25-bed Critical Access Hospital usually has limited IT and no dedicated scheduler, and the nurse manager also takes clinical shifts. Software the hospital runs itself assumes staff a CAH does not have. A managed service removes setup, configuration, and maintenance, so the hospital sends a roster and reviews finished schedules instead.
+A 25-bed Critical Access Hospital usually has limited IT and no dedicated scheduler, and the nurse manager also takes clinical shifts. Software the hospital runs itself assumes someone on staff owns the weekly cycle, and many CAHs do not have that person. The service removes setup, configuration, and maintenance, so the hospital sends a roster and reviews finished schedules instead.
 
 **How do I compare an enterprise platform to a managed service fairly?**
 

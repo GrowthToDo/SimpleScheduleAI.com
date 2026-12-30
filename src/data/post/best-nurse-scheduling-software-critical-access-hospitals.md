@@ -31,7 +31,7 @@ This guide compares ten platforms on whether that manager can run them. For the 
 - The CAH nurse manager is usually a dual-role manager who also takes clinical shifts. A tool that needs 8 to 12 hours a week of administration, the range we heard across more than 30 [nurse manager interviews](/blog/nurse-manager-scheduling-time-breakdown), is not viable no matter how good the feature list looks. That makes implementation burden the deciding variable, not feature count.
 - The enterprise systems in this guide (symplr Smart Square, QGenda, UKG) are positioned for large health systems with dedicated IT and HRIS staff a CAH does not have.
 - With no float pool, callout coverage is the highest-stakes daily task: a single callout can drop a unit below its minimum staffing, so a ranked, compliance-aware replacement shortlist matters more than any analytics dashboard.
-- Of the ten options, SimpleScheduleAI is the only one that removes the schedule-build burden from the manager entirely; the others are rated honestly for where they fit.
+- Of the ten options, SimpleScheduleAI's service is the only one that removes the schedule-build burden from the manager entirely; the others are rated honestly for where they fit.
 
 ## Table of Contents
 
@@ -87,11 +87,18 @@ Here is how all 10 tools compare on CAH fit before we go deeper. This guide cove
     </thead>
     <tbody>
       <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Texas Critical Access Hospitals; nurse scheduling software operated for you</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">3 to 5 business days</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">$1,000 to $1,500/mo flat</td>
+      </tr>
+      <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI software</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Hospitals that want to run scheduling themselves; the manager runs the weekly cycle</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">About 4 weeks for the software, with a guided setup session</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">$10 per user ($100 per user per year); managers free</td>
       </tr>
       <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-900 dark:text-slate-100">Aladtec</td>
@@ -166,7 +173,7 @@ Here is how all 10 tools compare on CAH fit before we go deeper. This guide cove
 
 <img src="/images/blog/best-nurse-scheduling-software-critical-access-hospitals/SimpleScheduleAI.webp" alt="SimpleScheduleAI AI-native nurse scheduling service for Critical Access Hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-SimpleScheduleAI is nurse scheduling software we build and operate ourselves, delivered as a service: the AI builds the schedule, our scheduling team checks it, you approve. It is a new service, without public G2 or Capterra reviews yet. You send your roster as an Excel file, and the model was built around the CAH constraints in this guide. When a nurse calls out, the team surfaces a ranked shortlist of qualified, available staff, with those still under the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) listed first, the closest thing a CAH without a float pool has to a bench. The service is currently focused on Texas, home to one of the largest concentrations of Critical Access Hospitals in the country. For the full state-specific comparison, see our guide to the [best nurse scheduling software for Texas hospitals](/blog/best-nurse-scheduling-software-texas). See [how it works](/how-it-works) for the full flow.
+SimpleScheduleAI's service runs nurse scheduling software we build and operate ourselves: the AI builds the schedule, our scheduling team checks it, you approve. It is a new service, without public G2 or Capterra reviews yet. You send your roster as an Excel file, and the model was built around the CAH constraints in this guide. When a nurse calls out, the team surfaces a ranked shortlist of qualified, available staff, with those still under the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) listed first, the closest thing a CAH without a float pool has to a bench. The service is currently focused on Texas, home to one of the largest concentrations of Critical Access Hospitals in the country. For the full state-specific comparison, see our guide to the [best nurse scheduling software for Texas hospitals](/blog/best-nurse-scheduling-software-texas). See [how it works](/how-it-works) for the full flow.
 
 **Best for:** Critical Access Hospitals in Texas where the nurse manager is also clinically active and cannot own a scheduling system on top of patient care.
 
@@ -177,12 +184,14 @@ SimpleScheduleAI is nurse scheduling software we build and operate ourselves, de
 
 **Key limitations:**
 
-- **Not a self-serve platform you configure and run yourself.** A hospital that wants to own and configure scheduling internally will not find that here, and facilities outside Texas should confirm fit before committing.
-- Preferences, swap requests, and time-off submissions route through the nurse manager rather than a self-service staff portal, which suits a CAH where the manager already knows every nurse but is a constraint if you want staff self-scheduling.
+- **The service is not a platform you configure and run yourself.** A hospital that wants to run scheduling internally should look at SimpleScheduleAI's software, described below. Our focus is Texas Critical Access Hospitals; hospitals in other states can talk to us too, though their state's own staffing laws are not built into the rule checks.
+- With the service, preferences, swap requests, and time-off submissions route through the nurse manager rather than a self-service staff portal, which suits a CAH where the manager already knows every nurse but is a constraint if you want staff self-scheduling.
 
-**Verdict:** The right choice for a CAH where the dual-role nurse manager cannot realistically run a scheduling system alongside clinical work. If you want to manage scheduling in-house, or you are a larger multi-site system, look at one of the enterprise systems below, or at Aladtec if TCP confirms it will support hospital nursing.
+**Verdict:** The right choice for a CAH where the dual-role nurse manager cannot realistically run a scheduling system alongside clinical work. If you want to manage scheduling in-house, consider SimpleScheduleAI's software below or one of the self-serve platforms in this guide. If you are a larger multi-site system, look at one of the enterprise systems below, or at Aladtec if TCP confirms it will support hospital nursing.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees.
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees.
+
+**SimpleScheduleAI software:** For a hospital that wants to run scheduling itself, [SimpleScheduleAI's software](/product) uses the same AI engine and the same 23 automated rule checks (14 safety, 9 fairness). The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability. The software has no public reviews yet.
 
 ## 2. [Aladtec](https://www.aladtec.com)
 
@@ -513,10 +522,10 @@ For a Critical Access Hospital, the decision comes down to one question before b
     <p class="text-xs text-blue-600 dark:text-blue-400 mb-3">Limited IT, dual-role manager, small roster</p>
     <div class="space-y-2">
       <div class="rounded bg-blue-100 dark:bg-blue-900 border border-blue-300 dark:border-blue-700 px-3 py-2">
-        <p class="font-semibold text-blue-800 dark:text-blue-300 text-xs">Want managed: SimpleScheduleAI</p>
+        <p class="font-semibold text-blue-800 dark:text-blue-300 text-xs">Want managed: SimpleScheduleAI service</p>
       </div>
       <div class="rounded bg-green-100 dark:bg-green-900 border border-green-300 dark:border-green-700 px-3 py-2">
-        <p class="font-semibold text-green-800 dark:text-green-300 text-xs">Want self-serve: ShiftWizard, NurseGrid Manager, or Aladtec if TCP supports hospitals</p>
+        <p class="font-semibold text-green-800 dark:text-green-300 text-xs">Want self-serve: ShiftWizard, NurseGrid Manager, SimpleScheduleAI software, or Aladtec if TCP supports hospitals</p>
       </div>
       <div class="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2">
         <p class="text-slate-700 dark:text-slate-300 text-xs">Less likely to fit: symplr, QGenda, UKG, M7 Health</p>
@@ -556,7 +565,7 @@ For a Critical Access Hospital, the decision comes down to one question before b
 
 SimpleScheduleAI is built for Texas Critical Access Hospitals of 25 beds or fewer and does not compete with the enterprise platforms in this guide. Our [AI nurse scheduling](/ai-nurse-scheduling) applies your fairness rules and the FLSA overtime threshold to the weekly build, and logs every schedule change. For a fuller picture of the operating model, see [how it works](/how-it-works); to model the time-cost in dollars, run the [ROI calculator](/roi); and to see a schedule being built, try the [live scheduling simulator](/simulator).
 
-One honest limitation: SimpleScheduleAI is not the right fit for large multi-hospital systems, for facilities that want self-serve configuration control, or for hospitals outside Texas. If that describes you, one of the platforms above will serve you better, and we would rather tell you that up front.
+One honest limitation: SimpleScheduleAI is not the right fit for large multi-hospital systems. If you run one, one of the platforms above will serve you better, and we would rather tell you that up front. If your hospital wants to run scheduling itself, the service is not the fit, but our self-serve software is. Our focus is Texas Critical Access Hospitals; hospitals in other states are welcome, though their state's own staffing laws are not built into the rule checks.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -575,7 +584,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for large multi-hos
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-sm text-muted mt-4 mb-0"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

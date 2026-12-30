@@ -254,15 +254,17 @@ The $26,000 shadow salary does not disappear when you add software to the proces
 
 ## How Does SimpleScheduleAI Address These Friction Points?
 
-SimpleScheduleAI is an AI-native, human-verified scheduling service built for Critical
+SimpleScheduleAI's service is an AI-native, human-verified scheduling service built for Critical
 Access Hospitals. You keep your Excel roster; our AI handles the scheduling logic. The
 AI generates a Fairness Optimized schedule and, when it saves money without losing
 coverage, a Cost Optimized one, builds a replacement call list when a nurse is unavailable, and maintains
 a full audit trail for every schedule change - so you have documentation if a surveyor
 asks.
 
-SimpleScheduleAI is not a self-serve software tool. A scheduling specialist checks every draft and
+The service is not a self-serve software tool. A scheduling specialist checks every draft and
 handles setup and ongoing support, which means there is no learning curve for your team.
+SimpleScheduleAI also sells [self-serve software](/product) for hospitals that want to run scheduling
+themselves; the software starts with a guided setup session.
 
 One honest limitation: if your facility has highly unusual union rules or a staffing
 mix we have not calibrated before, the initial setup period may take longer. We
@@ -335,7 +337,7 @@ One honest limitation: a managed scheduling service is not the right fit for fac
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Recover the $26,000 hidden in your schedule</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI removes the scheduling work from the wrong person, returning 8 to 10 hours per week to clinical leadership. Flat monthly pricing for Texas CAHs.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI removes the scheduling work from the wrong person, returning 8 to 10 hours per week to clinical leadership. Flat monthly service pricing for Texas CAHs.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

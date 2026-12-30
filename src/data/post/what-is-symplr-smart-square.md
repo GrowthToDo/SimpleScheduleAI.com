@@ -310,21 +310,21 @@ Eight questions cover what symplr's public pages leave open. Ask to see each one
 
 ## How Does SimpleScheduleAI Differ From Smart Square?
 
-SimpleScheduleAI is AI-native nurse scheduling software, delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Texas Critical Access Hospitals. The main difference from Smart Square is who does the scheduling work. Smart Square is software the hospital runs, with staff choosing and trading shifts in it. With SimpleScheduleAI, the schedule arrives built.
+The SimpleScheduleAI service runs AI-native nurse scheduling software for the hospital: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Texas Critical Access Hospitals. The main difference from Smart Square is who does the scheduling work. Smart Square is software the hospital runs, with staff choosing and trading shifts in it. With the service, the schedule arrives built.
 
 The hospital sends its staff list and shift structure by Excel, and the team configures the rules before the first cycle. Each cycle, the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one. The scheduling team checks them, and the nurse manager approves by email or another agreed channel. When a nurse calls out, the hospital tells the scheduling team through the channel agreed at onboarding. The system then ranks replacements with reasons, nurses under 40 hours first, each shown with their competency level.
 
-SimpleScheduleAI is not the right fit for every hospital that looks at Smart Square:
+The SimpleScheduleAI service is not the right fit for every hospital that looks at Smart Square:
 
-- There is no staff app. Nurses do not self-schedule, trade shifts or pick up open shifts in SimpleScheduleAI.
+- The service has no staff app. Nurses do not self-schedule, trade shifts or pick up open shifts in the service. SimpleScheduleAI's software has a phone-browser nurse portal for schedules, leave and swap requests, and per diem availability, and the manager approves each request.
 - Shift incentives and months-ahead patient volume forecasts are not offered.
 - Nothing connects to payroll, a time clock, or the EHR.
-- Its published pricing covers rosters of up to 40 nurses.
+- The service's published pricing covers rosters of up to 40 nurses.
 - As a new service, it has no public rating and no customer references yet.
 
 That last point matters for the demo list above. A hospital asking symplr for a reference its size should know SimpleScheduleAI cannot offer one either. What it does publish is its price and setup time. Onboarding takes 3 to 5 business days. First schedule inside two weeks.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. See [pricing](/pricing).
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. See [pricing](/pricing).
 
 For a side-by-side table of Smart Square against SimpleScheduleAI and four other options, see [Smart Square alternatives for small rural hospitals](/blog/smart-square-alternatives-small-rural-hospitals). For the rest of the model, see [how SimpleScheduleAI works](/how-it-works), the [nurse scheduling software](/nurse-scheduling-software) guide, the rules behind [critical access hospital scheduling](/critical-access-hospital-scheduling), and how [AI nurse scheduling](/ai-nurse-scheduling) builds a draft. To watch a schedule being built, try the [interactive simulator](/simulator).
 
@@ -384,7 +384,7 @@ Nothing published rules it out, but symplr documents no reference customer that 
 
 **Which costs less, Smart Square or SimpleScheduleAI?**
 
-That cannot be compared from public data, because symplr does not publish Smart Square's price. SimpleScheduleAI costs $1,000 to $1,500 a month, by roster size. One price per hospital, not per nurse. The two prices buy different things: software your staff run, or a schedule built and checked for the manager to approve.
+That cannot be compared from public data, because symplr does not publish Smart Square's price. SimpleScheduleAI's service costs $1,000 to $1,500 a month, by roster size. The service has one price per hospital, not per nurse. The two prices buy different things: software your staff run, or a schedule built and checked for the manager to approve.
 
 ## Sources
 

@@ -28,7 +28,7 @@ metadata:
 - The build is not the expensive part. Staffing rules change, and a scheduler encodes rules. Whoever builds it owns every future change to it, and that bill arrives every year rather than once.
 - A scheduler is more than a grid that assigns names to shifts. It has to know which licenses can cover which shift, what your state adds on top of the federal rules, and what to do when the answer is that nobody can. Our guide to [what automated nurse scheduling actually means](/blog/what-automated-nurse-scheduling-actually-means) covers the gap between the two.
 - Building genuinely makes sense in four situations, listed below without hedging. Three describe larger organizations. The fourth, having capital or grant money that cannot be spent on a subscription, applies at any size and argues against buying from anyone, us included.
-- We built one. Then we chose to lead with running it for hospitals rather than selling software they operate, because at this size the software was never the hard part. That reasoning is in the open here, including the parts that argue against us.
+- We built one. Then we chose to lead with running it for hospitals as a service, because at this size the software was never the hard part. The reasoning is in the open here, including the parts that argue against us.
 
 ## Table of Contents
 
@@ -36,13 +36,13 @@ metadata:
 - [What Does Building Really Involve?](#what-does-building-really-involve)
 - [What Makes a Scheduler Harder Than It Looks?](#what-makes-a-scheduler-harder-than-it-looks)
 - [When Does Building Genuinely Make Sense?](#when-does-building-genuinely-make-sense)
-- [Why Did We Build One and Not Sell It as Software?](#why-did-we-build-one-and-not-sell-it-as-software)
+- [Why Did We Build One and Lead With a Service?](#why-did-we-build-one-and-lead-with-a-service)
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
 If you have searched for custom hospital scheduling software, you have met a wall of development agencies. That is not a criticism of them, and some do good work. It is a structural point about the answers you are getting: the question "should we build this?" is being answered almost entirely by companies whose revenue depends on yes.
 
-This post is the other side. We built a nurse scheduler, we run it, and we sell it as a service rather than as software you operate. That gives us a bias too, and the honest way to handle a bias is to name it and then argue against yourself where the argument holds. So the section on when building makes sense is written straight, with no hedging back toward us.
+This post is the other side. We built a nurse scheduler, we run it, and we sell it mainly as a service rather than as software you operate. That gives us a bias too, and the honest way to handle a bias is to name it and then argue against yourself where the argument holds. So the section on when building makes sense is written straight, with no hedging back toward us.
 
 ## Who Actually Answers This Question Online?
 
@@ -111,21 +111,21 @@ If none of the four applies, a 25-bed hospital is buying something that already 
 
 Our guide to [choosing nurse scheduling software](/blog/how-to-choose-nurse-scheduling-software) works through the trade-offs, [nurse scheduling software for a small hospital](/blog/nurse-scheduling-software-small-hospital) covers the size question, and our [critical access hospital scheduling](/critical-access-hospital-scheduling) overview covers the constraints any option has to satisfy.
 
-## Why Did We Build One and Not Sell It as Software?
+## Why Did We Build One and Lead With a Service?
 
 Because at this size the software was never the hard part, and pretending otherwise would have sold the wrong thing.
 
-SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas hospitals of 25 beds or fewer. AI-native means the schedule is built by software rather than by a person filling in a grid. We built that scheduler. We could have led with selling it as software you log into and run yourself, and we chose not to.
+SimpleScheduleAI's service is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas hospitals of 25 beds or fewer. AI-native means the schedule is built by software rather than by a person filling in a grid. We built that scheduler. We could have led with selling it as software you log into and run yourself, and we chose to lead with the service instead. SimpleScheduleAI does also sell [self-serve software](/product) for hospitals that want to run scheduling themselves, with a guided setup session and a portal in each nurse's phone browser for leave and swap requests that the manager approves.
 
 The reason is what we saw in [more than 30 conversations with nurse managers](/blog/nurse-manager-scheduling-time-breakdown) before we built anything. Those were our own conversations rather than a study, and what came out of them was that the problem was rarely a missing tool. The schedule needed someone's attention every week, and that person was already doing two other jobs. A better tool hands them the same work with a shorter learning curve in front of it.
 
-So the AI builds each schedule, our scheduling team checks it, and your nurse manager approves it. The hospital's nurses never log in to anything, which usually prompts a fair question: what happens when two nurses want to swap a shift?
+So the AI builds each schedule, our scheduling team checks it, and your nurse manager approves it. With the service, the hospital's nurses never log in to anything, which usually prompts a fair question: what happens when two nurses want to swap a shift?
 
 The answer is that it happens the way it already happens at your hospital. A nurse texts or catches the manager, and the swap gets recorded on the manager's side, where it is checked against the coverage rules and lands in the change log with what changed and when. We did not replace the text message. We replaced the part where the text message never makes it onto the schedule.
 
-The trade costs us something real. A service does not scale the way software does, and it means turning away hospitals outside our size and state. It also changes the question you are actually deciding, which is not build versus buy but **build, buy, or hand it over**. Those are three different commitments, not two.
+The trade costs us something real. A service does not scale the way software does, and it keeps the service focused on small hospitals, with Texas Critical Access Hospitals at the center. It also changes the question you are actually deciding, which is not build versus buy but **build, buy, or hand it over**. Those are three different commitments, not two.
 
-Onboarding takes 3 to 5 business days, which are our days rather than your nurse manager's, and your first schedule lands inside two weeks. Pricing is flat by roster size, counted as the nurses you schedule: $1,000 a month for up to 20 nurses, $1,500 a month for 21 to 40 nurses, with no per-nurse fees and no setup fees. We publish that so you can put a real number against a build quote without booking a call first. Our [nurse scheduling software](/nurse-scheduling-software) overview covers the mechanics, and [how the service runs a cycle](/how-it-works) covers what actually happens each period.
+Service onboarding takes 3 to 5 business days, which are our days rather than your nurse manager's, and your first schedule lands inside two weeks. Service pricing is flat by roster size, counted as the nurses you schedule: $1,000 a month for up to 20 nurses, $1,500 a month for 21 to 40 nurses, with no per-nurse fees and no setup fees. We publish that so you can put a real number against a build quote without booking a call first. Our [nurse scheduling software](/nurse-scheduling-software) overview covers the mechanics, and [how the service runs a cycle](/how-it-works) covers what actually happens each period.
 
 **Four limitations, and these are the ones an administrator asks about rather than the ones a vendor volunteers.**
 
@@ -133,9 +133,9 @@ Onboarding takes 3 to 5 business days, which are our days rather than your nurse
 
 **Your data leaves with you.** Roster, schedules and the full change log export as spreadsheet files whenever you ask, during the relationship and at the end of it. Ask any vendor the same question and get the answer in writing, because a scheduling history you cannot take with you is a switching cost that does not appear on any price list.
 
-**Above 40 nurses there is no published price.** Our flat tiers stop there, and larger rosters or multi-facility groups are a conversation rather than a number. If you counted your PRN and per-diem staff and went past 40, we are not being transparent with you, we are quoting.
+**Above 40 nurses there is no published service price.** The service's flat tiers stop there, and larger rosters or multi-facility groups are a conversation rather than a number. If you counted your PRN and per-diem staff and went past 40, we are not being transparent with you, we are quoting.
 
-**If you want to own and control the system, we are the wrong answer**, and no amount of service quality changes that. We are also not a fit outside Texas or above 25 beds, which rules us out for many of the hospitals reading this.
+**If you want to own the system outright, we are the wrong answer**, and no amount of service quality changes that. Our software lets your own team run the schedule, but the software is still a subscription, not code you own. The service is also not the right fit above 25 beds. Our focus is Texas Critical Access Hospitals; hospitals in other states can talk to us too, though their state's own staffing laws are not built into the rule checks.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>

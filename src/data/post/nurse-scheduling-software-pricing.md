@@ -23,7 +23,7 @@ metadata:
 ## Key Takeaways
 
 - **We checked every vendor pricing page on September 22, 2026.** Six publish no price: M7 Health, In-House Health, OnShift, QGenda, SmartLinx and [ShiftWizard](/blog/shiftwizard-alternatives)
-- **Four publish one.** [NurseGrid](https://nursegrid.com/) states "$5 per month, per staff member". [Deputy](https://www.deputy.com/pricing) lists $5, $6.50 and $9 per user per month by tier. ScheduleAnywhere shows from $25 per user per month on [Capterra](https://www.capterra.com/). SimpleScheduleAI charges $1,000 or $1,500 a month, flat
+- **Four publish one.** [NurseGrid](https://nursegrid.com/) states "$5 per month, per staff member". [Deputy](https://www.deputy.com/pricing) lists $5, $6.50 and $9 per user per month by tier. ScheduleAnywhere shows from $25 per user per month on [Capterra](https://www.capterra.com/). SimpleScheduleAI's service is a flat $1,000 or $1,500 a month per hospital. SimpleScheduleAI's [software](/product), added since our check, is $10 per user per month
 - A published per-user rate may not be the whole cost. Ask each vendor whether setup, training and support are included, and count the hours your nurse manager will still spend on the schedule
 - The question that decides a purchase is the all-in first-year figure, set against the overtime the tool actually removes. The sticker price rarely settles it
 - Two pricing pages, Aladtec and UKG, refused our check rather than showing a missing page. A refusal tells us nothing about whether a price exists, so neither vendor is counted
@@ -46,13 +46,13 @@ Hidden fees are the easy part to describe. The harder part is that most vendors 
 
 Four models are in use, and vendors frequently mix them.
 
-**Per-nurse-per-month.** The common SaaS model. Twenty-five nurses at $5 each is $125 a month before add-ons. It looks affordable per unit but scales with headcount, so a hospital carrying a lot of per-diem staff pays more than its core nurse count suggests.
+**Per-nurse-per-month.** The common SaaS model, and the one our software uses. Twenty-five nurses at $5 each is $125 a month before add-ons. It looks affordable per unit but scales with headcount, so a hospital carrying a lot of per-diem staff pays more than its core nurse count suggests.
 
 **Annual flat fee.** A flat license regardless of nurse count. This favors larger hospitals and penalizes small ones, because a 25-bed facility pays what a 100-bed facility pays.
 
 **Per-module.** Scheduling, time and attendance, overtime tracking, analytics and mobile access billed separately. The base module looks cheap until you add the modules you actually need.
 
-**Service pricing.** The model we use. The software and the people who run it are one price. Higher per unit than bare SaaS, but setup and support are not separate invoices.
+**Service pricing.** The model our service uses. The software and the people who run it are one price. Higher per unit than bare SaaS, but setup and support are not separate invoices.
 
 <figure class="not-prose my-8">
   <figcaption class="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3 text-center">What each model looks like at 25 nurses</figcaption>
@@ -89,18 +89,19 @@ Four models are in use, and vendors frequently mix them.
 
 We checked the pricing page of every vendor a small hospital is likely to shortlist on September 22, 2026. Anyone can repeat this in about ten minutes.
 
-| Vendor           | Pricing page, September 22 2026          | Published price                             |
-| ---------------- | ---------------------------------------- | ------------------------------------------- |
-| M7 Health        | No pricing page                          | None                                        |
-| In-House Health  | No pricing page                          | None                                        |
-| OnShift          | No pricing page                          | None                                        |
-| QGenda           | No pricing page                          | None                                        |
-| SmartLinx        | No pricing page                          | None                                        |
-| ShiftWizard      | Redirects to a HealthStream product page | None. The page offers "Request demo"        |
-| NurseGrid        | Live                                     | "$5 per month, per staff member"            |
-| Deputy           | Live                                     | $5, $6.50 and $9 per user per month by tier |
-| ScheduleAnywhere | Third-party listing                      | From $25 per user per month                 |
-| SimpleScheduleAI | Live                                     | $1,000 or $1,500 a month, flat              |
+| Vendor                    | Pricing page, September 22 2026          | Published price                                   |
+| ------------------------- | ---------------------------------------- | ------------------------------------------------- |
+| M7 Health                 | No pricing page                          | None                                              |
+| In-House Health           | No pricing page                          | None                                              |
+| OnShift                   | No pricing page                          | None                                              |
+| QGenda                    | No pricing page                          | None                                              |
+| SmartLinx                 | No pricing page                          | None                                              |
+| ShiftWizard               | Redirects to a HealthStream product page | None. The page offers "Request demo"              |
+| NurseGrid                 | Live                                     | "$5 per month, per staff member"                  |
+| Deputy                    | Live                                     | $5, $6.50 and $9 per user per month by tier       |
+| ScheduleAnywhere          | Third-party listing                      | From $25 per user per month                       |
+| SimpleScheduleAI service  | Live                                     | $1,000 or $1,500 a month, flat per hospital       |
+| SimpleScheduleAI software | Added after our check                    | $10 per user per month, or $100 per user per year |
 
 Two more, Aladtec and UKG, refused our check rather than showing a missing page. A refusal tells us nothing about whether a price exists, so neither vendor appears in either column.
 
@@ -172,11 +173,15 @@ We are not going to pretend we can size those three for your hospital. We cannot
 
 ## How Is SimpleScheduleAI Priced?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas. Pricing is flat by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. You know the full annual cost on day one. Our team builds and checks each schedule, and your nurse manager's review is designed to take 1 to 2 hours a week.
+SimpleScheduleAI sells AI-native nurse scheduling two ways, and each way has its own price. The service is priced per hospital. The software is priced per user.
 
-Onboarding takes 3 to 5 business days from an Excel roster upload, and your first schedule lands inside two weeks. It includes [AI nurse scheduling](/ai-nurse-scheduling) that builds the draft, ranked callout shortlists, and an audit trail. See [how it works](/how-it-works) for the build-and-approve flow.
+**The service.** SimpleScheduleAI's service is an AI-native nurse scheduling service for Critical Access Hospitals in Texas. Service pricing is flat by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. The service has no per-nurse fees and no setup fees, so you know the full annual cost on day one. Our team builds and checks each schedule, and your nurse manager's review is designed to take 1 to 2 hours a week.
 
-If you are weighing us against the field, the [comparison guide](/blog/best-nurse-scheduling-software-2026) covers the platforms above side by side. We are not the right fit for large health systems, multi-site organizations, hospitals needing EHR integration, or anyone outside Texas. For [Critical Access Hospitals of 25 beds or fewer](/critical-access-hospital-scheduling) with limited IT, it is built for exactly that.
+Service onboarding takes 3 to 5 business days from an Excel roster upload, and your first schedule lands inside two weeks. It includes [AI nurse scheduling](/ai-nurse-scheduling) that builds the draft, ranked callout shortlists, and an audit trail. See [how it works](/how-it-works) for the build-and-approve flow.
+
+**The software.** If your hospital would rather run the schedule itself, [SimpleScheduleAI's software](/product) costs $10 per user per month, or $100 per user per year. Every nurse on the active roster counts as a user, per diem nurses included, and managers are free. The software has no setup fees. Going live with the software takes about four weeks, including a guided setup session where we map your unit rules with your manager once. After that, your manager runs the weekly cycle, and nurses use a portal in their phone's browser to see their schedule, send leave and swap requests, and give their per diem availability.
+
+If you are weighing us against the field, the [comparison guide](/blog/best-nurse-scheduling-software-2026) covers the platforms above side by side. SimpleScheduleAI is not the right fit for large health systems, multi-site organizations, or hospitals needing EHR integration. Our focus is [Critical Access Hospitals of 25 beds or fewer](/critical-access-hospital-scheduling) in Texas with limited IT. Hospitals in other states are welcome to talk to us too, though their state's own staffing laws are not built into the rule checks.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -200,8 +205,8 @@ If you are weighing us against the field, the [comparison guide](/blog/best-nurs
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
   <p class="text-muted text-sm mb-6">
-    Flat monthly pricing. No per-nurse fees. AI builds your schedule, our scheduling team checks
-    it, you approve. No IT.
+    Flat monthly pricing for the service, with no per-nurse fees.
+    AI builds your schedule, our scheduling team checks it, you approve. No IT.
   </p>
   <a
     href="/how-it-works"
@@ -226,7 +231,7 @@ As of September 22, 2026: NurseGrid, Deputy and SimpleScheduleAI publish rates d
 
 **Q: Is there free nurse scheduling software for hospitals?**
 
-No tool built for hospital nursing is free for ongoing use. Our [free nurse schedule template](/resources/nurse-schedule-template) is free, and our breakdown of [free nurse scheduling software](/blog/free-nurse-scheduling-software) shows which gaps the no-cost options leave. SimpleScheduleAI is paid, at a flat $1,000 to $1,500 a month including setup and support.
+No tool built for hospital nursing is free for ongoing use. Our [free nurse schedule template](/resources/nurse-schedule-template) is free, and our breakdown of [free nurse scheduling software](/blog/free-nurse-scheduling-software) shows which gaps the no-cost options leave. SimpleScheduleAI is paid too. The service is a flat $1,000 to $1,500 a month per hospital, including setup and support. The software is $10 per user per month, with no setup fees.
 
 **Q: Do vendors negotiate pricing?**
 

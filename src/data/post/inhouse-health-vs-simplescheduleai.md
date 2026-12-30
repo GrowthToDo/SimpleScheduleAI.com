@@ -29,7 +29,7 @@ This guide separates the run-it-yourself platform model from the managed service
 ## Key Takeaways
 
 - In-House Health is an AI scheduling and workforce platform the hospital operates itself. Its [product page](https://www.inhouse.health/) positions it for larger nursing teams in bigger hospitals: acuity-driven inpatient units and union environments.
-- SimpleScheduleAI is a different category: an AI-native nurse scheduling service for Texas Critical Access Hospitals. The vendor builds the schedule, keeps a change log, and returns callout replacement lists. The nurse manager reviews and approves rather than operates a platform.
+- SimpleScheduleAI's service is a different category: an AI-native nurse scheduling service for Texas Critical Access Hospitals. The vendor builds the schedule, keeps a change log, and returns callout replacement lists. The nurse manager reviews and approves rather than operates a platform. SimpleScheduleAI also sells [self-serve software](/product) for hospitals that want to run scheduling themselves, with a guided setup session.
 - In-House Health publishes its own efficiency figures (over 50% fewer scheduling hours, 10% lower labor cost) for hospitals running its software with their own staff.[2] These are vendor figures, not independent results, so confirm them against your own facility before relying on them.
 - No documented Critical Access Hospital or rural reference customers appear on the product page. See the note on sources for the full review and verification picture.
 - In-House Health is a reasonable choice for a larger nursing organization that wants to run its own AI scheduling platform. SimpleScheduleAI fits a 25-bed hospital that needs the scheduling work removed, not a platform to operate.
@@ -49,7 +49,7 @@ This guide separates the run-it-yourself platform model from the managed service
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-Both products use AI to build nurse schedules, so they show up in the same searches. They are not the same kind of purchase, and the difference is simpler than any feature list. In-House Health is a run-it-yourself platform: your hospital buys the software and someone on staff operates it. SimpleScheduleAI is an AI-native nurse scheduling service: the work is done for you and you approve the result. If you run a [critical access hospital scheduling](/critical-access-hospital-scheduling) operation where the nurse manager also takes clinical shifts, that managed-service-versus-run-it-yourself distinction decides the purchase. For the full range of [nurse scheduling software](/nurse-scheduling-software) options at the CAH scale, see our dedicated guide. Because both tools are AI-driven, it also helps to read how [AI nurse scheduling](/ai-nurse-scheduling) behaves differently as a managed service versus a self-operated platform.
+Both products use AI to build nurse schedules, so they show up in the same searches. They are not the same kind of purchase, and the difference is simpler than any feature list. In-House Health is a run-it-yourself platform: your hospital buys the software and someone on staff operates it. SimpleScheduleAI's service is an AI-native nurse scheduling service: the work is done for you and you approve the result. If you run a [critical access hospital scheduling](/critical-access-hospital-scheduling) operation where the nurse manager also takes clinical shifts, that managed-service-versus-run-it-yourself distinction decides the purchase. For the full range of [nurse scheduling software](/nurse-scheduling-software) options at the CAH scale, see our dedicated guide. Because both tools are AI-driven, it also helps to read how [AI nurse scheduling](/ai-nurse-scheduling) behaves differently as a managed service versus a self-operated platform.
 
 ## What Is In-House Health?
 
@@ -117,7 +117,7 @@ The clearest way to see the gap is across the operating model, not feature check
       <tr class="bg-slate-100 dark:bg-slate-800">
         <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-800 dark:text-slate-200" style="width:24%">Dimension</th>
         <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-slate-800 dark:text-slate-200" style="width:38%">In-House Health</th>
-        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-primary" style="width:38%">SimpleScheduleAI</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-3 py-3 text-left font-semibold text-primary" style="width:38%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -169,7 +169,7 @@ The clearest way to see the gap is across the operating model, not feature check
       <tr class="bg-slate-50 dark:bg-slate-800/50 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-800 dark:text-slate-200">Company stage</td>
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Venture-funded, seed-stage startup</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Early-stage managed service; no named customers yet</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-600 dark:text-slate-400">Early-stage company; no named customers yet</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-medium text-slate-800 dark:text-slate-200">Pricing</td>
@@ -229,7 +229,7 @@ Write the answers down before any demo. A demo shows what the software can do. T
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>
@@ -256,7 +256,7 @@ Write the answers down before any demo. A demo shows what the software can do. T
 
 **Is In-House Health or SimpleScheduleAI better for a small hospital?**
 
-It depends on whether the hospital can operate a platform. In-House Health is software the hospital runs itself; its product page targets larger nursing teams in bigger hospitals. SimpleScheduleAI is an AI-native nurse scheduling service built for 25-bed Texas Critical Access Hospitals with limited IT staff. For a small hospital with no one to run a platform, the managed service model usually fits better.
+It depends on whether the hospital can operate a platform. In-House Health is software the hospital runs itself; its product page targets larger nursing teams in bigger hospitals. SimpleScheduleAI's service is an AI-native nurse scheduling service built for 25-bed Texas Critical Access Hospitals with limited IT staff. For a small hospital with no one to run a platform, the managed service model usually fits better.
 
 **Does In-House Health work for Critical Access Hospitals?**
 

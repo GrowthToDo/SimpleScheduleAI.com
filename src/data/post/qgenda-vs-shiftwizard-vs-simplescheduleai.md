@@ -24,10 +24,10 @@ metadata:
 
 - QGenda is built for providers at enterprise scale. Its own [corporate site](https://www.qgenda.com/) claims "4,500+ customers" and "850,000+ physicians, nurses, and staff". It names six customer segments, and none of them is rural or small-hospital.
 - ShiftWizard is built for hospital nursing inside a health system. [HealthStream](https://www.healthstream.com/solution/scheduling/nurse-and-staff-scheduling/shiftwizard) describes it for organizations with "multiple locations or departments" and claims it is "the only healthcare scheduling solution with certified Workday integration".
-- Neither QGenda nor ShiftWizard publishes a price. Both send you to a sales conversation, so you cannot compare cost until the quotes arrive. SimpleScheduleAI publishes a flat monthly price.
-- The three do not differ mainly on features. They differ on who sits down and builds the schedule every week. With QGenda that person is usually a scheduling coordinator. With ShiftWizard it is your nurse manager. With SimpleScheduleAI it is a scheduling team outside the hospital.
+- Neither QGenda nor ShiftWizard publishes a price. Both send you to a sales conversation, so you cannot compare cost until the quotes arrive. SimpleScheduleAI publishes a flat monthly price for its service, and its software has a published price too.
+- The three do not differ mainly on features. They differ on who sits down and builds the schedule every week. With QGenda that person is usually a scheduling coordinator. With ShiftWizard it is your nurse manager. With SimpleScheduleAI's service it is a scheduling team outside the hospital.
 - Two things that decide a 25-bed schedule go unmentioned in the comparison pages written about these products. One is a single nurse covering several departments in one shift. The other is knowing who to call first when someone rings in sick at 3 a.m.
-- If you schedule physicians, need payroll or Workday integration, or want your nurses swapping shifts in an app, SimpleScheduleAI is the wrong choice and this guide says which of the other two to look at.
+- If you schedule physicians, need payroll or Workday integration, or want your nurses swapping shifts in an app, SimpleScheduleAI's service is the wrong choice. This guide says which of the other two to look at.
 
 ## Table of Contents
 
@@ -84,13 +84,15 @@ That "designed by nurses" line is a reviewer's words, not a claim on HealthStrea
 
 ## What Is SimpleScheduleAI Built For?
 
-SimpleScheduleAI is AI-native nurse scheduling software, delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Critical Access Hospitals in Texas with 25 beds or fewer, where the nurse manager also takes clinical shifts and has no scheduling coordinator to hand the work to.
+The SimpleScheduleAI service runs AI-native nurse scheduling software for the hospital: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Critical Access Hospitals in Texas with 25 beds or fewer, where the nurse manager also takes clinical shifts and has no scheduling coordinator to hand the work to.
 
 <img src="/images/blog/qgenda-vs-shiftwizard-vs-simplescheduleai/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for Texas Critical Access Hospitals" width="1200" height="568" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
 The design assumption behind it is narrow on purpose. It assumes nobody at the hospital wants to learn a scheduling platform. The hospital sends its roster as an Excel file, the rules are configured during onboarding, and each cycle a finished schedule arrives for the nurse manager to approve by email. Onboarding takes 3 to 5 business days and the first schedule arrives inside two weeks. After that we estimate the manager's weekly scheduling work is 1 to 2 hours of review.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees and no setup fees, with the full breakdown on the [pricing page](/pricing).
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees and no setup fees, with the full breakdown on the [pricing page](/pricing).
+
+**SimpleScheduleAI software:** A hospital that wants to run scheduling itself can buy [SimpleScheduleAI's software](/product) instead, at $10 per user per month or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability.
 
 Neither QGenda nor ShiftWizard publishes a price. Every vendor and review page checked for this guide in September 2026 sent you to a sales conversation instead. That is normal for enterprise software. It does mean you cannot compare the three on cost until you have both quotes in hand, with your own staff time added to each.
 
@@ -105,7 +107,7 @@ This is the question the feature comparisons skip, and for a small hospital it d
         <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-slate-900 align-top" style="width:25%">Question</th>
         <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-slate-900 align-top" style="width:25%">QGenda</th>
         <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-slate-900 align-top" style="width:25%">ShiftWizard</th>
-        <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-blue-700 align-top" style="width:25%">SimpleScheduleAI</th>
+        <th class="border border-slate-300 px-3 py-3 text-left font-semibold text-blue-700 align-top" style="width:25%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -143,7 +145,7 @@ This is the question the feature comparisons skip, and for a small hospital it d
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Staff-facing app</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Yes, with mobile notifications</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">Yes, and reviewers rate it highly</td>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">None. Nurses never log into anything</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">None with the service. Nurses never log into anything</td>
       </tr>
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">Public rating</td>
@@ -173,11 +175,11 @@ A comparison written by a vendor is worth reading only if it says this part plai
 
 - **You schedule physicians, nurse practitioners, physician assistants, or residents.** SimpleScheduleAI schedules registered nurses, licensed practical nurses and certified nursing assistants. It has no provider scheduling at all. QGenda is built for exactly this and does it across specialties.
 - **You need the schedule to flow into payroll, Workday, or your EHR.** There is no payroll integration, no link to an HR system, and no connection to the medical record. ShiftWizard's certified Workday path is a genuine advantage here.
-- **Your nurses want to self-schedule and swap shifts in an app.** There is no nurse-facing app, and nurses cannot claim open shifts. Both other products do this well, and [NurseGrid Manager](/blog/what-is-nursegrid-manager) does it cheaply if that is the whole requirement.
+- **Your nurses want to self-schedule and swap shifts in an app.** The service has no nurse-facing app, and neither offer lets nurses claim open shifts. SimpleScheduleAI's software has a phone-browser portal where nurses send swap and leave requests for the manager to approve, but nurses do not pick their own shifts. Both other products do this well, and [NurseGrid Manager](/blog/what-is-nursegrid-manager) does it cheaply if that is the whole requirement.
 - **You have a scheduling coordinator with real hours for it.** If someone owns scheduling as their job, a platform gives them more direct control than a service will. You would be paying for time the hospital already has.
-- **You are outside Texas, or your roster is above 40 nurses.** The rules are built around Texas Critical Access Hospitals, and the pricing stops at 40.
+- **You want the service for a roster above 40 nurses, or you need another state's staffing laws built in.** The service's published prices cover rosters up to 40 nurses. Our focus is Texas Critical Access Hospitals; hospitals in other states can talk to us too, but their state's own staffing laws are not built into the rule checks.
 
-If any of those five describe your hospital, a SimpleScheduleAI demo wastes your afternoon. Better to read it here than find out in the third meeting.
+If any of those five describe your hospital, the service is not the right fit, and a SimpleScheduleAI demo wastes your afternoon. Better to read it here than find out in the third meeting.
 
 ## Which of the Three Fits Your Hospital?
 
@@ -213,7 +215,7 @@ If any of those five describe your hospital, a SimpleScheduleAI demo wastes your
       </tr>
       <tr class="bg-white">
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">25 beds, one nurse manager who also takes clinical shifts, no scheduling coordinator</td>
-        <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">SimpleScheduleAI</td>
+        <td class="border border-slate-300 px-3 py-2 font-medium text-slate-900 align-top">SimpleScheduleAI service</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 align-top">The weekly work of making the schedule leaves the hospital, rather than moving to a nicer screen</td>
       </tr>
       <tr class="bg-slate-50">
@@ -279,7 +281,7 @@ For nursing at a single small facility, ShiftWizard is the closer fit, because i
 
 **Which one is cheapest?**
 
-Neither publishes a price, so nobody can answer this from the outside. Both quote custom. The comparable number is the quote plus the weekly hours the tool asks of your staff, priced at what an hour of their time costs the hospital. SimpleScheduleAI publishes a flat $1,000 to $1,500 a month by roster size, which makes that side of the comparison checkable.
+Neither publishes a price, so nobody can answer this from the outside. Both quote custom. The comparable number is the quote plus the weekly hours the tool asks of your staff, priced at what an hour of their time costs the hospital. SimpleScheduleAI publishes its service price, a flat $1,000 to $1,500 a month by roster size, which makes that side of the comparison checkable.
 
 **Do I need to replace my whole system to change scheduling?**
 
