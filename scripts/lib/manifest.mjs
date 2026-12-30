@@ -114,7 +114,7 @@ export function setRecorded(manifest, field, value, by, contentHash, extra = {})
 /** True when row `b` was recorded after row `e` (by seq; setAt for older rows without one). */
 function recordedAfter(b, e) {
   if (Number.isInteger(b.seq) && Number.isInteger(e.seq)) return b.seq > e.seq;
-  return b.setAt > e.setAt;
+  return b.setAt >= e.setAt; // a tie cannot prove order, so it fails
 }
 
 /**

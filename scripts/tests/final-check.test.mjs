@@ -153,3 +153,16 @@ test('identical timestamps: a wrong recording order is still red', () => {
   assert.equal(sameInstant(swap('geoReview', 'claudeFinalCheck')), false);
   assert.equal(sameInstant(swap('proofread', 'claudeFinalCheck')), false);
 });
+
+// Codex review 2026-12-30: older rows have no seq, so a timestamp tie could not
+// prove order. A tie on that fallback now counts as out of order.
+test('rows without seq: a timestamp tie does not count as in order', () => {
+  const m = reviewed();
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  rec(m, 'founderApproval', 'YES', 'founder');
+  for (const r of Object.values(m.recorded)) if (r) delete r.seq;
+  m.recorded.founderApproval.setAt = m.recorded.claudeFinalCheck.setAt;
+  assert.equal(manifestStatus(m, H).green, false);
+  m.recorded.founderApproval.setAt = new Date(Date.parse(m.recorded.claudeFinalCheck.setAt) + 1000).toISOString();
+  assert.equal(manifestStatus(m, H).green, true);
+});
