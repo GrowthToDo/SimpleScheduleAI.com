@@ -139,7 +139,7 @@ The 8.5-hour weekly difference between the current state and a managed service a
 
 ## Feature Comparison: Software vs. Managed Service
 
-The key differences between scheduling software and a managed service are who builds the schedule, how compliance is configured, and what happens during a callout at 5am. Software gives the manager full control with 4-6 hours of weekly construction time. The managed service delivers an estimated 1-2 hours of review time per week, but the nurse manager cannot edit assignments directly in real time. Neither model includes a nurse-facing self-service mobile app by default for the managed service.
+The key differences between scheduling software and a managed service are who builds the schedule, how compliance is configured, and what happens during a callout at 5am. Software gives the manager full control with 4-6 hours of weekly construction time. The SimpleScheduleAI service delivers an estimated 1-2 hours of review time per week, but the nurse manager cannot edit assignments directly in real time. Neither model includes a nurse-facing self-service mobile app by default for the managed service.
 
 <div class="not-prose overflow-x-auto">
   <table class="w-full text-sm border-collapse table-fixed break-words">

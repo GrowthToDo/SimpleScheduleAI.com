@@ -153,3 +153,21 @@ test('12a1: spelled-out lengths other than thirty days fail', () => {
   assert.match(runGate('A fourteen-day free trial.'), /Free-start length/);
   assert.doesNotMatch(runGate('A thirty-day free pilot.'), /Free-start length/);
 });
+
+test('self-label shapes that reached live posts now fail', () => {
+  assert.match(runGate('The managed service delivers a schedule each cycle.'), /✗.*used as our own label/);
+  assert.match(runGate('See [how the managed service works](/how-it-works).'), /✗.*used as our own label/);
+  assert.match(
+    runGate('Patient tracking belongs in the EHR, not in the nurse scheduling managed service.'),
+    /✗.*used as our own label/
+  );
+  assert.doesNotMatch(
+    runGate('A managed service builds the schedule for you; software leaves it to you.'),
+    /used as our own label/
+  );
+});
+
+test('"pre-launch" fails in a live post', () => {
+  assert.match(runGate('SimpleScheduleAI is pre-launch.'), /✗.*no longer true/);
+  assert.doesNotMatch(runGate('SimpleScheduleAI has no customers yet.'), /no longer true/);
+});

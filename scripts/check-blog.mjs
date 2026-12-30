@@ -2303,6 +2303,35 @@ function check(file) {
     }
   }
 
+  // Self-label and status shapes that slipped past the WARN above and reached
+  // live posts (Codex review 2026-12-30). "The managed service delivers/uses",
+  // "how the managed service works" and "nurse scheduling managed service"
+  // only ever mean us. "Pre-launch" stopped being true on 2026-12-30, when both
+  // offers went on sale: say "no customers yet". FAIL live, WARN draft.
+  {
+    const hard = [
+      {
+        re: /\bthe managed[- ]service (delivers|uses|builds|checks|sends|handles|runs|works|is designed|includes|gives)\b|\bhow the managed[- ]service works\b|\bnurse scheduling managed[- ]service\b/i,
+        msg: '"managed service" used as our own label: say "the SimpleScheduleAI service" or "the service"',
+      },
+      {
+        re: /\bpre-?launch\b/i,
+        msg: '"pre-launch" is no longer true (both offers on sale since 2026-12-30): say "no customers yet"',
+      },
+    ];
+    const isDraft = fm && unquote(fm.draft || '') === 'true';
+    for (const { re, msg } of hard) {
+      body.forEach((line, i) => {
+        const m = line.match(re);
+        if (!m) return;
+        const where = bodyOffset + i + 1;
+        const snippet = line.trim().slice(0, 120);
+        if (isDraft) warn(`${msg} ("${m[0]}")`, where, snippet);
+        else fail(`${msg} ("${m[0]}")`, where, snippet);
+      });
+    }
+  }
+
   // Positioning-registry drift (docs/seo/positioning-registry.md): software-only
   // phrases in sentences that do not name the software, stale rule counts,
   // mixed service/software pricing, "two minutes" for the service, Texas as a

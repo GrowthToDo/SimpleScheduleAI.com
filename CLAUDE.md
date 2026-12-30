@@ -99,6 +99,30 @@ Website-repo specifics on top of the ladder:
   the check.** Otherwise label it a hypothesis and name the test that settles it.
   Drafts and first attempts being wrong is fine and expected; that is what the
   gates are for. Reports being wrong is not.
+- **Lessons from Codex reviews (2026-12-30), the ones no script can catch.**
+  Codex reviewed the two-offer launch three times and found real errors each
+  time. The repeatable ones are now checks (check-blog 12a1b and the hard
+  self-label and "pre-launch" rules; `scripts/tests/stale-terms.test.mjs`).
+  The rest are habits:
+  1. **A count comes from a command, every time.** "All 150 posts were edited
+     today" was 82; "expect 152 files" was 150. Before writing any number into a
+     report, plan or brief for another agent, run the command and name it.
+  2. **A wording change is a repo sweep, not a line fix.** When a status, label or
+     offer term changes, grep every variant across src/, public/, the current
+     guidance docs, the skills and the listings copy, and fix every hit in one
+     pass. Fixing only the reported lines left "pre-launch" and "the managed
+     service" in live posts after they had been "fixed". If a new phrase
+     can come back, add it to `stale-terms.test.mjs`.
+  3. **A gate rule parses structure and gets adversarial fixtures first.** Write
+     the fixtures that try to fool it (the target text outside its container,
+     attributes reordered, a URL typed as text, both alternatives at once, a line
+     break inside the phrase, numbers spelled out), then the rule. Substring
+     checks let all of these pass.
+  4. **Price and billing basis use the registry's words, not a paraphrase.** "Both
+     priced on the nurses you schedule" quietly changed who counts as a user.
+  5. **New outward copy is checked against the registry's rules before it is
+     called done**: status, boundaries (other states' laws not built in), the
+     triggers of each free start, and where "under two minutes" may appear.
 - The full reference implementation of this operating model (blocking verify
   gate, ground-truth script, project agent contracts) lives in the
   cah-scheduler repo's CLAUDE.md.

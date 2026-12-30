@@ -65,7 +65,7 @@ Source: `docs/seo/two-offer-audit-2026-12-30.md` section 6. Quotes there date fr
 | 5 | G2 seller profile | Unknown | An AI summary read it as an "appointment-booking vendor" | Company text; category Nurse Scheduling; no review requests |
 | 6 | Crunchbase | Company | Not readable automatically | Company text; website = homepage |
 | 7 | LinkedIn company page | Company | Not checked | Company text in About; tagline "AI-native nurse scheduling for Texas Critical Access Hospitals" |
-| 8 | Wellfound | Company, labelled as the service | "SimplescheduleAI"; "AI-powered nurse scheduling managed service" | Fix the spelling; company one-liner without "managed service" |
+| 8 | Wellfound | Company, labelled as the service | "SimplescheduleAI"; "AI-powered nurse scheduling managed service" | Fix the spelling; company one-liner without "managed service" (stale-ok: quotes the live listing) |
 | 9 | BuildVoyage | App | "22 automated rule checks" | 23 (14 safety, 9 fairness); add the service line |
 | 10 | F6S | Company (unverified) | Location "Texas City, TX" | Company text; location Covina, CA |
 | 11 | SoftwareSuggest, Exafol, ebool | App | Not found or unverified | Check when live |

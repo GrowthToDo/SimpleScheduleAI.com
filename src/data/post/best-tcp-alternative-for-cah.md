@@ -369,7 +369,7 @@ Four questions separate the platforms that will actually improve a CAH nurse man
 2. **Request a full data export from your current TCP product.** Roster with credentials, 12 months of schedule history, callout records, overtime calculations, and any custom rule configurations. The export format requires cleaning regardless of which alternative you choose.
 3. **Score three alternatives against your specific TCP gap.** Setup time in weeks, not months. FLSA overtime checks and a schedule change log built in by default. Callout shortlist generated automatically. No IT integration required. Willingness to pilot before contract.
 4. **Calculate total cost of ownership, not just license fee.** Subscription plus implementation labor plus ongoing maintenance labor plus the nurse manager's weekly scheduling hours at their loaded rate. Most TCP buyers underestimate the labor side. Use the [SimpleScheduleAI ROI calculator](/roi) to model the comparison.
-5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The managed service delivers a schedule each cycle without configuration, IT setup, or TCP-style implementation overhead. Start at [how it works](/how-it-works).
+5. **See how SimpleScheduleAI works if you are a Texas Critical Access Hospital.** The SimpleScheduleAI service delivers a schedule each cycle without configuration, IT setup, or TCP-style implementation overhead. Start at [how it works](/how-it-works).
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Switching off TCP at CAH scale</p>

@@ -130,7 +130,7 @@ The table below sorts the five platforms on the axis that decides a small hospit
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Texas Critical Access Hospitals, 25 beds or fewer</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">We do; you approve</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Pre-launch, no customer reviews</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">No customers yet, no reviews</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">$1,000 to $1,500 a month by roster size</td>
       </tr>
       <tr>
@@ -187,7 +187,7 @@ SimpleScheduleAI's service runs [nurse scheduling software](/nurse-scheduling-so
 
 What separates this from every other option here is the delivery model rather than the feature set. You send a roster and your weekly inputs. You get a post-ready schedule, and a ranked replacement shortlist when someone calls out. Nobody at the hospital configures rules, maintains the system, or learns an admin console. How the drafts get built is covered in [how AI nurse scheduling works](/ai-nurse-scheduling), and you can watch a week get built in the [interactive simulator](/simulator).
 
-SimpleScheduleAI is pre-launch, so there are no customer reviews on G2 or Capterra yet. That is a real gap when you are trying to predict a rollout, and it is worth weighing against the review bases ShiftWizard and TCP Scheduling carry.
+SimpleScheduleAI has no customers yet, so there are no customer reviews on G2 or Capterra. That is a real gap when you are trying to predict a rollout, and it is worth weighing against the review bases ShiftWizard and TCP Scheduling carry.
 
 **Best for:** a 25-bed hospital where the person who would own scheduling software is the same person taking clinical shifts.
 
@@ -202,7 +202,7 @@ SimpleScheduleAI is pre-launch, so there are no customer reviews on G2 or Capter
 **Key limitations:**
 
 - Focused on Texas Critical Access Hospitals of 25 beds or fewer; hospitals in other states are welcome, but their state's staffing laws are not built in
-- Pre-launch, so there are no customer references yet
+- No customers yet, so there are no customer references
 - No payroll or HRIS integration
 - The service is not right for a hospital that wants to run its own platform; our self-serve software is
 
@@ -356,7 +356,7 @@ M7 makes the tool good and helps you run it well. SimpleScheduleAI's service run
       <tr>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Independent reviews</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Capterra listing with 0 reviews; no G2 listing found</td>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 text-primary">Pre-launch, none yet</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 text-primary">No customers yet, none</td>
       </tr>
       <tr>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Pricing</td>
@@ -434,7 +434,7 @@ No. The Capterra listing is live but empty, and no G2 listing surfaced.[1] That 
 
 **Which M7 alternative has the most independent reviews?**
 
-ShiftWizard, by a wide margin: 4.3/5 on G2 across 405 reviews and 4.4/5 on Capterra across 723. TCP Scheduling (Aladtec) rates higher on both (4.5/5 on G2, 4.6/5 on Capterra) but on far fewer reviews, 94 and 17, and its Capterra reviewers are mostly fire, EMS and law enforcement rather than hospital nursing. M7 and In-House Health have effectively none, and SimpleScheduleAI is pre-launch.
+ShiftWizard, by a wide margin: 4.3/5 on G2 across 405 reviews and 4.4/5 on Capterra across 723. TCP Scheduling (Aladtec) rates higher on both (4.5/5 on G2, 4.6/5 on Capterra) but on far fewer reviews, 94 and 17, and its Capterra reviewers are mostly fire, EMS and law enforcement rather than hospital nursing. M7 and In-House Health have effectively none, and SimpleScheduleAI has no customers yet.
 
 **What happens to our historical schedule data if we switch?**
 
