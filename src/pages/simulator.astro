@@ -27,9 +27,28 @@ const metadata = {
           Build an ICU week, then put it to the test with a callout, a day-off request or a swap. Free, in your browser,
           no signup.
         </p>
+        <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
+          This is a simplified demonstration of the scheduling engine, not the full app. It checks a few of the safety
+          rules our scheduler uses; the full engine runs 23.
+        </p>
       </header>
       {/* Lazy-hydrated island: engine + UI ship as JS only when scrolled into view. */}
       <DemoScheduler client:visible />
+
+      <div class="mx-auto mt-12 max-w-3xl border-t border-hairline pt-8 text-center">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          Two ways to use this engine at your hospital
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
+          We run it for you, or your team runs it. With the service, the AI builds each schedule, our scheduling team
+          checks it, and your nurse manager approves it, at a flat monthly price. With the software, your nurse manager
+          runs the weekly cycle in the app after a guided setup session, at $10 per user per month.
+        </p>
+        <div class="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <a href="/how-it-works" class="btn-primary">How the service works</a>
+          <a href="/product" class="btn-secondary">See the software</a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

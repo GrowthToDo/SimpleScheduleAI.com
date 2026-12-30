@@ -346,7 +346,7 @@
     <!-- Our fee: the visitor picks the plan that matches their roster -->
     <div class="mt-6 border-t border-hairline pt-5">
       <fieldset>
-        <legend class="text-sm font-medium text-gray-700">Your roster size, for our monthly fee</legend>
+        <legend class="text-sm font-medium text-gray-700">Your roster size, for our monthly service fee</legend>
         <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2" onchange={() => track('roi_tier_changed')}>
           {#each TIERS as t (t.id)}
             <label
@@ -364,6 +364,11 @@
         </div>
         <p class="mt-2 text-xs text-muted">
           One price per hospital from our <a href="/pricing" class="underline underline-offset-2 hover:text-primary">pricing page</a>.
+          The savings and fee in this calculator are for the service, where our team builds and checks each schedule.
+        </p>
+        <p class="mt-1 text-xs text-muted">
+          Prefer to run it yourself? The <a href="/product" class="underline underline-offset-2 hover:text-primary">software</a> is
+          $10 per user per month.
         </p>
       </fieldset>
     </div>
@@ -377,7 +382,7 @@
           <span class="font-semibold tabular-nums">{fmt(whatIf)}/yr</span>
         </div>
         <div class="flex items-baseline justify-between gap-4">
-          <span class="text-gray-700">Our fee ({fmt(annualFee / 12)} a month for 12 months)</span>
+          <span class="text-gray-700">Our service fee ({fmt(annualFee / 12)} a month for 12 months)</span>
           <span class="font-semibold tabular-nums">{fmt(-annualFee)}/yr</span>
         </div>
         <div class="flex items-baseline justify-between gap-4 border-t border-hairline pt-2">
@@ -461,7 +466,7 @@
       to start.
     </p>
     <div class="mt-5">
-      <a href="/contact" class="btn btn-primary inline-flex px-6 py-3 text-base" onclick={() => track('roi_cta_contact')}>
+      <a href="/contact?offer=service" class="btn btn-primary inline-flex px-6 py-3 text-base" onclick={() => track('roi_cta_contact')}>
         Get your first schedule
       </a>
     </div>

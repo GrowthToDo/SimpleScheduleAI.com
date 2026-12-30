@@ -13,7 +13,15 @@ const formStrings = {
   invalidEmail: 'Please enter a valid email address.',
   workEmail: WORK_EMAIL_MESSAGE,
   messageHint: 'e.g. 25-bed CAH, 30 nurses, scheduling in Excel',
+  interestLabel: 'Which are you interested in?',
 };
+
+// The offer question. A button can preselect it with ?offer=service, ?offer=software or ?offer=unsure.
+const INTEREST_OPTIONS = [
+  { param: 'service', label: 'Scheduling service' },
+  { param: 'software', label: 'Scheduling software' },
+  { param: 'unsure', label: 'Not sure yet' },
+];
 
 // Google Apps Script Web App URL - deployed from your Google Sheet
 const GOOGLE_SCRIPT_URL =
@@ -72,6 +80,27 @@ const GOOGLE_SCRIPT_URL =
       >
         {formStrings.email}
       </label>
+    </div>
+
+    {/* Which offer: required, preselected from ?offer= when a button sent the visitor */}
+    <div>
+      <label for="input-interest" class="mb-1 block px-1 text-sm text-muted">{formStrings.interestLabel}</label>
+      <select
+        id="input-interest"
+        name="interest"
+        required
+        aria-required="true"
+        class="block w-full rounded-lg border border-transparent bg-white p-4 text-sm focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary dark:bg-gray-800"
+      >
+        <option value="">Select one</option>
+        {
+          INTEREST_OPTIONS.map((o) => (
+            <option value={o.label} data-offer={o.param}>
+              {o.label}
+            </option>
+          ))
+        }
+      </select>
     </div>
 
     {/* Message textarea field */}
@@ -141,6 +170,19 @@ const GOOGLE_SCRIPT_URL =
 </form>
 
 <script define:vars={{ GOOGLE_SCRIPT_URL, formStrings, FREE_EMAIL_DOMAINS }}>
+  const presetContactOffer = () => {
+    const select = document.getElementById('input-interest');
+    if (!select) return;
+    const offer = (new URLSearchParams(window.location.search).get('offer') || '').toLowerCase();
+    const aliases = { 'not-sure': 'unsure', notsure: 'unsure', app: 'software', product: 'software' };
+    const wanted = aliases[offer] || offer;
+    const match = Array.from(select.options).find((o) => o.dataset.offer && o.dataset.offer === wanted);
+    if (!match) return;
+    // defaultSelected keeps the choice after form.reset() too
+    match.defaultSelected = true;
+    select.value = match.value;
+  };
+
   const initContactForm = () => {
     const form = document.getElementById('contact-form');
     const submitBtn = document.getElementById('submit-btn');
@@ -177,8 +219,10 @@ const GOOGLE_SCRIPT_URL =
       btnText.textContent = formStrings.submitting;
 
       const formData = new FormData(form);
-      // The contact script stores only name, email and message, so the source goes into the message.
-      const message = String(formData.get('message') || '');
+      // The contact script stores only name, email and message, so the offer and the source also go into the
+      // message. `interest` is sent on its own too, for a sheet column (docs/ops/contact-apps-script.md).
+      const interest = String(formData.get('interest') || '');
+      const message = String(formData.get('message') || '') + (interest ? '\n\nInterested in: ' + interest : '');
       const heard = formData.get('heard') || '';
       const data = {
         name: formData.get('name'),
@@ -186,6 +230,7 @@ const GOOGLE_SCRIPT_URL =
         message: window.ssaiLead
           ? window.ssaiLead.withSource(message, heard)
           : message + (heard ? '\n\nHeard about us: ' + heard : ''),
+        interest,
         website: formData.get('website') || '',
         timestamp: new Date().toISOString(),
       };
@@ -204,7 +249,7 @@ const GOOGLE_SCRIPT_URL =
         // Count the lead in GA4, the same event the template form and ROI calculator send.
         // Skipped when the hidden spam field is filled, so bots do not count as leads.
         if (!data.website) {
-          window.gtag?.('event', 'generate_lead', { lead_source: 'contact_form' });
+          window.gtag?.('event', 'generate_lead', { lead_source: 'contact_form', offer_interest: interest });
         }
         successDiv.classList.remove('hidden');
         form.reset();
@@ -219,6 +264,11 @@ const GOOGLE_SCRIPT_URL =
       }
     });
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initContactForm);
-  else initContactForm();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', presetContactOffer);
+    document.addEventListener('DOMContentLoaded', initContactForm);
+  } else {
+    presetContactOffer();
+    initContactForm();
+  }
 </script>

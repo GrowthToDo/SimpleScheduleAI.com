@@ -8,28 +8,39 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 const metadata = {
   title: 'AI Nurse Scheduling: How It Works and How to Trust It',
   description:
-    'AI nurse scheduling explained for small hospitals: what the system computes, what it cannot judge, how to audit a draft before posting, and why an AI-native nurse scheduling service beats configure-it-yourself tools.',
+    'AI nurse scheduling explained for small hospitals: what the system computes, what it cannot judge, how to audit a draft before posting, and when a service fits better than running the software yourself.',
 };
 
-const softwareSchema = {
+const articleSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': 'https://simplescheduleai.com/ai-nurse-scheduling#service',
-  name: 'SimpleScheduleAI AI-Native Nurse Scheduling Service',
-  serviceType: 'AI Nurse Scheduling',
-  areaServed: { '@type': 'State', name: 'Texas' },
-  url: 'https://simplescheduleai.com/ai-nurse-scheduling',
+  '@type': 'Article',
+  '@id': 'https://simplescheduleai.com/ai-nurse-scheduling#article',
+  headline: 'AI Nurse Scheduling: How It Works, and How to Trust It',
   description:
-    'An AI-native nurse scheduling service for critical access hospitals. Constraint-based schedule generation, fairness optimization, and ranked callout replacements, checked by our scheduling team, with nurse manager approval.',
-  provider: {
+    'What an AI nurse scheduling system computes, what it cannot judge, how a nurse manager audits a draft before posting, and when a service fits better than running the software yourself.',
+  url: 'https://simplescheduleai.com/ai-nurse-scheduling',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://simplescheduleai.com/ai-nurse-scheduling',
+  },
+  author: {
+    '@type': 'Person',
+    '@id': 'https://simplescheduleai.com/about/pradeep-pandey#person',
+    name: 'Pradeep Pandey',
+    url: 'https://simplescheduleai.com/about/pradeep-pandey',
+  },
+  publisher: {
     '@type': 'Organization',
     '@id': 'https://simplescheduleai.com/#organization',
     name: 'SimpleScheduleAI',
+    logo: { '@type': 'ImageObject', url: 'https://simplescheduleai.com/icon-512.png' },
   },
-  audience: {
-    '@type': 'Audience',
-    audienceType: 'Nurse Managers, Directors of Nursing, CAH Administrators',
-  },
+  about: [
+    { '@id': 'https://simplescheduleai.com/pricing#service' },
+    { '@id': 'https://simplescheduleai.com/product#software' },
+  ],
+  datePublished: '2026-03-31T00:00:00Z',
+  dateModified: '2026-12-30T00:00:00Z',
 };
 
 const faqItems = [
@@ -51,7 +62,7 @@ const faqItems = [
   {
     title: 'How is AI nurse scheduling different from configure-it-yourself software?',
     description:
-      'Configure-it-yourself software hands the hospital an engine to set up and operate. An AI-native nurse scheduling service does the setup and generation for the hospital. For a critical access hospital with limited IT, the service model removes the operating burden that stops self-serve tools from being used.',
+      'Configure-it-yourself software hands the hospital an engine to set up and operate on its own. A service does the setup and the weekly generation for the hospital. SimpleScheduleAI sells both: a service, for teams with no one free to run scheduling, and software with a guided setup session, where we map your unit rules with the nurse manager, for teams that will run the weekly cycle themselves.',
   },
   {
     title: 'Is AI nurse scheduling compliant with Texas nursing rules?',
@@ -86,14 +97,14 @@ const breadcrumbSchema = {
 ---
 
 <Layout metadata={metadata}>
-  <SchemaOrg slot="head" schema={[softwareSchema, faqSchema, breadcrumbSchema]} />
+  <SchemaOrg slot="head" schema={[articleSchema, faqSchema, breadcrumbSchema]} />
 
   <DarkHero
     badge="AI Nurse Scheduling"
     title="AI Nurse Scheduling: How It Works, and How to Trust It"
     subtitle="What an AI scheduling system actually computes, what it cannot judge, and how a nurse manager at a 25-bed hospital keeps final control."
     actions={[
-      { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
+      { text: 'Get your first schedule', href: '/contact?offer=service', variant: 'primary' },
       { text: 'Book a call with our team', href: 'https://cal.com/gautham-8bdvdx/30min', variant: 'secondary' },
     ]}
   />
@@ -103,7 +114,7 @@ const breadcrumbSchema = {
       <p class="not-prose text-sm text-muted dark:text-slate-400 mb-8">
         By <a href="/about/pradeep-pandey" class="text-muted dark:text-slate-300 underline decoration-dotted"
           >Pradeep Pandey</a
-        > · Published March 31, 2026 · Updated December 22, 2026
+        > · Published March 31, 2026 · Updated December 30, 2026
       </p>
 
       <div class="not-prose mb-10 border-l-2 border-primary/60 pl-5">
@@ -112,7 +123,8 @@ const breadcrumbSchema = {
           AI nurse scheduling builds a draft schedule from your staff, skills and rules, names any shift it could not
           fill, and ranks callout replacements. The nurse manager decides. SimpleScheduleAI delivers it as an AI-native
           nurse scheduling service for Texas Critical Access Hospitals, so a single nurse manager with limited IT gets
-          the schedule built, not a tool to operate.
+          the schedule built, not a tool to operate. Teams that want to run it themselves can use the same engine as
+          software.
         </p>
       </div>
 
@@ -132,8 +144,8 @@ const breadcrumbSchema = {
       </p>
       <p>
         This page is the trust and mechanics reference for that engine. It covers what the AI computes, what it
-        deliberately does not do, how to audit a draft before posting it, and how the service model differs from
-        configure-it-yourself tools. The market for this category is growing quickly: US AI nurse scheduling software is
+        deliberately does not do, how to audit a draft before posting it, and when a service fits better than running
+        the software yourself. The market for this category is growing quickly: US AI nurse scheduling software is
         projected to grow at a 28.4% compound annual rate through 2033 (<a
           href="https://www.grandviewresearch.com/industry-analysis/us-artificial-intelligence-ai-nurse-scheduling-software-market-report"
           rel="nofollow">Grand View Research</a
@@ -162,8 +174,9 @@ const breadcrumbSchema = {
           draw the hard shifts, measured across the schedule rather than one week.
         </li>
         <li>
-          <strong>Callout ranking:</strong> When someone calls out, the AI ranks up to 3 eligible replacements with reasons,
-          and our team sends them within 1 hour in business hours and 3 hours after hours. Agency is listed last.
+          <strong>Callout ranking:</strong> When someone calls out, the AI ranks up to 3 eligible replacements with reasons.
+          Agency is listed last. In the service, our team sends the list within 1 hour in business hours and 3 hours after
+          hours.
         </li>
       </ul>
 
@@ -331,10 +344,9 @@ const breadcrumbSchema = {
 
       <h2>AI Scheduling vs Configure-It-Yourself Software: Which Fits a Small Hospital?</h2>
       <p>
-        Most AI scheduling products are sold as software the hospital configures and operates. A small hospital with no
-        IT department and a nurse manager who also carries patients cannot operate them, so the engine sits unused. The
-        service delivers the schedule instead of a tool, which is the difference that decides adoption at a critical
-        access hospital.
+        Most AI scheduling products are sold as software the hospital configures and operates on its own. A small
+        hospital with no IT department and a nurse manager who also carries patients often cannot set one up alone, so
+        the engine sits unused. Two questions decide the fit: who sets up the rules, and who runs the weekly cycle.
       </p>
       <div class="not-prose my-8 overflow-x-auto">
         <table class="w-full border-collapse text-sm">
@@ -354,36 +366,42 @@ const breadcrumbSchema = {
               <td class="p-3">Poor: no IT or staff to run it</td>
             </tr>
             <tr class="border-b border-slate-200 dark:border-slate-800">
-              <td class="p-3">Configure-it-yourself AI product</td>
-              <td class="p-3">Hospital staff configures rules</td>
+              <td class="p-3">Self-configured scheduling product</td>
+              <td class="p-3">Hospital staff configures rules alone</td>
               <td class="p-3">Nurse manager operates the app</td>
-              <td class="p-3">Weak: adds operating burden</td>
+              <td class="p-3">Weak unless someone has time to set it up and run it</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI software</td>
+              <td class="p-3">Guided setup: we map the rules with the manager, live in about four weeks</td>
+              <td class="p-3">Nurse manager runs the app</td>
+              <td class="p-3">Good fit when the manager has time each week to run it</td>
             </tr>
             <tr>
-              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI (AI service)</td>
-              <td class="p-3">Vendor, 3 to 5 business days</td>
-              <td class="p-3">Vendor generates, manager approves</td>
-              <td class="p-3">Built for it: no IT, service-run</td>
+              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
+              <td class="p-3">Our team, 3 to 5 business days</td>
+              <td class="p-3">AI builds, our team checks, manager approves</td>
+              <td class="p-3">Built for it: our team runs it, no IT project</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
         The honest read: enterprise platforms are the right call for multi-site health systems with IT and scheduling
-        staff. Configure-it-yourself AI products fit hospitals with a dedicated scheduler who has time to run them.
-        Neither describes a 25-bed critical access hospital, which is the gap an AI-native nurse scheduling service is
-        built for. See the full buyer view in <a href="/critical-access-hospital-scheduling"
-          >critical access hospital scheduling</a
-        >.
+        staff. Self-configured products fit hospitals with a dedicated scheduler who has time to set them up and run
+        them. Some critical access hospitals do have a nurse manager or scheduler with time each week, and for them the
+        SimpleScheduleAI software fits: the guided setup takes care of the hardest part, getting the rules right. Many
+        25-bed hospitals have no one with that time, which is the gap the SimpleScheduleAI service is built for. See the
+        full buyer view in <a href="/critical-access-hospital-scheduling">critical access hospital scheduling</a>.
       </p>
 
       <h2>How Does SimpleScheduleAI Deliver AI Nurse Scheduling as a Service?</h2>
       <p>
-        SimpleScheduleAI is an AI-native nurse scheduling service, not a software license. Your nurse manager uploads
-        the existing roster via Excel. Our team sets up your shift rules, staffing numbers and the 40-hour weekly FLSA
-        overtime threshold. Each cycle you review and approve a fairness-first schedule, with a lower-cost option when
-        one saves money. When a nurse calls out, you get up to 3 eligible replacements within 1 hour in business hours
-        and 3 hours after hours, and the manager makes the call.
+        The service version of SimpleScheduleAI works like this. Your nurse manager uploads the existing roster via
+        Excel. Our team sets up your shift rules, staffing numbers and the 40-hour weekly FLSA overtime threshold. Each
+        cycle you review and approve a fairness-first schedule, with a lower-cost option when one saves money. When a
+        nurse calls out, you get up to 3 eligible replacements within 1 hour in business hours and 3 hours after hours,
+        and the manager makes the call.
       </p>
       <p>
         The change log records what changed and when, with reasons where one is required. Manager actions are recorded
@@ -399,6 +417,10 @@ const breadcrumbSchema = {
         <strong>Not right for:</strong> Hospitals over 50 beds or those needing deep EHR integration. SimpleScheduleAI is
         purpose-built for the critical access context: 25 or fewer beds, limited IT, Texas compliance, and flat monthly pricing
         so a hospital can verify the overtime and time savings before committing long term.
+      </p>
+      <p>
+        Prefer to run scheduling yourself? The <a href="/product">SimpleScheduleAI software</a> uses the same engine, with
+        a guided setup session, at $10 per user per month.
       </p>
 
       <h2>AI Nurse Scheduling Guides</h2>
@@ -450,12 +472,12 @@ const breadcrumbSchema = {
 
   <CallToAction
     title="See AI Nurse Scheduling Run at Your Hospital"
-    subtitle="AI-native nurse scheduling for critical access hospitals in Texas. Flat monthly pricing. No IT setup."
+    subtitle="AI-native nurse scheduling service for Texas Critical Access Hospitals. Flat monthly pricing, with no installation and no integration project."
     actions={[
       {
         variant: 'primary',
         text: 'Get your first schedule',
-        href: '/contact',
+        href: '/contact?offer=service',
       },
       {
         variant: 'secondary',

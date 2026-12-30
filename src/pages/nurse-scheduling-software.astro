@@ -8,20 +8,21 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 const metadata = {
   title: 'Nurse Scheduling Software for Critical Access Hospitals: 2027 Guide',
   description:
-    'What the best nurse scheduling software for a small hospital looks like, when self-serve tools fit, and when a service beats them. Flat pricing, no IT setup.',
+    'What the best nurse scheduling software for a small hospital looks like, when self-serve tools fit, when a service fits better, and the two ways SimpleScheduleAI is sold.',
 };
 
-const softwareSchema = {
+const articleSchema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  '@id': 'https://simplescheduleai.com/nurse-scheduling-software#software',
-  name: 'SimpleScheduleAI',
-  applicationCategory: 'BusinessApplication',
-  applicationSubCategory: 'Nurse Scheduling Software',
-  operatingSystem: 'Web',
-  url: 'https://simplescheduleai.com/nurse-scheduling-software',
+  '@type': 'Article',
+  '@id': 'https://simplescheduleai.com/nurse-scheduling-software#article',
+  headline: 'Nurse Scheduling Software Built for Critical Access Hospitals',
   description:
-    'AI-native nurse scheduling service for critical access hospitals. Flags overtime, ranks callout replacements, and checks 23 scheduling rules.',
+    'A buyer guide to nurse scheduling software for critical access hospitals: the main options, who each fits, what they cost, and the two ways SimpleScheduleAI is sold (a service our team runs, or software the manager runs).',
+  url: 'https://simplescheduleai.com/nurse-scheduling-software',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://simplescheduleai.com/nurse-scheduling-software',
+  },
   author: {
     '@type': 'Person',
     '@id': 'https://simplescheduleai.com/about/pradeep-pandey#person',
@@ -32,52 +33,14 @@ const softwareSchema = {
     '@type': 'Organization',
     '@id': 'https://simplescheduleai.com/#organization',
     name: 'SimpleScheduleAI',
+    logo: { '@type': 'ImageObject', url: 'https://simplescheduleai.com/icon-512.png' },
   },
-  audience: {
-    '@type': 'Audience',
-    audienceType: 'Nurse Managers, Directors of Nursing, CAH Administrators',
-  },
-  featureList: [
-    'AI-generated nurse schedules',
-    'Fairness-optimized draft, plus a cost-optimized option when it saves money',
-    'Real-time callout replacement shortlist',
-    'Excel roster upload',
-    'FLSA overtime threshold tracking',
-    'Audit trail logging',
+  about: [
+    { '@id': 'https://simplescheduleai.com/pricing#service' },
+    { '@id': 'https://simplescheduleai.com/product#software' },
   ],
-};
-
-const productSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'SimpleScheduleAI',
-  description:
-    'AI-native nurse scheduling service for critical access hospitals in Texas. Delivers post-ready nurse schedules with ranked callout replacements and FLSA overtime threshold tracking.',
-  brand: {
-    '@type': 'Brand',
-    name: 'SimpleScheduleAI',
-  },
-  category: 'Nurse Scheduling Software',
-  url: 'https://simplescheduleai.com/nurse-scheduling-software',
-  manufacturer: {
-    '@type': 'Organization',
-    '@id': 'https://simplescheduleai.com/#organization',
-    name: 'SimpleScheduleAI',
-  },
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'USD',
-    lowPrice: '1000',
-    highPrice: '1500',
-    offerCount: '2',
-    description: 'Flat monthly price per facility, by roster size. No IT setup.',
-    availability: 'https://schema.org/InStock',
-    seller: {
-      '@type': 'Organization',
-      '@id': 'https://simplescheduleai.com/#organization',
-      name: 'SimpleScheduleAI',
-    },
-  },
+  datePublished: '2026-03-31T00:00:00Z',
+  dateModified: '2026-12-30T00:00:00Z',
 };
 
 const breadcrumbSchema = {
@@ -94,79 +57,74 @@ const breadcrumbSchema = {
   ],
 };
 
+const faqItems = [
+  {
+    title: 'What is nurse scheduling software?',
+    description:
+      'Nurse scheduling software replaces the manual spreadsheet rebuild with a draft schedule that factors in qualifications, overtime rules, shift preferences, and compliance rules. When someone calls out, it ranks qualified replacements.',
+  },
+  {
+    title: "What's the best nurse scheduling software for small hospitals?",
+    description:
+      'It depends on who will run it. Large systems with IT teams typically run enterprise platforms like UKG or symplr Smart Square. Hospitals that want to run self-serve scheduling themselves look at ShiftWizard or NurseGrid. SimpleScheduleAI is built for Critical Access Hospitals and sold two ways. As a service, our team builds and checks each schedule and the nurse manager approves it, with Excel onboarding in 3 to 5 business days and a flat monthly price per hospital. As software, the nurse manager runs the weekly cycle in the app after a guided setup of about four weeks, at $10 per user per month.',
+  },
+  {
+    title: 'How is nurse scheduling software different from general employee scheduling software?',
+    description:
+      'Nurse scheduling software handles clinical staffing: staff numbers by role on every shift, a charge nurse where one is required, unit skill levels, the 40-hour weekly FLSA overtime threshold, and callout coverage. General employee scheduling tools fill shifts with people, but they are not built around those nursing rules.',
+  },
+  {
+    title: 'How much does nurse scheduling software cost?',
+    description:
+      'Platforms that publish a price mostly charge per user per month, roughly $2 to $9. Most hospital platforms publish no price and quote each hospital. SimpleScheduleAI is sold two ways. The software is $10 per user per month, or $100 per user per year: every nurse on the active roster is a user, per diem included, and managers are free. The service is one flat price per hospital: $1,000 a month for up to 20 nurses and $1,500 a month for 21 to 40 nurses. Neither has a setup fee.',
+  },
+  {
+    title: 'How does nurse scheduling software reduce overtime?',
+    description:
+      'By distributing shifts equitably, flagging hours over 40 a week before schedules publish, and offering a cost-optimized option when it saves money. The biggest savings come from catching scheduled overtime before the schedule posts.',
+  },
+  {
+    title: 'Can nurse scheduling software handle last-minute callouts?',
+    description:
+      'Yes. When a nurse calls out, scheduling software generates a ranked replacement list from available qualified staff, factoring in overtime status, skills, and fairness. With the SimpleScheduleAI service, you log the callout with us and get up to 3 eligible replacements within 1 hour in business hours and 3 hours after hours, with agency listed last. With the SimpleScheduleAI software, the manager logs the callout in the app and gets the same ranked list. A person makes the call either way.',
+  },
+  {
+    title: 'How long does it take to implement nurse scheduling software?',
+    description:
+      'Enterprise platforms take weeks or months. The SimpleScheduleAI service onboards a critical access hospital in 3 to 5 business days from an Excel roster, and the first schedule arrives inside two weeks. The SimpleScheduleAI software takes about four weeks to go live, including a guided setup session where we map your unit rules with the nurse manager. Neither needs an installation, an integration project or an EHR connection.',
+  },
+  {
+    title: 'Is there a nurse scheduling app for small hospitals?',
+    description:
+      "Yes, but most nurse scheduling apps are built for phone-based shift swapping, not for building a compliant hospital schedule. A small hospital needs a scheduler that handles skill and unit competency, the 40-hour weekly FLSA overtime threshold, and ranked callout coverage, not just a calendar. The SimpleScheduleAI software does that: the nurse manager runs the weekly cycle, and nurses use a portal in their phone's browser to see their schedule and request leave or a swap. If nobody has time to run an app, the SimpleScheduleAI service delivers a finished schedule for the manager to review instead.",
+  },
+  {
+    title: 'Can nurses pick their own shifts with scheduling software?',
+    description:
+      'Some tools offer self-scheduling, where nurses claim open shifts from a shared calendar. At a small hospital, self-scheduling still needs a manager to enforce skills, overtime limits, and coverage gaps. SimpleScheduleAI keeps the nurse manager in control: the AI builds a rule-checked draft and the manager approves it, instead of policing an open board.',
+  },
+];
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is nurse scheduling software?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Nurse scheduling software automates the creation and management of nursing staff schedules, replacing manual spreadsheet processes. It factors in nurse availability, certifications, shift rules, overtime limits, and compliance requirements to generate conflict-free schedules and handle last-minute callout coverage.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What nurse scheduling software is best for small hospitals?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'It depends on size and staffing. Large systems with IT teams typically run enterprise platforms like UKG or symplr Smart Square. Hospitals that want to run self-serve nursing scheduling themselves look at ShiftWizard or NurseGrid. For a critical access hospital with limited IT, SimpleScheduleAI is purpose-built: an AI-native nurse scheduling service that onboards in 3 to 5 business days via Excel upload, at a flat $1,000 to $1,500 monthly price, with no integration required.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How is nurse scheduling software different from general employee scheduling software?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Nurse scheduling software handles healthcare-specific requirements: nursing certifications, patient-to-nurse ratios, FLSA overtime rules, state nursing board compliance, and callout coverage protocols. General employee scheduling tools lack these healthcare-specific compliance layers and are not designed for clinical staffing.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does nurse scheduling software cost?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Nurse scheduling software for hospitals typically costs $2 to $8 per nurse per month for SaaS platforms. SimpleScheduleAI is a flat monthly price per facility instead: $1,000 per month for up to 20 nurses and $1,500 for 21 to 40, with no per-nurse or setup fees.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can nurse scheduling software reduce overtime costs?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Scheduling software reduces overtime by distributing shifts equitably, flagging hours over 40 a week before schedules are published, and offering a cost-optimized option when it saves money. The biggest savings come from catching scheduled overtime before the schedule posts.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is there a nurse scheduling app for small hospitals?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, but most nurse scheduling apps are built for phone-based shift swapping, not for building a compliant hospital schedule. A small hospital needs a nurse scheduler that handles certifications, the 40-hour weekly FLSA overtime threshold, and ranked callout coverage, not just a calendar. SimpleScheduleAI delivers that as an AI-native nurse scheduling service, so the nurse manager reviews a finished schedule instead of operating an app.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can nurses pick their own shifts with nurse scheduling software?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Some nurse scheduling tools offer self-scheduling, where nurses claim open shifts from a shared calendar. At a small hospital, self-scheduling still needs a manager to enforce certifications, overtime limits, and coverage gaps. SimpleScheduleAI keeps the nurse manager in control: the AI builds a rule-checked draft and the manager approves it, instead of policing an open board.',
-      },
-    },
-  ],
+  mainEntity: faqItems.map(({ title, description }) => ({
+    '@type': 'Question',
+    name: title,
+    acceptedAnswer: { '@type': 'Answer', text: description },
+  })),
 };
 ---
 
 <Layout metadata={metadata}>
-  <SchemaOrg slot="head" schema={[softwareSchema, productSchema, faqSchema, breadcrumbSchema]} />
+  <SchemaOrg slot="head" schema={[articleSchema, faqSchema, breadcrumbSchema]} />
 
   <DarkHero
     badge="Nurse Scheduling Software"
     title="Nurse Scheduling Software Built for Critical Access Hospitals"
     subtitle="AI-generated schedules, ranked callout replacements, and overtime checks, purpose-built for 25-bed hospitals with no IT department required."
     actions={[
-      { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
+      { text: 'Get your first schedule', href: '/contact?offer=service', variant: 'primary' },
       { text: 'Book a call with our team', href: 'https://cal.com/gautham-8bdvdx/30min', variant: 'secondary' },
     ]}
   />
@@ -176,7 +134,7 @@ const faqSchema = {
       <p class="not-prose text-sm text-muted dark:text-slate-400 mb-8">
         By <a href="/about/pradeep-pandey" class="text-muted dark:text-slate-300 underline decoration-dotted"
           >Pradeep Pandey</a
-        > · Published March 31, 2026 · Updated August 9, 2026
+        > · Published March 31, 2026 · Updated December 30, 2026
       </p>
 
       <div class="not-prose mb-10 border-l-2 border-primary/60 pl-5">
@@ -186,7 +144,8 @@ const faqSchema = {
           UKG and symplr Smart Square fit large systems with IT staff. ShiftWizard and NurseGrid fit teams that want to
           run self-serve nursing scheduling themselves. SimpleScheduleAI is the AI-native nurse scheduling service built
           for Critical Access Hospitals: the schedule arrives built, checked, and ready to approve, at a flat monthly
-          price.
+          price. It is also sold as self-serve software, at $10 per user per month, for teams that want to run
+          scheduling themselves.
         </p>
       </div>
 
@@ -257,16 +216,17 @@ const faqSchema = {
       </ul>
       <p>
         Most enterprise scheduling platforms are built for large health systems with dedicated HR teams and IT
-        departments. SimpleScheduleAI is built specifically for the CAH context: Excel upload, 3 to 5 business days of
-        onboarding, no IT integration, and 23 scheduling rules checked on every draft.
+        departments. SimpleScheduleAI is built specifically for the CAH context: an Excel roster upload, no IT
+        integration, and 23 scheduling rules checked on every draft. The service onboards in 3 to 5 business days. The
+        software goes live in about four weeks, with a guided setup session.
       </p>
 
       <h2>How Do Nurse Scheduling Options Compare for a Small Hospital?</h2>
       <p>
         A 25-bed hospital realistically has three ways to build the nurse schedule: a manual spreadsheet, a generic
-        employee scheduling app, or purpose-built nurse scheduling software run as an AI-native nurse scheduling
-        service. They differ most on callout coverage and compliance, the two places a small hospital actually gets
-        hurt.
+        employee scheduling app, or purpose-built nurse scheduling software. SimpleScheduleAI sells the purpose-built
+        option two ways: as software your nurse manager runs, or as a service where our team runs it. They differ most
+        on callout coverage and compliance, the two places a small hospital actually gets hurt.
       </p>
       <div class="not-prose my-8 overflow-x-auto">
         <table class="w-full border-collapse text-sm">
@@ -291,10 +251,16 @@ const faqSchema = {
               <td class="p-3">Manual, no ranking</td>
               <td class="p-3">Not built for nursing rules</td>
             </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI software</td>
+              <td class="p-3">Manager runs the weekly cycle in the app</td>
+              <td class="p-3">Ranked list in the app, agency last</td>
+              <td class="p-3">23 rule checks + change log</td>
+            </tr>
             <tr>
-              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI (AI service)</td>
+              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
               <td class="p-3">1 to 2 hrs/week (our estimate)</td>
-              <td class="p-3">Ranked shortlist, minutes</td>
+              <td class="p-3">Up to 3 ranked replacements within 1 hour (business hours)</td>
               <td class="p-3">23 rule checks + change log</td>
             </tr>
           </tbody>
@@ -318,10 +284,18 @@ const faqSchema = {
           </thead>
           <tbody class="text-slate-700 dark:text-slate-300">
             <tr class="border-b border-slate-200 dark:border-slate-800">
-              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
+              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
               <td class="p-3">Critical access hospitals, 25 or fewer beds</td>
-              <td class="p-3">Service-run; first schedule inside two weeks via Excel upload, no IT</td>
-              <td class="p-3">Yes: flat $1,000 to $1,500/month</td>
+              <td class="p-3">Our team runs it; first schedule inside two weeks from an Excel upload, no IT project</td>
+              <td class="p-3">Yes: flat $1,000 or $1,500 per hospital per month</td>
+            </tr>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">SimpleScheduleAI software</td>
+              <td class="p-3">Small hospitals with a manager who will run scheduling</td>
+              <td class="p-3"
+                >Guided setup, live in about four weeks; the manager runs it; nurse portal in the phone browser</td
+              >
+              <td class="p-3">Yes: $10 per user per month</td>
             </tr>
             <tr class="border-b border-slate-200 dark:border-slate-800">
               <td class="p-3">NurseGrid Manager</td>
@@ -364,21 +338,33 @@ const faqSchema = {
           href="https://klasresearch.com/best-in-klas-ranking"
           rel="noopener"
           target="_blank">Best in KLAS rankings</a
-        >. Of the six platforms above, only SimpleScheduleAI and NurseGrid Manager publish their pricing, which is
-        itself a signal of who each vendor expects to sell to.
+        >. Of the six vendors above, only SimpleScheduleAI and NurseGrid Manager publish their pricing, which is itself
+        a signal of who each vendor expects to sell to.
       </p>
 
-      <h2>How SimpleScheduleAI Works as Nurse Scheduling Software</h2>
+      <h2>How Does SimpleScheduleAI Work: Service or Software?</h2>
       <p>
-        SimpleScheduleAI is an AI-native nurse scheduling service, not just a software subscription. Your nurse manager
-        uploads the existing roster via Excel, our team configures your shift rules and compliance requirements, and the
-        system builds an <a href="/ai-nurse-scheduling">AI-drafted schedule</a> that puts fairness first, plus a lower-cost
-        option when it can save at least $50 without covering less, for your review and final approval. When a nurse calls
-        out, the system ranks up to 3 eligible replacements, with agency listed last. The full workflow, from roster upload
-        to posted schedule, is on <a href="/how-it-works">how it works</a>.
+        A small hospital buying scheduling has three real choices. Typical scheduling software hands you a tool: your
+        team sets it up, keeps the rules current and builds every schedule. SimpleScheduleAI uses one AI engine and
+        sells it two ways, so you choose who does the weekly work.
       </p>
       <p>
-        The nurse manager's judgment stays. What changes is the 8 hours of administrative work disappear, so judgment
+        <strong>The service.</strong> Your nurse manager sends the existing roster in Excel and our team sets up your shift
+        rules and staffing numbers. The AI builds an <a href="/ai-nurse-scheduling">AI-drafted schedule</a> that puts fairness
+        first, plus a lower-cost option when it can save at least $50 without covering less. Our scheduling team checks it,
+        and the nurse manager approves it and can edit it before publishing. When a nurse calls out, you get up to 3 eligible
+        replacements, with agency listed last, within 1 hour in business hours and 3 hours after hours. The price is flat
+        per hospital. See <a href="/how-it-works">how the service works</a> and <a href="/pricing">service pricing</a>.
+      </p>
+      <p>
+        <strong>The software.</strong> Your own team runs the same engine in the app. We map your unit rules with the nurse
+        manager in a guided setup session, and you go live in about four weeks. From then on the manager builds, checks and
+        publishes each schedule, works callouts from the ranked list in the app, and approves the leave and swap requests
+        nurses send from a portal in their phone's browser. It costs $10 per user per month, or $100 per user per year. See
+        <a href="/product">the scheduling software</a>.
+      </p>
+      <p>
+        The nurse manager's judgment stays either way. What changes is that hours of administrative work go, so judgment
         goes where it matters: patient care and retention.
       </p>
       <p>
@@ -501,11 +487,18 @@ const faqSchema = {
 
       <h2>How Much Does Nurse Scheduling Software Cost for a Small Hospital?</h2>
       <p>
-        Most SaaS nurse scheduling platforms price per nurse per month, usually in the $2 to $8 range. For a critical
-        access hospital running 25 to 40 nurses, that lands between roughly $600 and $3,800 a year in license fees
-        alone, before setup, training, or the IT time to integrate it. Enterprise platforms add implementation fees that
-        often exceed the annual license for a hospital this size. SimpleScheduleAI prices differently: a flat monthly
-        fee per facility, not per nurse, with no setup fee. See our <a href="/pricing">flat monthly pricing</a>.
+        Scheduling platforms that publish a price mostly charge per user per month, roughly $2 to $9 depending on the
+        vendor and plan. Most hospital platforms publish no price and quote each hospital. For a critical access
+        hospital running 25 to 40 nurses, the published rates land between roughly $600 and $4,300 a year in license
+        fees alone, before setup, training, or the IT time to integrate it. Enterprise platforms add implementation fees
+        that often exceed the annual license for a hospital this size.
+      </p>
+      <p>
+        SimpleScheduleAI offers both models. The software is $10 per user per month, or $100 per user per year. Every
+        nurse on the active roster is a user, per diem included, and managers are free. That is above the typical
+        per-user range, so weigh it on what the price includes: the 23 rule checks, the ranked callout list, the nurse
+        portal and the guided setup. The service is one flat monthly fee per hospital, set by roster size. Neither has a
+        setup fee. See <a href="/product">software pricing</a> and <a href="/pricing">service pricing</a>.
       </p>
       <p>
         License price is the wrong number to anchor on. The real cost at a CAH is the nurse manager's time. A manager
@@ -605,22 +598,22 @@ const faqSchema = {
 
       <h2>AI-Native Scheduling Service vs Software License: Which Fits a CAH?</h2>
       <p>
-        A software license hands the hospital a tool and expects someone on staff to run it: configure the rules,
-        maintain the roster, troubleshoot, and own the output. That model assumes a scheduling administrator or an IT
-        contact. Most critical access hospitals have neither. The license sits underused, and the nurse manager goes
-        back to the spreadsheet.
+        A software license hands the hospital a tool and expects someone on staff to run it: keep the rules current,
+        maintain the roster, build each schedule, and own the output. That works when someone has the time to do it.
+        When nobody does, the license sits underused and the nurse manager goes back to the spreadsheet.
       </p>
       <p>
-        An AI-native nurse scheduling service inverts that. The vendor configures the rules, maintains the roster, and
-        delivers the finished schedule each cycle. The nurse manager reviews and approves rather than builds. For a
-        hospital with no HR team and limited IT, the service model removes the exact bottleneck that kills software
-        adoption at small sites. SimpleScheduleAI runs as an AI-native nurse scheduling service for this reason: the
-        constraint at a CAH is staff time to operate software, not access to software.
+        A service moves that work to the vendor. The vendor keeps the rules and the roster current and delivers the
+        finished schedule each cycle. The nurse manager reviews and approves rather than builds. For a hospital with no
+        HR team and limited IT, that removes the bottleneck that stops software being used at small sites.
       </p>
       <p>
-        The practical test is simple. If the schedule still depends on one person staying late to make the software
-        work, the hospital bought a tool, not a solution. If the schedule arrives finished and the manager's job is
-        clinical judgment rather than data entry, the model fits the critical access context.
+        The practical test is who will do the weekly work. If your nurse manager or a scheduler has time each week to
+        run the cycle, software fits, and the <a href="/product">SimpleScheduleAI software</a> starts with a guided setup
+        session so your unit rules are right from the first schedule. If nobody has that time, the <a
+          href="/how-it-works">SimpleScheduleAI service</a
+        > fits better: the schedule arrives built and checked, and the manager's job is clinical judgment rather than data
+        entry.
       </p>
 
       <h2>Nurse Scheduling Software Articles and Guides</h2>
@@ -678,60 +671,21 @@ const faqSchema = {
     </div>
   </section>
 
-  <FAQs
-    title="Nurse Scheduling Software: Common Questions"
-    items={[
-      {
-        title: 'What is nurse scheduling software?',
-        description:
-          'Nurse scheduling software replaces the manual spreadsheet rebuild with a draft schedule that factors in qualifications, overtime rules, shift preferences, and compliance rules. When someone calls out, it ranks qualified replacements.',
-      },
-      {
-        title: "What's the best nurse scheduling software for small hospitals?",
-        description:
-          'It depends on size and staffing. Large systems with IT teams typically run enterprise platforms like UKG or symplr Smart Square. Hospitals that want to run self-serve nursing scheduling themselves look at ShiftWizard or NurseGrid. For a critical access hospital with limited IT, SimpleScheduleAI is purpose-built: an AI-native scheduling service with Excel onboarding in 3 to 5 business days, flat monthly pricing, and no integration required.',
-      },
-      {
-        title: 'How does nurse scheduling software reduce overtime?',
-        description:
-          'By distributing shifts equitably, flagging hours over 40 a week before schedules publish, and offering a cost-optimized option when it saves money. The biggest savings come from catching scheduled overtime before the schedule posts.',
-      },
-      {
-        title: 'Can nurse scheduling software handle last-minute callouts?',
-        description:
-          'Yes. When a nurse calls out, scheduling software generates a ranked replacement list from available qualified staff, factoring in overtime status, certifications, and fairness. With SimpleScheduleAI, you log the callout with us and get up to 3 eligible replacements within 1 hour in business hours and 3 hours after hours, with agency listed last. A person makes the call.',
-      },
-      {
-        title: 'How long does it take to implement nurse scheduling software?',
-        description:
-          'Enterprise platforms take weeks or months. SimpleScheduleAI onboards critical access hospitals in 3 to 5 business days via Excel roster upload; no IT integration or EHR connection required.',
-      },
-      {
-        title: 'Is there a nurse scheduling app for small hospitals?',
-        description:
-          'Most nurse scheduling apps are built for phone-based shift swapping, not for building a compliant hospital schedule. A small hospital needs a nurse scheduler that handles certifications, the 40-hour weekly FLSA overtime threshold, and ranked callout coverage. SimpleScheduleAI delivers that as an AI-native nurse scheduling service: the nurse manager reviews a finished schedule instead of operating an app.',
-      },
-      {
-        title: 'Can nurses pick their own shifts with scheduling software?',
-        description:
-          'Some tools offer self-scheduling, where nurses claim open shifts from a shared calendar. At a small hospital, self-scheduling still needs a manager to enforce certifications, overtime limits, and coverage gaps. SimpleScheduleAI keeps the nurse manager in control: the AI builds a rule-checked draft and the manager approves it, instead of policing an open board.',
-      },
-    ]}
-  />
+  <FAQs title="Nurse Scheduling Software: Common Questions" items={faqItems} />
 
   <CallToAction
     title="See Nurse Scheduling Software in Action"
-    subtitle="AI-native nurse scheduling for critical access hospitals in Texas. Flat monthly pricing. No IT setup."
+    subtitle="AI-native nurse scheduling for Texas Critical Access Hospitals. Two ways to buy: the service at a flat monthly price, or the software at $10 per user per month."
     actions={[
       {
         variant: 'primary',
         text: 'Get your first schedule',
-        href: '/contact',
+        href: '/contact?offer=service',
       },
       {
         variant: 'secondary',
-        text: 'Try the interactive demo',
-        href: '/simulator',
+        text: 'See the software',
+        href: '/product',
       },
       {
         variant: 'secondary',

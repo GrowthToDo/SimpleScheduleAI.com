@@ -36,7 +36,7 @@ const articleSchema = {
     logo: { '@type': 'ImageObject', url: 'https://simplescheduleai.com/icon-512.png' },
   },
   datePublished: '2026-03-31T00:00:00Z',
-  dateModified: '2026-12-22T00:00:00Z',
+  dateModified: '2026-12-30T00:00:00Z',
 };
 
 const faqs = [
@@ -48,12 +48,12 @@ const faqs = [
   {
     title: 'How do CAHs handle nurse callouts without a large float pool?',
     description:
-      'Most CAHs rely on manual phone trees when a nurse calls out, a process that often ends in overtime or uncovered shifts. With SimpleScheduleAI, you log the callout and get a ranked list of up to 3 eligible replacements, with reasons, within 1 hour in business hours and 3 hours after hours. A person still makes the call.',
+      'Most CAHs rely on manual phone trees when a nurse calls out, a process that often ends in overtime or uncovered shifts. With the SimpleScheduleAI service, you log the callout and get a ranked list of up to 3 eligible replacements, with reasons, within 1 hour in business hours and 3 hours after hours. A person still makes the call.',
   },
   {
     title: 'What is the best scheduling software for a 25-bed hospital?',
     description:
-      'SimpleScheduleAI is purpose-built for CAHs: no IT integration required, 3 to 5 business days of onboarding via Excel upload, 23 scheduling rules checked, a ranked callout replacement list, and a fairness schedule with a cheaper option when there is a real one.',
+      'SimpleScheduleAI is purpose-built for CAHs: no IT integration required, 23 scheduling rules checked, a ranked callout replacement list, and a fairness schedule with a cheaper option when there is a real one. It is sold two ways. The service, where our team builds and checks each schedule, onboards in 3 to 5 business days from an Excel upload. The software, where your nurse manager runs the weekly cycle, goes live in about four weeks after a guided setup session.',
   },
   {
     title: 'How much time do nurse managers spend on scheduling?',
@@ -63,7 +63,7 @@ const faqs = [
   {
     title: 'Can scheduling software help with Texas nursing compliance?',
     description:
-      'Yes. Scheduling software can flag hours over 40 a week and keep a log of schedule changes with the time of each one. SimpleScheduleAI sends you that change record on request; it does not produce CMS-formatted documents.',
+      'Yes. Scheduling software can flag hours over 40 a week and keep a log of schedule changes with the time of each one. The SimpleScheduleAI service sends you that change record on request, and the software lets you export it. Neither produces CMS-formatted documents.',
   },
   {
     title: 'How does AI scheduling work for small hospitals?',
@@ -105,7 +105,7 @@ const breadcrumbSchema = {
     title="Critical Access Hospital Scheduling: The Complete Guide"
     subtitle="How rural hospitals with 25 or fewer beds manage nurse shifts, callout coverage, and compliance without an IT department or a large HR team."
     actions={[
-      { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
+      { text: 'Get your first schedule', href: '/contact?offer=service', variant: 'primary' },
       { text: 'Book a call with our team', href: 'https://cal.com/gautham-8bdvdx/30min', variant: 'secondary' },
     ]}
   />
@@ -115,7 +115,7 @@ const breadcrumbSchema = {
       <p class="not-prose text-sm text-muted dark:text-slate-400 mb-8">
         By <a href="/about/pradeep-pandey" class="text-muted dark:text-slate-300 underline decoration-dotted"
           >Pradeep Pandey</a
-        > · Published March 31, 2026 · Updated December 22, 2026
+        > · Published March 31, 2026 · Updated December 30, 2026
       </p>
 
       <div class="not-prose mb-10 border-l-2 border-primary/60 pl-5">
@@ -124,8 +124,8 @@ const breadcrumbSchema = {
           Critical Access Hospital scheduling is nurse rostering at federally designated rural hospitals of 25 beds or
           fewer, governed by the CMS Conditions of Participation, Texas hospital licensing rules, and the 40-hour weekly
           FLSA overtime threshold. SimpleScheduleAI is an AI-native nurse scheduling service built specifically for
-          Texas Critical Access Hospitals where one nurse manager runs scheduling on top of clinical shifts, with
-          limited IT to operate a self-serve platform.
+          Texas Critical Access Hospitals where one nurse manager runs scheduling on top of clinical shifts. It is also
+          sold as self-serve software for CAHs that want to run scheduling in-house.
         </p>
       </div>
 
@@ -378,10 +378,10 @@ const breadcrumbSchema = {
 
       <h2>How Does SimpleScheduleAI Handle Critical Access Hospital Scheduling?</h2>
       <p>
-        SimpleScheduleAI is an AI-native nurse scheduling service, not a software license. You send your nurse roster in
-        Excel and we configure your shift rules and staffing numbers. Each cycle you get a schedule that puts fairness
-        first, plus a cheaper option only when it saves at least $50 without covering less. If that option would take
-        hours from a nurse under contract, it names the nurse, and using it needs a written reason.
+        As a service, SimpleScheduleAI works like this. You send your nurse roster in Excel and we configure your shift
+        rules and staffing numbers. Each cycle you get a schedule that puts fairness first, plus a cheaper option only
+        when it saves at least $50 without covering less. If that option would take hours from a nurse under contract,
+        it names the nurse, and using it needs a written reason.
       </p>
       <p>
         The schedule staffs RN, LVN and CNA numbers from your census level, on 12-hour day and night shifts. Weekends,
@@ -400,6 +400,11 @@ const breadcrumbSchema = {
       <p>
         <strong>Not right for:</strong> Hospitals with more than 50 beds, those needing deep EHR integration, or units that
         run 8-hour or mixed shift patterns. SimpleScheduleAI is purpose-built for the critical access context.
+      </p>
+      <p>
+        <strong>Have someone with time to run scheduling?</strong> The <a href="/product">SimpleScheduleAI software</a> uses
+        the same engine. We map your unit rules with the nurse manager in a guided setup session, you go live in about four
+        weeks, and the manager runs the weekly cycle from there, at $10 per user per month.
       </p>
 
       <h2>Worked Example: Staffing Math for a 25-Bed CAH on 12-Hour Shifts</h2>
@@ -679,12 +684,12 @@ const breadcrumbSchema = {
 
   <CallToAction
     title="Ready to Fix Scheduling at Your Critical Access Hospital?"
-    subtitle="AI-native nurse scheduling. Flat monthly pricing. No IT setup."
+    subtitle="AI-native nurse scheduling service. Flat monthly pricing, with no installation and no integration project."
     actions={[
       {
         variant: 'primary',
         text: 'Get your first schedule',
-        href: '/contact',
+        href: '/contact?offer=service',
       },
       {
         variant: 'secondary',
@@ -693,8 +698,8 @@ const breadcrumbSchema = {
       },
       {
         variant: 'secondary',
-        text: 'How It Works',
-        href: '/how-it-works',
+        text: 'See the software',
+        href: '/product',
       },
     ]}
   />
