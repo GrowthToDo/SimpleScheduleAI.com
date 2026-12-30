@@ -66,3 +66,8 @@ places).
 Checks: check-blog posts 0 failures (word-count WARNs on two posts tipped over their range by the
 11 words, nothing else new), articles 0 failures, build 318 pages, smoke-routes pass, localhost
 eyeball of the CTA box and the cost paragraph.
+
+## Indexing (2026-12-30, founder go)
+
+IndexNow: all 169 live sitemap URLs, HTTP 200. Search Console: sitemap-index.xml and sitemap-0.xml
+resubmitted (pending processing). The 28-day read starts from this date.
