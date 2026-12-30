@@ -211,7 +211,7 @@ const UNCLEAR_REFERENT_OPENERS = [
 
 // Sentence-level unclear referents (WARN). Added 2026-10-26. The paragraph
 // check above only reads paragraph OPENERS and caps at 5, so the founder kept
-// finding vague pronouns mid-paragraph (theme T16, sharpened 2026-10-20; then
+// finding vague pronouns mid-paragraph (theme C4, was T16, sharpened 2026-10-20; then
 // again on a live article 2026-10-26: "By October 23, one of them had a signed
 // contract" should have named "those 28 applications"). Two shapes:
 //   (a) a sentence that opens on a bare pronoun or a demonstrative with no noun
@@ -771,7 +771,7 @@ function check(file) {
   // on "five years" inside item 2 and on numbers buried mid-list; this version
   // produces ZERO hits across all 133 live files and one hit on the pre-fix post.
   //
-  // What it CANNOT catch, and why theme T25 exists: the same post repeated the
+  // What it CANNOT catch, and why theme C12 (was T25) exists: the same post repeated the
   // error in an FAQ answer ("Only in the three situations above") where no list
   // follows, so the count has nothing to be checked against. A stated count that
   // refers backwards is still a human read.
@@ -1146,7 +1146,7 @@ function check(file) {
         const why = sentenceOpenerReferent(sentence);
         if (!why) return;
         // Order hits by how often the shape is the founder's defect: plural
-        // pronouns pointing back at a list (T16) first, then this/that.
+        // pronouns pointing back at a list (theme C4) first, then this/that.
         const opener = (why.match(/"([A-Za-z]+)/) || [])[1]?.toLowerCase();
         const tier = /^(this|that)$/.test(opener) ? 2 : 1;
         hits.push({ tier, why: `sentence ${why}`, lineNo, snippet });
