@@ -1,18 +1,18 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
      Content is VERBATIM from the original; the router skill says when to load this file.
-     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
+     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs - the gate is
      the authority, this file explains the intent.
-     Edited 2026-12-30 (two-offer model): 5.1 and 5.2 rewritten, 5.2b added, logo,
-     email and callout FAQ corrected; not verbatim. -->
+     Edited 2026-12-30 (two-offer model): 5.1 and 5.2 rewritten and 5.2b added; not
+     verbatim. Logo, offer eligibility and FAQ examples aligned with the launch sources. -->
 
 # Structured data (JSON-LD schema patterns)
 
-## PART 5 — STRUCTURED DATA (JSON-LD SCHEMA)
+## PART 5 - STRUCTURED DATA (JSON-LD SCHEMA)
 
-Blog and article schema is auto-injected (Article + BreadcrumbList + conditional FAQPage). Never hand-add or stack JSON-LD in posts. Examples are reference material for auditing existing page markup. Check the actual layout and page before proposing changes.
+Blog and article schema is auto-injected (Article + BreadcrumbList + conditional FAQPage). Never hand-add or stack JSON-LD in posts. The examples explain the existing page-level schema; use actual source markup and the current registry when reviewing it. Do not add duplicate records.
 Validate at: https://search.google.com/test/rich-results
 
-### 5.1 Organization Schema (Global — every page)
+### 5.1 Organization Schema (Global - every page)
 
 Brand-level (2026-12-30): the description names the company and both offers, and
 `makesOffer` points at each offer's own markup. One Organization only; no invented
@@ -41,17 +41,14 @@ ratings. Add a listing to `sameAs` only after that listing is fixed.
       "url": "https://simplescheduleai.com/product"
     }
   ],
+  "areaServed": { "@type": "Country", "name": "United States" },
   "foundingDate": "2024",
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer support",
     "email": "support@simplescheduleai.com"
   },
-  "sameAs": [
-    "https://www.linkedin.com/company/simplescheduleai",
-    "https://www.crunchbase.com/organization/simplescheduleai",
-    "https://www.g2.com/sellers/simple-schedule-ai"
-  ]
+  "sameAs": ["https://www.linkedin.com/company/simplescheduleai", "https://www.crunchbase.com/organization/simplescheduleai", "https://www.g2.com/sellers/simple-schedule-ai"]
 }
 ```
 
@@ -73,7 +70,7 @@ monthly and annual, never a price range. Prices and terms come from the facts do
   "applicationSubCategory": "Healthcare Scheduling Software",
   "operatingSystem": "Web",
   "url": "https://simplescheduleai.com/product",
-  "description": "AI-native nurse scheduling software that a hospital's own team runs.",
+  "description": "AI-native nurse scheduling software that a hospital's own team runs. 30-day free trial, counted from go-live. No card needed.",
   "audience": {
     "@type": "Audience",
     "audienceType": "Nurse Managers, Directors of Nursing, CAH Administrators"
@@ -92,7 +89,7 @@ monthly and annual, never a price range. Prices and terms come from the facts do
       "name": "Monthly plan",
       "price": "10",
       "priceCurrency": "USD",
-      "description": "Every nurse on the active roster is a user; managers are free.",
+      "description": "Every nurse on the active roster is a user, including per diem nurses; managers are free.",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
         "price": "10",
@@ -105,7 +102,7 @@ monthly and annual, never a price range. Prices and terms come from the facts do
       "name": "Annual plan",
       "price": "100",
       "priceCurrency": "USD",
-      "description": "Every nurse on the active roster is a user; managers are free.",
+      "description": "Every nurse on the active roster is a user, including per diem nurses; managers are free.",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
         "price": "100",
@@ -120,10 +117,7 @@ monthly and annual, never a price range. Prices and terms come from the facts do
 ### 5.2b Service Schema (/pricing)
 
 The service keeps a Service record on /pricing (never a SoftwareApplication). Flat
-price per hospital by roster size; never "per nurse". `areaServed`: the Organization says
-"United States" (Texas is our focus, not a limit, founder 2026-12-30), while the service
-records on /, /how-it-works and /pricing keep `State: Texas`, because the service's staffing
-rules are built for Texas (see the comment in `src/layouts/Layout.astro`).
+price per hospital by roster size; never "per nurse". The Organization has `areaServed` United States. The Service records on `/`, `/how-it-works` and `/pricing` intentionally retain `State: Texas` because the built-in staffing rules are for Texas. Texas is the focus, not an eligibility limit; other states are welcome, but their staffing laws are not built in. Match the actual page markup; do not change it merely to match an example.
 
 ```json
 {
@@ -131,7 +125,7 @@ rules are built for Texas (see the comment in `src/layouts/Layout.astro`).
   "@type": "Service",
   "@id": "https://simplescheduleai.com/pricing#service",
   "name": "SimpleScheduleAI AI-Native Nurse Scheduling Service",
-  "description": "AI-native nurse scheduling service for Texas Critical Access Hospitals. Flat monthly price per hospital by roster size.",
+  "description": "AI-native nurse scheduling service focused on Texas Critical Access Hospitals. Other states are welcome. One monthly price per hospital: $1,000 up to 20 nurses, $1,500 for 21 to 40. 30-day free pilot, counted from the first schedule. No card, no contract.",
   "provider": { "@id": "https://simplescheduleai.com/#organization" },
   "serviceType": "Nurse Scheduling",
   "areaServed": { "@type": "State", "name": "Texas" },
@@ -159,6 +153,8 @@ rules are built for Texas (see the comment in `src/layouts/Layout.astro`).
 
 ### 5.4 FAQPage Schema (FAQ sections on product/home pages)
 
+Match each answer to the actual visible FAQ on that page. The example below is service-only; do not copy it to /product. For software use the approved registry callout wording and the hospital's own manager-operated workflow. Service and software free starts must never be mixed. Use the facts dossier and live markup; no manual blog schema.
+
 ```json
 {
   "@context": "https://schema.org",
@@ -169,7 +165,7 @@ rules are built for Texas (see the comment in `src/layouts/Layout.astro`).
       "name": "How does SimpleScheduleAI handle last-minute nurse callouts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When a nurse calls out, the hospital tells our team, and we send a ranked shortlist of available, qualified nurses, checked against overtime and fairness rules. The nurse manager chooses who to call. In the software at /product, the manager logs the callout and the app ranks the shortlist."
+        "text": "For the service, log the callout with us. Our scheduling team checks a ranked list of up to three eligible replacements and sends it within one hour in business hours or three hours after hours. The hospital manager chooses and contacts the nurse; we update and return the schedule after confirmation."
       }
     }
   ]

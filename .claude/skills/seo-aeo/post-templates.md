@@ -1,13 +1,16 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
-     Content was VERBATIM from the original (some lines edited 2026-12-30 for the two-offer model; git log has the diff); the router skill says when to load this file.
-     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
+     Adapted from the shared reference; the router skill says when to load this file.
+     Shared source for Claude and Codex since 2026-12-30 (Codex reads it via .agents/skills/seo-aeo/SKILL.md).
+     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs - the gate is
      the authority, this file explains the intent. -->
 
 # Post templates (BOFU listicle, MOFU explainer, FAQ blocks)
 
+Before drafting, use the shared `docs/seo/blog-post-template.mdx` and positioning registry. Pick one main offer (service by default); use a labelled comparison block for both where appropriate. Every post's CTA box contains the exact main-offer free-start phrase: 30-day free pilot (service, from first schedule) or 30-day free trial (software, from go-live). No card for either, no contract for the service. Use a single primary button to the matching offer and a booking link inside the same box. Before editing a live post, check `docs/seo/change-log/` for an active measurement hold. Never revive the pilot application page. Use the registry's cross-offer line only where allowed.
+
 ## Key Takeaways
 
-[5–6 specific, actionable bullets — placed BEFORE the TOC, not in TOC]
+[5 to 6 specific, actionable bullets - placed BEFORE the TOC, not in TOC]
 
 ## Table of Contents
 
@@ -23,15 +26,15 @@
 
 ## How to Evaluate [Category]
 
-[Framework section: 3 criteria a buyer should judge by. Pick honest criteria, not ones chosen because we win them]
+[Framework section: 5 to 7 honest evaluation criteria; not a stacked comparison]
 
 ## Quick Comparison: All [N] Platforms
 
 [Intro line: "Here is how all N platforms compare before we go deeper:"]
 
-[HTML comparison table — wrap in <div class="not-prose overflow-x-auto"> to prevent column cutoff]
+[HTML comparison table - wrap in <div class="not-prose overflow-x-auto"> to prevent column cutoff]
 [Columns: Platform | Best For | [Key Criterion 1] | [Key Criterion 2] | Setup Time | Cost/Month]
-[Add "Best For" as second column — this is missing from most tables and adds scannability]
+[Add "Best For" as second column - this is missing from most tables and adds scannability]
 
 ## The [N] Best Options, Reviewed
 
@@ -39,7 +42,7 @@
 
 <img src="/images/blog/[post-slug]/[toolname].png" alt="[Tool Name] scheduling software interface" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-[2–3 paragraph description of the tool]
+[2 to 3 paragraph description of the tool]
 
 **Best for:** [one-line ideal use case]
 
@@ -54,11 +57,11 @@
 - [limitation 1]
 - [limitation 2]
 
-**Verdict:** [2-sentence wrap-up — when to choose this, when not to]
+**Verdict:** [2-sentence wrap-up - when to choose this, when not to]
 
 **Cost:** [Pricing or "Pricing not listed on website. Contact for a quote."]
 
-[Repeat for all tools — NO --- between tools]
+[Repeat for all tools - NO --- between tools]
 
 ## Which Is Right for Your Hospital?
 
@@ -67,21 +70,21 @@
 
 ## How SimpleScheduleAI Fits in This Landscape
 
-[Natural product mention, 100–150 words. Acknowledge one limitation honestly.]
+[Natural main-offer mention, 100 to 150 words. Acknowledge one limitation honestly. For a buyer comparing both ways to buy, name each in its own labelled row or block.]
 
 ## What to Do This Week
 
-1. [Concrete action step — references SimpleScheduleAI or a diagnostic task]
+1. [Concrete action step - references SimpleScheduleAI or a diagnostic task]
 2. [Concrete action step]
-3. [Concrete action step — references SimpleScheduleAI]
+3. [Concrete action step - references SimpleScheduleAI]
 4. [Concrete action step]
-5. [Concrete action step — references SimpleScheduleAI]
+5. [Concrete action step - references SimpleScheduleAI]
 
-[Styled CTA card: not-prose div with blue background, headline, subtext, button]
+[Styled CTA card: not-prose div with blue background, headline, applicable 30-day free pilot or 30-day free trial line, one primary button and book-a-call text link]
 
 ## Frequently Asked Questions
 
-[4–5 FAQs — must include competitor comparison queries, e.g.:]
+[4 to 5 FAQs - must include competitor comparison queries, e.g.:]
 
 - "Is [Competitor A] or [Competitor B] better for a small hospital?"
 - "Does [Generic Tool] work for hospital nurse scheduling?"
@@ -95,7 +98,7 @@
 ```markdown
 ## Key Takeaways
 
-[5 bullets — placed BEFORE TOC]
+[5 bullets - placed BEFORE TOC]
 
 ## Table of Contents
 
@@ -106,44 +109,44 @@
 
 ## The Problem: [State the pain point clearly]
 
-[200–300 words. Real data/sources.]
+[200 to 300 words. Real data/sources.]
 
 [DIAGRAM 1: process or pain-point visual]
 
 ## [Question H2]
 
-[40–70 word direct answer capsule]
-[120–180 word deeper explanation]
+[40 to 70 word direct answer capsule]
+[120 to 180 word deeper explanation]
 
 ## [Second Question H2]
 
-[40–70 word capsule]
-[120–180 word explanation]
+[40 to 70 word capsule]
+[120 to 180 word explanation]
 
 [DIAGRAM 2: comparison or flow diagram]
 
 ## [Third Question H2]
 
-[40–70 word capsule]
-[120–180 word explanation]
+[40 to 70 word capsule]
+[120 to 180 word explanation]
 
 ## How SimpleScheduleAI Helps
 
-[Natural product mention. Acknowledge one limitation honestly.]
+[Natural service mention unless the brief selects software. Acknowledge one limitation honestly; do not remove a sanctioned service section on an instruction to remove app claims.]
 
 [DIAGRAM 3: summary or decision diagram]
 
-[Styled CTA card]
+[Styled CTA card: applicable 30-day free pilot or 30-day free trial line, one primary button and book-a-call text link]
 
 ## Frequently Asked Questions
 
-[3–5 FAQs with FAQPage schema]
+[3 to 5 FAQs with FAQPage schema]
 ```
 
 **Diagram rules:**
 
 - Minimum 3 SVG diagrams for BOFU/how-to, minimum 1 for MOFU/glossary.
-- No blank lines inside SVG blocks — MDX parser ends HTML blocks at blank lines.
+- No blank lines inside SVG blocks - MDX parser ends HTML blocks at blank lines.
 - All SVG comments use `<!-- comment -->` not `{/* */}` in .md files.
 - Every SVG must have `role="img"` and `aria-label` attributes.
 
@@ -162,14 +165,14 @@ have high GEO citation value because AI systems prioritize canonical definitions
 
 **Structure:**
 
-- Length: 600–800 words
+- Length: 600 to 800 words
 - H1: "What Is [Term]? A Guide for Hospital Administrators" (contains keyword)
-- First paragraph: self-contained 40–70 word definition (AI extracts this directly)
-- H2: "How [Term] Works in a Critical Access Hospital" — CAH-specific angle
-- H2: "How [Term] Differs from [Related Term]" — contrast for clarity
-- H2: "Why [Term] Matters for Nurse Managers" — operational relevance
+- First paragraph: self-contained 40 to 70 word definition (AI extracts this directly)
+- H2: "How [Term] Works in a Critical Access Hospital" - CAH-specific angle
+- H2: "How [Term] Differs from [Related Term]" - contrast for clarity
+- H2: "Why [Term] Matters for Nurse Managers" - operational relevance
 - FAQ section: 3 questions with FAQPage schema
-- CTA: link to the most relevant pillar hub page
+- CTA: link to the most relevant pillar hub page; shared CTA box uses the main offer's current free-start wording.
 
 **Schema:** FAQPage + BlogPosting (auto-applied). Add `DefinedTerm` if the post
 is the canonical definition page for a term.
@@ -180,9 +183,9 @@ URL since they use the same BlogPosting schema pipeline.
 
 ### 7.5 BOFU Article Templates (High Conversion Priority)
 
-**"Best X software" variations** — each needs a distinct audience angle and comparison set. Not thin rewrites.
+**"Best X software" variations** - each needs a distinct audience angle and comparison set. Not thin rewrites.
 
-Target titles (write all of these):
+Illustrative titles (check the current content plan, existing URL and measurement hold before writing):
 
 - Best nurse scheduling software (2026)
 - Best healthcare staff scheduling software
@@ -191,29 +194,29 @@ Target titles (write all of these):
 - Best nurse scheduling software for rural hospitals
 - Best scheduling software for 25-bed hospitals
 
-**"How to" tutorials** — step-by-step content, featured snippet targets:
+**"How to" tutorials** - step-by-step content, featured snippet targets:
 
 - How to schedule nurses for a 25-bed hospital
 - How to reduce nurse overtime in a critical access hospital
 - How to handle nurse callouts without an agency
 - How to build a fair nurse rotation schedule
 
-**Word count:** BOFU best-of posts: 3,000–5,000 words. How-to tutorials: 2,000–3,000 words.
+**Word count:** BOFU best-of posts: 3,000 to 5,000 words. How-to tutorials: 2,000 to 3,000 words.
 
 **Differentiation rule:** Each "best X" variation must cover different pain points, different buyer persona, and a different subset of competitors in the comparison table. Do not recycle the same comparison across variations.
 
 ### 7.6 Interactive Tools Page Pattern
 
-Use for tools at `/tools/[name]`. Ungated — SEO and link magnet, not lead capture.
+Use for tools at `/tools/[name]`. Ungated - SEO and link magnet, not lead capture.
 
 **Page structure:**
 
 1. H1 with primary keyword (e.g., "Free Nurse Schedule Generator for Hospitals")
 2. 150-word explainer: what the tool does, who it's for, why it's free
 3. The interactive tool itself (Astro island with `client:load`)
-4. H2: "How to Use the [Tool Name]" — 400 words, step-by-step
-5. 3–5 FAQ with FAQPage schema
-6. CTA block → `/pricing` or `/how-it-works`
+4. H2: "How to Use the [Tool Name]" - 400 words, step-by-step
+5. 3 to 5 FAQ with FAQPage schema
+6. CTA block: `/pricing` or `/how-it-works` for service, `/product` for software; use the appropriate free start.
 
 **Schema:** Auto-injected (Article + BreadcrumbList + conditional FAQPage). Do
 not hand-add HowTo or stack JSON-LD.
@@ -234,7 +237,7 @@ immediately after the third H2 section:
 ```html
 <div class="my-8 rounded-lg border border-blue-200 bg-blue-50 dark:bg-blue-900/20 p-6">
   <p class="font-semibold text-blue-900 dark:text-blue-100">Free template</p>
-  <p class="mt-1 text-blue-800 dark:text-blue-200">[Template name] — [value prop].</p>
+  <p class="mt-1 text-blue-800 dark:text-blue-200">[Template name] - [value prop].</p>
   <a href="/resources/[template-slug]" class="mt-3 inline-block font-medium text-blue-700 dark:text-blue-300 underline">
     Download free →
   </a>
@@ -242,7 +245,7 @@ immediately after the third H2 section:
 ```
 
 Only add this block to posts that have a companion template. Do not add it to
-posts without a template — it will look broken.
+posts without a template - it will look broken.
 
 ### 7.7 Buyer Stage Framework
 
@@ -253,11 +256,11 @@ the tone, CTA, and publish priority.
 | ----------------- | --------------------------------------------- | ---------------------- | ------------------------------------- |
 | **Awareness**     | "I have a problem I'm starting to understand" | Educate, build trust   | "Learn how it works" → /how-it-works  |
 | **Consideration** | "I'm evaluating solutions"                    | Differentiate, compare | "See the ROI" → /roi or /how-it-works |
-| **Decision**      | "I'm ready to try something"                  | Remove friction        | "See pricing" → /pricing              |
+| **Decision**      | "I'm ready to try something"                  | Remove friction        | Service: See pricing, /pricing; software: See software, /product |
 
 **Publish order rule:** On a new domain, publish Awareness content first to
 build topical breadth. Then Consideration. Then Decision. Never lead a new
-site with Decision-only content — it has no topical authority to stand on.
+site with Decision-only content - it has no topical authority to stand on.
 
 **Signs a post is Awareness:** title contains "what is", "how to", "guide",
 "best practices", "challenges", explainer language.

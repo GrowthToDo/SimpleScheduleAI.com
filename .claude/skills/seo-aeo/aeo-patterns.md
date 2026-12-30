@@ -1,11 +1,12 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
-     Content was VERBATIM from the original (some lines edited 2026-12-30 for the two-offer model; git log has the diff); the router skill says when to load this file.
-     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
+     Adapted from the shared reference; the router skill says when to load this file.
+     Shared source for Claude and Codex since 2026-12-30 (Codex reads it via .agents/skills/seo-aeo/SKILL.md).
+     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs - the gate is
      the authority, this file explains the intent. -->
 
 # AEO content patterns (capsule technique + 2026 standards)
 
-## PART 4 — AEO CONTENT PATTERNS
+## PART 4 - AEO CONTENT PATTERNS
 
 ### 4.1 The Content Capsule Technique (Primary AEO Method)
 
@@ -14,16 +15,16 @@ This is the single highest-impact AEO writing pattern. Apply to EVERY H2 and H3.
 **The formula:**
 
 ```
-[H2/H3 — phrased as a conversational question matching search intent]
-[40–70 word direct, declarative answer — the "capsule"]
-[Deeper explanation: 120–180 words for ChatGPT citation boost]
+[H2/H3 - phrased as a conversational question matching search intent]
+[40 to 70 word direct, declarative answer - the "capsule"]
+[Deeper explanation: 120 to 180 words for ChatGPT citation boost]
 ```
 
-**The capsule (40–70 word block) must:**
+**The capsule (40 to 70 word block) must:**
 
-- Start IMMEDIATELY under the question heading — zero preamble
+- Start IMMEDIATELY under the question heading - zero preamble
 - Be a direct, declarative answer in plain language
-- Be self-contained — make sense if extracted and read in isolation
+- Be self-contained - make sense if extracted and read in isolation
 - Not begin with "I", the company name, or "This article..."
 - Contain at least one verifiable, specific fact
 
@@ -43,7 +44,7 @@ equitably across staff, preventing any single nurse from repeatedly
 drawing overnight or weekend assignments. Algorithms flag fatigue risk
 before publishing the schedule. Optimized scheduling reduces reported
 burnout symptoms by up to 23% within six months of implementation.]
-[Deeper explanation: 120–180 words follows...]
+[Deeper explanation: 120 to 180 words follows...]
 ```
 
 ### 4.2 Question Heading Templates
@@ -55,7 +56,7 @@ H2: What is AI-assisted nurse scheduling?
 H2: How does SimpleScheduleAI work for critical access hospitals?
 H2: How much time can nurse managers save per week?
 H2: How does SimpleScheduleAI handle last-minute callouts?
-H2: Is SimpleScheduleAI compliant with Texas nurse staffing regulations?
+H2: Which scheduling rules does SimpleScheduleAI check?
 ```
 
 **Blog posts / Educational content:**
@@ -63,7 +64,7 @@ H2: Is SimpleScheduleAI compliant with Texas nurse staffing regulations?
 ```
 H2: What are the staffing requirements for critical access hospitals?
 H2: How do small hospitals handle nurse callouts without agency staff?
-H2: What causes nurse burnout in 25-bed hospitals — and how do you prevent it?
+H2: What causes nurse burnout in 25-bed hospitals - and how do you prevent it?
 H2: What is the true cost of nurse overtime in a critical access hospital?
 ```
 
@@ -72,13 +73,13 @@ H2: What is the true cost of nurse overtime in a critical access hospital?
 Add to every high-intent page (homepage, product, pricing).
 Mark with FAQPage schema (see Part 5.4).
 
-**Mandatory FAQs for SimpleScheduleAI pages:**
+**FAQ ideas for SimpleScheduleAI offer pages:** Answer for the named offer, using the registry and facts dossier. Include the applicable 30-day free pilot or 30-day free trial and its start point when relevant. Do not promise automated nurse contact or legal compliance.
 
 1. How does SimpleScheduleAI handle last-minute nurse callouts?
-2. Is SimpleScheduleAI compliant with Texas and federal nurse staffing regulations?
+2. Which scheduling rules does this offer check, and which decisions remain with the hospital?
 3. What does implementation look like for a 25-bed hospital?
 4. How long does it take to get started?
-5. What happens if a nurse declines a shift offered through the system?
+5. What happens if an eligible replacement nurse declines when the manager contacts them?
 6. How is our patient and staff data protected?
 7. Can SimpleScheduleAI replace our existing scheduling spreadsheets?
 8. What's the ROI for a critical access hospital using SimpleScheduleAI?
@@ -95,33 +96,40 @@ AI engines extract clearly structured comparison tables reliably.
   <thead>
     <tr>
       <th>Method</th>
-      <th>Time Cost</th>
-      <th>Overtime Risk</th>
-      <th>Callout Coverage</th>
-      <th>Compliance</th>
+      <th>Who builds the schedule</th>
+      <th>Price</th>
+      <th>Callout workflow</th>
+      <th>Schedule checks</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Manual Spreadsheets</td>
-      <td>8–12 hrs/week</td>
-      <td>High</td>
-      <td>Manual calls</td>
-      <td>None</td>
+      <td>Hospital team</td>
+      <td>Depends on setup and staff time</td>
+      <td>Manager checks and calls staff</td>
+      <td>Depends on spreadsheet setup</td>
     </tr>
     <tr>
       <td>Staffing Agency</td>
-      <td>Low setup, high cost</td>
-      <td>Very High</td>
-      <td>24–48 hrs</td>
-      <td>None</td>
+      <td>Hospital team unless contracted otherwise</td>
+      <td>Ask for a quote</td>
+      <td>Agency supplies staff under its terms</td>
+      <td>Ask what checks are provided</td>
     </tr>
     <tr>
       <td><strong>SimpleScheduleAI service</strong></td>
-      <td>1 to 2 hrs/week (estimate)</td>
-      <td>Low</td>
-      <td>Ranked shortlist from our team</td>
-      <td>Audit trail + TX</td>
+      <td>AI builds; our team checks; manager approves</td>
+      <td>One price per hospital: $1,000/month up to 20 nurses; $1,500/month for 21 to 40</td>
+      <td>Our team sends eligible ranked replacements; manager calls</td>
+      <td>Schedule checks and audit trail</td>
+    </tr>
+    <tr>
+      <td><strong>SimpleScheduleAI software</strong></td>
+      <td>Hospital team runs the app; manager approves</td>
+      <td>$10 per user per month or $100 per user per year (every nurse on the active roster is a user); managers free</td>
+      <td>Manager logs callout, chooses and contacts an eligible replacement</td>
+      <td>23 automated rules: 14 safety, 9 fairness</td>
     </tr>
   </tbody>
 </table>
@@ -138,28 +146,28 @@ hyperlink to a primary source.**
 | ❌ WRONG                                         | ✅ RIGHT                                                                                                |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | "Nurse scheduling software improves efficiency"  | "Optimized nurse allocation reduces agency staffing reliance by 12% within six months [link to source]" |
-| "Overtime is a major problem in small hospitals" | "CAHs spend 18–22% of labor budgets on overtime [link to HRSA rural workforce data]"                    |
+| "Overtime is a major problem in small hospitals" | "CAHs spend 18 to 22% of labor budgets on overtime [link to HRSA rural workforce data]"                    |
 
 **Approved primary sources:**
 
-- CMS (cms.gov) — CAH regulations
-- HRSA (hrsa.gov) — rural health workforce data
-- Texas DSHS (dshs.texas.gov) — Texas nursing regulations
-- American Nurses Association (nursingworld.org) — staffing standards
-- AONL (aonl.org) — nursing leadership research
-- Flex Monitoring Team (flexmonitoring.org) — CAH-specific data
+- CMS (cms.gov) - CAH regulations
+- HRSA (hrsa.gov) - rural health workforce data
+- Texas DSHS (dshs.texas.gov) - Texas nursing regulations
+- American Nurses Association (nursingworld.org) - staffing standards
+- AONL (aonl.org) - nursing leadership research
+- Flex Monitoring Team (flexmonitoring.org) - CAH-specific data
 
 ### 4.6 ROI Data Points
 
 Embed these throughout copy, tables, and schema:
 
-- 12–18% operational efficiency improvement in Year 1
+- 12 to 18% operational efficiency improvement in Year 1
 - 12% reduction in agency staffing reliance within 6 months
-- 15–28% reduction in administrative work for nurse managers
+- 15 to 28% reduction in administrative work for nurse managers
 - Up to 30% reduction in overtime costs through predictive scheduling
 - Up to 25% reduction in appointment no-show rates via automated reminders
 
-Every number is EITHER hyperlinked to a primary source ("Research shows [metric] [link]") OR framed as a transparent, labeled illustrative assumption ("at a $50/hr loaded rate, [math] - an illustrative figure, not a customer result"). SSAI has no customers yet; never attribute metrics to customers or a cohort.
+Every number is EITHER hyperlinked to a primary source ("Research shows [metric] [link]") OR framed as a transparent, labeled illustrative assumption ("at a $50/hr loaded rate, [math] - an illustrative figure, not a customer result"). Both offers are on sale, with no customers or results yet; never attribute metrics to customers or a cohort.
 
 ### 4.7 Multimodal Content Strategy
 
@@ -169,14 +177,14 @@ make no quantified claim about its effect.
 
 **Content repurposing pipeline per pillar topic:**
 
-1. Long-form written article (Content Capsule format) — word count by type:
-   - BOFU comparison/best-of: 3,000–5,000 words
-   - How-to / tutorial: 2,000–3,000 words
-   - Problem-aware / MOFU: 1,500–2,500 words
-   - Glossary (what-is-X): 600–1,000 words
-2. Short YouTube explainer (3–5 min) on same topic — embed in article
-3. FAQ array from article — add FAQPage schema
-4. LinkedIn post summarizing key insight — links to full article
+1. Long-form written article (Content Capsule format) - word count by type:
+   - BOFU comparison/best-of: 3,000 to 5,000 words
+   - How-to / tutorial: 2,000 to 3,000 words
+   - Problem-aware / MOFU: 1,500 to 2,500 words
+   - Glossary (what-is-X): 600 to 1,000 words
+2. Short YouTube explainer (3 to 5 min) on same topic - embed in article
+3. FAQ array from article - add FAQPage schema
+4. LinkedIn post summarizing key insight - links to full article
 
 **Minimum content velocity:** 2 comprehensive pieces per week.
 
@@ -184,11 +192,11 @@ make no quantified claim about its effect.
 
 | Content Layer     | Target Word Count                                                                 | Citation Impact                                 |
 | ----------------- | --------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Key Takeaways     | 5–6 bullets, ~100 words total                                                     | Fastest AI extraction point — placed before TOC |
-| Per-Section Depth | 120–180 words                                                                     | +70% ChatGPT citations                          |
-| FAQ Answers       | 50–60 words                                                                       | Self-contained, quotable                        |
-| Full Article      | BOFU: 3,000–5,000 / How-to: 2,000–3,000 / MOFU: 1,500–2,500 / Glossary: 600–1,000 | Claude handles 5,000+                           |
-| Fact Frequency    | 1 stat per 150–200 words                                                          | Critical for Perplexity                         |
+| Key Takeaways     | 5 to 6 bullets, ~100 words total                                                     | Fastest AI extraction point - placed before TOC |
+| Per-Section Depth | 120 to 180 words                                                                     | +70% ChatGPT citations                          |
+| FAQ Answers       | 50 to 60 words                                                                       | Self-contained, quotable                        |
+| Full Article      | BOFU: 3,000 to 5,000 / How-to: 2,000 to 3,000 / MOFU: 1,500 to 2,500 / Glossary: 600 to 1,000 | Claude handles 5,000+                           |
+| Fact Frequency    | 1 stat per 150 to 200 words                                                          | Critical for Perplexity                         |
 
 **Note on TL;DR:** Do not use a separate TL;DR section. Key Takeaways serves both purposes; a TL;DR is redundant and adds AI-tell patterns. Key Takeaways must be placed BEFORE the TOC, not after it.
 
@@ -201,7 +209,7 @@ let the layout handle structured data; do not chase FAQ/HowTo rich results.
 look fresh (founder-feedback theme T12, and any measurement hold in the launch change log).
 
 **Evidence density rule**: Replace marketing language with specific data points
-and third-party validation. AI systems are trust verification engines — vague
+and third-party validation. AI systems are trust verification engines - vague
 promotional content is discarded.
 
 ---
@@ -214,7 +222,7 @@ Four patterns to apply on the post types noted. Keep them honest, scannable, and
 
 ### A. Worked math (honest)
 
-Do the arithmetic for the reader using transparent, explicitly-labeled assumptions. Never present it as a customer result (SSAI has no customers yet).
+Do the arithmetic for the reader using transparent, explicitly-labeled assumptions. Never present it as a customer result (both offers are on sale; no customers or results yet).
 
 - Format: "At a $50/hr loaded rate, 8 hours/week of manual scheduling is about $400/week, roughly $20,800/year. This is an illustrative figure at the stated rate, not a customer outcome."
 - Always state the assumption (rate, hours, headcount) inline, and label the result illustrative.
@@ -241,7 +249,7 @@ Every comparison and buyer-guide post gets a dedicated H2 with 5 to 7 explained,
 A scannable list mapping "scenario -> recommended fit -> one-line why", organized by hospital profile or bed size.
 
 - Format for extraction (a flat list or a simple table), not buried inside card components.
-- Example rows: "No time to build the schedule -> the SimpleScheduleAI service -> our team builds and checks it, you approve"; "A manager who wants to run it in-house -> the SimpleScheduleAI software -> your team builds the schedule in the app". Split by who does the work, never by bed size: the software has no roster cap and is designed for small hospitals too.
+- Example rows: "Small hospital, no time to build schedules -> AI-native nurse scheduling service -> our team builds and checks, the manager approves"; "Hospital with a nurse manager who wants to run scheduling in-house -> AI-native nurse scheduling software -> the manager runs the browser app after guided setup". Choose by who runs scheduling, not bed count or IT staff. No roster minimum or cap on the software; Texas CAHs are the focus, not a limit.
 - One line per scenario. Keep the "why" concrete and specific to the profile.
 
 ---

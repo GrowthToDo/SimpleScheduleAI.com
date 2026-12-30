@@ -1,11 +1,12 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
-     Content is VERBATIM from the original; the router skill says when to load this file.
-     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
+     Adapted from the shared reference; the router skill says when to load this file.
+     Shared source for Claude and Codex since 2026-12-30 (Codex reads it via .agents/skills/seo-aeo/SKILL.md).
+     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs - the gate is
      the authority, this file explains the intent. -->
 
 # Concepts, E-E-A-T, off-page authority, measurement, roadmap, skill synergy
 
-## PART 1 — CONCEPTS (UNDERSTAND BEFORE ACTING)
+## PART 1 - CONCEPTS (UNDERSTAND BEFORE ACTING)
 
 ### 1.1 SEO vs AEO/GEO in 2026
 
@@ -21,7 +22,7 @@ retrieval-augmented generation (RAG) pipelines, not keyword rankings.
 AI engines favor:
 
 - Content crawlable by Googlebot and all AI crawlers (see Part 2.1)
-- Concise, extractable answer blocks (40–70 words under a question-style heading)
+- Concise, extractable answer blocks (40 to 70 words under a question-style heading)
 - Accurate, complete JSON-LD (auto-injected: Article + BreadcrumbList + conditional FAQPage; never hand-add or stack).
 - Strong entity signals (Organization, Product, Author with sameAs links)
 - Fresh, well-sourced, clearly attributed facts
@@ -56,39 +57,39 @@ can hyperlink a primary source.)
 | ------------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Entity Recognition & Knowledge Graph | 20%    | Build Crunchbase, LinkedIn, G2, Capterra profiles. Brand mentions correlate more strongly with AI visibility than backlinks.                                                                 |
 | Schema Markup Completeness           | 18%    | Complete, accurate JSON-LD on every page, auto-injected by the Astro layout (Article + BreadcrumbList + conditional FAQPage). Do not stack or hand-add; do not chase FAQ/HowTo rich results. |
-| Content Structure & Answerability    | 17%    | Question-format headings + 40–70 word answer blocks (Content Capsule Technique).                                                                                                             |
+| Content Structure & Answerability    | 17%    | Question-format headings + 40 to 70 word answer blocks (Content Capsule Technique).                                                                                                             |
 | E-E-A-T Signals                      | 15%    | Author credentials, external citations, verifiable claims. Healthcare = high bar.                                                                                                            |
 | Content Freshness & Update Frequency | 12%    | Fresher content tends to be cited more often in AI engines. Publish ≥2 pieces/week.                                                                                                          |
 | Semantic Depth & Comprehensiveness   | 10%    | Anticipate follow-up questions. Cover adjacent topics (compliance, burnout, callouts).                                                                                                       |
 | User Engagement Signals              | 5%     | CTR and dwell time on traditional search indirectly inform AI confidence.                                                                                                                    |
 | Backlink Profile                     | 3%     | Still foundational, but semantic relevance now outweighs raw volume.                                                                                                                         |
 
-### 1.4 Per-Engine Optimization (Enhanced — 2026 Research)
+### 1.4 Per-Engine Optimization (Enhanced - 2026 Research)
 
 Each AI engine has a distinct retrieval architecture. Optimize for all four:
 
 | Engine                            | Favors                                                                                                           | Citation Style                                 | Key Action                                                                                   |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| **ChatGPT** (87% of AI referrals) | 120–180 word sections, balanced pros/cons, follow-up Q coverage, encyclopedic depth                              | Footnote superscripts at end                   | Long-form pillar content; never one-sided; always acknowledge tradeoffs                      |
+| **ChatGPT** (87% of AI referrals) | 120 to 180 word sections, balanced pros/cons, follow-up Q coverage, encyclopedic depth                              | Footnote superscripts at end                   | Long-form pillar content; never one-sided; always acknowledge tradeoffs                      |
 | **Perplexity**                    | Factual density, explicit source-backed claims with hyperlinks, recency, structured pages                        | Numbered inline [n], research-paper style      | Every stat/claim must hyperlink to a primary source; vague claims = ignored                  |
 | **Gemini**                        | Standard Google SEO signals, Core Web Vitals, localized signals, technical SEO                                   | Inherited Google ranking                       | Traditional SEO cannot be skipped; Gemini inherits Google's ranking system                   |
 | **Claude**                        | Multi-source verified content, objective analysis, balanced perspectives, explicit acknowledgment of limitations | Cited when asked; handles 5,000+ word passages | Include "not right for" section in product pages; counter-intuitive honesty = citation boost |
 
 **Copilot** (Microsoft): Favors diversity of source types and methodology depth.
-**Google AI Overviews**: Only 11% of domains are cited by both ChatGPT and Google AI Overviews for the same query — track separately.
+**Google AI Overviews**: Only 11% of domains are cited by both ChatGPT and Google AI Overviews for the same query - track separately.
 
 ---
 
 ---
 
-## PART 8 — E-E-A-T IMPLEMENTATION
+## PART 8 - E-E-A-T IMPLEMENTATION
 
 ### 8.1 Mandatory E-E-A-T Elements
 
 **Author byline on ALL blog posts** uses the canonical italic-linked format at the END of the post (never the old `**Written by**` block, which the pre-publish checklist bans):
 
 ```md
-_[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling service built for Critical Access Hospitals in Texas. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy._
+_[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling company focused on Texas Critical Access Hospitals, offering both a scheduling service and software. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy._
 
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)
 ```
@@ -111,7 +112,7 @@ _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, 
 
 ---
 
-## PART 9 — OFF-PAGE & AUTHORITY BUILDING
+## PART 9 - OFF-PAGE & AUTHORITY BUILDING
 
 ### 9.1 Priority Link Building Targets
 
@@ -136,12 +137,14 @@ _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, 
 - [ ] AngelList / Wellfound profile
 - [ ] ProductHunt launch
 
-### 9.3 Brand & Entity Monitoring (GEO Signal — 2026)
+### 9.3 Brand & Entity Monitoring (GEO Signal - 2026)
 
 **Brand mentions correlate more strongly with AI visibility than backlinks.**
 AI knowledge graphs recognize entities by consistent appearance across sources.
 Time-to-citation (speed at which content gets cited after publication) is an
 emerging signal.
+
+Distinguish a citation for the company, the service, the software and a general buyer guide. Check the price, billing unit, who runs scheduling and applicable free start in every cited recommendation. A mention with mixed offer claims is not an accurate buyer recommendation. Keep the launch baseline separate from later edits (see the two-offer launch change log).
 
 **Track SimpleScheduleAI mentions monthly across:**
 
@@ -153,13 +156,13 @@ emerging signal.
 - ChatGPT with browsing (manual check)
 
 **AI Share of Voice** = % of AI-generated answers in niche that cite SimpleScheduleAI.
-This is the primary KPI for GEO success — track monthly in the AEO tracking spreadsheet.
+This is the primary KPI for GEO success - track monthly in the AEO tracking spreadsheet.
 
 ---
 
 ---
 
-## PART 10 — AEO MEASUREMENT & TRACKING
+## PART 10 - AEO MEASUREMENT & TRACKING
 
 ### 10.1 Core Query Set to Monitor
 
@@ -204,21 +207,21 @@ Check: Google AI Overviews, Perplexity, ChatGPT with browsing, Claude.
 
 ---
 
-## PART 12 — PHASE-BY-PHASE IMPLEMENTATION ROADMAP
+## PART 12 - PHASE-BY-PHASE IMPLEMENTATION ROADMAP
 
 ### Phase 1: Technical Foundation ✅ COMPLETED
 
-- [x] robots.txt — 14+ AI crawler allowlist
-- [x] llms.txt — AI-readable site summary
-- [x] SchemaOrg.astro — reusable JSON-LD component
-- [x] Organization schema — global (every page)
-- [x] WebSite + FAQPage schemas — homepage
+- [x] robots.txt - 14+ AI crawler allowlist
+- [x] llms.txt - AI-readable site summary
+- [x] SchemaOrg.astro - reusable JSON-LD component
+- [x] Organization schema - global (every page)
+- [x] WebSite + FAQPage schemas - homepage
 - [x] Schema auto-injected by Astro layout: Article + BreadcrumbList + conditional FAQPage (never hand-add or stack; no HowTo)
-- [x] BlogPosting + BreadcrumbList schemas — all blog posts
+- [x] BlogPosting + BreadcrumbList schemas - all blog posts
 - [ ] Google Search Console setup + sitemap submission
 - [ ] Core Web Vitals audit (PageSpeed Insights)
 
-### Phase 2: Content & AEO — IN PROGRESS
+### Phase 2: Content & AEO - IN PROGRESS
 
 See `docs/superpowers/plans/` for execution plans.
 
@@ -232,14 +235,14 @@ See `docs/superpowers/plans/` for execution plans.
 
 **Phase 2B (Blog + Glossary):**
 
-- [ ] 35 blog posts (hub spokes) — see Plan 2
-- [ ] 8 glossary pages — see Plan 2
-- [ ] 1 original data post — see Plan 2
+- [ ] 35 blog posts (hub spokes) - see Plan 2
+- [ ] 8 glossary pages - see Plan 2
+- [ ] 1 original data post - see Plan 2
 
 **Phase 2C (Tools + Templates):**
 
-- [ ] 4 interactive tools + tools index — see Plan 3
-- [ ] 5 downloadable templates + landing pages — see Plan 4
+- [ ] 4 interactive tools + tools index - see Plan 3
+- [ ] 5 downloadable templates + landing pages - see Plan 4
 
 ### Phase 3: Programmatic SEO (after 20+ posts indexed)
 
@@ -252,7 +255,7 @@ See `docs/superpowers/plans/` for execution plans.
 
 ---
 
-## PART 16 — CLAUDE CODE SKILL SYNERGY
+## PART 16 - CLAUDE CODE SKILL SYNERGY
 
 ### 16.1 How This Skill Works with the Project
 
@@ -281,13 +284,13 @@ constraints of the codebase.
 Framework: Astro 7 (static output)
 Blog posts: src/data/post/*.md or *.mdx
 Schema injection: SchemaOrg.astro component (src/components/common/SchemaOrg.astro)
-  — accepts: schema prop (object or array)
-  — usage: <SchemaOrg slot="head" schema={[schema1, schema2]} />
+ - accepts: schema prop (object or array)
+ - usage: <SchemaOrg slot="head" schema={[schema1, schema2]} />
 Layout chain: PageLayout.astro → Layout.astro (head slot forwarded)
 Organization schema: hardcoded in Layout.astro (runs on every page)
 Sitemap: auto-generated by @astrojs/sitemap on build
 robots.txt: public/robots.txt (static file)
-llms.txt: public/llms.txt (static file — update manually when product changes)
+llms.txt: public/llms.txt (static file - update manually when product changes)
 Analytics: Google Analytics 4 (G-J2WK4QR3RC)
 Hosting: Netlify (netlify.toml) or Vercel (vercel.json)
 ```
@@ -305,7 +308,7 @@ add schema, or review page content.
 
 ### 16.4 Content Brand Voice
 
-- **Tone**: Professional, empathetic, direct — like a trusted colleague who
+- **Tone**: Professional, empathetic, direct - like a trusted colleague who
   understands hospital operations
 - **Audience**: Nurse managers and CAH administrators (not tech-savvy B2B buyers)
 - **Avoid**: Jargon, vague claims, passive voice, generic AI-generated copy

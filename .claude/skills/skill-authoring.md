@@ -42,6 +42,11 @@ probably process. If you can, it is state, and it goes in a doc.
   came from and that the gate is the authority. If you add new material to a
   split file, the comment saying content is verbatim is no longer true unless
   your addition is clearly marked.
+- **One copy, read by both tools (2026-12-30).** Skills live only in
+  `.claude/skills/`. Codex finds a skill through a short pointer file,
+  `.agents/skills/<name>/SKILL.md`, that names the shared file; a new skill Codex
+  should see needs one. Never copy skill content into `.agents/skills/`:
+  `scripts/tests/guidance-budget.test.mjs` fails on a copy or a dead target.
 
 ## Editing an existing skill
 

@@ -11,7 +11,7 @@ and one small live page change a week, on different pages). Ask the
 desk; do not rebuild its numbers from raw sources. The founder's guide to it is
 `seo-desk/README.md`. Route code is in `seo-desk/lib/api/` and `seo-desk/lib/api/ext/`.
 
-Route fields: `.claude/skills/seo-desk/routes.md`. How to answer each kind of question, with
+Route fields: `.claude/skills/seo-desk/routes.md` (a short index; read only the route-reference file for the endpoint you use). How to answer each kind of question, with
 worked examples: `.claude/skills/seo-desk/answers.md`. Read the one you need first; the route
 code is the authority if they disagree.
 

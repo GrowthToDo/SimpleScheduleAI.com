@@ -117,6 +117,11 @@ its main button: it puts the item away until `leaveIt.untilText` without using t
   non-overlapping linked changes agree. `dropped` means the linked verdicts disagree with each other, so the lesson is not
   reliable. `trial` is not a result. When one bears on a recommendation, say it in one line.
 
+For the two live offers, do not infer intent from a brand mention or a pricing sentinel. Keep service and
+software distinct; verify the named offer, price unit, who operates the schedule and free start against the
+positioning registry. When measuring overlapping updates, read `docs/seo/change-log/` (including any
+measurement hold). Use `offer` and `offer_interest` where recorded, not assumed, to distinguish lead intent.
+
 ## AI visibility
 
 - Quote `lastCheck.dateText` ("as of the check on 1 November"); the check is paid and often weeks old.

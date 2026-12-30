@@ -21,6 +21,8 @@ const FIELD_ALIASES = {
   proofread: 'proofread',
   factcheck: 'factCheck',
   'fact-check': 'factCheck',
+  'geo-review': 'geoReview',
+  geo: 'geoReview',
   'image-eyeball': 'imageEyeball',
   'founder-approval': 'founderApproval',
   indexnow: 'indexNow',
@@ -199,6 +201,19 @@ export async function runMechanical(slugOrPath, root, { network = true, external
   return { manifest, hash, vHash: verdictHash(text) };
 }
 
+/**
+ * Fingerprint of the hero image the founder looked at. A local asset is hashed
+ * by its bytes, so replacing the file at the same path stales imageEyeball. A
+ * remote image is identified by its URL, which is already part of the post
+ * text (and so of the verdict hash): fingerprint '' for those.
+ */
+export function imageFingerprint(text, root) {
+  const url = String(parseFrontmatter(text).data.image || '');
+  if (!url.startsWith('~/assets/')) return '';
+  const abs = path.join(root, 'src', url.replace(/^~\//, '').split('?')[0]);
+  return fs.existsSync(abs) ? contentHash(fs.readFileSync(abs)) : 'missing';
+}
+
 export function printStatus(manifest, hashes) {
   const { green, rows } = manifestStatus(manifest, hashes);
   console.log(`\nPublish manifest: ${manifest.slug} (${manifest.collection})`);
@@ -213,7 +228,7 @@ export function printStatus(manifest, hashes) {
         r.status !== 'MISSING' &&
         (r.kind === 'mechanical' ? r.status === 'PASS' : ACCEPTED[r.field].includes(r.status)));
     const mark = r.ok ? 'PASS ' : r.status === 'MISSING' ? 'TODO ' : accepted ? 'STALE' : 'FAIL ';
-    console.log(`  [${mark}] ${r.field}${freshness}`);
+    console.log(`  [${mark}] ${r.field}${freshness}${r.why ? `  <- ${r.why}` : ''}`);
   }
   console.log(green ? '\nALL GREEN — publishable.' : '\nNOT publishable — clear the non-green rows above.');
   const open = rows.filter((r) => !r.blocking && !r.ok).map((r) => r.field);
@@ -247,7 +262,8 @@ async function main() {
   const fileText = fs.readFileSync(filePath, 'utf8');
   const currentHash = contentHash(fileText);
   const currentVerdictHash = verdictHash(fileText);
-  const hashes = { mechanicalHash: currentHash, verdictHash: currentVerdictHash };
+  const currentImageHash = imageFingerprint(fileText, root);
+  const hashes = { mechanicalHash: currentHash, verdictHash: currentVerdictHash, imageHash: currentImageHash };
 
   if (setArgRaw) {
     const [rawField, value] = setArgRaw.split('=');
@@ -261,7 +277,8 @@ async function main() {
       process.exit(2);
     }
     const manifest = loadManifest(slug, root, collection);
-    setRecorded(manifest, field, value, byArg || 'unknown', currentVerdictHash);
+    const extra = field === 'imageEyeball' ? { imageHash: currentImageHash } : {};
+    setRecorded(manifest, field, value, byArg || 'unknown', currentVerdictHash, extra);
     saveManifest(manifest, root);
     process.exit(printStatus(manifest, hashes) ? 0 : 1);
   }
@@ -272,7 +289,9 @@ async function main() {
   }
 
   const { manifest, hash, vHash } = await runMechanical(target, root, { network, externalTools });
-  process.exit(printStatus(manifest, { mechanicalHash: hash, verdictHash: vHash }) ? 0 : 1);
+  process.exit(
+    printStatus(manifest, { mechanicalHash: hash, verdictHash: vHash, imageHash: currentImageHash }) ? 0 : 1
+  );
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

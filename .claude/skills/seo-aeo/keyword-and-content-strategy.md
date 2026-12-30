@@ -1,11 +1,12 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
-     Content was VERBATIM from the original (some lines edited 2026-12-30 for the two-offer model; git log has the diff); the router skill says when to load this file.
-     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
+     Adapted from the shared reference; the router skill says when to load this file.
+     Shared source for Claude and Codex since 2026-12-30 (Codex reads it via .agents/skills/seo-aeo/SKILL.md).
+     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs - the gate is
      the authority, this file explains the intent. -->
 
 # Keyword strategy, content strategy, programmatic patterns, competitor comparisons
 
-## PART 6 — KEYWORD STRATEGY
+## PART 6 - KEYWORD STRATEGY
 
 ### 6.0 DataForSEO "AI Search Volume" endpoint (noted 2026-08-12, vendor email)
 
@@ -41,7 +42,7 @@ OpenAI, Anthropic, Google and Perplexity has real LLM query counts.
 
 ### 6.1 Keyword Tiers
 
-**Tier 1 — High Intent, Low Volume (Priority: Highest)**
+**Tier 1 - High Intent, Low Volume (Priority: Highest)**
 
 ```
 nurse scheduling software critical access hospital
@@ -51,7 +52,7 @@ automated nurse scheduling critical access
 AI nurse scheduling software
 ```
 
-**Tier 2 — Problem-Aware, Mid Funnel (Priority: High)**
+**Tier 2 - Problem-Aware, Mid Funnel (Priority: High)**
 
 ```
 nurse callout coverage hospital
@@ -61,7 +62,7 @@ critical access hospital staffing challenges
 nurse scheduling compliance Texas
 ```
 
-**Tier 3 — Awareness / Top of Funnel (Priority: Medium)**
+**Tier 3 - Awareness / Top of Funnel (Priority: Medium)**
 
 ```
 what is a critical access hospital
@@ -71,7 +72,7 @@ nurse scheduling best practices
 rural hospital staffing solutions
 ```
 
-**Question keywords (AEO — write FAQ and blog content around these):**
+**Question keywords (AEO - write FAQ and blog content around these):**
 
 ```
 how do critical access hospitals manage nurse scheduling?
@@ -108,7 +109,7 @@ can AI help with hospital nurse scheduling?
 
 ---
 
-## PART 7 — CONTENT STRATEGY
+## PART 7 - CONTENT STRATEGY
 
 ### 7.1 Mandatory Site Pages
 
@@ -116,11 +117,11 @@ can AI help with hospital nurse scheduling?
 | -------------------------------------------------------- | ---------------------------------------------- | ------------------- |
 | Homepage `/`                                             | simplescheduleai, nurse scheduling AI          | Must-have           |
 | Pillar `/critical-access-hospital-scheduling`            | nurse scheduling for critical access hospitals | Must-have           |
-| Software `/product`                                      | simplescheduleai app                           | Must-have           |
-| Buyer's guide `/nurse-scheduling-software`               | AI nurse scheduling software                   | Must-have           |
-| How It Works `/how-it-works`                             | how does AI nurse scheduling work              | Must-have           |
+| Buyer guide `/nurse-scheduling-software`                  | AI nurse scheduling software                   | Must-have           |
+| Software `/product`                                      | SimpleScheduleAI nurse scheduling software     | Must-have           |
+| Service `/how-it-works`                                  | how does AI nurse scheduling work              | Must-have           |
 | ROI Calculator `/roi`                                    | nurse scheduling ROI                           | Must-have           |
-| Pricing `/pricing`                                       | Flat pricing + book a call                     | Must-have           |
+| Pricing `/pricing`                                       | Service pricing + labelled two-offer comparison | Must-have           |
 | About `/about`                                           | SimpleScheduleAI team, founders                | Must-have (E-E-A-T) |
 | Blog Index `/blog`                                       | nurse scheduling tips                          | High                |
 | Texas Compliance `/blog/texas-nurse-staffing-compliance` | Texas nurse staffing regulations               | High                |
@@ -138,19 +139,19 @@ Cluster articles (in order of priority):
 5. Spreadsheet vs Software: Nurse Scheduling Options for Small Hospitals [Consideration]
 6. How AI-Assisted Scheduling Reduces Nurse Manager Burnout [Consideration]
 7. ROI of Automated Nurse Scheduling for Critical Access Hospitals [Consideration]
-8. SimpleScheduleAI Onboarding: What to Expect in Your First 30 Days [Decision]
-9. Case Study: How [Hospital Name] Cut Overtime by X% [Decision]
+8. SimpleScheduleAI Onboarding: What to Expect in Your First 30 Days [Decision; distinguish service first schedule and software go-live]
+9. Worked scheduling example [Decision; explicitly illustrative, no customer or pilot outcome claims]
 10. Nurse Self-Scheduling: Pros, Cons, and When It Works in CAHs [Awareness]
 
 ### 7.3 Blog Post Structure Template
 
-Word count by type: BOFU 3,000–5,000 / How-to 2,000–3,000 / MOFU 1,500–2,500 / Glossary 600–1,000.
+Word count by type: BOFU 3,000 to 5,000 / How-to 2,000 to 3,000 / MOFU 1,500 to 2,500 / Glossary 600 to 1,000.
 
-**TONE RULES — strictly enforced:**
+**TONE RULES - strictly enforced:**
 
-- No em-dashes (—). Use commas, colons, or rewrite the sentence.
+- No em or en dashes. Use commas, colons, or rewrite the sentence.
 - No AI-generated phrases: "delve into", "dive into", "it's worth noting", "in conclusion", "robust", "leverage", "game-changing", "seamless", "comprehensive solution", "transformative", "at the end of the day", "unlock", "harness".
-- No `---` horizontal rules between sections — these are AI-tell patterns and visually cluttered.
+- No `---` horizontal rules between sections - these are AI-tell patterns and visually cluttered.
 - Write like a hospital operations veteran talking to a peer. Direct, plain, specific.
 - No unverified claims framed as facts. Link every stat to a primary source.
 
@@ -165,7 +166,7 @@ Word count by type: BOFU 3,000–5,000 / How-to 2,000–3,000 / MOFU 1,500–2,5
 
 ---
 
-## PART 13 — PROGRAMMATIC SEO PATTERNS
+## PART 13 - PROGRAMMATIC SEO PATTERNS
 
 Deploy pSEO pages only after Phase 1 content (20+ posts) is indexed and domain
 has initial authority. Thin pSEO from a new domain risks deindexing.
@@ -175,7 +176,7 @@ has initial authority. Thin pSEO from a new domain risks deindexing.
 URL: `/nurse-scheduling-software/[state]`
 
 Every page MUST have genuinely unique content for that state. Never just swap
-the state name in identical copy — Google will deindex thin location pages.
+the state name in identical copy - Google will deindex thin location pages.
 
 **Unique content per page must include:**
 
@@ -188,11 +189,11 @@ the state name in identical copy — Google will deindex thin location pages.
 
 - H1: "Nurse Scheduling Software for [State] Critical Access Hospitals"
 - 150-word intro: why [state] CAHs face specific scheduling challenges
-- H2: "[State] Critical Access Hospital Regulations" — unique regulatory content
-- H2: "Nurse Scheduling Challenges in Rural [State]" — state-specific data
-- H2: "How SimpleScheduleAI Helps [State] CAHs" — product section
-- FAQ: 3–5 questions (FAQPage schema)
-- CTA → /pricing
+- H2: "[State] Critical Access Hospital Regulations" - unique regulatory content
+- H2: "Nurse Scheduling Challenges in Rural [State]" - state-specific data
+- H2: "How SimpleScheduleAI Helps [State] CAHs" - identify the main offer; never imply that the state's laws are built in
+- FAQ: 3 to 5 questions (FAQPage schema)
+- CTA: main offer only; /pricing or /how-it-works for service, /product for software. Include the applicable 30-day free pilot or 30-day free trial in new post CTA boxes.
 
 **Schema:** Article + FAQPage
 
@@ -215,34 +216,34 @@ pain points, language, and decision criteria.
 ### 13.3 Competitor Page Patterns
 
 Four formats. All require competitor research first (sign up, document features,
-fetch live G2/Capterra quotes via `.claude/skills/competitor-reviews.md`). Minimum competitor research before writing: load the skill and run WebSearch queries until you have 3–5 verbatim quotes per competitor with full attribution.
+fetch live G2/Capterra quotes via `.claude/skills/competitor-reviews.md`). Minimum competitor research before writing: load the skill and run WebSearch queries until you have 3 to 5 verbatim quotes per competitor with full attribution.
 
 **Honesty rule:** Acknowledge competitor strengths explicitly. Biased comparisons
 are penalized by AI citation systems and lose trust with evaluating buyers.
-Include "best for" and "not best for" for BOTH products.
+Include "best for" and meaningful limits for each compared offer. Texas CAHs are the focus, not an eligibility restriction. Present software and service in labelled rows when both are relevant.
 
-**Format A — You vs Competitor** (`/vs/[competitor]`):
+**Format A - You vs Competitor** (`/vs/[competitor]`):
 
 - H1: "SimpleScheduleAI vs [Competitor]: Which Is Right for Your Hospital?"
 - Answer capsule: 2-3 sentence honest summary of key differences
 - Comparison table: Features, Pricing, Support, CAH-specific fit
 - "Who SimpleScheduleAI is best for" section
 - "Who [Competitor] is best for" section (be honest)
-- CTA → /pricing
+- CTA: main offer only; /pricing or /how-it-works for service, /product for software. Include the applicable 30-day free pilot or 30-day free trial in new post CTA boxes.
 
-**Format B — Competitor Alternatives** (`/alternatives/[competitor]`):
+**Format B - Competitor Alternatives** (`/alternatives/[competitor]`):
 
 - For searchers actively looking to leave a competitor
-- List 4–6 real alternatives (you + others), not just yourself
+- List 4 to 6 real alternatives (you + others), not just yourself
 
-**Format C — Competitor vs Competitor** (`/compare/[a]-vs-[b]`):
+**Format C - Competitor vs Competitor** (`/compare/[a]-vs-[b]`):
 
 - Captures traffic for competitor queries where you're not directly involved
 - Introduce SimpleScheduleAI as "the third option" toward the end
 
-**Format D — Best-of Roundup** (`/best-nurse-scheduling-software`):
+**Format D - Best-of Roundup** (`/best-nurse-scheduling-software`):
 
-- List top 5–7 options with honest ratings
+- List top 5 to 7 options with honest ratings
 - You appear first but other tools are rated fairly
 - Comparison table with feature matrix
 
@@ -260,7 +261,7 @@ If the answer is no, the page is not ready. Add unique content or don't publish.
 
 ---
 
-## PART 14 — COMPETITOR COMPARISON STRATEGY
+## PART 14 - COMPETITOR COMPARISON STRATEGY
 
 Bottom-of-funnel comparison searches have the highest conversion rates.
 LLMs actively surface comparison content during evaluation mode.

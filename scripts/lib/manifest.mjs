@@ -15,6 +15,7 @@ export const RECORDED_FIELDS = [
   'founderQuestions',
   'proofread',
   'factCheck',
+  'geoReview',
   'imageEyeball',
   'founderApproval',
   'indexNow',
@@ -24,7 +25,20 @@ export const RECORDED_FIELDS = [
 // founder checks the hero image on the local build BEFORE approving, so a post
 // cannot go live without it. (2026-08-24 to 2026-12-30 it was checked on the
 // live page after the push.)
-export const BLOCKING_RECORDED = ['founderQuestions', 'proofread', 'factCheck', 'imageEyeball', 'founderApproval'];
+// geoReview (added 2026-12-30, founder decision): the full /seo geo review on the
+// local build, tied to the post text like the other verdicts.
+// founderApproval counts only when it was recorded AFTER geoReview and
+// imageEyeball (APPROVAL_AFTER), and imageEyeball also carries a hash of the
+// local hero image bytes, so swapping the file at the same path stales it.
+export const BLOCKING_RECORDED = [
+  'founderQuestions',
+  'proofread',
+  'factCheck',
+  'geoReview',
+  'imageEyeball',
+  'founderApproval',
+];
+export const APPROVAL_AFTER = ['geoReview', 'imageEyeball'];
 
 // founderQuestions (added 2026-11-17) records that the brief's founder questions
 // were answered or waived. It is set BEFORE drafting, so it is a verdict on the
@@ -40,6 +54,7 @@ export const ACCEPTED = {
   founderQuestions: ['ANSWERED', 'WAIVED'],
   proofread: ['READY'],
   factCheck: ['PASS', 'NOT_REQUIRED'],
+  geoReview: ['PASS'],
   imageEyeball: ['OK'],
   founderApproval: ['YES'],
   indexNow: ['DONE'],
@@ -65,11 +80,11 @@ export function setMechanical(manifest, field, status, contentHash) {
   manifest.mechanical[field] = { status, checkedAt: new Date().toISOString(), contentHash };
 }
 
-export function setRecorded(manifest, field, value, by, contentHash) {
+export function setRecorded(manifest, field, value, by, contentHash, extra = {}) {
   if (!RECORDED_FIELDS.includes(field)) throw new Error(`Unknown recorded field: ${field}`);
   if (!ACCEPTED[field].includes(value))
     throw new Error(`${field} does not accept "${value}". Accepted: ${ACCEPTED[field].join(', ')}`);
-  manifest.recorded[field] = { value, setBy: by || 'unknown', setAt: new Date().toISOString(), contentHash };
+  manifest.recorded[field] = { value, setBy: by || 'unknown', setAt: new Date().toISOString(), contentHash, ...extra };
 }
 
 /**
@@ -99,7 +114,7 @@ export function getScore(manifest, name) {
  *   an already-recorded proofread/factCheck/etc. verdict.
  */
 export function manifestStatus(manifest, hashes) {
-  const { mechanicalHash, verdictHash } =
+  const { mechanicalHash, verdictHash, imageHash } =
     typeof hashes === 'string' ? { mechanicalHash: hashes, verdictHash: hashes } : hashes;
   const rows = [];
   let green = true;
@@ -112,10 +127,24 @@ export function manifestStatus(manifest, hashes) {
   }
   for (const f of RECORDED_FIELDS) {
     const e = manifest.recorded[f];
-    const fresh = !!e && (NOT_TIED_TO_TEXT.includes(f) || e.contentHash === verdictHash);
-    const ok = !!e && ACCEPTED[f].includes(e.value) && fresh;
+    let fresh = !!e && (NOT_TIED_TO_TEXT.includes(f) || e.contentHash === verdictHash);
+    // When the caller knows the hero image (publish-gate always passes it), the
+    // image check must have been recorded against these exact bytes.
+    if (fresh && f === 'imageEyeball' && imageHash !== undefined) fresh = e.imageHash === imageHash;
+    let ok = !!e && ACCEPTED[f].includes(e.value) && fresh;
+    let why;
+    if (ok && f === 'founderApproval') {
+      for (const before of APPROVAL_AFTER) {
+        const b = manifest.recorded[before];
+        if (b && b.setAt > e.setAt) {
+          ok = false;
+          why = `approval was recorded before ${before}; re-approve after it`;
+          break;
+        }
+      }
+    }
     const blocking = BLOCKING_RECORDED.includes(f);
-    rows.push({ field: f, kind: 'recorded', status: e ? e.value : 'MISSING', fresh, ok, blocking });
+    rows.push({ field: f, kind: 'recorded', status: e ? e.value : 'MISSING', fresh, ok, blocking, why });
     if (blocking && !ok) green = false;
   }
   return { green, rows };

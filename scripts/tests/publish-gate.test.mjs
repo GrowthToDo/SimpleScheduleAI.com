@@ -62,6 +62,7 @@ test('--set records verdicts; full green exits 0', () => {
   gate(root, ['subject', '--set', 'founder-questions=ANSWERED', '--by', 'founder']);
   gate(root, ['subject', '--set', 'proofread=READY', '--by', 'code-reviewer']);
   gate(root, ['subject', '--set', 'factcheck=NOT_REQUIRED']);
+  gate(root, ['subject', '--set', 'geo-review=PASS']);
   gate(root, ['subject', '--set', 'image-eyeball=OK']);
   const r = gate(root, ['subject', '--set', 'founder-approval=YES']);
   assert.equal(r.code, 0);
@@ -98,6 +99,7 @@ test('recorded verdicts survive a draft/date flip: proofread stays FRESH, mechan
   gate(root, ['subject']);
   gate(root, ['subject', '--set', 'proofread=READY', '--by', 'code-reviewer']);
   gate(root, ['subject', '--set', 'factcheck=NOT_REQUIRED']);
+  gate(root, ['subject', '--set', 'geo-review=PASS']);
   gate(root, ['subject', '--set', 'image-eyeball=OK']);
   gate(root, ['subject', '--set', 'founder-approval=YES']);
 
@@ -167,10 +169,11 @@ test('ALL GREEN names the non-blocking rows still open', () => {
   gate(root, ['subject', '--set', 'founder-questions=ANSWERED']);
   gate(root, ['subject', '--set', 'proofread=READY']);
   gate(root, ['subject', '--set', 'factcheck=NOT_REQUIRED']);
-  let r = gate(root, ['subject', '--set', 'founder-approval=YES']);
-  // imageEyeball blocks the commit since 2026-12-30 (founder checks the image before approving).
+  // Since 2026-12-30 the GEO review and the image check come BEFORE approval.
+  gate(root, ['subject', '--set', 'geo-review=PASS']);
+  let r = gate(root, ['subject', '--set', 'image-eyeball=OK']);
   assert.doesNotMatch(r.out, /ALL GREEN/);
-  r = gate(root, ['subject', '--set', 'image-eyeball=OK']);
+  r = gate(root, ['subject', '--set', 'founder-approval=YES']);
   assert.match(r.out, /ALL GREEN/);
   assert.match(r.out, /Still open \(does not block the commit\): indexNow, gscSitemap/);
   gate(root, ['subject', '--set', 'indexnow=DONE']);

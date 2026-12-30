@@ -30,6 +30,7 @@ test('status: all green only when every blocking field is fresh PASS', () => {
   setRecorded(m, 'founderQuestions', 'ANSWERED', 'founder', h);
   setRecorded(m, 'proofread', 'READY', 'code-reviewer', h);
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', h);
+  setRecorded(m, 'geoReview', 'PASS', 'geo', h);
   setRecorded(m, 'imageEyeball', 'OK', 'founder', h);
   setRecorded(m, 'founderApproval', 'YES', 'founder', h);
   assert.equal(manifestStatus(m, h).green, true);
@@ -54,9 +55,11 @@ test('non-blocking recorded fields do not affect green', () => {
           ? 'READY'
           : f === 'factCheck'
             ? 'PASS'
-            : f === 'imageEyeball'
-              ? 'OK'
-              : 'YES',
+            : f === 'geoReview'
+              ? 'PASS'
+              : f === 'imageEyeball'
+                ? 'OK'
+                : 'YES',
       'x',
       h
     );
@@ -79,6 +82,7 @@ test('manifestStatus accepts a {mechanicalHash, verdictHash} object: mechanical 
   setRecorded(m, 'founderQuestions', 'ANSWERED', 'founder', vHash);
   setRecorded(m, 'proofread', 'READY', 'code-reviewer', vHash);
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', vHash);
+  setRecorded(m, 'geoReview', 'PASS', 'geo', vHash);
   setRecorded(m, 'imageEyeball', 'OK', 'founder', vHash);
   setRecorded(m, 'founderApproval', 'YES', 'founder', vHash);
 
@@ -99,6 +103,7 @@ test('founderQuestions: blocks until ANSWERED or WAIVED, and a post edit does no
   for (const f of MECHANICAL_FIELDS) setMechanical(m, f, 'PASS', h);
   setRecorded(m, 'proofread', 'READY', 'code-reviewer', h);
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', h);
+  setRecorded(m, 'geoReview', 'PASS', 'geo', h);
   setRecorded(m, 'imageEyeball', 'OK', 'founder', h);
   setRecorded(m, 'founderApproval', 'YES', 'founder', h);
   assert.equal(manifestStatus(m, h).green, false); // founderQuestions missing

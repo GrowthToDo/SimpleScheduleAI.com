@@ -1,13 +1,13 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
      Content is VERBATIM from the original; the router skill says when to load this file.
-     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
+     Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs - the gate is
      the authority, this file explains the intent.
      Edited 2026-12-30 (two-offer model): the self-label rule and the schema checklist
      line are not verbatim; each says so. -->
 
 # Writing rules (on-page copy, do/don't, hard-won defect rules)
 
-## PART 3 — ON-PAGE SEO RULES
+## PART 3 - ON-PAGE SEO RULES
 
 ### 3.1 H1 Rules
 
@@ -17,7 +17,7 @@
 
 ```
 ✅ "Nurse Scheduling Software for Critical Access Hospitals"
-✅ "Cut Overtime and Cover Callouts — Automated Nurse Scheduling for CAHs"
+✅ "Cut Overtime and Cover Callouts - Automated Nurse Scheduling for CAHs"
 ❌ "Welcome to SimpleScheduleAI"
 ❌ "Our Product"
 ```
@@ -28,7 +28,7 @@
 - Use semantic variants: "nurse scheduling", "staff scheduling", "nurse roster
   management", "shift scheduling for nurses", "CAH scheduling".
 - Minimum 600 words for product/landing pages. Blog posts: see content-type word count targets in Part 7.
-- Each paragraph: 2–4 sentences max.
+- Each paragraph: 2 to 4 sentences max.
 - **Simple declarative sentences (founder directive 2026-08-03, gate-backed).** One idea per
   sentence, subject-verb-object. A body sentence over ~35 words almost always carries two ideas;
   split it WHILE WRITING, not in review. `check-blog` now WARNs on every body sentence over 35
@@ -45,7 +45,7 @@ Every sentence that attributes a capability to SimpleScheduleAI (advantage bulle
 
 - USE (when attributed to SSAI, founder 2026-10-26): "the 40-hour weekly FLSA overtime threshold", "tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold". Never "applicable FLSA overtime threshold(s)" in an SSAI sentence: it reads as also covering 8-and-80. The gate enforces this (`facts-rules.mjs` id `flsa-applicable-threshold-ssai`); wording source is `docs/seo/facts-dossier.md#flsa-overtime`.
 - DO NOT WRITE (when attributed to SSAI): "FLSA 8-and-80 rule built in", "applies the 8-and-80 rule by default", "8-and-80 handled automatically", "Texas FLSA 8-and-80 compliance built in"
-- KEEP UNTOUCHED: generic educational descriptions of the rule (with DOL source), "ask your vendor whether they support 8-and-80" evaluation questions, competitor-confirm / competitor-gap lines ("X does not document 8-and-80 — confirm with vendor"), and the dedicated educational posts on FLSA/Texas overtime
+- KEEP UNTOUCHED: generic educational descriptions of the rule (with DOL source), "ask your vendor whether they support 8-and-80" evaluation questions, competitor-confirm / competitor-gap lines ("X does not document 8-and-80 - confirm with vendor"), and the dedicated educational posts on FLSA/Texas overtime
 
 When 8-and-80 ships, this rule reverses. Update this section and revert the softened lines (commit eeefa9f softened the pattern across 19 posts; the same diff in reverse restores them).
 
@@ -57,7 +57,7 @@ no-ai-slop pattern list (github.com/petergyang/no-ai-slop) against all 81 live
 files. Everything below scored zero live hits except the first, so treat them as
 prevention, not cleanup.
 
-- **Binary contrast, "X is not A, it is B" — DO NOT WRITE IT (founder ruling
+- **Binary contrast, "X is not A, it is B" - DO NOT WRITE IT (founder ruling
   2026-08-10).** This was our one real tic: 34 instances across 27 of 81 live
   files, all swept the same day. The first pass argued that a contrast correcting
   a belief the reader holds is legitimate. The founder overruled that, correctly:
@@ -66,14 +66,14 @@ prevention, not cleanup.
   claim directly. "After-hours callout coverage is not a scheduling problem. It
   is an infrastructure problem" became "After-hours callout coverage at a
   Critical Access Hospital is an infrastructure problem, solved at 2 AM by the
-  one tired person who happened to be awake" — shorter and more confident, since
+  one tired person who happened to be awake" - shorter and more confident, since
   the negated half was only setting up rhythm. Where the negated half carries
   real information (fairness to a competitor, pre-empting an objection), demote
   it to a trailing clause: "a category problem rather than a flaw in those
   products". `check-blog` WARNs on every occurrence.
 - **Never write:** throat-clearing openers ("Here's the thing", "Let me be
   clear"), faux-insight setups ("What nobody tells you", "The part everyone
-  misses" — one live H2 still carries this), rhetorical setups ("What if I told
+  misses" - one live H2 still carries this), rhetorical setups ("What if I told
   you", "Think about it"), dramatic fragments ("That's it.", "Full stop."),
   negative listing ("Not X. Not Y. Z."), colon reveals ("The catch: ..."),
   fake-profound kickers (end on the concrete point instead), interpretive
@@ -148,7 +148,7 @@ pass runs.
   height="450"
 />
 
-<!-- WRONG — too vague -->
+<!-- WRONG - too vague -->
 <img src="/images/schedule-grid.png" alt="schedule" />
 ```
 
@@ -156,17 +156,19 @@ pass runs.
 
 - Every blog post must link to the primary pillar page with keyword anchor text.
 - Use descriptive anchor text (NOT "click here" or "read more").
-- No orphan pages — every page linked from at least one other page.
+- No orphan pages - every page linked from at least one other page.
 
 ### 3.5 Recurring authoring guardrails (added 2026-06 after live-post defects)
 
 These shipped on a live post once and are now prevented. Some are gated by `check-blog` / `check-links`; author them in so you never see the flag.
 
-- **Define before you apply (structure).** In an explainer/definitional post, the "What is X?" H2 comes BEFORE the sections that apply X (who-owes-it, how-it-affects-you). A reader who lands cold needs the definition first. Lead with the verdict only when the post is deliberately answer-first — and even then, define the core term in the intro or first section, never four H2s down.
-- **Each section earns its place (no concept-level repetition).** State a definition, a test, or an exemption ONCE in the body. Key Takeaways, FAQ, "Our Take", and "What to Do This Week" are the only places a core point may recap. If section after section re-derives the same idea, you are padding — cut it (this also keeps the post in its post-type word range). This extends the "no phrase repeated 3+ times" rule to whole concepts.
+- **Define before you apply (structure).** In an explainer/definitional post, the "What is X?" H2 comes BEFORE the sections that apply X (who-owes-it, how-it-affects-you). A reader who lands cold needs the definition first. Lead with the verdict only when the post is deliberately answer-first - and even then, define the core term in the intro or first section, never four H2s down.
+- **Each section earns its place (no concept-level repetition).** State a definition, a test, or an exemption ONCE in the body. Key Takeaways, FAQ, "Our Take", and "What to Do This Week" are the only places a core point may recap. If section after section re-derives the same idea, you are padding - cut it (this also keeps the post in its post-type word range). This extends the "no phrase repeated 3+ times" rule to whole concepts.
 - **Tight excerpt (gated).** 1-3 short sentences, none over 40 words (`check-blog` WARNs past 40). It is a distinct hook, not a restatement of the intro or a KT bullet.
 - **Image must topic-match (eyeball, not just pool-membership).** A laptop/phone/app-screen image on a compliance, regulatory, or clinical-topic post reads as off-topic even though it is a valid unused pool image. Match the pool entry's `topics` to the post subject; prefer institutional/facility/paperwork imagery for compliance posts.
-- **Never self-label "managed service" (gated).** SSAI's self-labels are "AI-native nurse scheduling service" for the service (or "nurse scheduling software we build and operate, delivered as a service") and "AI-native nurse scheduling software" for the app at /product (two offers since 2026-12-30). "SimpleScheduleAI is a managed service" trips `check-blog`. Category/comparison/title use ("managed service vs software") is fine.
+- **Use the correct offer label (gated).** "AI-native nurse scheduling service" for the service (or "nurse scheduling software we build and operate, delivered as a service") and "AI-native nurse scheduling software" for the app at /product. "SimpleScheduleAI is a managed service" trips `check-blog`; "managed service" is fine only as a category or comparison term ("managed service vs software"). Read the registry's page rule and cross-offer row before writing.
+- **One main offer on every page.** Service by default; software on /product. Use only the registry's labelled cross-offer line or a labelled buyer-guide or pricing comparison. Keep the service's hospital price and team review separate from the software's per-user pricing and in-app checks. Prices, billing and capabilities come from the registry and the facts dossier, never from memory. Texas CAHs are the focus of both offers, not a limit; never claim other states' laws are built in. "Under two minutes" belongs on /product only.
+- **Free start in the CTA box (gated, check-blog 12a1b, every post).** The box carries exactly one free-start line that matches its primary button, in the registry's `free-start` wording: the 30-day free pilot (service, counted from the first schedule) or the 30-day free trial (software, counted from go-live; never call it a pilot). The booking link sits inside the same box. Still look at the actual box: the gate is required, not sufficient. Before editing a live post, check `docs/seo/change-log/` for an active measurement hold.
 - **Every external source link must resolve (network gate).** Government URLs move silently (a CMS PDF on `/files/document/...` becomes `/downloads/...`). Run `npm run check-links <PATH>` before publish; the offline gate cannot see a dead citation.
 
 ### 3.6 Worked examples, excerpts and example links (added 2026-12-21, founder's live review)
@@ -195,13 +197,13 @@ Apply these while drafting. The founder's quotes and the before-and-after wordin
 
 ---
 
-## PART 11 — DO'S AND DON'TS
+## PART 11 - DO'S AND DON'TS
 
 ### ✅ SEO DO'S
 
 1. Write every page for a specific human audience with a specific problem in mind.
 2. Use one H1 per page containing the primary keyword.
-3. Write unique meta titles (50–60 chars) and descriptions (140–160 chars) for every page.
+3. Write unique meta titles (50 to 60 chars) and descriptions (140 to 160 chars) for every page.
 4. Compress all images, serve in WebP/AVIF, set explicit width and height.
 5. Build internal links from blog posts to pillar pages using keyword-rich anchor text.
 6. Keep sitemap updated and submit to Google Search Console after new pages launch.
@@ -220,7 +222,7 @@ Apply these while drafting. The founder's quotes and the before-and-after wordin
 ### ✅ AEO/GEO DO'S
 
 1. Use question-format H2/H3 headings mirroring natural language queries.
-2. Write a 40–70 word direct answer immediately after every question heading.
+2. Write a 40 to 70 word direct answer immediately after every question heading.
 3. Add FAQ sections with FAQPage schema to every high-intent page.
 4. Let the Astro layout auto-inject JSON-LD (Article + BreadcrumbList + conditional FAQPage); never hand-add or stack schema.
 5. Allow ALL legitimate AI crawlers in robots.txt.
@@ -239,19 +241,19 @@ Apply these while drafting. The founder's quotes and the before-and-after wordin
 5. Do NOT assume Google ranking = appearing in AI Overviews (track separately).
 6. Do NOT let content go unupdated for 14+ days if it covers time-sensitive data.
 
-### ❌ WRITING TONE — NON-NEGOTIABLE
+### ❌ WRITING TONE - NON-NEGOTIABLE
 
-1. No em-dashes (—). Use commas, colons, or rewrite the sentence.
+1. No em or en dashes. Use commas, colons, or rewrite the sentence.
 2. No AI-generated phrasing: "delve into", "dive into", "it's worth noting", "in conclusion", "robust", "leverage", "game-changing", "seamless", "comprehensive solution", "transformative", "at the end of the day", "unlock", "harness", "navigating", "streamline".
 3. Write like a hospital operations veteran talking to a peer. Direct, plain, specific. If a sentence could appear in a generic AI marketing blog, rewrite it.
 4. No unverified claims framed as facts. If you cannot link to a primary source, rephrase as observation or experience.
-5. Sentences should be short. Paragraphs 2–4 sentences max. No throat-clearing intros.
+5. Sentences should be short. Paragraphs 2 to 4 sentences max. No throat-clearing intros.
 
 ---
 
 ---
 
-## Hard-won rules (2026-07) — from this week's live-post defects
+## Hard-won rules (2026-07) - from this week's live-post defects
 
 Each rule below exists because a live post shipped with the defect. These are writing-time rules:
 obey them while drafting, do not rely on a later pass to catch them.
@@ -260,7 +262,7 @@ obey them while drafting, do not rely on a later pass to catch them.
 
 A claim about the legal or competitive landscape is a snapshot, not a constant. "California is
 the only state with mandated ratios" was true when first written and false when Oregon's law took
-effect — and the sentence sat live, wrong, with no date to warn anyone.
+effect - and the sentence sat live, wrong, with no date to warn anyone.
 
 - Any claim of the form "the only state that...", "no federal law requires...", "N states
   currently...", "the market leader is..." MUST either carry a date qualifier ("as of 2026") or
@@ -276,24 +278,24 @@ effect — and the sentence sat live, wrong, with no date to warn anyone.
 A .gov link that works from a US browser can still be dead for much of the audience and for every
 automated checker. Known offenders:
 
-- `statutes.capitol.texas.gov` — fails DNS outside the US (geo-blocked).
-- `dol.gov` deep links — 403 automated fetchers (bot-block); the page may be fine for humans, but
+- `statutes.capitol.texas.gov` - fails DNS outside the US (geo-blocked).
+- `dol.gov` deep links - 403 automated fetchers (bot-block); the page may be fine for humans, but
   a US-only or bot-blocked host still fails readers and checkers abroad.
-- `flexmonitoring.org` — 403s automated fetchers, loads normally in a real browser.
+- `flexmonitoring.org` - 403s automated fetchers, loads normally in a real browser.
   Added 2026-08-14 after the same URL was investigated twice in one day: once from
   `check-links`, once from an Ahrefs site audit reporting it as a 403 with 5 inlinks.
   Verified in a real browser that day: the page renders, and the tab reads
   "July 2026 (1,388 CAHs)", matching the figure we cite. **This host is a
   false positive in every automated link report. Do not swap the link, and do not
   re-investigate it.** Re-verify the DATA on the normal dossier cadence instead.
-- `ecfr.gov` — bot-blocks automated checks (fine for human readers; cross-verify via a mirror).
+- `ecfr.gov` - bot-blocks automated checks (fine for human readers; cross-verify via a mirror).
 
 Rule: for any host known to be geo-blocked or bot-blocked, link a globally-resolving mirror with
-a MATCHING label — FindLaw or Cornell LII for Texas statutes and CFR text. Never label a link
+a MATCHING label - FindLaw or Cornell LII for Texas statutes and CFR text. Never label a link
 "Texas Health & Safety Code §241 (Texas Legislature)" while the href points at FindLaw, and never
 the reverse: label and URL must name the same publisher. The facts dossier records the canonical
 URL choice per fact; follow it. `check-links` treats 403/429 as "verify by hand", so a bot-block
-is not proof the link works for readers — check the host against this list first.
+is not proof the link works for readers - check the host against this list first.
 
 ### 17.3 Hero image: pick a different visual FAMILY, not just a different ID
 
@@ -312,7 +314,7 @@ live posts. Unique ID does not mean visually distinct.
 ### 17.4 Excerpt hook: a claim or tension the ICP feels, never search-behavior meta
 
 The excerpt's first sentence must land as something a DON or administrator would feel or argue
-with. Writing about what "searchers" do is meta-commentary about the query, not a hook — the
+with. Writing about what "searchers" do is meta-commentary about the query, not a hook - the
 reader is not a searcher-watcher, they ARE the searcher.
 
 - BAD (shipped, then rewritten on founder feedback): "Searchers want a number, but there is no
@@ -329,15 +331,15 @@ reader is not a searcher-watcher, they ARE the searcher.
 ## VALIDATION CHECKLIST (Run before publishing any new page)
 
 ```
-[ ] Unique, keyword-rich title tag (50–60 chars)
-[ ] Unique meta description (140–160 chars)
+[ ] Unique, keyword-rich title tag (50 to 60 chars)
+[ ] Unique meta description (140 to 160 chars)
 [ ] One H1 with primary keyword
 [ ] Primary keyword in first 100 words
-[ ] All H2/H3 headings phrased as questions with 40–70 word capsule answers
+[ ] All H2/H3 headings phrased as questions with 40 to 70 word capsule answers
 [ ] FAQ section with FAQPage schema (product/landing pages)
 [ ] Appropriate JSON-LD schema (BlogPosting for blogs; SoftwareApplication on /product only; Service on /pricing; edited 2026-12-30)
 [ ] BreadcrumbList schema (all inner pages)
-[ ] Author byline with credentials (blog posts — NOT "SimpleScheduleAI Team")
+[ ] Author byline with credentials (blog posts - NOT "SimpleScheduleAI Team")
 [ ] All stats and claims hyperlink to primary source
 [ ] All images have descriptive alt text + width/height
 [ ] All images are WebP/AVIF and compressed

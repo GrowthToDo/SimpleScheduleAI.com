@@ -2,6 +2,8 @@
 
 Reviewed by Claude on the founder's request. Your revision is commit 5364c24a; the fix is the commit that adds this file.
 
+**Current workflow update (30 December 2026):** this is a historical review. The free-assessment wording quoted below was the approved CTA on 28 December. Every live post must have its main offer's exact free-start phrase inside its CTA box: 30-day free pilot (service, from the first schedule, no card, no contract) or 30-day free trial (software, from go-live, no card needed). Both offers are on sale; no customers or customer results yet. The historical free-assessment wording is not a substitute for the free start. Follow the positioning registry page rule, exact billing and free-start terms. All 150 live posts (124 blogs and 26 articles) received the service pilot line on 2026-12-30. Preserve that line and honor the 2027-01-27 hold unless the founder approves a factual correction. Gate 12a1b now applies to every live post regardless of publish date (commit f4035701); independently verify that the matching primary button and the actual booking anchor are inside the CTA box, not just nearby text or links elsewhere. Preserve the scope and meaning lessons below.
+
 ## What went wrong
 
 1. **You removed more than you were asked to.** The founder asked you to remove product claims. In this repo "product" means the self-serve app (the /product page, the per-user price, app features sold as software). The post had no app claims at all. Its last section described the service: our AI builds the draft, our team checks it, the hospital approves it. You deleted that whole section and the "Request a free assessment" line under the button. The founder wanted those kept.
