@@ -12,6 +12,9 @@ const ROOT_BUDGET = { 'CLAUDE.md': 9000, 'AGENTS.md': 9000 };
 const POINTER_BUDGET = 2500; // bytes for a .agents/skills/<name>/SKILL.md pointer
 const OWN_CODEX_SKILLS = ['handoff']; // Codex-only skills with real content
 const read = (p) => fs.readFileSync(p, 'utf8');
+// Paths that exist only on the founder's Mac: seo-geo is a git-excluded symlink
+// to ~/.claude/library/skills/seo-geo, so CI never has it (CI failure 3bec9458).
+const LOCAL_ONLY = ['.agents/skills/seo-geo'];
 
 export function sharedBlock(text) {
   const m = text.match(/<!-- shared:start[\s\S]*?<!-- shared:end -->/);
@@ -66,7 +69,10 @@ test('every repo path named in the root files exists', () => {
   for (const f of Object.keys(ROOT_BUDGET)) {
     const paths = [...read(f).matchAll(/`((?:\.claude|\.agents|docs|scripts|src)\/[^`<>* ]+)`/g)].map((m) => m[1]);
     assert.ok(paths.length > 10, `${f}: expected the file to name its sources`);
-    for (const p of paths) assert.ok(fs.existsSync(p.replace(/\/$/, '')), `${f} names ${p}, which does not exist`);
+    for (const p of paths) {
+      if (LOCAL_ONLY.some((l) => p === l || p.startsWith(`${l}/`))) continue;
+      assert.ok(fs.existsSync(p.replace(/\/$/, '')), `${f} names ${p}, which does not exist`);
+    }
   }
 });
 
