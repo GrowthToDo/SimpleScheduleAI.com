@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "slug": "no-tax-on-overtime-hospital-nurses",
+  "collection": "article",
+  "mechanical": {
+    "checkBlog": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:13.274Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    },
+    "prettier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:13.649Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    },
+    "checkLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:15.569Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    },
+    "inboundLinks": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:15.591Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    },
+    "image": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:15.591Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    },
+    "dateSanity": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:15.591Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    },
+    "factsDossier": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:15.592Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    },
+    "keywordRegistry": {
+      "status": "PASS",
+      "checkedAt": "2026-12-30T06:00:15.594Z",
+      "contentHash": "1939670405c2e9a5ee16e6599f348841efcc1af019ecb97fbdfad1593c186670"
+    }
+  },
+  "recorded": {
+    "founderQuestions": {
+      "value": "ANSWERED",
+      "setBy": "founder",
+      "setAt": "2026-12-30T05:31:33.434Z",
+      "contentHash": "5c56dfbbf0c3ccb47212e12a9c00264ce4a12be12be66594ff98fae4d350608d"
+    },
+    "factCheck": {
+      "value": "PASS",
+      "setBy": "claude-independent-review",
+      "setAt": "2026-12-30T06:00:12.914Z",
+      "contentHash": "cb1aa443cc51acb93124679184c2fc4ca526ab72b3643d92f73362a4f4f4f25f"
+    },
+    "founderApproval": {
+      "value": "YES",
+      "setBy": "founder",
+      "setAt": "2026-12-30T06:00:13.044Z",
+      "contentHash": "cb1aa443cc51acb93124679184c2fc4ca526ab72b3643d92f73362a4f4f4f25f"
+    },
+    "proofread": {
+      "value": "READY",
+      "setBy": "claude-independent-review",
+      "setAt": "2026-12-30T06:00:28.445Z",
+      "contentHash": "cb1aa443cc51acb93124679184c2fc4ca526ab72b3643d92f73362a4f4f4f25f"
+    }
+  },
+  "overrides": [],
+  "scores": {
+    "coldRead": {
+      "version": 1,
+      "intent": "act",
+      "parts": {
+        "comprehension": 66.7,
+        "headings": 55.6,
+        "actionability": 50,
+        "attention": 88.9
+      },
+      "overall": 61.1,
+      "counts": {
+        "sections": 9,
+        "rereads": 11,
+        "undefinedTerms": 7,
+        "headingsAnswered": 5,
+        "mondayActions": 4,
+        "blockedActions": 4,
+        "quitPoints": 1
+      },
+      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "publishDate": "2026-12-30T00:00:00Z",
+      "postType": "mofu",
+      "observations": {
+        "undefinedTerms": [
+          "Box 12 / code TT",
+          "qualifying premium",
+          "modified adjusted gross income",
+          "nondiscretionary bonuses",
+          "exempt (used in the to-do list before it is explained)",
+          "FS-2026-13 and its Question numbers",
+          "Form 4852"
+        ],
+        "mondayActions": [
+          "Ask payroll which nurses are on the weekly 40-hour rule and which are on 8 and 80",
+          "Pull dates of callout pickups and swaps that pushed a nurse over 40 hours in one workweek and send them to payroll",
+          "Ask payroll whether night and weekend differentials are included in the regular rate",
+          "Ask payroll when year-end closes and whether late-December shifts are paid in January"
+        ],
+        "blockedActions": [
+          "Cannot tell from the post whether my nurses are on 8 and 80, or how to check the 8 and 80 math, because there is no example",
+          "Cannot tell whether our open-shift incentive counts or changes the regular rate",
+          "Unclear whether I have access to the 2026 timecards I am told to pull, or whether payroll does",
+          "Cannot tell nurses anything about Box 12 beyond 'ask payroll'"
+        ],
+        "sections": [
+          {
+            "heading": "Key Takeaways",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "(intro, no heading)",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "What Does No Tax on Overtime Mean for Hospital Nurses?",
+            "rereadCount": 2,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Why Can a Callout Change a Nurse's Overtime When Total Hours Stay the Same?",
+            "rereadCount": 1,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Does Extra Shift Pay Count Toward the Overtime Deduction?",
+            "rereadCount": 3,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "What If the Hospital Uses the 8 and 80 Overtime System?",
+            "rereadCount": 2,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          },
+          {
+            "heading": "What Should the Nurse Manager Check Before W-2s Go Out?",
+            "rereadCount": 2,
+            "answeredItsQuestion": false,
+            "quitHere": true
+          },
+          {
+            "heading": "What to Do This Week",
+            "rereadCount": 0,
+            "answeredItsQuestion": true,
+            "quitHere": false
+          },
+          {
+            "heading": "Frequently Asked Questions",
+            "rereadCount": 0,
+            "answeredItsQuestion": false,
+            "quitHere": false
+          }
+        ]
+      },
+      "scoredAt": "2026-12-30T06:00:28.312Z",
+      "contentHash": "cb1aa443cc51acb93124679184c2fc4ca526ab72b3643d92f73362a4f4f4f25f"
+    }
+  }
+}

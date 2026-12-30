@@ -1,0 +1,48 @@
+[
+  {
+    "name": "desktop",
+    "h1": 1,
+    "canonical": "https://simplescheduleai.com/articles/no-tax-on-overtime-hospital-nurses",
+    "scrollWidth": 1366,
+    "viewport": 1366,
+    "articleHas176": true,
+    "tableWidth": 720,
+    "tableParent": 720,
+    "images": [
+      {
+        "loaded": true,
+        "width": 900,
+        "alt": "A callout can change the overtime premium reported on a nurse's W-2, even when the nurse's total worked hours over two weeks stay the same."
+      }
+    ],
+    "schemas": [
+      "Organization",
+      "NewsArticle",
+      "BreadcrumbList",
+      "FAQPage"
+    ]
+  },
+  {
+    "name": "mobile",
+    "h1": 1,
+    "canonical": "https://simplescheduleai.com/articles/no-tax-on-overtime-hospital-nurses",
+    "scrollWidth": 390,
+    "viewport": 390,
+    "articleHas176": true,
+    "tableWidth": 342,
+    "tableParent": 342,
+    "images": [
+      {
+        "loaded": true,
+        "width": 400,
+        "alt": "A callout can change the overtime premium reported on a nurse's W-2, even when the nurse's total worked hours over two weeks stay the same."
+      }
+    ],
+    "schemas": [
+      "Organization",
+      "NewsArticle",
+      "BreadcrumbList",
+      "FAQPage"
+    ]
+  }
+]

@@ -118,6 +118,8 @@ Notice what the example shows: for 12-hour shifts, 8-and-80 is usually the more 
 
 Three requirements if you do adopt 8-and-80: an agreement with employees made before the work period it covers, a fixed 14-day period that does not float, and payroll configured to test both triggers. The agreement need not be in writing, but an unwritten one needs a record of its terms and the date it was made ([29 CFR 778.601](https://www.law.cornell.edu/cfr/text/29/778.601)). A written, dated agreement is the easiest proof. Adoption cannot be retroactive, so ask payroll one precise question: which threshold is our system using, and does it match what we have actually adopted and documented? A mismatch in either direction, paying 40-hour overtime under an adopted 8-and-80 or the reverse, is a wage-and-hour liability. If the answer is unclear, involve an employment attorney before changing anything.
 
+Our guide to [qualified overtime reporting for hospital nurses](/articles/no-tax-on-overtime-hospital-nurses) explains what payroll should report on the 2026 W-2.
+
 ## How Does Schedule Design Itself Reduce Overtime?
 
 Beyond who gets called and what gets tracked, the schedule's own structure is a lever.

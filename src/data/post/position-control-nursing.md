@@ -202,6 +202,8 @@ A short check each pay period, kept by unit, shows what the vacancies are costin
 
 Our guides to [reducing nurse overtime](/blog/how-to-reduce-nurse-overtime) and to [what counts as nursing overtime](/blog/what-is-nursing-overtime) cover the overtime lines in more detail.
 
+For year-end reporting, our guide to [hospital nurse overtime and W-2s](/articles/no-tax-on-overtime-hospital-nurses) explains how to reconcile worked hours with payroll.
+
 ## How Does SimpleScheduleAI Fit With Position Control?
 
 SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. The AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. We work on the schedule side of position control.

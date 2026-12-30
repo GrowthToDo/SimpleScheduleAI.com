@@ -291,6 +291,10 @@ Count unique `/blog/` links here and in two or three live same-type posts.
 Passing the required-hub gate is not the same as being well linked.
 (shipped with 1 where siblings carry 5 to 17, twice)
 
+**T32. Name the rule in the heading when two rules produce similar outcomes.**
+A daily premium under hospital policy is not the federal 8 and 80 overtime system. Headings must name the legal arrangement, not merely a shared threshold. Where rates differ, show a small worked example with explicit assumptions and separate paid amounts from amounts owed. Attach a tax or regulatory detail to the exact source that supports it, even where two government documents cover the same topic. Avoid unexplained terms such as crediting premiums; explain what the payment counts toward. Address the reader in their actual role (the nurse manager meets with payroll, not “with the nurse manager”). Preserve the approved service descriptor “AI-native nurse scheduling service” even in a brief attribution box, while keeping a vendor-neutral Newsroom body.
+(Founder-approved Claude feedback on `no-tax-on-overtime-hospital-nurses`, 30 Dec 2026.)
+
 ## How to run the pass
 
 Read the draft once per section above. Two checks are mechanical enough to run

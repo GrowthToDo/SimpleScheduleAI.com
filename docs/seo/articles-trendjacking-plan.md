@@ -397,3 +397,8 @@ Dropped, with reasons:
   Check which premium qualifies under the weekly and 8-and-80 systems. Recheck the
   [IRS W-2 instructions](https://www.irs.gov/instructions/iw2w3), deadlines, primary sources
   and search results before choosing the story. No draft yet.
+
+### Detection pass 2026-12-30
+
+- **PICKED FOR DRAFT (founder approved, 30 Dec)** — No Tax on Overtime for Hospital Nurses (5 × 3 × 4 × 1 = 60, editorial, no search volume measured). First mandatory 2026 W-2 code TT reporting; due Feb 1, 2027. Same six 12-hour shifts split 3+3 or 4+2 means $0 vs $160 qualifying premium at $40 regular rate. [Brief](briefs/2026-12-no-tax-on-overtime-hospital-nurses.md).
+- Dropped repeated rural health grants, old Sherman hospital closure, general Medicaid changes: no stronger new CAH scheduling hook. No paid SERP. Draft only; no publication approval.

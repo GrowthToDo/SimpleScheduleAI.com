@@ -1,0 +1,81 @@
+{
+  "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+  "intent": "act",
+  "sections": [
+    {
+      "heading": "Key Takeaways",
+      "rereadCount": 1,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "(intro, no heading)",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "What Does No Tax on Overtime Mean for Hospital Nurses?",
+      "rereadCount": 2,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Why Can a Callout Change a Nurse's Overtime When Total Hours Stay the Same?",
+      "rereadCount": 1,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Does Extra Shift Pay Count Toward the Overtime Deduction?",
+      "rereadCount": 3,
+      "answeredItsQuestion": false,
+      "quitHere": false
+    },
+    {
+      "heading": "What If the Hospital Uses the 8 and 80 Overtime System?",
+      "rereadCount": 2,
+      "answeredItsQuestion": false,
+      "quitHere": false
+    },
+    {
+      "heading": "What Should the Nurse Manager Check Before W-2s Go Out?",
+      "rereadCount": 2,
+      "answeredItsQuestion": false,
+      "quitHere": true
+    },
+    {
+      "heading": "What to Do This Week",
+      "rereadCount": 0,
+      "answeredItsQuestion": true,
+      "quitHere": false
+    },
+    {
+      "heading": "Frequently Asked Questions",
+      "rereadCount": 0,
+      "answeredItsQuestion": false,
+      "quitHere": false
+    }
+  ],
+  "undefinedTerms": [
+    "Box 12 / code TT",
+    "qualifying premium",
+    "modified adjusted gross income",
+    "nondiscretionary bonuses",
+    "exempt (used in the to-do list before it is explained)",
+    "FS-2026-13 and its Question numbers",
+    "Form 4852"
+  ],
+  "mondayActions": [
+    "Ask payroll which nurses are on the weekly 40-hour rule and which are on 8 and 80",
+    "Pull dates of callout pickups and swaps that pushed a nurse over 40 hours in one workweek and send them to payroll",
+    "Ask payroll whether night and weekend differentials are included in the regular rate",
+    "Ask payroll when year-end closes and whether late-December shifts are paid in January"
+  ],
+  "blockedActions": [
+    "Cannot tell from the post whether my nurses are on 8 and 80, or how to check the 8 and 80 math, because there is no example",
+    "Cannot tell whether our open-shift incentive counts or changes the regular rate",
+    "Unclear whether I have access to the 2026 timecards I am told to pull, or whether payroll does",
+    "Cannot tell nurses anything about Box 12 beyond 'ask payroll'"
+  ]
+}

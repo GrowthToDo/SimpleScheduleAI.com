@@ -1101,5 +1101,12 @@
     "family": "ward-team",
     "topics": ["nurse shift coverage", "handoff", "team training", "staffing"],
     "source": "https://www.pexels.com/photo/nurse-in-blue-scrub-suit-holding-a-clipboard-6129151/"
+  },
+  {
+    "id": "no-tax-overtime-pexels-7446988",
+    "description": "Two healthcare professionals reviewing a clipboard, Gustavo Fring, Pexels 7446988; illustrative free stock, not a payroll event. Visually checked 30 Dec 2026.",
+    "family": "one-on-one",
+    "topics": ["nurse management", "payroll review", "staff discussion"],
+    "source": "https://www.pexels.com/photo/healthcare-professionals-looking-at-the-document-on-the-clipboard-7446988/"
   }
 ]
