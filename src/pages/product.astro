@@ -16,7 +16,7 @@ const metadata = {
   title: 'SimpleScheduleAI Nurse Scheduling App: $10 per User',
   ignoreTitleTemplate: true,
   description:
-    'AI-native nurse scheduling software your own team runs. $10 per user per month or $100 per year, managers free. Built for hospitals of 25 beds or fewer.',
+    'AI-native nurse scheduling software your own team runs. $10 per user per month or $100 per year, managers free, first 30 days free. Designed for small and rural hospitals.',
   robots: { index: false, follow: true }, // two-offer launch: remove at switch
   canonical: 'https://simplescheduleai.com/product',
 };
@@ -53,7 +53,7 @@ const softwareAppSchema = {
   operatingSystem: 'Web',
   url: 'https://simplescheduleai.com/product',
   description:
-    'AI-native nurse scheduling software that a hospital runs in-house, built for Critical Access Hospitals of 25 beds or fewer. Builds a fairness-optimized schedule draft, offers a cost-optimized option when it saves money, checks 23 rules, ranks callout replacements, tracks the 40-hour weekly FLSA overtime threshold, and exports Excel schedules.',
+    'AI-native nurse scheduling software that a hospital runs in-house, designed for Critical Access Hospitals and other small hospitals. Builds a fairness-optimized schedule draft, offers a cost-optimized option when it saves money, checks 23 rules, ranks callout replacements, tracks the 40-hour weekly FLSA overtime threshold, and exports Excel schedules.',
   audience: {
     '@type': 'Audience',
     audienceType: 'Nurse Managers, Directors of Nursing, CAH Administrators',
@@ -116,7 +116,7 @@ const softwareAppSchema = {
   <DarkHero
     badge="SimpleScheduleAI software, run it in-house"
     title={'Next month\'s schedule <span class="text-sage">in minutes, not weekends</span>'}
-    subtitle="Run scheduling in-house with the same AI engine as our scheduling service: $10 per user per month, live in about four weeks. Weekends, holidays and extra shifts are shared across your whole team, not loaded onto the same few nurses."
+    subtitle="Our AI engine, run by your own team. $10 per user per month, with a 30-day free trial."
     actions={[
       { text: 'Try the interactive demo', href: '/simulator', variant: 'primary' },
       { text: 'Book a call with our team', href: ctaLink, variant: 'secondary' },
@@ -145,7 +145,7 @@ const softwareAppSchema = {
       />
       <p class="mt-3 text-sm text-ivory/60">The app at work, in 92 seconds. Sample names and hours.</p>
       <details class="mx-auto mt-3 max-w-2xl text-left text-sm text-ivory/70">
-        <summary class="cursor-pointer text-center font-medium text-ivory">What happens in this film</summary>
+        <summary class="cursor-pointer text-center font-medium text-ivory">What happens in this video</summary>
         <ol class="mt-3 list-decimal space-y-1 pl-5">
           <li>5:12 a.m.: a charge nurse calls out, and the manager's phone list starts.</li>
           <li>
@@ -178,10 +178,10 @@ const softwareAppSchema = {
           ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Runs in the browser, nothing to install</span
         >
         <span class="flex items-center gap-2"
-          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Built for hospitals of 25 beds or fewer</span
+          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Designed for small hospitals, in any state</span
         >
         <span class="flex items-center gap-2"
-          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>$10 per user per month, no setup fees</span
+          ><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Weekends and holidays shared fairly</span
         >
       </div>
     </div>
@@ -286,7 +286,7 @@ const softwareAppSchema = {
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-          How does a leave request turn into a covered shift?
+          From leave request to covered shift
         </h2>
         <p class="mt-4 text-lg text-muted">
           Nurses use a portal in their phone's browser. When you approve a leave request, the app opens up those shifts
@@ -308,9 +308,10 @@ const softwareAppSchema = {
   <section class="bg-page scroll-mt-[72px]" id="setup">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-2xl" data-reveal>
-        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-          Live in four weeks, and we do most of the work
-        </h2>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Live in about four weeks</h2>
+        <p class="mt-4 text-lg text-muted">
+          We do most of the setup work. Your part is the staff Excel and one setup session.
+        </p>
       </div>
 
       {/* Mobile/tablet: the four weeks stack vertically. Copy must mirror the desktop grid below. */}
@@ -440,6 +441,12 @@ const softwareAppSchema = {
           $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem
           included. Managers are free. No setup fees.
         </p>
+        <p class="mt-3 text-base font-semibold text-default">
+          Example: 20 nurses on the active roster is $200 a month, or $2,000 a year.
+        </p>
+        <p class="mt-3 text-base text-muted">
+          30-day free trial: the first 30 days after you go live are free. No card needed.
+        </p>
         <p class="mt-3 text-base text-muted">
           This price is for the software your own team runs. <a href="/pricing" class="text-primary underline"
             >The service</a
@@ -501,6 +508,16 @@ const softwareAppSchema = {
           "Both use the same AI engine and the same 23 rule checks. The difference is who runs the schedule.<br /><br />With the software, your nurse manager runs the weekly cycle in the app. It costs $10 per user per month or $100 per user per year, managers are free, and you are live in about four weeks after a guided setup session.<br /><br />With the service, our scheduling team builds and checks every schedule, and your manager approves it. It is a flat $1,000 or $1,500 a month per hospital by roster size, with the first schedule inside two weeks. <a href='/pricing' class='text-primary underline'>Compare both on the pricing page</a>.",
       },
       {
+        title: 'Is there a free trial?',
+        description:
+          'Yes. The first 30 days after you go live are free, and no card is needed. After that you choose monthly or annual billing, or you stop.',
+      },
+      {
+        title: 'Can hospitals in other states use the software?',
+        description:
+          "Yes. We focus on Texas Critical Access Hospitals, but hospitals in other states are welcome, and there is no roster minimum or cap. The 23 rule checks cover safety and fairness. Your own state's staffing laws are not built in, so your manager keeps checking those.",
+      },
+      {
         title: "What happens when there's a call-out at 2AM?",
         description:
           'Log the callout and the system ranks up to 3 eligible replacements in under two minutes, with reasons: role, charge coverage, hours that week, overtime. Agency is always listed last. You pick one and call that nurse; the app never calls or texts. Once they accept, you record it and the updated schedule is ready to export.<br /><br />Up to three targeted calls instead of working down the whole roster.',
@@ -512,8 +529,10 @@ const softwareAppSchema = {
   <CallToAction
     title="See a schedule build itself"
     subtitle="$10 per user per month, or $100 per user per year. Managers are free."
+    note="30-day free trial, counted from go-live. No card needed."
     actions={[
       { variant: 'primary', text: 'Try the interactive demo', href: '/simulator' },
+      { variant: 'secondary', text: 'Ask about the software', href: '/contact?offer=software' },
       { variant: 'secondary', text: 'Book a call with our team', href: ctaLink },
     ]}
   />

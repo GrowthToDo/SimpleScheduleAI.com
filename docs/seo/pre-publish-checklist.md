@@ -13,7 +13,8 @@ Run these; fix every HARD FAILURE; a human never re-verifies a green row by hand
 
 - `npm run check-blog src/data/post/<slug>.md` — offline gate. HARD-FAILS: em/en-dashes; the full
   AI-tone phrase list; inline `<svg>`; blank line inside `<div>` blocks; retired `/pilot` CTA
-  strings; the CTA pattern (one primary button + Book-a-call text link, exactly one CTA box);
+  strings; any free pilot or trial that is not 30 days, and (posts dated 2026-12-31 or later) a
+  missing "30-day free pilot" / "30-day free trial" line; the CTA pattern (one primary button + Book-a-call text link, exactly one CTA box);
   italic-linked author bio format; all three pillar links (`/nurse-scheduling-software`, `/critical-access-hospital-scheduling`, `/ai-nurse-scheduling`) + `/how-it-works`; canonical-matches-slug;
   TOC anchor/heading integrity + broken jump links; merged heading + stray glued `?`; no "CAH" in
   headings, table headers, or figcaptions; stray MDX (`import`, `astro:assets`) in `.md`;

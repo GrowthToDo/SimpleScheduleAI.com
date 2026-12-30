@@ -9,6 +9,8 @@ interface Props extends Widget {
   subtitle?: string;
   tagline?: string;
   content?: string;
+  /** One short line under the buttons, e.g. the free pilot or free trial. */
+  note?: string;
   callToAction?: CallToAction;
   actions?: string | CallToAction[];
 }
@@ -19,6 +21,7 @@ const {
   tagline = await Astro.slots.render('tagline'),
   content = await Astro.slots.render('content'),
   actions = await Astro.slots.render('actions'),
+  note,
 
   id,
   isDark = false,
@@ -68,5 +71,6 @@ const {
         </div>
       )
     }
+    {note && <p class="relative mt-6 text-sm text-ivory/70">{note}</p>}
   </div>
 </WidgetWrapper>

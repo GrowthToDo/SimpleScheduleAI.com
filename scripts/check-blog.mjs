@@ -340,16 +340,26 @@ const FORBIDDEN_DASHES = [
   { char: '–', name: 'en-dash' },
 ];
 
-// Retired free-pilot language. The free pilot is RETIRED; any of these in the
-// body is a hard failure (the offer is now flat paid pricing + book-a-call).
+// Retired pilot language from the 2026 spring offer (a 60-day pilot with an
+// application page). Any of these in the body is a hard failure. The free pilot
+// itself came back on 2026-12-30 as a 30-day offer (founder): "free pilot" is
+// allowed again, and PILOT_LENGTH_RE below fails any other length.
 const RETIRED_PILOT_STRINGS = [
   '/pilot',
   'Apply for a Pilot Spot',
   'Claim a Pilot Spot',
-  'free pilot',
   '60-day pilot',
   'Get a Free Schedule Review',
 ];
+
+// The only free start is 30 days: the service's 30-day free pilot (counted from
+// the first schedule) and the software's 30-day free trial (counted from
+// go-live). Source: docs/seo/positioning-registry.md, `free-start` row.
+const PILOT_LENGTH_RE = /\b(\d+|two|three|six)[- ](day|week|month)s?[- ](?:free[- ])?(pilot|trial)\b/gi;
+// Posts published on or after this date carry the free-start line (founder
+// 2026-12-30: pages now, every new post from here on, older posts slowly).
+export const FREE_START_REQUIRED_FROM = '2026-12-31';
+const FREE_START_RE = /30-day free (pilot|trial)/i;
 
 // Setup-timeline canon violations (HARD). SERVICE mode carries exactly two
 // numbers and they are never interchangeable: onboarding is 3 to 5 BUSINESS
@@ -1474,6 +1484,29 @@ function check(file) {
       }
     });
   });
+
+  // 12a1. Free-start length (HARD): a pilot or trial of any length but 30 days.
+  body.forEach((line, i) => {
+    for (const m of line.matchAll(PILOT_LENGTH_RE)) {
+      if (!(m[1] === '30' && m[2].toLowerCase() === 'day')) {
+        fail(
+          `Free-start length "${m[0]}": the only offer is a 30-day free pilot or trial`,
+          bodyOffset + i + 1,
+          line.trim().slice(0, 120)
+        );
+      }
+    }
+  });
+
+  // 12a1b. Free-start line required on new posts (FAIL live, WARN draft).
+  {
+    const pub = fm ? unquote(fm.publishDate || '').slice(0, 10) : '';
+    if (pub && pub >= FREE_START_REQUIRED_FROM && !FREE_START_RE.test(bodyText)) {
+      const msg = `No free-start line: posts dated ${FREE_START_REQUIRED_FROM} or later mention the "30-day free pilot" (service) or "30-day free trial" (software) in the CTA`;
+      if (fm && unquote(fm.draft || '') === 'true') warn(msg, 0, '');
+      else fail(msg, 0, '');
+    }
+  }
 
   // 12a2. Setup-timeline canon (HARD). The service claim is TWO numbers that are
   //       not interchangeable: onboarding = 3 to 5 business days, first schedule

@@ -463,7 +463,7 @@
     <h3 class="text-xl font-semibold text-gray-900">Want to walk through these numbers for your hospital?</h3>
     <p class="mx-auto mt-2 max-w-xl text-sm text-muted">
       We'll go through your unit and show you what next week's schedule would look like. Nothing needed from your side
-      to start.
+      to start, and the service begins with a 30-day free pilot.
     </p>
     <div class="mt-5">
       <a href="/contact?offer=service" class="btn btn-primary inline-flex px-6 py-3 text-base" onclick={() => track('roi_cta_contact')}>

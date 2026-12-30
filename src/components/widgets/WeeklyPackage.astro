@@ -10,5 +10,5 @@ const { id, isDark = false, classes = {}, bg = await Astro.slots.render('bg') } 
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
-  <HomeFiles client:visible title="Every Thursday at 3pm, four files you can use as they are" />
+  <HomeFiles client:visible title="Four files, every Thursday at 3pm" />
 </WidgetWrapper>

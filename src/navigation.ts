@@ -37,7 +37,9 @@ export const headerData = {
       ],
     },
   ],
-  actions: [{ text: 'Get your first schedule', href: getPermalink('/contact'), variant: 'primary' as const }],
+  actions: [
+    { text: 'Get your first schedule', href: getPermalink('/contact') + '?offer=service', variant: 'primary' as const },
+  ],
 };
 
 export const footerData = {

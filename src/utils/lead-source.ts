@@ -108,9 +108,33 @@ export function withSource(message: string, heard: unknown = ''): string {
  * Read them as: source = who sent them, campaign = tag in the link they followed, term = first page,
  * content = the page they clicked on.
  */
-export function bookingUrl(href: string): string {
+/**
+ * Which offer a booking click is about: a `data-offer` on the link or a parent
+ * wins, then the page (/product is the software page; the service pages are the
+ * rest of the funnel). Empty when the page speaks for both offers.
+ */
+export function bookingOffer(link: Element): string {
+  const tagged = link.closest('[data-offer]')?.getAttribute('data-offer');
+  if (tagged) return tagged;
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/product') return 'software';
+  const service = [
+    '/',
+    '/how-it-works',
+    '/pricing',
+    '/about',
+    '/ai-nurse-scheduling',
+    '/critical-access-hospital-scheduling',
+  ];
+  return service.includes(path) ? 'service' : '';
+}
+
+export function bookingUrl(href: string, offer = ''): string {
   try {
     const url = new URL(href);
+    // Cal.com documents booking metadata for its embed and API; on a plain link
+    // this may be ignored, which is harmless. GA4 gets the offer either way.
+    if (offer && !url.searchParams.has('metadata[offer]')) url.searchParams.set('metadata[offer]', offer);
     const s = leadSource();
     const from = s.cameFrom === OWN_PAGE ? 'simplescheduleai.com' : s.cameFrom;
     const tags = {

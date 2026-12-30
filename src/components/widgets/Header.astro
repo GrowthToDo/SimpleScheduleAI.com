@@ -94,7 +94,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                   <button
                     type="button"
                     class:list={[
-                      'text-default/70 hover:text-primary transition-colors duration-200 px-2.5 xl:px-3.5 py-3 flex items-center whitespace-nowrap text-[0.95rem] leading-tight',
+                      'text-default/70 hover:text-primary transition-colors duration-200 px-2 xl:px-3.5 py-3 flex items-center whitespace-nowrap text-[0.95rem] leading-tight',
                       { 'text-primary': links?.some(({ href: href2 }) => href2 === currentPath) },
                     ]}
                   >
@@ -122,7 +122,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
               ) : (
                 <a
                   class:list={[
-                    'relative text-default/70 hover:text-primary transition-colors duration-200 px-2.5 xl:px-3.5 py-3 flex items-center whitespace-nowrap text-[0.95rem]',
+                    'relative text-default/70 hover:text-primary transition-colors duration-200 px-2 xl:px-3.5 py-3 flex items-center whitespace-nowrap text-[0.95rem]',
                     'after:absolute after:left-3.5 after:right-3.5 after:bottom-1.5 after:h-[2px] after:rounded-full after:bg-primary after:origin-left after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100',
                     { 'text-primary after:scale-x-100': href === currentPath },
                   ]}
@@ -162,7 +162,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
           actions?.length ? (
             <span class="ml-4 rtl:ml-0 rtl:mr-4">
               {actions.map((btnProps) => (
-                <Button {...btnProps} class="ml-2 py-2.5 px-5.5 md:px-6 font-semibold shadow-none text-sm w-auto" />
+                <Button {...btnProps} class="ml-2 py-2.5 px-5.5 md:px-6 lg:px-4 xl:px-6 font-semibold shadow-none text-sm w-auto" />
               ))}
             </span>
           ) : (

@@ -13,10 +13,14 @@ and log it. Until /product is live, fix only the facts that are wrong whichever 
 - **Line about the service** on app listings (no price in it, so a price box never shows $1,000 next to
   $10): "Prefer our team to build and check every schedule for you? SimpleScheduleAI also runs nurse
   scheduling as a service, priced per hospital."
+- **Free start** (founder 2026-12-30): app listings add "30-day free trial, counted from go-live. No card
+  needed." Where a listing has a free-trial field, tick it. Service and company copy: "30-day free pilot,
+  counted from your first schedule." Never any other length.
 - **Company profiles** (LinkedIn, Crunchbase, G2 seller page): name both offers; Texas Critical Access
   Hospitals as the focus, not a limit.
 - Website field: /product for app listings, once /product is live; the homepage for company profiles.
-- Keep as they are (founder 2026-12-24): SourceForge (and Slashdot), AlternativeTo, GoodFirms.
+- Keep as they are (founder 2026-12-24): SourceForge (and Slashdot), AlternativeTo. GoodFirms keeps its
+  service listing, but its pilot changes from 2 months to 30 days (founder 2026-12-30: "30 days everywhere").
 - After each fix: log it in `docs/seo/backlink-ledger.md`; then the listing can go into the site's
   `sameAs` markup.
 
@@ -66,7 +70,8 @@ Source: `docs/seo/two-offer-audit-2026-12-30.md` section 6. Quotes there date fr
 | 11 | SoftwareSuggest, Exafol, ebool | App | Not found or unverified | Check when live |
 | 12 | ITQlick, TopBestAlternatives, Elion, SoftwareWorld, TechnologyCounter | App (assumed) | Old copy: "22 automated rule checks", "three scored draft options", "Nurses need no accounts" | Check each; app text plus the service line where editable |
 | 13 | Product Hunt | Maker profile only | Launch deferred | At launch: app text, link /product |
-| keep | SourceForge, Slashdot, AlternativeTo, GoodFirms | Service or pilot | n/a | Keep as they are |
+| keep | SourceForge, Slashdot, AlternativeTo | Service | n/a | Keep as they are |
+| 14 | GoodFirms | Service with pilot | Offers a 2-month free pilot | Change to the 30-day free pilot, counted from the first schedule |
 
 ## To finish after launch
 

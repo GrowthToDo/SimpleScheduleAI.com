@@ -14,6 +14,7 @@
 - Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. One price per hospital.
 - The service's published prices cover up to 40 nurses; larger rosters and multi-facility groups by quote.
 - Onboarding takes 3 to 5 business days; the first schedule arrives inside two weeks.
+- Starts with a 30-day free pilot, counted from the first schedule. No card, no contract.
 - Callouts: up to 3 ranked replacements within 1 hour in business hours, 3 hours after hours.
 - Nurses do not log in to anything. Schedules come back as PDF and Excel files.
 - Pricing: https://simplescheduleai.com/pricing
@@ -24,8 +25,9 @@
 - $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included; managers are free. No setup fees.
 - Priced per user, with no user cap and no minimum. Monthly plans cancel any time; the annual plan runs to the end of the paid year.
 - About 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once.
+- 30-day free trial, counted from go-live. No card needed.
 - Callout shortlist of up to 3 eligible replacements in under two minutes.
-- Nurses get a portal in their phone's browser: schedule, leave and swap requests, per diem availability.
+- Nurses get a portal in their phone's browser: schedule, leave and swap requests, per diem availability, and putting their name forward for an open shift (the manager decides).
 - Software page: https://simplescheduleai.com/product
 
 SimpleScheduleAI is not an EHR; it specializes in nurse workforce scheduling.

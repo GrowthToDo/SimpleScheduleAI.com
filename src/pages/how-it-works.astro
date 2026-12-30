@@ -56,10 +56,10 @@ const howItWorksBreadcrumbSchema = {
   <!-- Dark Hero -->
   <DarkHero
     badge="AI-native nurse scheduling service"
-    title="From your Excel roster to a schedule you can post"
+    title="From your Excel staff list to a posted schedule"
     subtitle="With the service, our AI builds your schedule. Our scheduling team checks every draft. Your manager approves. Scheduling drops from the 8 to 12 hours a week managers tell us it takes, to what we estimate is 1 to 2 hours of review."
     actions={[
-      { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
+      { text: 'Get your first schedule', href: '/contact?offer=service', variant: 'primary' },
       { text: 'Book a call with our team', href: 'https://cal.com/gautham-8bdvdx/30min', variant: 'secondary' },
     ]}
   />
@@ -120,7 +120,7 @@ const howItWorksBreadcrumbSchema = {
         Sample names and hours. Your files carry your own unit and rules.
       </p>
       <div class="mt-8 flex justify-center">
-        <a href="/contact" class="btn-primary">Get your first schedule</a>
+        <a href="/contact?offer=service" class="btn-primary">Get your first schedule</a>
       </div>
     </div>
   </section>
@@ -129,9 +129,7 @@ const howItWorksBreadcrumbSchema = {
   <section class="bg-page scroll-mt-[72px]" id="setup">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div class="max-w-3xl" data-reveal>
-        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-          How long does setup take, and what does your team have to do?
-        </h2>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">How long does setup take?</h2>
         <p class="mt-4 text-lg text-default/80">
           Three to five business days of onboarding, and your first schedule inside two weeks. Almost all of that work
           is ours. There is no software to install, nothing for your nurses to learn, and no IT project to staff.
@@ -198,8 +196,9 @@ const howItWorksBreadcrumbSchema = {
   <CallToAction
     title="Ready to test this in your hospital?"
     subtitle="See if AI-built, human-checked scheduling reduces the workload on your team. Flat monthly service pricing by roster size."
+    note="30-day free pilot, counted from your first schedule. No card, no contract."
     actions={[
-      { text: 'Get your first schedule', href: '/contact', variant: 'primary' },
+      { text: 'Get your first schedule', href: '/contact?offer=service', variant: 'primary' },
       { text: 'Try the interactive demo', href: '/simulator', variant: 'secondary' },
       { text: 'Book a call with our team', href: 'https://cal.com/gautham-8bdvdx/30min', variant: 'secondary' },
     ]}

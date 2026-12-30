@@ -125,7 +125,7 @@ const faqSchema = {
 
     <Fragment slot="content">
       <p class="mt-3 text-center text-base text-default reveal-delay-3" data-reveal>
-        First schedule inside two weeks. Nothing to install.
+        First schedule inside two weeks, then a 30-day free pilot. Nothing to install.
         <a href="/how-it-works#files" class="ml-1 font-semibold text-primary underline underline-offset-4"
           >See a sample schedule</a
         >
@@ -153,7 +153,7 @@ const faqSchema = {
             poster: '/videos/ssai-hero-v2d-poster.jpg',
             width: 1920,
             height: 1080,
-            button: 'Watch the film full screen',
+            button: 'Watch the video full screen',
             label:
               'Video with captions and voice: a nurse manager sends us the roster and leave. The AI builds a fair week with nobody in overtime and checks 23 rules, our scheduling team reviews it, and the manager approves. When a nurse calls out, the manager gets a short ranked list and picks who to call.',
           }}
@@ -163,7 +163,7 @@ const faqSchema = {
           One week of nurse scheduling with SimpleScheduleAI, in 78 seconds. Sample names and hours.
         </p>
         <details class="mx-auto mt-3 max-w-2xl text-left text-sm text-muted">
-          <summary class="cursor-pointer text-center font-medium text-default">What happens in this film</summary>
+          <summary class="cursor-pointer text-center font-medium text-default">What happens in this video</summary>
           <ol class="mt-3 list-decimal space-y-1 pl-5">
             <li>Sunday, 9:48 PM: a nurse manager is still building next week's schedule in Excel.</li>
             <li>She sends us the roster and the leave instead.</li>
@@ -251,11 +251,12 @@ const faqSchema = {
   <CallToAction
     title="A checked, post-ready schedule every cycle"
     subtitle="The service is $1,000 to $1,500 a month per hospital, by roster size."
+    note="30-day free pilot, counted from your first schedule. No card, no contract."
     actions={[
       {
         variant: 'primary',
         text: 'Get your first schedule',
-        href: '/contact',
+        href: '/contact?offer=service',
       },
       {
         variant: 'secondary',

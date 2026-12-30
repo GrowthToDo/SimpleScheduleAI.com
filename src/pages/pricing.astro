@@ -6,7 +6,7 @@ import DarkHero from '~/components/widgets/DarkHero.astro';
 const metadata = {
   title: 'Pricing: Service and Software',
   description:
-    'SimpleScheduleAI pricing. The scheduling service is $1,000 or $1,500 a month per hospital, by roster size. The software your own team runs is $10 per user per month.',
+    'SimpleScheduleAI pricing. The scheduling service is $1,000 or $1,500 a month per hospital, by roster size, after a 30-day free pilot. The software your own team runs is $10 per user per month.',
 };
 
 const ctaLink = 'https://cal.com/gautham-8bdvdx/30min';
@@ -25,6 +25,7 @@ const twoWays = [
       ],
       ['Price', '$1,000 a month up to 20 nurses, $1,500 for 21 to 40. One price per hospital.'],
       ['Setup time', 'Onboarding in 3 to 5 business days, first schedule inside two weeks.'],
+      ['Free start', '30-day free pilot, counted from your first schedule. No card, no contract.'],
       ['Best fit', 'A nurse manager who wants the schedule built for them.'],
     ],
   },
@@ -39,6 +40,7 @@ const twoWays = [
         '$10 per user per month, or $100 per user per year. Every nurse on the active roster is a user; managers are free.',
       ],
       ['Setup time', 'About four weeks to go live, with a guided setup session where we map your unit rules with you.'],
+      ['Free start', '30-day free trial, counted from go-live. No card needed.'],
       ['Best fit', 'A team that wants to run the schedule in-house.'],
     ],
   },
@@ -133,9 +135,14 @@ const pricingBreadcrumbSchema = {
   <DarkHero
     badge="Service: one price per hospital, not per nurse."
     title="Service pricing for Critical Access Hospitals"
-    subtitle="Your roster size sets the rate. Both plans include the AI-built schedule, a check by our scheduling team and your manager's approval."
+    subtitle="Your roster size sets the rate. Start with a 30-day free pilot: no card, no contract."
     actions={[{ text: 'Book a call with our team', href: ctaLink, variant: 'secondary' }]}
-  />
+  >
+    <p class="text-sm text-ivory/70">
+      Want to run scheduling in-house? The software is $10 per user per month.
+      <a href="#two-ways" class="font-semibold text-sage underline underline-offset-4">Compare both</a>
+    </p>
+  </DarkHero>
 
   <!-- Pricing tiers -->
   <section class="bg-page">
@@ -155,7 +162,8 @@ const pricingBreadcrumbSchema = {
               </p>
               <p class="mt-1 text-sm font-medium text-primary">{tier.roster}</p>
               <p class="mt-2 text-sm text-muted">{tier.note}</p>
-              <a href="/contact" class={`btn mt-6 w-full ${tier.featured ? 'btn-primary' : ''}`}>
+              <p class="mt-4 text-sm font-semibold text-default">Starts with a 30-day free pilot</p>
+              <a href="/contact?offer=service" class={`btn mt-4 w-full ${tier.featured ? 'btn-primary' : ''}`}>
                 Get your first schedule
               </a>
             </div>
@@ -164,9 +172,9 @@ const pricingBreadcrumbSchema = {
       </div>
 
       <p class="mt-6 text-center text-sm text-muted">
-        Service plans are billed monthly. No setup or per-nurse fees. Cancel anytime. Roster changes take effect at the
-        next billing cycle. Above 40 nurses or more than one facility? <a href={ctaLink} class="text-primary underline"
-          >Talk to us</a
+        The 30-day free pilot is counted from the day we deliver your first schedule. After that, service plans are
+        billed monthly. No setup or per-nurse fees. Cancel anytime. Roster changes take effect at the next billing
+        cycle. Above 40 nurses or more than one facility? <a href={ctaLink} class="text-primary underline">Talk to us</a
         >.
       </p>
 
@@ -200,7 +208,7 @@ const pricingBreadcrumbSchema = {
       </div>
 
       <!-- Two ways to buy: the service on this page, the software on /product -->
-      <div class="mt-14">
+      <div class="mt-14 scroll-mt-[72px]" id="two-ways">
         <h2 class="font-heading text-2xl font-semibold">Two ways to buy</h2>
         <p class="mt-2 text-muted">
           The same AI engine and the same 23 rule checks. The difference is who runs the schedule.
