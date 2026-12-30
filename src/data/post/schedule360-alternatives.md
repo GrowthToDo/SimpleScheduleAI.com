@@ -238,7 +238,7 @@ SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It
 
 **Verdict:** The strongest alternative for a Texas Critical Access Hospital where the nurse manager is the only person managing scheduling and cannot sustain a platform configuration burden alongside clinical duties. SimpleScheduleAI's service eliminates both the implementation project and the ongoing configuration overhead that a broad healthcare-scheduling platform creates at small-hospital scale. See [how it works](/how-it-works).
 
-**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
 
 **SimpleScheduleAI software:** For a hospital that wants to run scheduling itself, [SimpleScheduleAI's software](/product) uses the same AI engine and the same 23 automated rule checks (14 safety, 9 fairness). The software costs $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included, and managers are free. Going live with the software takes about four weeks, with a guided setup session where we map your unit rules with the manager once. After that, the manager runs the weekly cycle, and nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability.
 

@@ -192,7 +192,7 @@ The hospital installs nothing. The nurse manager sends the roster in Excel. The 
 
 **Ratings:** New service; no public reviews yet.
 
-**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
 
 **SimpleScheduleAI software:** A hospital that wants to run scheduling itself can buy the same AI engine as [self-serve software](/product). The software costs $10 per user per month or $100 per user per year, every nurse on the active roster counts as a user, and managers are free. A guided setup takes about 4 weeks, then the nurse manager runs the weekly cycle. Nurses get a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability, and the manager approves each request.
 
