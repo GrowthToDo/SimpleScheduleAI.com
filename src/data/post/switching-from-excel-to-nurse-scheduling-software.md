@@ -169,9 +169,9 @@ Three things separate the transitions that hold from the ones that unwind.
 
 SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. The transition is built around a manager who does not have a configuration project's worth of free hours. You send us your staff list and shift structure via Excel. We configure the rules, run a test cycle, and hand you a draft schedule for review. No IT involvement required, and the first schedule lands in under two weeks.
 
-There is no platform for the manager to master, which removes the learning curve as a category of risk. The job is to read the draft, ask for changes, and approve, in the first cycle and every cycle after.
+With the service, there is no platform for the manager to master, which removes the learning curve as a category of risk. The job is to read the draft, ask for changes, and approve, in the first cycle and every cycle after.
 
-One honest limitation: a facility that wants direct control over every variable through its own platform interface will find this model constraining, and a self-serve tool is the better fit for that preference. This trades interface control for a shorter setup path and less ongoing maintenance. For what the drafts are built against, see [AI nurse scheduling](/ai-nurse-scheduling); for the coverage rules behind a small hospital's schedule, see [critical access hospital scheduling](/critical-access-hospital-scheduling); and for the feature picture, the [nurse scheduling software](/nurse-scheduling-software) guide covers what a system at this size handles.
+One honest limitation: a facility that wants direct control over every variable through its own platform interface will find the service constraining, and a self-serve tool is the better fit for that preference. SimpleScheduleAI also sells [self-serve scheduling software](/product) for that hospital; the software takes about 4 weeks to go live, with a guided setup session, and then the manager runs it. The service trades interface control for a shorter setup path and less ongoing maintenance. For what the drafts are built against, see [AI nurse scheduling](/ai-nurse-scheduling); for the coverage rules behind a small hospital's schedule, see [critical access hospital scheduling](/critical-access-hospital-scheduling); and for the feature picture, the [nurse scheduling software](/nurse-scheduling-software) guide covers what a system at this size handles.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -190,7 +190,7 @@ One honest limitation: a facility that wants direct control over every variable 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Send the Excel file you already keep</p>
-  <p class="text-muted text-sm mb-6">We configure the rules, run a test cycle, and hand back a draft schedule for review. No platform to learn, no IT project. Built for Texas Critical Access Hospitals.</p>
+  <p class="text-muted text-sm mb-6">Our scheduling service configures the rules, runs a test cycle, and hands back a draft schedule for review. No platform to learn, no IT project. Built for Texas Critical Access Hospitals.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

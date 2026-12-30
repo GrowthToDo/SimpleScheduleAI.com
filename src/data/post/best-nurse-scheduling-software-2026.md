@@ -76,11 +76,18 @@ The market today splits cleanly into three tiers: enterprise platforms for large
     </thead>
     <tbody>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">SimpleScheduleAI</td>
+        <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">Critical Access Hospitals, Texas</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">New service; no public reviews yet</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">3 to 5 business days</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400 align-top">$1,000/mo up to 20 nurses; $1,500/mo for 21 to 40</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400 align-top">Service: $1,000/mo up to 20 nurses; $1,500/mo for 21 to 40</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">Small hospitals that want to run scheduling themselves</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">New software; no public reviews yet</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400 align-top">About 4 weeks, with guided setup</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400 align-top">Software: $10 per user per month or $100 per user per year; managers free</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100 align-top">Aladtec by <a class="underline" href="/blog/best-tcp-alternative-for-cah">TCP</a></td>
@@ -143,16 +150,17 @@ On Capterra, checked September 25, 2026, the tools in this guide rate between 3.
 
 Two things change how to read the stars. Review counts run from 6 for SmartLinx to 773 for Deputy, and a 4.5 from six reviews is a much weaker signal than a 4.6 from several hundred. The reviewers may also not be hospitals: Aladtec's reviewer base leans toward public safety agencies, and Deputy's rating covers retail, hospitality and food service as well as healthcare.
 
-| Tool              | Capterra rating (reviews) | One hospital scheduling reviewer, in their words                                                                                                                                        |
-| ----------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deputy            | 4.6 (773)                 | "The customer support is atrocious." Julie B., CEO/DON, Hospital and Health Care, January 2022 (facility location not stated)                                                           |
-| Aladtec           | 4.6 (17)                  | No hospital nursing review on Capterra newer than 2020                                                                                                                                  |
-| SmartLinx         | 4.5 (6)                   | "Implementation was a breeze with resources helping and project management and user training are all included." Carol G., Director of IT Services, Hospital and Health Care, March 2021 |
-| UKG Pro           | 4.3 (731)                 | No nurse leader or scheduler among reviewers on the first three review pages                                                                                                            |
-| QGenda            | 4.2 (68)                  | "Too complex to manage without Customer support" Bryan S., Scheduler, Hospital and Health Care, May 2024                                                                                |
-| NurseGrid Manager | 4.2 (13)                  | "I really like it. It is easy to use. Please Bring back the mobile app" Nika S., Inpatient Director, Hospital and Health Care, June 2024                                                |
-| OnShift           | 3.9 (14)                  | "I used to just print out the schedule and leave it out side my office." David S., Staff Coordinator, Hospital and Health Care, March 2019                                              |
-| SimpleScheduleAI  | No reviews yet            | New service, with no public reviews and no reference customers yet                                                                                                                      |
+| Tool                      | Capterra rating (reviews) | One hospital scheduling reviewer, in their words                                                                                                                                        |
+| ------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deputy                    | 4.6 (773)                 | "The customer support is atrocious." Julie B., CEO/DON, Hospital and Health Care, January 2022 (facility location not stated)                                                           |
+| Aladtec                   | 4.6 (17)                  | No hospital nursing review on Capterra newer than 2020                                                                                                                                  |
+| SmartLinx                 | 4.5 (6)                   | "Implementation was a breeze with resources helping and project management and user training are all included." Carol G., Director of IT Services, Hospital and Health Care, March 2021 |
+| UKG Pro                   | 4.3 (731)                 | No nurse leader or scheduler among reviewers on the first three review pages                                                                                                            |
+| QGenda                    | 4.2 (68)                  | "Too complex to manage without Customer support" Bryan S., Scheduler, Hospital and Health Care, May 2024                                                                                |
+| NurseGrid Manager         | 4.2 (13)                  | "I really like it. It is easy to use. Please Bring back the mobile app" Nika S., Inpatient Director, Hospital and Health Care, June 2024                                                |
+| OnShift                   | 3.9 (14)                  | "I used to just print out the schedule and leave it out side my office." David S., Staff Coordinator, Hospital and Health Care, March 2019                                              |
+| SimpleScheduleAI service  | No reviews yet            | New service, with no public reviews and no reference customers yet                                                                                                                      |
+| SimpleScheduleAI software | No reviews yet            | New software, with no public reviews and no reference customers yet                                                                                                                     |
 
 Quotes are copied exactly as posted, including the original spelling. We show Capterra only because it is the review site we could re-check on the day; G2 blocks automated checks.
 
@@ -196,7 +204,7 @@ Any software that does not provide all four of these is a compliance liability f
     <p class="font-bold text-blue-800 dark:text-blue-300 text-sm">Small / Rural</p>
     <p class="text-xs text-blue-600 dark:text-blue-400 mb-3">Under 50 beds</p>
     <ul class="space-y-1 text-xs text-blue-700 dark:text-blue-300 mb-3">
-      <li>SimpleScheduleAI</li>
+      <li>SimpleScheduleAI (service or software)</li>
       <li>Aladtec (if TCP supports hospitals)</li>
       <li>NurseGrid Manager</li>
       <li>Deputy (basic)</li>
@@ -234,7 +242,7 @@ The eight platforms worth evaluating for nurse scheduling in 2027 are SimpleSche
 
 <img src="/images/blog/best-nurse-scheduling-software-2026/SimpleScheduleAI.webp" alt="SimpleScheduleAI AI-native nurse scheduling interface" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 dark:border-slate-700 my-4" />
 
-SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is an AI-native nurse scheduling service rather than self-serve software: the AI builds the weekly schedule from your roster, a scheduling specialist checks it, and the nurse manager approves. FLSA overtime threshold tracking, a log of every schedule change, and charge nurse coverage rules are built into the scheduling logic, and when a nurse calls out you log it with our team and get a ranked shortlist of qualified, available staff, those not into overtime first.
+SimpleScheduleAI is new, without public G2 or Capterra reviews yet. This entry covers its AI-native nurse scheduling service, where the schedule is built for you: the AI builds the weekly schedule from your roster, a scheduling specialist checks it, and the nurse manager approves. FLSA overtime threshold tracking, a log of every schedule change, and charge nurse coverage rules are built into the scheduling logic, and when a nurse calls out you log it with our team and get a ranked shortlist of qualified, available staff, those not into overtime first.
 
 **Best for:** Critical Access Hospitals where the nurse manager is also clinically active and scheduling is a weekly time drain.
 
@@ -246,12 +254,14 @@ SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It
 
 **Key limitations:**
 
-- Not a self-serve tool. If your hospital wants to own and manage scheduling internally, this is not the right fit.
-- Designed for small facilities under 50 beds. Not built for larger hospitals or multi-site systems.
+- The service is not a self-serve tool. If your hospital wants to own and manage scheduling internally, the service is not the right fit, but our self-serve software (below) is.
+- The service is designed for small facilities under 50 beds. Not built for larger hospitals or multi-site systems.
 
-**Verdict:** The right choice for a small hospital where the nurse manager cannot realistically own a scheduling system on top of clinical duties. If you want to manage scheduling yourself or have more than 50 beds, look at SmartLinx, or at Aladtec if TCP confirms it will support hospital nursing. [See how SimpleScheduleAI works](/how-it-works).
+**Verdict:** The right choice for a small hospital where the nurse manager cannot realistically own a scheduling system on top of clinical duties. If you want to manage scheduling yourself, look at SimpleScheduleAI's own software (below). If you have more than 50 beds, look at SmartLinx, or at Aladtec if TCP confirms it will support hospital nursing. [See how SimpleScheduleAI works](/how-it-works).
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** The service is a flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. The service has no per-nurse or setup fees.
+
+**Also from SimpleScheduleAI: the software.** For a hospital that wants to run scheduling itself, SimpleScheduleAI also sells [self-serve nurse scheduling software](/product) built on the same AI engine. The software costs $10 per user per month or $100 per user per year. Every nurse on the active roster is a user, and managers are free. The software takes about 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once. After that, the nurse manager runs the weekly cycle. Nurses get a phone-browser portal for their schedule, leave and swap requests, and per diem availability, and the manager approves every request.
 
 ## 2. [Aladtec](https://www.aladtec.com)
 
@@ -525,17 +535,17 @@ Hospital size determines the right scheduling platform more than any other varia
 
 SimpleScheduleAI is an AI-native nurse scheduling service for Critical Access Hospitals in Texas under 50 beds. It does not compete with UKG, QGenda, or the other enterprise platforms; it serves the specific segment where the nurse manager is also clinically active, scheduling consumes more weekly time than she can afford, and self-serve software has not solved the problem. You send us your roster via Excel. Our AI builds the weekly schedule using fairness, overtime, and compliance rules, our scheduling team checks it, and you approve. When a nurse calls out, you get a ranked shortlist of qualified, available staff, those not into overtime first, instead of working down the roster by phone. If you're currently building schedules in a spreadsheet, our [nurse scheduling software vs. Excel breakdown](/blog/nurse-scheduling-software-vs-excel) walks through where Excel stops working at the CAH scale.
 
-It is not the right fit for every hospital. If your facility has 75+ beds, a dedicated scheduling administrator, or needs deep EHR integration, one of the mid-market platforms will serve you better; if you are a small CAH in Texas where the nurse manager is also on the floor half the week, it is worth a conversation. [Try the scheduling demo](/simulator). For more on CAH compliance, Texas staffing rules, and callout coverage, see our [Critical Access Hospital Scheduling Guide](/critical-access-hospital-scheduling), and for a feature-by-feature evaluation framework across all platforms, our [nurse scheduling software hub](/nurse-scheduling-software).
+The service is not the right fit for every hospital. If your facility has 75+ beds, a dedicated scheduling administrator, or needs deep EHR integration, one of the mid-market platforms will serve you better; if you are a small CAH in Texas where the nurse manager is also on the floor half the week, it is worth a conversation. [Try the scheduling demo](/simulator). For more on CAH compliance, Texas staffing rules, and callout coverage, see our [Critical Access Hospital Scheduling Guide](/critical-access-hospital-scheduling), and for a feature-by-feature evaluation framework across all platforms, our [nurse scheduling software hub](/nurse-scheduling-software).
 
 <div class="not-prose my-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
   <div class="rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950 p-5">
     <p class="font-bold text-blue-800 dark:text-blue-300 text-sm mb-3">Under 25 beds</p>
     <div class="space-y-2">
       <div class="rounded bg-green-100 dark:bg-green-900 border border-green-300 dark:border-green-700 px-3 py-2">
-        <p class="font-semibold text-green-800 dark:text-green-300 text-xs">Want self-serve: Aladtec, if TCP supports hospitals</p>
+        <p class="font-semibold text-green-800 dark:text-green-300 text-xs">Want self-serve: SimpleScheduleAI software, or Aladtec if TCP supports hospitals</p>
       </div>
       <div class="rounded bg-blue-100 dark:bg-blue-900 border border-blue-300 dark:border-blue-700 px-3 py-2">
-        <p class="font-semibold text-blue-800 dark:text-blue-300 text-xs">Want managed: SimpleScheduleAI</p>
+        <p class="font-semibold text-blue-800 dark:text-blue-300 text-xs">Want managed: SimpleScheduleAI service</p>
       </div>
       <div class="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2">
         <p class="text-slate-700 dark:text-slate-300 text-xs">Less likely to fit: UKG, QGenda, Deputy</p>
@@ -586,14 +596,14 @@ It is not the right fit for every hospital. If your facility has 75+ beds, a ded
 ## What to Do This Week
 
 1. Count your beds and identify your tier: under 25, 25-75, or 75+. This single number rules out more than half the platforms in this guide.
-2. If you are under 50 beds and want self-serve software, first ask TCP whether it would sell and support Aladtec for hospital nursing. If it would, put Aladtec and SimpleScheduleAI side by side: one is self-serve software, the other builds the schedule for you.
+2. If you are under 50 beds and want self-serve software, first ask TCP whether it would sell and support Aladtec for hospital nursing. If it would, put Aladtec, SimpleScheduleAI's software and the SimpleScheduleAI service side by side: the first two are self-serve software, and the service builds the schedule for you.
 3. Request demos from your two or three shortlisted tools. Ask each vendor: how long does implementation take, who owns the configuration, and what does the audit trail look like during a CMS survey?
 4. Ask any vendor for a compliance documentation sample - specifically a staffing report formatted for a CMS §485.635 review.
 5. Calculate how many hours per week your nurse manager currently spends on scheduling. Multiply by their hourly rate. That is the baseline ROI any tool needs to beat. Run the [SimpleScheduleAI ROI calculator](/roi) to model what reducing weekly scheduling time returns in dollars and clinical hours.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -630,7 +640,7 @@ Typically 6-18 months for a full deployment, including configuration, training, 
 
 **Q: What is the cheapest nurse scheduling software for a 25-bed hospital?**
 
-Deputy lists $5, $6.50 or $9 per user per month by tier, but it is a general workforce tool, so ask how it handles nursing rules before you buy. NurseGrid Manager is published at "$5 per month, per staff member", but it is a shift coordination layer rather than a full scheduling engine. Aladtec's pricing page refused our check, so ask TCP for a quote. Our [nurse scheduling software pricing](/blog/nurse-scheduling-software-pricing) guide lists which vendors publish a price at all. If you are weighing the no-cost route first, our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers where the truly free tools stop. SimpleScheduleAI uses flat monthly pricing by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses, with no per-nurse fees and no setup fees.
+Deputy lists $5, $6.50 or $9 per user per month by tier, but it is a general workforce tool, so ask how it handles nursing rules before you buy. NurseGrid Manager is published at "$5 per month, per staff member", but it is a shift coordination layer rather than a full scheduling engine. Aladtec's pricing page refused our check, so ask TCP for a quote. Our [nurse scheduling software pricing](/blog/nurse-scheduling-software-pricing) guide lists which vendors publish a price at all. If you are weighing the no-cost route first, our guide to [free nurse scheduling software](/blog/free-nurse-scheduling-software) covers where the truly free tools stop. SimpleScheduleAI's service is a flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses, with no setup fees. SimpleScheduleAI's self-serve software is $10 per user per month or $100 per user per year, with managers free.
 
 **Q: What is the difference between scheduling software and a managed scheduling service?**
 

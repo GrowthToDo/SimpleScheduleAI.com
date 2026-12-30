@@ -31,7 +31,7 @@ That is the question worth asking before you compare products: not which platfor
 - Scheduling software cuts only part of that time because the nurse manager still builds every schedule. A managed service removes the build entirely, to under 2 hours per week for review and approval.
 - The core question is whether your nurse manager has spare administrative capacity. At a 25-bed CAH where she also takes clinical shifts, she typically does not.
 - CAHs fail with scheduling apps for three structural reasons: limited IT to configure the system, no dedicated scheduler to operate it, and no compliance expertise to set up [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) and CMS rules correctly.
-- SimpleScheduleAI is an AI-native nurse scheduling service. Aladtec, SmartLinx, QGenda, NurseGrid, OnShift, Deputy, and UKG are all scheduling software platforms.
+- SimpleScheduleAI offers an AI-native nurse scheduling service and, for hospitals that want to run scheduling themselves, self-serve scheduling software. Aladtec, SmartLinx, QGenda, NurseGrid, OnShift, Deputy, and UKG are all scheduling software platforms.
 - A managed service is not appropriate for every hospital. Facilities with a dedicated scheduler, IT support, or staff self-service requirements should evaluate self-serve software first.
 
 ## Table of Contents
@@ -44,7 +44,7 @@ That is the question worth asking before you compare products: not which platfor
 - [When Is Scheduling Software the Right Choice?](#when-is-scheduling-software-the-right-choice)
 - [When Is a Managed Service the Right Choice?](#when-is-a-managed-service-the-right-choice)
 - [What Can a Managed Service Not Do?](#what-can-a-managed-service-not-do)
-- [How Does SimpleScheduleAI Work as a Managed Service?](#how-does-simplescheduleai-work-as-a-managed-service)
+- [How Does SimpleScheduleAI's Scheduling Service Work?](#how-does-simplescheduleais-scheduling-service-work)
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
@@ -308,13 +308,17 @@ The managed service model has real limitations that are important to understand 
 
 **Multi-department and physician scheduling.** A managed nursing scheduling service handles nursing. If the hospital also needs to schedule physicians, mid-levels, or ancillary staff on the same system, a managed nursing service does not extend to those scheduling populations.
 
-## How Does SimpleScheduleAI Work as a Managed Service?
+## How Does SimpleScheduleAI's Scheduling Service Work?
 
-SimpleScheduleAI delivers nurse schedules as a managed service for Critical Access Hospitals in Texas. The nurse manager submits a staff roster in Excel; the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our team checks them, and she receives them inside two weeks. She approves one, the service keeps the posted schedule and change log, and when a nurse calls out, our team sends a ranked replacement list. The total weekly time commitment for review and approval is an estimated 1-2 hours. See [how the full process works](/how-it-works). See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
+SimpleScheduleAI offers two ways to buy the same AI: a nurse scheduling service, and self-serve software for hospitals that want to run scheduling themselves. The service is a flat $1,000 a month for up to 20 nurses or $1,500 a month for 21 to 40 nurses, with no setup fees. The software is $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free.
+
+With the service, the nurse manager submits a staff roster in Excel; the AI builds a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, our team checks them, and she receives them inside two weeks. She approves one, the service keeps the posted schedule and change log, and when a nurse calls out, our team sends a ranked replacement list. The total weekly time commitment for review and approval is an estimated 1-2 hours. See [how the full process works](/how-it-works). See the AI build a schedule and rank callout replacements in the [interactive simulator](/simulator).
 
 SimpleScheduleAI is the scheduling service built specifically for Critical Access Hospitals where the nurse manager takes clinical shifts and cannot spend 8-12 hours per week on scheduling. For the broader category context on how AI-built schedules differ from traditional methods, see [AI nurse scheduling vs. traditional](/blog/ai-nurse-scheduling-vs-traditional).
 
-The workflow has four steps:
+The [software](/product) runs on the same AI, but the hospital runs it. The software takes about 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once. After that, the nurse manager runs the weekly cycle. Nurses get a phone-browser portal for their schedule, leave and swap requests, and per diem availability, and the manager approves every request.
+
+The service workflow has four steps:
 
 1. **Roster submission.** The nurse manager submits the current nursing roster in Excel with scheduling preferences, constraints, and availability windows. This is a one-time setup process that updates incrementally as staff changes.
 
@@ -324,7 +328,7 @@ The workflow has four steps:
 
 4. **Documentation maintenance.** The posted schedule and a change log of every substitution are kept automatically through each scheduling cycle, ready when a [CMS surveyor reviews staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf).
 
-The total nurse manager time investment per scheduling cycle is under two hours. [See how the managed service works](/how-it-works).
+The total nurse manager time investment per scheduling cycle is under two hours. [See how the service works](/how-it-works).
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -354,7 +358,7 @@ The total nurse manager time investment per scheduling cycle is under two hours.
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
 
-For more context, see our guides on [nurse scheduling software](/nurse-scheduling-software) options for small hospitals, how [AI nurse scheduling](/ai-nurse-scheduling) works as a managed service, and the operational requirements that define [critical access hospital scheduling](/critical-access-hospital-scheduling).
+For more context, see our guides on [nurse scheduling software](/nurse-scheduling-software) options for small hospitals, how [AI nurse scheduling](/ai-nurse-scheduling) works as a service, and the operational requirements that define [critical access hospital scheduling](/critical-access-hospital-scheduling).
 
 ## Frequently Asked Questions
 
@@ -380,7 +384,7 @@ Managed scheduling services are typically more expensive than scheduling softwar
 
 **Which scheduling platforms are self-serve software vs. managed services?**
 
-Self-serve scheduling software that hospitals evaluate: SmartLinx, QGenda, NurseGrid Manager, OnShift, Deputy, UKG, plus public safety scheduling tools such as Aladtec. Managed scheduling service for Critical Access Hospital nursing: SimpleScheduleAI. The distinction matters when evaluating these tools. Comparing software features to a managed service's workflow is an apples-to-oranges comparison.
+Self-serve scheduling software that hospitals evaluate: SmartLinx, QGenda, NurseGrid Manager, OnShift, Deputy, UKG, plus public safety scheduling tools such as Aladtec. Managed scheduling service for Critical Access Hospital nursing: the SimpleScheduleAI service. SimpleScheduleAI also sells self-serve scheduling software for hospitals that want to run scheduling themselves. The distinction matters when evaluating these tools. Comparing software features to a managed service's workflow is an apples-to-oranges comparison.
 
 ---
 

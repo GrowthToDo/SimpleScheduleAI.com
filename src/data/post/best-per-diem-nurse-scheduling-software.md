@@ -20,7 +20,7 @@ metadata:
   canonical: 'https://simplescheduleai.com/blog/best-per-diem-nurse-scheduling-software'
 ---
 
-The best per diem nurse scheduling software depends on who will build the schedule. SimpleScheduleAI, our AI-native nurse scheduling software delivered as a service, suits a small Texas hospital that wants the schedule built for it. [NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/) suits a manager who builds the schedule and mainly needs to send open shifts to nurses' phones.
+The best per diem nurse scheduling software depends on who will build the schedule. SimpleScheduleAI's AI-native nurse scheduling service suits a small Texas hospital that wants the schedule built for it, and SimpleScheduleAI's self-serve software suits a hospital that wants to run scheduling itself. [NurseGrid Manager](https://nursegrid.com/for-organizations/nursegrid-manager/) suits a manager who builds the schedule and mainly needs to send open shifts to nurses' phones.
 
 When a per diem nurse is needed at 5 a.m., availability alone is not enough. The manager also needs to know whether the nurse is trained for that unit and whether the extra shift would incur overtime. This guide compares eight options. Ask each vendor to show how it handles both checks.
 
@@ -71,7 +71,7 @@ Software can carry the last three. Here is what each one does for you:
 
 Credential verification and timekeeping are separate jobs. SimpleScheduleAI does neither. It does not check licenses or certification expiry, and it does not run a time clock. When you compare the tools below, check each one for those jobs on their own terms.
 
-What SimpleScheduleAI does cover: PRN availability is a hard rule, so a per diem nurse is never scheduled on a date they did not offer. Our team keeps each nurse's dates current from what the hospital sends us. The system flags any PRN nurse who has not sent dates for the cycle. For the definitions behind these terms, see [what per diem nursing is](/blog/what-is-per-diem-nursing).
+What SimpleScheduleAI does cover: PRN availability is a hard rule, so a per diem nurse is never scheduled on a date they did not offer. In the service, our team keeps each nurse's dates current from what the hospital sends us. In the software, per diem nurses send their own dates through a phone-browser portal and the manager approves them. The system flags any PRN nurse who has not sent dates for the cycle. For the definitions behind these terms, see [what per diem nursing is](/blog/what-is-per-diem-nursing).
 
 Here is how all 8 platforms compare before we go deeper:
 
@@ -90,11 +90,18 @@ Here is how all 8 platforms compare before we go deeper:
     </thead>
     <tbody>
       <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
+        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Built for CAH per diem model</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, with overtime check</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, ranked by overtime risk</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">$1,000-1,500 flat</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Service: $1,000-1,500 flat</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800">
+        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI software</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Built for CAH per diem model; the manager runs it</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, nurses send dates in a phone-browser portal</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes, ranked shortlist</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Software: $10 per user; managers free</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Aladtec</td>
@@ -169,7 +176,7 @@ Per diem scheduling has specific requirements that differ from full-time nurse s
 
 <img src="/images/blog/best-per-diem-nurse-scheduling-software/SimpleScheduleAI.webp" alt="SimpleScheduleAI homepage for its nurse scheduling service" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is [AI-native nurse scheduling software, delivered as a service](/ai-nurse-scheduling), for Critical Access Hospitals that rely on per diem nurses. The AI builds the schedule, our scheduling team checks it and the nurse manager approves it. Per diem availability is tracked alongside full-time scheduling, including which PRN staff still owe their availability for the next cycle, and the system schedules and ranks against it. Replacement call lists check each nurse's scheduled hours that week against the 40-hour weekly FLSA overtime threshold. The nurse manager receives a ranked list of eligible full-time and per diem nurses, with nurses who would stay under overtime listed first.
+SimpleScheduleAI's [AI-native nurse scheduling service](/ai-nurse-scheduling) is built for Critical Access Hospitals that rely on per diem nurses. The AI builds the schedule, our scheduling team checks it and the nurse manager approves it. Per diem availability is tracked alongside full-time scheduling, including which PRN staff still owe their availability for the next cycle, and the system schedules and ranks against it. Replacement call lists check each nurse's scheduled hours that week against the 40-hour weekly FLSA overtime threshold. The nurse manager receives a ranked list of eligible full-time and per diem nurses, with nurses who would stay under overtime listed first.
 
 **Best for:** Critical Access Hospitals where per diem nurses fill a large share of weekly shift coverage and the nurse manager needs a ranked list of callout replacements with no manual overtime calculation.
 
@@ -182,15 +189,17 @@ SimpleScheduleAI is [AI-native nurse scheduling software, delivered as a service
 
 **Key limitations:**
 
-- The hospital approves the schedule and confirms replacement coverage; managers who want to operate the scheduling software themselves may prefer a self-serve tool
+- The hospital approves the schedule and confirms replacement coverage; managers who want to run the schedule themselves may prefer our self-serve software (below)
 - Not designed for hospitals with a large agency or travel nurse component requiring external credentialing workflows
 - It does not yet calculate the 8-and-80 method, so a hospital that uses it should keep that calculation in payroll.
 
-**Not right for:** A hospital or health system that wants to run its own scheduling platform. It is also not designed for a facility whose per diem coverage is mostly agency and travel staff. Those needs are a better match for a self-operated enterprise tool.
+**Not right for:** The service does not suit a hospital or health system that wants to run its own scheduling platform. A small hospital that wants to run scheduling itself can use our self-serve software (below). The service is also not designed for a facility whose per diem coverage is mostly agency and travel staff. Those needs are a better match for a self-operated enterprise tool.
 
 **Verdict:** The strongest fit for a CAH where per diem nurses are essential to daily coverage and the nurse manager needs support with the schedule and replacement list. Its service model handles the operational overhead that self-serve tools push back to the manager.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** The service is a flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. The service has no per-nurse or setup fees.
+
+**Also from SimpleScheduleAI: the software.** For a hospital that wants to run scheduling itself, SimpleScheduleAI also sells [self-serve nurse scheduling software](/product) on the same AI engine. The software costs $10 per user per month or $100 per user per year. Every nurse on the active roster is a user, per diem nurses included, and managers are free. The software takes about 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once. After that, the nurse manager runs the weekly cycle. Nurses get a phone-browser portal for their schedule, leave and swap requests, and per diem availability, and the manager approves every request.
 
 ### 2. [Aladtec](https://tcpsoftware.com/products/aladtec/)
 
@@ -437,10 +446,16 @@ At a 25-bed hospital, even a single callout can create all three problems.
       </thead>
       <tbody>
       <tr>
-        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top">Ranked shortlist, overtime check</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top">Scheduling team prepares; hospital approves</td>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top">Small Texas hospital needing scheduling help</td>
+      </tr>
+      <tr>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI software</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top">Per diem dates from a phone-browser portal, ranked shortlist</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top">Nurse manager runs it; manager approves nurse requests</td>
+        <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top">Small hospital that wants to run scheduling itself</td>
       </tr>
       <tr>
         <td class="border border-slate-300 px-3 py-2 text-slate-700 dark:border-slate-600 dark:text-slate-300 align-top font-medium text-slate-900 dark:text-slate-100">Aladtec</td>
@@ -501,7 +516,7 @@ Competency requirements for the unit are applied before a per diem nurse is offe
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
-  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">For a small Texas hospital that relies on per diem staff, we would choose SimpleScheduleAI if the manager needs help building the schedule and checking overtime before asking a nurse to cover a shift. The audit trail keeps those replacements in one record. NurseGrid Manager suits a manager who can build the schedule and wants staff to pick up open shifts on their phones. Deputy is another low-cost option if you want training records to affect who is recommended. Choose based on how much time the manager actually has for scheduling.</p>
+  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">For a small Texas hospital that relies on per diem staff, we would choose the SimpleScheduleAI service if the manager needs help building the schedule and checking overtime before asking a nurse to cover a shift. The audit trail keeps those replacements in one record. NurseGrid Manager suits a manager who can build the schedule and wants staff to pick up open shifts on their phones. Deputy is another low-cost option if you want training records to affect who is recommended. Choose based on how much time the manager actually has for scheduling.</p>
 </div>
 
 ## What to Do This Week
@@ -527,7 +542,7 @@ Competency requirements for the unit are applied before a per diem nurse is offe
 
 **Is Aladtec or SimpleScheduleAI better for per diem nurse scheduling?**
 
-Aladtec lets managers operate the schedule and fill open shifts using hours worked and previous overtime assignments. Ask TCP to demonstrate the projected overtime calculation for your nursing roster. SimpleScheduleAI is AI-native nurse scheduling software, delivered as a service, and its replacement list is already checked for overtime. It fits better when the manager needs the schedule built. Aladtec fits only if the manager wants to run the schedule and TCP can show it working for hospital nursing.
+Aladtec lets managers operate the schedule and fill open shifts using hours worked and previous overtime assignments. Ask TCP to demonstrate the projected overtime calculation for your nursing roster. SimpleScheduleAI's AI-native scheduling service builds the schedule for you, and its replacement list is already checked for overtime. It fits better when the manager needs the schedule built. Aladtec fits only if the manager wants to run the schedule and TCP can show it working for hospital nursing.
 
 **Does NurseGrid Manager work for per diem callout coverage?**
 

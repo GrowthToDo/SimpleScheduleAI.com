@@ -198,13 +198,15 @@ Get the answers in writing. A vendor willing to put staff hours and a definition
 
 ## How Long Does SimpleScheduleAI Take?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Texas Critical Access Hospitals. Our AI builds your schedule. Our scheduling team checks every draft. Your manager approves. Onboarding takes 3 to 5 business days. First schedule inside two weeks.
+The SimpleScheduleAI service is AI-native nurse scheduling for Texas Critical Access Hospitals. Our AI builds your schedule. Our scheduling team checks every draft. Your manager approves. Onboarding takes 3 to 5 business days. First schedule inside two weeks.
 
 Those two numbers measure different things and are not interchangeable. Onboarding is the setup work on our side once you send your staff list and shift structure by Excel. The first schedule is what lands in your hands, and inside two weeks is the number to hold us to.
 
 The comparison against a three-month figure needs stating carefully, because the two numbers count different work. G2's three months covers a hospital buying software, setting it up, and then running it itself. Our two weeks covers us setting up a schedule for a hospital that runs nothing afterwards. The difference is who does the work, not the same work done faster.
 
-Honest limitations. We serve Texas Critical Access Hospitals, so the timeline above is for that setting, not a 200-bed system. We do not connect to your payroll or HR system during onboarding, and connections are where software implementations lose weeks, so part of our speed is scope rather than skill. If your hospital already employs a [nurse staffing coordinator](/blog/nurse-staffing-coordinator) who owns configuration, a software implementation is a reasonable path and the gap narrows.
+SimpleScheduleAI also sells [self-serve scheduling software](/product), and its timeline is different because the hospital runs it. The software takes about 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once. After that, the nurse manager runs the weekly cycle.
+
+Honest limitations. We focus on Texas Critical Access Hospitals, so the timelines above are for that setting, not a 200-bed system. We do not connect to your payroll or HR system during onboarding, and connections are where software implementations lose weeks, so part of our speed is scope rather than skill. If your hospital already employs a [nurse staffing coordinator](/blog/nurse-staffing-coordinator) who owns configuration, a software implementation is a reasonable path and the gap narrows.
 
 To see the mechanics, compare [nurse scheduling software](/nurse-scheduling-software) against the service approach, read how [AI nurse scheduling](/ai-nurse-scheduling) builds the draft, review the requirements behind [critical access hospital scheduling](/critical-access-hospital-scheduling), and see [how it works](/how-it-works).
 

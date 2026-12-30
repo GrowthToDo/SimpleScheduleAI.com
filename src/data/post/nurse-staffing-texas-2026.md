@@ -114,7 +114,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the sch
 
 The practical effect is that these numbers stop being your problem to hold in your head. You upload your roster from Excel, our [AI nurse scheduling](/ai-nurse-scheduling) drafts the weekly schedule with the coverage and overtime rules applied, and you review and approve it. When a nurse calls out, the system produces a ranked replacement shortlist that accounts for who is qualified and who is approaching an overtime threshold. You can [see how it works](/how-it-works) before committing. For what small Texas hospitals run today, see [what rural Texas hospitals are using for nurse scheduling](/blog/rural-texas-hospital-nurse-scheduling-2026), and for a platform-by-platform read, the [best nurse scheduling software for Texas hospitals](/blog/best-nurse-scheduling-software-texas).
 
-One honest limitation: SimpleScheduleAI is not the right fit for a large Texas health system that wants to self-administer an enterprise platform across dozens of departments, or for a hospital outside Texas that needs another state's compliance rules out of the box. If your facility already runs a well-supported enterprise scheduler with the IT staff to maintain it, a purpose-built Texas service is not what you need. The fit is a small Texas hospital that wants the scheduling work and rule checks handled, not another tool.
+One honest limitation: SimpleScheduleAI is not the right fit for a large health system that wants to self-administer an enterprise platform across dozens of departments. Our focus is Texas Critical Access Hospitals. Hospitals in other states can talk to us too; their state's own staffing laws are not built into the rule checks. If your facility already runs a well-supported enterprise scheduler with the IT staff to maintain it, a purpose-built Texas service is not what you need. The service fits a small Texas hospital that wants the scheduling work and rule checks handled, not another tool. A small hospital that wants to run scheduling itself can use SimpleScheduleAI's [self-serve software](/product) instead.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -131,7 +131,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for a large Texas h
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Staffing a Texas critical access hospital against these numbers?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. Built for Texas. AI builds your schedule, our scheduling team checks it, you approve.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service. Built for Texas. AI builds your schedule, our scheduling team checks it, you approve.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

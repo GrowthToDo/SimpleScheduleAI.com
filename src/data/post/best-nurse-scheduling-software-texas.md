@@ -66,10 +66,16 @@ Here is how all 8 platforms compare for Texas hospitals before we go deeper:
     </thead>
     <tbody>
       <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
+        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Built for TX CAHs</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes; no CMS reports</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">$1,000-1,500 flat</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Service: $1,000-1,500 flat</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800">
+        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI software</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Built for TX CAHs; the manager runs it</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Yes; no CMS reports</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Software: $10 per user; managers free</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Aladtec</td>
@@ -142,7 +148,7 @@ Most Texas small hospitals that struggle with scheduling have purchased a tool f
     <p class="mb-1 text-sm font-bold text-blue-700 dark:text-blue-300">Texas Critical Access Hospital</p>
     <p class="mb-3 text-xs text-slate-500 dark:text-slate-400">Under 25 beds, rural</p>
     <ul class="mb-3 space-y-1 text-sm text-slate-800 dark:text-slate-200">
-      <li>SimpleScheduleAI</li>
+      <li>SimpleScheduleAI (service or software)</li>
       <li>NurseGrid Manager (manager builds the schedule)</li>
       <li>Aladtec (if TCP supports hospitals)</li>
     </ul>
@@ -193,13 +199,15 @@ Setup is 100% remote and takes 3 to 5 business days. No IT involvement, no confi
 
 **Key limitations:**
 
-- Not a self-serve tool. If your Texas hospital wants to manage scheduling internally, this model is not the right fit.
+- The service is not a self-serve tool. If your Texas hospital wants to manage scheduling internally, the service is not the right fit, but our self-serve software (below) is.
 - Specific to small hospitals under 50 beds. Not designed for larger Texas facilities.
 - A new service with no independent G2 or Capterra reviews yet. Ask for a walkthrough and a sample change log before deciding.
 
-**Verdict:** The strongest operational fit for a Texas CAH. For self-serve scheduling at this size, look at NurseGrid Manager, or Aladtec if TCP confirms it supports hospital nursing. For larger Texas community hospitals, SmartLinx or QGenda are the better fit.
+**Verdict:** The strongest operational fit for a Texas CAH. For self-serve scheduling at this size, look at SimpleScheduleAI's own software (below), NurseGrid Manager, or Aladtec if TCP confirms it supports hospital nursing. For larger Texas community hospitals, SmartLinx or QGenda are the better fit.
 
-**Cost:** Flat $1,000/month for up to 20 nurses, $1,500/month for 21-40 nurses. No per-nurse fees, no setup fees.
+**Cost:** The service is a flat $1,000/month for up to 20 nurses, $1,500/month for 21-40 nurses. The service has no per-nurse fees and no setup fees.
+
+**Also from SimpleScheduleAI: the software.** For a hospital that wants to run scheduling itself, SimpleScheduleAI also sells [self-serve nurse scheduling software](/product) on the same AI engine. The software costs $10 per user per month or $100 per user per year. Every nurse on the active roster is a user, and managers are free. The software takes about 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once. After that, the nurse manager runs the weekly cycle. Nurses get a phone-browser portal for their schedule, leave and swap requests, and per diem availability, and the manager approves every request.
 
 ### 2. [Aladtec](https://www.aladtec.com)
 
@@ -462,7 +470,7 @@ UKG is an enterprise workforce management suite covering scheduling, time and at
     </thead>
     <tbody>
       <tr class="border-b border-slate-100 dark:border-slate-800">
-        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI</td>
+        <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">SimpleScheduleAI service</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">High</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Low</td>
       </tr>
@@ -523,7 +531,7 @@ Texas hospitals operate under a layered compliance environment that generic sche
 
 **Texas CAH (under 25 beds, rural):**
 
-Three options worth a look: SimpleScheduleAI (AI-native nurse scheduling service, safety and fairness rules built in), NurseGrid Manager if the nurse manager has time to build the schedule (self-serve; ask how it handles overtime), or Aladtec, if TCP confirms it supports hospital nursing (self-serve; confirm which overtime rules it handles). The other five are built mainly for larger hospitals or for other kinds of facility.
+Three options worth a look: SimpleScheduleAI (an AI-native nurse scheduling service, or self-serve software on the same AI, with safety and fairness rules built in), NurseGrid Manager if the nurse manager has time to build the schedule (self-serve; ask how it handles overtime), or Aladtec, if TCP confirms it supports hospital nursing (self-serve; confirm which overtime rules it handles). The other five are built mainly for larger hospitals or for other kinds of facility.
 
 **Texas small community hospital (25-75 beds, non-CAH):**
 
@@ -543,7 +551,7 @@ SimpleScheduleAI was built specifically for Texas Critical Access Hospitals, not
 
 FLSA overtime threshold tracking, a log of every schedule change, charge nurse coverage logic for the rural Texas nursing workforce, and 100% remote implementation are defaults, not features you configure. The AI-native, done-for-you service model was chosen specifically because many Texas rural nurse managers cannot realistically maintain a self-serve platform on top of clinical duties.
 
-Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule to you.
+Flat monthly pricing for the service, no long-term contract. No IT setup. We bring the schedule to you.
 
 [See how SimpleScheduleAI was built for Texas →](/how-it-works)
 
@@ -564,7 +572,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Texas Critical Access Hospital?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. Safety and fairness rules built in. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service. Safety and fairness rules built in. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -573,7 +581,7 @@ Flat monthly pricing, no long-term contract. No IT setup. We bring the schedule 
 
 **Q: Is Aladtec or SimpleScheduleAI better for a Texas Critical Access Hospital?**
 
-It depends on whether your nurse manager can own a scheduling platform. Aladtec is a self-serve option, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. It sets up fully remotely. Ask TCP to show how it handles the healthcare 8-and-80 calculation, because its pages do not mention it. SimpleScheduleAI tracks the 40-hour weekly FLSA overtime threshold and logs every schedule change with no configuration at the facility, the better fit when the nurse manager is clinically active and cannot maintain a software platform.
+It depends on whether your nurse manager can own a scheduling platform. Aladtec is a self-serve option, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. It sets up fully remotely. Ask TCP to show how it handles the healthcare 8-and-80 calculation, because its pages do not mention it. The SimpleScheduleAI service tracks the 40-hour weekly FLSA overtime threshold and logs every schedule change with no configuration at the facility. The service is the better fit when the nurse manager is clinically active and cannot maintain a software platform.
 
 **Q: Is there a separate Texas state overtime law scheduling software has to handle?**
 

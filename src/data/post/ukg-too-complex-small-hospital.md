@@ -158,7 +158,7 @@ Smaller tools can cover much of this at a fraction of UKG's cost and complexity,
         <th class="py-3 px-3 text-left font-semibold bg-slate-700 dark:bg-slate-600 text-white border border-slate-600 dark:border-slate-500 align-top">Dimension</th>
         <th class="py-3 px-3 text-left font-semibold bg-[#1A2332] dark:bg-[#1A2332] text-white border border-slate-300 dark:border-slate-600 align-top">Aladtec</th>
         <th class="py-3 px-3 text-left font-semibold bg-orange-600 dark:bg-orange-700 text-white border border-slate-300 dark:border-slate-600 align-top">SmartLinx</th>
-        <th class="py-3 px-3 text-left font-semibold bg-primary text-white border border-slate-300 dark:border-slate-600 align-top">SimpleScheduleAI</th>
+        <th class="py-3 px-3 text-left font-semibold bg-primary text-white border border-slate-300 dark:border-slate-600 align-top">SimpleScheduleAI service</th>
         <th class="py-3 px-3 text-left font-semibold bg-slate-700 dark:bg-slate-600 text-white border border-slate-300 dark:border-slate-600 align-top">UKG</th>
       </tr>
     </thead>
@@ -195,7 +195,7 @@ Smaller tools can cover much of this at a fraction of UKG's cost and complexity,
         <td class="py-2 px-3 font-semibold bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Pricing</td>
         <td class="py-2 px-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Contact for pricing</td>
         <td class="py-2 px-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Contact for pricing</td>
-        <td class="py-2 px-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Contact for pricing</td>
+        <td class="py-2 px-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 align-top">Service: $1,000/month up to 20 nurses; $1,500/month for 21 to 40</td>
         <td class="py-2 px-3 bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border border-slate-200 dark:border-slate-700 align-top">Enterprise pricing</td>
       </tr>
     </tbody>
@@ -218,11 +218,13 @@ Best for: Hospitals (50-200 beds) with an IT team available to configure and mai
 
 ## SimpleScheduleAI
 
-SimpleScheduleAI is an AI-native nurse scheduling service built specifically for critical access hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it and delivers it inside two weeks, and ongoing configuration maintenance is handled by the service team.
+SimpleScheduleAI is an AI-native nurse scheduling service built specifically for critical access hospitals. The service has no platform for you to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it and delivers it inside two weeks, and ongoing configuration maintenance is handled by the service team.
 
 FLSA overtime threshold tracking, a log of every schedule change, and charge nurse designation enforcement are built-in defaults. The nurse manager reviews and approves schedules. Weekly scheduling time drops to an estimated 1-2 hours.
 
 For a CAH coming off UKG, a managed service is typically the fastest path to operational simplicity. There is no implementation project, no configuration learning curve, and no ongoing IT maintenance burden. Watch the compliance checks tick off as the AI builds a schedule in the [interactive simulator](/simulator).
+
+SimpleScheduleAI also sells [self-serve scheduling software](/product) for a CAH that wants to run scheduling itself. The software is $10 per user per month or $100 per user per year, with managers free. The software takes about 4 weeks to go live, with a guided setup session, and then the nurse manager runs it.
 
 [See how SimpleScheduleAI works for critical access hospitals](/how-it-works)
 
@@ -245,7 +247,7 @@ For a side-by-side comparison of the practical alternatives, see our [UKG altern
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Right-size your scheduling platform to a 25-bed reality</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built for the operational scale UKG ignores: 25 beds, limited IT, nurse manager also on clinical shifts. Flat monthly pricing. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built for the operational scale UKG ignores: 25 beds, limited IT, nurse manager also on clinical shifts. Flat monthly pricing for the service. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

@@ -196,7 +196,7 @@ On the six checks: onboarding takes 3 to 5 business days, and your first schedul
 
 On the sixth check, the answer is no. SimpleScheduleAI works with scheduled hours, not clocked hours, and it does not send hours to payroll. Your time clock and payroll keep doing that job, so they need their own plan. The deadline is March 31, 2027 if Workforce Central runs on your own servers and you have not signed an extension. See the full process on our [how it works](/how-it-works) page.
 
-SimpleScheduleAI is not the right fit for a hospital that wants one vendor for scheduling, timekeeping, and payroll, or for a hospital outside our Texas Critical Access focus.
+SimpleScheduleAI is not the right fit for a hospital that wants one vendor for scheduling, timekeeping, and payroll. Our focus is Texas Critical Access Hospitals. Hospitals in other states can talk to us too; their state's own staffing laws are not built into the rule checks.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 border-l-4 border-amber-500 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 mb-2">Our Take</p>
@@ -216,7 +216,7 @@ SimpleScheduleAI is not the right fit for a hospital that wants one vendor for s
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    Flat monthly pricing. No IT setup. AI builds your schedule, our scheduling team checks it, you approve.
+    Flat monthly pricing for the service. No IT setup. AI builds your schedule, our scheduling team checks it, you approve.
   </p>
   <a
     href="/how-it-works"

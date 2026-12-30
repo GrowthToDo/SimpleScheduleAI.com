@@ -130,11 +130,11 @@ Run every candidate through those four. Most of what appears in a general search
 
 ## How Does SimpleScheduleAI Handle Small Rosters?
 
-SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. It was designed from the small-roster context up, for [critical access hospital scheduling](/critical-access-hospital-scheduling) specifically, so there is no employee minimum. Pricing is a flat monthly price by roster size, with no per-nurse fees and no setup fees.
+SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the schedule, our scheduling team checks it, you approve. It was designed from the small-roster context up, for [critical access hospital scheduling](/critical-access-hospital-scheduling) specifically, so there is no employee minimum. The service's pricing is a flat monthly price by roster size, with no per-nurse fees and no setup fees. SimpleScheduleAI also sells self-serve software for hospitals that want to run scheduling themselves.
 
 Onboarding matches the two-week bar above. You send us your staff list and shift structure via Excel. We configure the rules, run a test cycle, and hand you a draft schedule for review, with no IT involvement required. When a nurse calls out, the system ranks the top replacement candidates with reasons: skills, role, charge coverage, and overtime risk. Every schedule change is logged with a timestamp, and the service works from roster and shift data rather than clinical records.
 
-One honest limitation: this model is built for facilities of 25 beds and under, and our published pricing covers rosters up to 40 nurses. A hospital growing past Critical Access scale, or one that needs deep analytics dashboards and direct payroll integration, has different evaluation criteria and will be better served by the mid-market tier. For how the drafts get built, see [AI nurse scheduling](/ai-nurse-scheduling); for the wider feature picture at this size, see the [nurse scheduling software](/nurse-scheduling-software) guide.
+One honest limitation: the service is built for facilities of 25 beds and under, and the service's published pricing covers rosters up to 40 nurses. The [self-serve software](/product) has no roster cap or minimum: it is $10 per user per month, every nurse on the active roster is a user, and managers are free. A hospital growing past Critical Access scale has outgrown the service. A hospital that needs deep analytics dashboards or direct payroll integration has different evaluation criteria and will be better served by the mid-market tier. For how the drafts get built, see [AI nurse scheduling](/ai-nurse-scheduling); for the wider feature picture at this size, see the [nurse scheduling software](/nurse-scheduling-software) guide.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -153,7 +153,7 @@ One honest limitation: this model is built for facilities of 25 beds and under, 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">No minimum. Built for 18 nurses, not 180.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is purpose-built for Texas Critical Access Hospitals. Flat monthly pricing by roster size, no IT setup, first schedule in under two weeks.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI is purpose-built for Texas Critical Access Hospitals. Flat monthly service pricing by roster size, no IT setup, first schedule in under two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

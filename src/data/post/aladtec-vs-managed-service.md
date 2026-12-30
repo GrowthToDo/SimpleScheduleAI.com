@@ -62,7 +62,7 @@ Both Aladtec and SimpleScheduleAI serve [critical access hospital scheduling](/c
       <tr class="bg-slate-100 dark:bg-slate-800">
         <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-800 dark:text-slate-200" style="width:33%">Dimension</th>
         <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-800 dark:text-slate-200" style="width:33%">Aladtec</th>
-        <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-primary" style="width:34%">SimpleScheduleAI (AI-native service)</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-primary" style="width:34%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -114,7 +114,7 @@ Both Aladtec and SimpleScheduleAI serve [critical access hospital scheduling](/c
       <tr class="bg-slate-50 dark:bg-slate-800/50 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">Pricing</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Contact for pricing</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Contact for pricing</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Service: $1,000/month up to 20 nurses; $1,500/month for 21 to 40</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">Ratings (May 2026)</td>
@@ -164,7 +164,7 @@ These considerations are not unique to Aladtec. Other scheduling platforms not b
 
 A managed scheduling service is not scheduling software with extra support. It is a different delivery model where the vendor's team handles scheduling operations as an ongoing function. The hospital's nurse manager reviews and approves schedules rather than building them, reducing scheduling time from 4-6 hours per week to an estimated 1-2 hours.
 
-<img src="/images/blog/aladtec-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI managed scheduling service interface" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/aladtec-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service interface" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
 With SimpleScheduleAI, the process works like this:
 
@@ -225,7 +225,7 @@ The 3-4 hour weekly difference adds up to approximately 150-200 hours per year. 
       </div>
     </div>
     <div class="rounded-lg bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 p-4">
-      <p class="text-sm font-bold text-green-700 dark:text-green-400 mb-3">SimpleScheduleAI (managed service)</p>
+      <p class="text-sm font-bold text-green-700 dark:text-green-400 mb-3">SimpleScheduleAI service</p>
       <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-3">~1.5 hours/week</p>
       <div class="space-y-2">
         <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400"><span>Schedule review/approval</span><span>0.75 hr</span></div>
@@ -269,11 +269,11 @@ SimpleScheduleAI handles configuration maintenance as part of the service. The n
 
 ## How Do the Cost Structures of the Two Models Compare?
 
-Aladtec's pricing is not publicly listed, so contact them for a quote; SimpleScheduleAI uses flat monthly pricing, $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees. The more useful comparison for a Critical Access Hospital is total cost of ownership: license fee plus implementation labor plus ongoing scheduling and maintenance labor, calculated at the nurse manager's hourly rate over twelve months.
+Aladtec's pricing is not publicly listed, so contact them for a quote; SimpleScheduleAI's service uses flat monthly pricing, $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees. The more useful comparison for a Critical Access Hospital is total cost of ownership: license fee plus implementation labor plus ongoing scheduling and maintenance labor, calculated at the nurse manager's hourly rate over twelve months.
 
 The cost comparison for a CAH should account for more than the monthly subscription. Total cost of ownership includes:
 
-- **License or service fee** (monthly, per user, or flat)
+- **License or service fee** (per user, or one fixed monthly fee)
 - **Implementation labor** (configuration time at nurse manager hourly rate)
 - **Ongoing maintenance labor** (monthly configuration updates at nurse manager hourly rate)
 - **Ongoing scheduling labor** (weekly hours spent building schedules at nurse manager hourly rate)
@@ -407,7 +407,7 @@ Two variables drive the decision: how much unprotected time the nurse manager cu
 
 The decision table above covers the two main decision factors. In practice, the strongest predictor of which model is right is: how much unprotected time is the nurse manager spending on scheduling tasks that do not require their clinical or managerial judgment? If the answer is more than 3 hours per week, and those 3 hours are being taken from clinical work, a managed service almost always has a better return on investment than software, regardless of price.
 
-One honest limitation: a managed scheduling service is not the right fit for hospitals that have a dedicated scheduling administrator, want direct cell-by-cell control over every assignment, or specifically prefer self-serve software for governance or audit reasons.
+One honest limitation: a managed scheduling service is not the right fit for hospitals that have a dedicated scheduling administrator, want direct cell-by-cell control over every assignment, or specifically prefer self-serve software for governance or audit reasons. For those hospitals, SimpleScheduleAI also sells [self-serve scheduling software](/product) on the same AI engine, at $10 per user per month or $100 per user per year, which the nurse manager runs.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -426,13 +426,13 @@ The decision between self-serve scheduling software and a managed service become
 
 3. **Calculate your estimated labor cost for scheduling.** Multiply your hourly rate (or the hourly rate of whoever manages scheduling) by the weekly hours spent. Multiply by 50 weeks. Compare that number against the annual cost of a managed service. For most CAH nurse managers, the break-even is well inside year one. Use the [SimpleScheduleAI ROI calculator](/roi) to model the comparison automatically.
 
-4. **Compare an Aladtec quote with SimpleScheduleAI's listed pricing.** Aladtec does not publish its pricing, so ask TCP for a quote. SimpleScheduleAI's flat monthly pricing is listed in the [cost comparison above](#how-do-the-cost-structures-of-the-two-models-compare). Compare total cost (license fee plus estimated labor), not just subscription price.
+4. **Compare an Aladtec quote with SimpleScheduleAI's listed pricing.** Aladtec does not publish its pricing, so ask TCP for a quote. SimpleScheduleAI's flat monthly service pricing is listed in the [cost comparison above](#how-do-the-cost-structures-of-the-two-models-compare). Compare total cost (license fee plus estimated labor), not just subscription price.
 
 5. **If you currently use Aladtec,** assess two things: How current is your system configuration? When did you last update credential records for staff changes? And: How much time did you spend on callout coverage last month? If configuration is drifting and callout handling is consuming unplanned hours, that is the case for evaluating a managed service.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
-  <p class="text-lg font-semibold text-default mb-2">See What a Managed Service Costs for Your Critical Access Hospital</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds your first schedule inside two weeks of your staff roster upload, with onboarding taking 3 to 5 business days. No configuration. No training. No IT. Just a schedule that arrives ready to approve.</p>
+  <p class="text-lg font-semibold text-default mb-2">See What Our Scheduling Service Costs for Your Critical Access Hospital</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds your first schedule inside two weeks of your staff roster upload, with onboarding taking 3 to 5 business days. No configuration. No training. Nothing to install. Just a schedule that arrives ready to approve.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

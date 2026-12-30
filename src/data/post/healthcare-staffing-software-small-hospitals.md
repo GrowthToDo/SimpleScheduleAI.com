@@ -121,8 +121,15 @@ Enterprise staffing software typically requires: IT department involvement for i
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-red-700 dark:text-red-400">No</td>
       </tr>
       <tr>
-        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top font-semibold text-primary">AI-native scheduling service (SimpleScheduleAI)</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top font-semibold text-primary">SimpleScheduleAI service (AI-native scheduling service)</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">3 to 5 business days</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">No</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">Yes, 23 rules on every draft</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">Yes</td>
+      </tr>
+      <tr>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top font-semibold text-primary">SimpleScheduleAI software (self-serve, the manager runs it)</td>
+        <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-slate-700 dark:text-slate-300">About 4 weeks, with guided setup</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">No</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">Yes, 23 rules on every draft</td>
         <td class="border border-slate-300 dark:border-slate-600 px-4 py-2 align-top text-green-700 dark:text-green-400">Yes</td>
@@ -171,11 +178,11 @@ Technically yes, but enterprise platforms are designed for the coordination prob
 
 **How much does healthcare staffing software cost for a small hospital?**
 
-Enterprise vendors rarely publish prices, so ask each one for a written quote that includes implementation. SimpleScheduleAI is $1,000 a month for up to 20 nurses and $1,500 a month for 21 to 40 nurses, with no per-nurse or setup fees. Whether any tool pays for itself depends on your own overtime spend and your nurse manager's hours, so run those numbers in the [ROI calculator](/roi).
+Enterprise vendors rarely publish prices, so ask each one for a written quote that includes implementation. SimpleScheduleAI's service is $1,000 a month for up to 20 nurses and $1,500 a month for 21 to 40 nurses. SimpleScheduleAI's self-serve software is $10 per user per month or $100 per user per year, with managers free. Neither has setup fees. Whether any tool pays for itself depends on your own overtime spend and your nurse manager's hours, so run those numbers in the [ROI calculator](/roi).
 
 **What is the fastest way to implement healthcare staffing software at a small hospital?**
 
-SimpleScheduleAI onboards in 3 to 5 business days via Excel roster upload, with no IT integration required, and the first schedule arrives inside two weeks. Self-serve tools leave the configuration to your team, so their timelines vary; ask each vendor for one in writing.
+The SimpleScheduleAI service onboards in 3 to 5 business days via Excel roster upload, with no IT integration required, and the first schedule arrives inside two weeks. SimpleScheduleAI's self-serve software takes about 4 weeks to go live, with a guided setup session. Self-serve tools leave the configuration to your team, so their timelines vary; ask each vendor for one in writing.
 
 **What should a CAH ask vendors before purchasing healthcare staffing software?**
 

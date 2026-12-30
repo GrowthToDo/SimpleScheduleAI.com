@@ -180,13 +180,13 @@ The core requirements are simpler than enterprise software suggests:
 
 ## How SimpleScheduleAI Is Built for Critical Access Hospital-Scale Scheduling
 
-SimpleScheduleAI is an AI-native nurse scheduling service designed specifically for Texas Critical Access Hospitals with 25 or fewer beds: the AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. The starting point was the 20-nurse CAH, not a scaled-down version of a large-system platform.
+SimpleScheduleAI is an AI-native nurse scheduling service designed specifically for Texas Critical Access Hospitals with 25 or fewer beds: the AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. The starting point was the 20-nurse CAH, not a scaled-down version of a large-system platform. SimpleScheduleAI also sells [self-serve software](/product) on the same AI for a hospital that wants to run scheduling itself.
 
 Setup starts with an Excel upload of the existing nurse roster. No IT integration, no EHR connection, no custom configuration project. The service is operational in 3 to 5 business days. Every schedule cycle, the nurse manager receives [AI-drafted schedule options](/ai-nurse-scheduling), a Fairness Optimized one and, when it saves money without losing coverage, a Cost Optimized one, reviews and approves the one that fits, and publishes. When a nurse calls out, the system surfaces a ranked replacement shortlist ordered by overtime status, with competency level shown. For the full build-and-approve flow, see [how it works](/how-it-works). See the AI build a CAH-scale schedule and track overtime live in the [interactive simulator](/simulator).
 
 The 40-hour weekly FLSA overtime threshold is tracked automatically. Hours past the threshold are flagged before a schedule is posted, not after the hours are worked. Every schedule change is logged automatically. The service does not produce CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports.
 
-The limitations are real and worth stating: SimpleScheduleAI is not built for hospitals over 50 beds, facilities with complex EHR integration requirements, or organizations that need deep payroll system integration. For those facilities, enterprise platforms designed for their scale are the right evaluation path. For a 20-bed CAH in rural Texas with a nurse manager doing double duty, the tool needs to fit the context, not the other way around.
+The limitations are real and worth stating: the SimpleScheduleAI service is not built for hospitals over 50 beds, facilities with complex EHR integration requirements, or organizations that need deep payroll system integration. For those facilities, enterprise platforms designed for their scale are the right evaluation path. For a 20-bed CAH in rural Texas with a nurse manager doing double duty, the tool needs to fit the context, not the other way around.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -205,7 +205,7 @@ The limitations are real and worth stating: SimpleScheduleAI is not built for ho
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Built for 20-bed hospitals, not scaled down from 500-bed systems.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI onboards in 3 to 5 business days via Excel upload. No IT team needed. Flat monthly pricing for Texas Critical Access Hospitals, no per-nurse fees.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service onboards in 3 to 5 business days via Excel upload. No IT team needed. Flat monthly pricing for the service, built for Texas Critical Access Hospitals, with no per-nurse fees.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -222,7 +222,7 @@ Technically yes, but the practical outcome is usually poor. Price is not the bar
 
 **Q: What is the fastest a critical access hospital can implement nurse scheduling software?**
 
-SimpleScheduleAI onboards critical access hospitals in 3 to 5 business days via Excel roster upload. There is no IT setup, no EHR integration, and no custom configuration project. The speed is possible because the service is managed: the specialist handles configuration, and the nurse manager's only input at setup is uploading the roster and confirming the shift rules. Enterprise platforms typically require 4 to 12 weeks for implementation.
+The SimpleScheduleAI service onboards critical access hospitals in 3 to 5 business days via Excel roster upload. There is no IT setup, no EHR integration, and no custom configuration project. The speed is possible because the service is managed: the specialist handles configuration, and the nurse manager's only input at setup is uploading the roster and confirming the shift rules. Enterprise platforms typically require 4 to 12 weeks for implementation. SimpleScheduleAI's self-serve software takes about 4 weeks to go live, with a guided setup session, because the manager runs it afterwards.
 
 ## A Note on Sources
 

@@ -169,7 +169,7 @@ SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) servic
 
 On the nursing side, it takes your roster from Excel and produces drafts that balance coverage and fairness. When a nurse calls out, you get a ranked replacement shortlist: nurses who would not go into overtime come first, then the list weighs availability, skill level, and hours already worked that week. It tracks each nurse's hours against the FLSA 40-hour weekly overtime threshold, so you can see when a last-minute swap would push someone past it. Every change is logged, so you have a record to pull when a surveyor asks about staffing. See the full process on our [how it works](/how-it-works) page, and for how it compares to other nursing tools, the [best nurse scheduling software for critical access hospitals](/blog/best-nurse-scheduling-software-critical-access-hospitals).
 
-SimpleScheduleAI is not the right fit for physician-group scheduling, for hospitals outside our Texas Critical Access focus, or for a facility that wants one tool to run both provider call and nursing shifts.
+SimpleScheduleAI is not the right fit for physician-group scheduling, or for a facility that wants one tool to run both provider call and nursing shifts. Our focus is Texas Critical Access Hospitals. Hospitals in other states can talk to us too; their state's own staffing laws are not built into the rule checks.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>

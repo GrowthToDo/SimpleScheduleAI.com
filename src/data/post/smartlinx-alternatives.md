@@ -31,7 +31,7 @@ This guide compares 6 SmartLinx alternatives for a 25-bed acute CAH, with the im
 
 - SmartLinx is a strong workforce management platform for long-term care facilities and community hospitals in the 50-150 bed range. Its primary misfit for smaller hospitals is implementation complexity: a full deployment takes 3-4 months, requires IT involvement, and demands ongoing configuration maintenance.
 - A common reason small hospitals leave SmartLinx is cost-to-value mismatch. At a 25-bed hospital, you are paying for compliance automation and labor analytics that a larger facility justifies through scale, but a small roster cannot.
-- SimpleScheduleAI is the strongest alternative for Critical Access Hospitals (CAHs). It delivers a schedule change log, callout management, and overtime tracking that SmartLinx provides, without the implementation burden, through a managed service model.
+- SimpleScheduleAI is the strongest alternative for Critical Access Hospitals (CAHs). It delivers a schedule change log, callout management, and overtime tracking that SmartLinx provides, without the implementation burden, through an AI-native scheduling service.
 - [TCP](/blog/best-tcp-alternative-for-cah) Scheduling (TCP Software's enterprise scheduling platform) is the comparable-complexity alternative for mid-size hospitals that need SmartLinx-level compliance automation and already have a TCP Software vendor relationship. It carries similar implementation scope to SmartLinx and is not a simplification.
 - Aladtec (also from TCP Software, but a lighter tier) suits small rosters leaving SmartLinx. Faster to configure than either SmartLinx or TCP Scheduling, with lower ongoing maintenance. It is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing.
 - NurseGrid Manager and Deputy are appropriate for hospitals that discover they were using SmartLinx minimally and need schedule visibility and communication without full workforce management complexity.
@@ -127,11 +127,18 @@ SmartLinx competes in a different tier than most small hospital alternatives. Th
         <td class="py-3 text-slate-600 dark:text-slate-400">Not listed</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">CAHs, AI-native scheduling service</td>
-        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">First schedule inside two weeks, no IT needed</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">First schedule inside two weeks, nothing to install</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No CMS reports</td>
-        <td class="py-3 text-slate-600 dark:text-slate-400">$1,000 to $1,500 a month, by roster size</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Service: $1,000 to $1,500 a month, by roster size</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Small hospitals that want to run scheduling themselves</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">About 4 weeks, with guided setup</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">No CMS reports</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">Software: $10 per user per month; managers free</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Aladtec</td>
@@ -167,19 +174,19 @@ SmartLinx competes in a different tier than most small hospital alternatives. Th
 
 ## What Are the 5 Best SmartLinx Alternatives for Critical Access Hospital Scheduling?
 
-The five strongest SmartLinx alternatives for a Critical Access Hospital are SimpleScheduleAI, Aladtec, TCP Scheduling, NurseGrid Manager, and Deputy. SimpleScheduleAI is the only managed service on the list and the only one purpose-built for CAH compliance requirements. The others are self-serve platforms at varying levels of complexity and cost. The right choice depends on whether your primary need is compliance automation, implementation simplicity, or cost reduction.
+The five strongest SmartLinx alternatives for a Critical Access Hospital are SimpleScheduleAI, Aladtec, TCP Scheduling, NurseGrid Manager, and Deputy. The SimpleScheduleAI service is the only managed scheduling option on the list and the only one purpose-built for CAH compliance requirements. SimpleScheduleAI also sells self-serve software, covered at the end of its entry. The others are self-serve platforms at varying levels of complexity and cost. The right choice depends on whether your primary need is compliance automation, implementation simplicity, or cost reduction.
 
 ## 1. [SimpleScheduleAI](/)
 
-<img src="/images/blog/smartlinx-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/smartlinx-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI delivers a schedule change log, overtime tracking, and callout management that small hospitals typically buy SmartLinx to achieve, without the implementation burden or IT dependency. The managed service model means the hospital provides a roster and scheduling preferences, the AI builds the schedule, and our scheduling team checks it and handles everything else, including maintenance as staff and policies change.
+SimpleScheduleAI delivers a schedule change log, overtime tracking, and callout management that small hospitals typically buy SmartLinx to achieve, without the implementation burden or IT dependency. The service model means the hospital provides a roster and scheduling preferences, the AI builds the schedule, and our scheduling team checks it and handles everything else, including maintenance as staff and policies change.
 
 **Best for:** Critical Access Hospitals that are over-invested in SmartLinx relative to their actual scheduling complexity, or that evaluated SmartLinx and chose not to implement it because of cost and implementation time.
 
 **Key advantages:**
 
-- Days to first schedule draft via Excel roster upload, compared to 3-4 months for a SmartLinx implementation
+- First schedule inside two weeks from an Excel roster upload, compared to 3-4 months for a SmartLinx implementation
 - Schedule changes are logged as they happen. The service does not produce CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports
 - Callout overtime ranking is built into the shortlist generation, not a separately configured compliance rule
 - No ongoing IT dependency; the service manages configuration as the hospital changes
@@ -187,12 +194,14 @@ SimpleScheduleAI delivers a schedule change log, overtime tracking, and callout 
 
 **Key limitations:**
 
-- Managed service model means the nurse manager receives draft schedules rather than building them directly; less real-time control than SmartLinx's self-serve model
+- The service means the nurse manager receives draft schedules rather than building them directly; less real-time control than SmartLinx's self-serve model. A hospital that wants that control can use our self-serve software instead
 - Not designed for multi-facility scheduling or complex departmental scheduling beyond nursing
 
 **Verdict:** The strongest right-sizing alternative for a CAH that has outgrown Excel but does not need SmartLinx's full feature depth. SimpleScheduleAI provides the outcomes SmartLinx was purchased to deliver, a schedule change log, callout management, overtime control, without the platform maintenance overhead. [Try the scheduling demo](/simulator).
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** The service is a flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. The service has no per-nurse or setup fees.
+
+**Also from SimpleScheduleAI: the software.** For a hospital that wants to run scheduling itself, SimpleScheduleAI also sells [self-serve nurse scheduling software](/product) on the same AI engine. The software costs $10 per user per month or $100 per user per year. Every nurse on the active roster is a user, and managers are free. The software takes about 4 weeks to go live, with a guided setup session where we map your unit rules with the manager once. After that, the nurse manager runs the weekly cycle. Nurses get a phone-browser portal for their schedule, leave and swap requests, and per diem availability, and the manager approves every request.
 
 ## 2. [Aladtec](https://www.aladtec.com)
 
@@ -343,14 +352,14 @@ The most meaningful difference between SmartLinx and SimpleScheduleAI for a 25-b
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-4 font-semibold text-slate-700 dark:text-slate-300" style="width:40%">Feature</th>
         <th class="text-left py-3 pr-4 font-semibold text-slate-700 dark:text-slate-300" style="width:30%">SmartLinx</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:30%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:30%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">Implementation timeline</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">3-4 months, needs IT</td>
-        <td class="py-3 text-primary">Days, Excel upload</td>
+        <td class="py-3 text-primary">First schedule inside two weeks, Excel upload</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 text-slate-700 dark:text-slate-300">CMS §485.635 documentation</td>
@@ -457,7 +466,7 @@ No. Aladtec is a leaner scheduling tool. What it lacks compared to SmartLinx: in
 
 **What does SmartLinx cost compared to its alternatives?**
 
-SmartLinx does not publish pricing and requires a quote. Industry comparisons suggest pricing in the $300-600+ per month range for small hospital rosters, exclusive of implementation costs. Aladtec's price is not published; TCP quotes on request. Its implementation is faster than SmartLinx's. Deputy publishes $5, $6.50 and $9 per user per month by plan. QGenda is $500+ per month. SimpleScheduleAI uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees.
+SmartLinx does not publish pricing and requires a quote. Industry comparisons suggest pricing in the $300-600+ per month range for small hospital rosters, exclusive of implementation costs. Aladtec's price is not published; TCP quotes on request. Its implementation is faster than SmartLinx's. Deputy publishes $5, $6.50 and $9 per user per month by plan. QGenda is $500+ per month. SimpleScheduleAI's service uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no setup fees. SimpleScheduleAI's self-serve software is $10 per user per month or $100 per user per year, with managers free.
 
 **Is SmartLinx HIPAA compliant?**
 
