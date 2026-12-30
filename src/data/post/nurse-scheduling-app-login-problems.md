@@ -142,13 +142,13 @@ Add these questions to the rest of your [software evaluation](/blog/how-to-choos
 
 ## How Does SimpleScheduleAI Handle Logins?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for Texas [Critical Access Hospitals](/critical-access-hospital-scheduling): AI builds your schedule, our scheduling team checks it, you approve. Your nurses never log in to anything, and neither do you. Each cycle you get the schedule as a PDF and an Excel file, so there is no session to time out. The [AI nurse scheduling](/ai-nurse-scheduling) guide explains how the drafts are built.
+SimpleScheduleAI sells two ways: as a service, or as software your own team runs. The service is AI-native nurse scheduling for Texas [Critical Access Hospitals](/critical-access-hospital-scheduling): AI builds your schedule, our scheduling team checks it, you approve. With the service, your nurses never log in to anything, and neither do you. Each cycle you get the schedule as a PDF and an Excel file, so there is no session to time out. The [AI nurse scheduling](/ai-nurse-scheduling) guide explains how the drafts are built.
 
 You review the draft we send and tell us what to change. We make the change and send the corrected copy. The full cycle is on [how it works](/how-it-works).
 
 Against the demo questions above, there is no idle timeout to test and no draft for you to save, because nobody at the hospital logs in to the service.
 
-One honest limitation: there is no nurse-facing app in the service. If your nurses want to check shifts or pick up open shifts on their phones, SimpleScheduleAI does not give them that. Your nurses see the schedule you post and share.
+One honest limitation: there is no nurse-facing app in the service. If your nurses want to check shifts or pick up open shifts on their phones, the service does not give them that. Your nurses see the schedule you post and share. SimpleScheduleAI software does have a nurse login: nurses use a portal in their phone's browser to see their schedule and send leave and swap requests, and the manager approves each one. Put the demo questions above to us about that portal too.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -167,7 +167,7 @@ One honest limitation: there is no nurse-facing app in the service. If your nurs
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">A schedule you never have to log in to build</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI delivers each cycle as a PDF and an Excel file. You review and approve; there is no session to time out.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service delivers each cycle as a PDF and an Excel file. You review and approve; there is no session to time out.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

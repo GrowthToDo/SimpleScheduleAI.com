@@ -114,13 +114,13 @@ Before adopting UKG at a small hospital, pressure-test the platform against the 
 
 ## How Is SimpleScheduleAI Designed for the Small-Hospital Reality?
 
-SimpleScheduleAI is an AI-native nurse scheduling service built for Texas Critical Access Hospitals, where a small nursing staff and a hands-on manager need a scheduling tool that supports that relationship rather than intermediating it with enterprise complexity.
+SimpleScheduleAI's AI-native nurse scheduling service is built for Texas Critical Access Hospitals, where a small nursing staff and a hands-on manager need a scheduling tool that supports that relationship rather than intermediating it with enterprise complexity.
 
 Instead of handing a nurse manager a platform to configure, the AI builds the first schedule from an uploaded roster, our scheduling team checks it, and the manager reviews and approves. In this [AI-native scheduling model](/ai-nurse-scheduling), the algorithm and the specialist absorb the hard work and the nurse sees a finished schedule. [Try the scheduling demo](/simulator), and the full workflow is on the [how it works](/how-it-works) page.
 
 The same draft tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold and every schedule change is logged. It does not produce CMS reports. It also distributes weekend and holiday assignments across the roster, with a distribution record a manager can show a nurse.
 
-One honest limitation: SimpleScheduleAI is not the right fit if your facility wants a staff-facing self-service app where nurses pick up and swap shifts themselves, or if you need the enterprise workforce analytics UKG provides across a multi-hospital system.
+One honest limitation: the SimpleScheduleAI service is not the right fit if your facility wants a staff-facing self-service app where nurses pick up and swap shifts themselves. SimpleScheduleAI software comes closer: nurses use a portal in their phone's browser to see their schedule and send leave and swap requests, and the manager approves each one. Neither is the right fit if you need the enterprise workforce analytics UKG provides across a multi-hospital system.
 
 For practical replacements at CAH scale, see [UKG Alternatives for Critical Access Hospitals](/blog/ukg-alternatives-small-hospitals) and [why UKG is too complex for small hospitals](/blog/ukg-too-complex-small-hospital).
 
@@ -139,7 +139,7 @@ For practical replacements at CAH scale, see [UKG Alternatives for Critical Acce
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">A scheduling tool sized for a 25-bed hospital, not a 200-bed system.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is purpose-built for Texas Critical Access Hospitals. No IT setup, no platform to configure, operational inside two weeks.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service is purpose-built for Texas Critical Access Hospitals. No IT setup, no platform to configure, operational inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

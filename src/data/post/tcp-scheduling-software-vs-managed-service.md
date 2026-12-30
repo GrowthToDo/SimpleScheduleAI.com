@@ -28,7 +28,7 @@ This guide compares the two on the operational dimensions that matter at CAH sca
 ## Key Takeaways
 
 - TCP TimeClock+ is a time and attendance platform with scheduling features built in. A managed scheduling service focuses on scheduling only. These are different operating models, not just different tools.
-- TCP TimeClock+ has a staff-facing mobile app for clocking in and out, viewing schedules, and requesting time off. SimpleScheduleAI does not have a nurse-facing app. This is the primary reason to choose TCP over a managed service.
+- TCP TimeClock+ has a staff-facing mobile app for clocking in and out, viewing schedules, and requesting time off. The SimpleScheduleAI service does not have a nurse-facing app. This is the primary reason to choose TCP over a managed service. SimpleScheduleAI software, which the manager runs, has a nurse portal in the phone's browser, but no time clock.
 - TCP TimeClock+ is rated 4.4/5 on Capterra across 271 reviews. Its scheduling features are described by some healthcare users as basic compared to dedicated scheduling tools.
 - TCP Software owns three separate products: TimeClock+ (time and attendance), Humanity Schedule (advanced scheduling), and Aladtec (scheduling that TCP markets to public safety agencies). Each is a distinct product. This post covers TimeClock+ only.
 - The right choice depends on whether your nurse manager needs unified time tracking and scheduling in one platform, or needs a scheduling-focused service that handles the weekly scheduling work for them.
@@ -56,7 +56,7 @@ TCP TimeClock+ is a time and attendance platform made by TCP Software. It combin
       <tr class="bg-slate-100 dark:bg-slate-800">
         <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-800 dark:text-slate-200" style="width:28%">Dimension</th>
         <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-slate-800 dark:text-slate-200" style="width:36%">TCP TimeClock+</th>
-        <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-primary" style="width:36%">Managed Service (SimpleScheduleAI)</th>
+        <th class="border border-slate-300 dark:border-slate-600 px-4 py-3 text-left font-semibold text-primary" style="width:36%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -78,7 +78,7 @@ TCP TimeClock+ is a time and attendance platform made by TCP Software. It combin
       <tr class="bg-slate-50 dark:bg-slate-800/50 align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">Staff-facing app</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Yes; nurses clock in/out, view schedules, request time off</td>
-        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Not available; schedule delivered via approval workflow</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-400">Not in the service; schedule delivered via approval workflow</td>
       </tr>
       <tr class="align-top">
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-medium text-slate-800 dark:text-slate-200">Overtime tracking</td>
@@ -140,11 +140,11 @@ Verify current capabilities directly with TCP before making a purchasing decisio
 
 A managed scheduling service removes the scheduling function from the nurse manager's plate entirely. The hospital provides a staff roster and scheduling constraints; a specialist builds the schedule each cycle, monitors the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime), pre-ranks callout replacements, and logs every schedule change. The nurse manager reviews and approves. The manager's weekly scheduling time drops to an estimated 1-2 hours, and they never touch the configuration or the call list.
 
-<img src="/images/blog/tcp-scheduling-software-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/tcp-scheduling-software-vs-managed-service/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
 A managed scheduling service removes the scheduling function from the nurse manager's plate entirely. Instead of a platform the manager configures and operates, it is a service a specialist runs on the manager's behalf. The nurse manager receives a draft schedule built around the unit's constraints, reviews it, and approves. Weekly scheduling work, overtime monitoring, callout ranking, and roster maintenance happen outside the manager's workload.
 
-With SimpleScheduleAI:
+With the SimpleScheduleAI service:
 
 - A scheduling specialist completes initial setup from your staff roster within 3 to 5 business days
 - The AI builds draft schedules each cycle; a specialist checks the 40-hour weekly FLSA overtime threshold and skill requirements before presenting drafts
@@ -179,7 +179,7 @@ TCP TimeClock+ is the stronger choice when a hospital needs time and attendance,
 
 TCP TimeClock+ is the stronger choice when a hospital needs time and attendance, payroll integration, and scheduling in a single platform. Consolidating these functions reduces the number of vendors and the data reconciliation work between systems.
 
-**Staff-facing mobile app.** Nurses can clock in and out, view schedules, request time off, and receive messages through the TimeClock+ app. SimpleScheduleAI does not have a nurse-facing interface. If staff self-service scheduling and time clock functionality are both priorities, TCP TimeClock+ is the right fit.
+**Staff-facing mobile app.** Nurses can clock in and out, view schedules, request time off, and receive messages through the TimeClock+ app. The SimpleScheduleAI service does not have a nurse-facing interface. SimpleScheduleAI software gives nurses a portal in their phone's browser to see their schedule and send leave and swap requests, with the manager approving each one, but it has no time clock. If a time clock and staff self-service are both priorities, TCP TimeClock+ is the right fit.
 
 **Time and attendance integration.** For hospitals that want scheduled hours and worked hours to flow directly to payroll without manual reconciliation, TCP TimeClock+ handles both sides of that equation. A managed scheduling service covers scheduling only; payroll and time tracking remain a separate system.
 
@@ -250,7 +250,7 @@ The decision comes down to what the hospital is trying to solve. TCP TimeClock+ 
 - Callout coverage is a recurring problem that manual constraint checking has not solved
 - You need to be operational in weeks, not months
 
-To model the cost comparison at your facility's actual numbers, run the [SimpleScheduleAI ROI calculator](/roi). It outputs annual labor cost recovered against managed-service fee, calculated at your nurse manager's loaded rate.
+To model the cost comparison at your facility's actual numbers, run the [SimpleScheduleAI ROI calculator](/roi). It outputs annual labor cost recovered against the service fee, calculated at your nurse manager's loaded rate.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -275,7 +275,7 @@ The comparison between TCP TimeClock+ and a managed scheduling service becomes c
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">See What a Managed Service Looks Like for Your Critical Access Hospital</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI onboards in 3 to 5 business days and delivers your first schedule inside two weeks from your staff roster. Your nurse manager reviews and approves; the scheduling work is done. Schedule a free assessment to compare it to what you have now.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service onboards in 3 to 5 business days and delivers your first schedule inside two weeks from your staff roster. Your nurse manager reviews and approves; the scheduling work is done. Schedule a free assessment to compare it to what you have now.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -304,7 +304,7 @@ With TCP TimeClock+: the nurse manager checks the platform for availability, rev
 
 **What is the main reason to stay with TCP TimeClock+ instead of switching to a managed service?**
 
-Two reasons. First, the staff-facing mobile app: nurses can clock in and out, view schedules, and request time off in one place. SimpleScheduleAI does not have a nurse-facing interface. Second, unified time and attendance: if your hospital uses TimeClock+ for payroll and time tracking, keeping scheduling in the same platform reduces reconciliation work between systems. A managed scheduling service covers scheduling only; it does not replace a time and attendance system. If a hospital-specific scheduling platform with a nurse-facing app is the goal, see how [ShiftWizard compares to a managed service](/blog/shiftwizard-vs-managed-service).
+Two reasons. First, the staff-facing mobile app: nurses can clock in and out, view schedules, and request time off in one place. The SimpleScheduleAI service does not have a nurse-facing interface, and SimpleScheduleAI software has a phone-browser nurse portal but no time clock. Second, unified time and attendance: if your hospital uses TimeClock+ for payroll and time tracking, keeping scheduling in the same platform reduces reconciliation work between systems. A managed scheduling service covers scheduling only; it does not replace a time and attendance system. If a hospital-specific scheduling platform with a nurse-facing app is the goal, see how [ShiftWizard compares to a managed service](/blog/shiftwizard-vs-managed-service).
 
 _[Pradeep Pandey](/about/pradeep-pandey) is the co-founder of SimpleScheduleAI, an AI-native nurse scheduling service built for Critical Access Hospitals in Texas. He serves as Deputy General Manager of Operations at Apollo Hospitals and holds an MBA from IIM Trichy._
 [LinkedIn →](https://www.linkedin.com/in/pradeep-pandeyji/)

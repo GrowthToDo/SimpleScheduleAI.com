@@ -110,10 +110,16 @@ For a CAH evaluating ShiftWizard, ask the demo to walk through swap workflows fr
         <td class="py-3 text-slate-600 dark:text-slate-400">2-4 weeks</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">CAHs, no IT, NM on clinical shifts</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">3 to 5 business days</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Small hospitals that run scheduling in-house</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">About 4 weeks, guided setup</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">TCP Scheduling (Aladtec)</td>
@@ -143,18 +149,19 @@ The four alternatives below cover the range a CAH is likely to encounter: a mana
 
 Which one to shortlist depends on the constraint you are actually under, rather than on the feature count.
 
-| If this is your constraint                                                                                       | Shortlist                                                                  |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| The nurse manager cannot absorb configuring and running a platform, and you are a Texas critical access hospital | SimpleScheduleAI, which builds the schedule rather than handing you a tool |
-| You want to stay on self-serve software and need certification tracking                                          | TCP Scheduling (Aladtec), if TCP confirms it will support hospital nursing |
-| The main need is nurses seeing and swapping shifts on a phone                                                    | NurseGrid Manager, 4.2/5 across 13 Capterra reviews                        |
-| You schedule physicians and on-call alongside nursing                                                            | QGenda, 4.6/5 across 164 G2 reviews                                        |
+| If this is your constraint                                                                                 | Shortlist                                                                          |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| The nurse manager cannot absorb configuring and running a platform, and you are a critical access hospital | SimpleScheduleAI service, which builds the schedule rather than handing you a tool |
+| You want to run scheduling in-house on software sized for a 25-bed hospital                                | SimpleScheduleAI software, $10 per user per month                                  |
+| You want to stay on self-serve software and need certification tracking                                    | TCP Scheduling (Aladtec), if TCP confirms it will support hospital nursing         |
+| The main need is nurses seeing and swapping shifts on a phone                                              | NurseGrid Manager, 4.2/5 across 13 Capterra reviews                                |
+| You schedule physicians and on-call alongside nursing                                                      | QGenda, 4.6/5 across 164 G2 reviews                                                |
 
 ## 1. [SimpleScheduleAI](/)
 
-<img src="/images/blog/shiftwizard-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/shiftwizard-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native [nurse scheduling service](/how-it-works) built specifically for Critical Access Hospitals in Texas. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
+SimpleScheduleAI is AI-native nurse scheduling software for Critical Access Hospitals, with a focus on Texas, sold two ways: as a [service](/how-it-works) or as software your own team runs. This entry is about the service. Unlike a self-serve platform, the service requires no configuration work from the nurse manager. The AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
 The service is a new offering, without public G2 or Capterra reviews yet. Every schedule change is logged with what changed and when. The service does not produce CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) reports. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold. FLSA overtime threshold tracking is built in as a default.
 
@@ -166,17 +173,19 @@ The service is a new offering, without public G2 or Capterra reviews yet. Every 
 - Schedule changes are logged as they happen. The service does not produce CMS reports
 - Callout shortlist is ranked by overtime risk without manual calculation from the manager
 - Excel-based roster upload means no IT involvement during transition
-- Flat monthly pricing with no IT setup; our AI builds the schedule, our scheduling team checks it, you approve it
+- Flat monthly service pricing with no IT setup; our AI builds the schedule, our scheduling team checks it, you approve it
 
 **Key limitations:**
 
-- Managed service model means less direct manager control than ShiftWizard; schedule changes go through the service rather than being adjustable in real time
-- No staff-facing mobile app; nurses do not view schedules or submit shift trades directly through the system
+- The service model means less direct manager control than ShiftWizard; schedule changes go through the service rather than being adjustable in real time
+- The service has no staff-facing app; nurses do not view schedules or submit shift trades through the service. SimpleScheduleAI software has a nurse portal in the phone's browser for schedules, leave and swap requests, and per diem availability, and the manager approves each request
 - Not designed for hospitals with complex multi-department or physician scheduling needs beyond nursing
 
 **Verdict:** The strongest alternative for a CAH nurse manager who leaves ShiftWizard primarily because the scheduling administration burden has exceeded what one person can manage while covering clinical shifts. SimpleScheduleAI eliminates that specific constraint by design. [Try the scheduling demo](/simulator), or [see how it works](/how-it-works).
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
+
+**SimpleScheduleAI software:** the same AI engine for a hospital that wants to run scheduling itself. It costs $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free. With the software, a guided setup session gets you live in about four weeks, and then the manager runs the weekly cycle. Nurses use a portal in their phone's browser. [See the software](/product).
 
 ## 2. [TCP Scheduling (Aladtec)](https://www.tcpsoftware.com)
 
@@ -339,7 +348,7 @@ If all of these conditions apply, the switch cost and learning curve of an alter
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:35%">ShiftWizard</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -381,7 +390,7 @@ If all of these conditions apply, the switch cost and learning curve of an alter
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Staff-facing mobile app</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Yes</td>
-        <td class="py-3 text-primary">No</td>
+        <td class="py-3 text-primary">None in the service; the software has a phone-browser nurse portal</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Manager direct schedule control</td>
@@ -397,14 +406,14 @@ If all of these conditions apply, the switch cost and learning curve of an alter
   </table>
 </div>
 
-The core tradeoff is control versus overhead. ShiftWizard gives the nurse manager full control over every scheduling decision but requires her to maintain the system and build each schedule. SimpleScheduleAI delivers the scheduling outputs without the maintenance burden, but the manager selects from drafts rather than building the schedule herself.
+The core tradeoff is control versus overhead. ShiftWizard gives the nurse manager full control over every scheduling decision but requires her to maintain the system and build each schedule. The SimpleScheduleAI service delivers the scheduling outputs without the maintenance burden, but the manager selects from drafts rather than building the schedule herself.
 
 For a nurse manager at a 25-bed CAH who also takes clinical shifts, the self-serve overhead model typically accumulates over time because there is no spare capacity for configuration maintenance. For a nurse manager with dedicated scheduling time and a preference for direct platform control, ShiftWizard's self-serve model is the stronger fit.
 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 dark:border-blue-900 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Leaving ShiftWizard? Built for what a CAH actually needs.</p>
-    <p class="text-muted dark:text-blue-300 mt-1">SimpleScheduleAI eliminates the configuration burden, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts.</p>
+    <p class="text-muted dark:text-blue-300 mt-1">The SimpleScheduleAI service eliminates the configuration burden, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
@@ -431,7 +440,7 @@ If you are currently evaluating hospital scheduling options for your CAH, these 
 
 4. **Build a full cost comparison, not just licensing.** Add setup fees, configuration services, and estimated internal staff time for onboarding to the annual licensing cost. Compare that aggregate figure across every option you are considering, including a managed service.
 
-5. **If the managed service operating model fits your constraints, see how it works.** SimpleScheduleAI runs on flat monthly pricing with no IT setup; the AI builds the schedule, our scheduling team checks it, and you approve it. [See how it works →](/how-it-works)
+5. **If the managed service operating model fits your constraints, see how it works.** The SimpleScheduleAI service runs on flat monthly pricing with no IT setup; the AI builds the schedule, our scheduling team checks it, and you approve it. [See how it works →](/how-it-works)
 
 ## Sources
 
@@ -465,7 +474,7 @@ Most scheduling software contracts run annually. A managed service can typically
 
 **Does SimpleScheduleAI have a nurse-facing mobile app?**
 
-No. SimpleScheduleAI is a manager-facing managed scheduling service; nurses do not view schedules or submit shift trades through our system directly. If staff-facing mobile features are a hard requirement, the right architecture is to use a self-serve platform with a staff app, or pair a separate staff-communication tool with a managed scheduling service.
+Not in the service. The SimpleScheduleAI service is manager-facing; nurses do not view schedules or submit shift trades through it. SimpleScheduleAI software has a nurse portal that opens in the phone's browser, with nothing to download: nurses see their schedule, send leave and swap requests, and keep per diem availability current, and the manager approves each request. If staff-facing mobile features are a hard requirement, choose self-serve software with a staff app or portal, such as SimpleScheduleAI software, or pair a separate staff-communication tool with a managed scheduling service.
 
 **What is the difference between a self-serve scheduling platform and a managed service?**
 

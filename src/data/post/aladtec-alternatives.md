@@ -52,7 +52,7 @@ This guide compares six alternatives for a 25-bed CAH that needs software built 
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions About Aladtec Alternatives](#frequently-asked-questions-about-aladtec-alternatives)
 
-For a 25-bed critical access hospital, the best Aladtec alternatives are tools built for hospital nursing rather than public safety, and runnable without an IT team. ShiftWizard is the strongest self-serve hospital-nursing fit, TCP Scheduling is the in-ecosystem upgrade path, and SimpleScheduleAI is the managed-service option when the goal is removing the scheduling work rather than buying a better tool to do it yourself.
+For a 25-bed critical access hospital, the best Aladtec alternatives are tools built for hospital nursing rather than public safety, and runnable without an IT team. ShiftWizard is the strongest self-serve hospital-nursing fit, TCP Scheduling is the in-ecosystem upgrade path, and the SimpleScheduleAI service is the option when the goal is removing the scheduling work rather than buying a better tool to do it yourself.
 
 Aladtec is a scheduling platform for 24/7 shift work. The headline on [TCP's Aladtec page](https://www.tcpsoftware.com/products/aladtec/) reads "Public safety scheduling software built for 24/7 agencies." The same page names "fire, EMS, law enforcement, and corrections agencies" as the ones it helps. The product pages cover shift management, time and attendance, overtime tracking, certification tracking, and reporting. Aladtec once had a healthcare page that named hospitals and nurses. Its current pages do not mention hospitals. The dates are in the section [Does Aladtec Still Market to Hospitals?](#does-aladtec-still-market-to-hospitals) further down.
 
@@ -130,10 +130,16 @@ The table below covers setup time and public ratings across the six alternatives
         <td class="py-3 text-slate-600 dark:text-slate-400">2-4 weeks</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Critical Access Hospitals, Texas</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">3 to 5 business days</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Small hospitals that run scheduling in-house</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">About 4 weeks, guided setup</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">TCP Scheduling</td>
@@ -175,9 +181,9 @@ The six strongest Aladtec alternatives for a Critical Access Hospital are Simple
 
 ## 1. [SimpleScheduleAI](/)
 
-<img src="/images/blog/aladtec-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/aladtec-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [nurse scheduling service](/how-it-works) built specifically for Critical Access Hospitals in Texas. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
+SimpleScheduleAI is AI-native nurse scheduling software for Critical Access Hospitals, with a focus on Texas, sold two ways: as a [nurse scheduling service](/how-it-works) or as software your own team runs. This entry is about the service, which is new and has no public G2 or Capterra reviews yet. Unlike a self-serve platform, the service requires no configuration work from the nurse manager. The AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
 The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. Every schedule change is logged with what changed and when. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold.
 
@@ -193,13 +199,15 @@ The service implements the hospital's rules, maintains them as staff changes occ
 
 **Key limitations:**
 
-- Managed service model means less direct manager control than Aladtec; schedule changes go through the service rather than being adjustable in real time by the manager
-- No staff-facing mobile app; nurses do not view schedules or submit shift trades directly through SimpleScheduleAI. If nurse-facing mobile self-scheduling is a priority, evaluate a self-serve platform or pair SimpleScheduleAI with a separate staff communication tool
+- The service model means less direct manager control than Aladtec; schedule changes go through the service rather than being adjustable in real time by the manager
+- The service has no staff-facing app; nurses do not view schedules or submit shift trades through the service. SimpleScheduleAI software has a nurse portal in the phone's browser for schedules, leave and swap requests, and per diem availability, and the manager approves each request
 - Not designed for hospitals with complex multi-department or physician scheduling needs beyond nursing
 
 **Verdict:** The strongest alternative for a CAH nurse manager who leaves Aladtec primarily because the configuration and compliance burden has exceeded what one person can manage while also taking clinical shifts. SimpleScheduleAI eliminates those specific pain points by design. [Try the scheduling demo](/simulator), or [see how it works](/how-it-works) for CAHs that want to test before committing.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
+
+**SimpleScheduleAI software:** the same AI engine for a hospital that wants to run scheduling itself. It costs $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free. With the software, a guided setup session gets you live in about four weeks, and then the manager runs the weekly cycle. Nurses use a portal in their phone's browser. [See the software](/product).
 
 ## 2. [TCP Scheduling](https://www.tcpsoftware.com)
 
@@ -420,7 +428,7 @@ If all four of these conditions apply, the switch cost and learning curve of an 
 
 ## How SimpleScheduleAI Compares to Aladtec?
 
-The core difference is the operating model. Aladtec is a self-serve platform where the manager configures and maintains the system. SimpleScheduleAI is an AI-native nurse scheduling service where a scheduling specialist handles setup, rule maintenance, and draft generation. The table below maps that difference across the specific requirements a 25-bed CAH cares about.
+The core difference is the operating model. Aladtec is a self-serve platform where the manager configures and maintains the system. The SimpleScheduleAI service is AI-native nurse scheduling where a scheduling specialist handles setup, rule maintenance, and draft generation. The table below maps that difference across the specific requirements a 25-bed CAH cares about.
 
 <div class="not-prose">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -428,7 +436,7 @@ The core difference is the operating model. Aladtec is a self-serve platform whe
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:35%">Aladtec</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -476,7 +484,7 @@ The core difference is the operating model. Aladtec is a self-serve platform whe
   </table>
 </div>
 
-The core tradeoff between Aladtec and SimpleScheduleAI is control versus overhead. Aladtec gives the manager full control over every scheduling decision but requires the manager to maintain the system that makes those decisions manageable. SimpleScheduleAI delivers the scheduling outputs without the maintenance burden, but the manager selects from drafts rather than building the schedule from scratch.
+The core tradeoff between Aladtec and SimpleScheduleAI is control versus overhead. Aladtec gives the manager full control over every scheduling decision but requires the manager to maintain the system that makes those decisions manageable. The SimpleScheduleAI service delivers the scheduling outputs without the maintenance burden, but the manager selects from drafts rather than building the schedule from scratch.
 
 For a nurse manager at a 25-bed CAH who takes clinical shifts, the overhead model typically fails over time because there is no spare capacity for configuration maintenance. For a nurse manager at a larger hospital with dedicated scheduling time and no CMS compliance obligations, Aladtec's control model may be preferable, if TCP confirms it supports hospital nursing.
 
@@ -502,7 +510,7 @@ For a nurse manager at a 25-bed CAH who takes clinical shifts, the overhead mode
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Leaving Aladtec? Built for what Aladtec doesn't cover.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI eliminates the configuration burden, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot afford to maintain a scheduling system while also taking clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">The SimpleScheduleAI service eliminates the configuration burden, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot afford to maintain a scheduling system while also taking clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
@@ -536,11 +544,11 @@ For a nurse manager at a 25-bed CAH who takes clinical shifts, the overhead mode
 
 **Is SimpleScheduleAI better than Aladtec for a Critical Access Hospital?**
 
-For CAHs specifically, SimpleScheduleAI addresses an operationally significant gap in Aladtec for small hospitals: automated overtime ranking during callouts. Aladtec requires manual work for it. SimpleScheduleAI does it by default. The tradeoff is that SimpleScheduleAI is an AI-native nurse scheduling service with less direct manager control than Aladtec's self-serve model. For a nurse manager who also takes clinical shifts, the managed service model typically produces a better time outcome than the self-serve model even at the cost of some control.
+For CAHs specifically, SimpleScheduleAI addresses an operationally significant gap in Aladtec for small hospitals: automated overtime ranking during callouts. Aladtec requires manual work for it. SimpleScheduleAI does it by default. The tradeoff is that the SimpleScheduleAI service gives the manager less direct control than Aladtec's self-serve model. For a nurse manager who also takes clinical shifts, the managed service model typically produces a better time outcome than the self-serve model even at the cost of some control.
 
 **How hard is it to migrate from Aladtec to a new platform?**
 
-The migration effort depends primarily on how complex your current Aladtec configuration is and how current your data is. For a managed service like SimpleScheduleAI, migration is straightforward: the nurse manager provides a current roster in Excel and the service handles setup. For a self-serve platform like SmartLinx, migration requires reconfiguring your scheduling rules, credential tracking, and minimum staffing requirements in the new system. Budget 4-8 weeks for a self-serve migration that includes a parallel run period.
+The migration effort depends primarily on how complex your current Aladtec configuration is and how current your data is. For the SimpleScheduleAI service, migration is straightforward: the nurse manager provides a current roster in Excel and the service handles setup. For a self-serve platform like SmartLinx, migration requires reconfiguring your scheduling rules, credential tracking, and minimum staffing requirements in the new system. Budget 4-8 weeks for a self-serve migration that includes a parallel run period.
 
 **Can you upgrade from Aladtec to TCP Scheduling without switching vendors?**
 
@@ -548,7 +556,7 @@ Yes. TCP Software owns both Aladtec and TCP Scheduling. For hospitals that want 
 
 **What does Aladtec cost compared to its alternatives?**
 
-Aladtec's price is not published; TCP quotes on request, so compare it once TCP gives you a figure. Deputy starts at $5 per user per month, and [NurseGrid](/blog/nursegrid-alternatives) Manager lists $5 per staff member per month. Either one is $100 to $125 a month for a 20 to 25 nurse roster. SmartLinx and [QGenda](/blog/qgenda-alternatives) also require quotes. SimpleScheduleAI uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees.
+Aladtec's price is not published; TCP quotes on request, so compare it once TCP gives you a figure. Deputy starts at $5 per user per month, and [NurseGrid](/blog/nursegrid-alternatives) Manager lists $5 per staff member per month. Either one is $100 to $125 a month for a 20 to 25 nurse roster. SmartLinx and [QGenda](/blog/qgenda-alternatives) also require quotes. The SimpleScheduleAI service uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees.
 
 **Is Aladtec HIPAA compliant?**
 

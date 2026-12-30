@@ -25,10 +25,11 @@ metadata:
 ## Key Takeaways
 
 - The word "app" hides two different purchases: a staff-facing app nurses use to view and swap shifts, and a full scheduling engine that happens to have a mobile layer. Decide which one you are buying before comparing anything
-- Three of the eight publish pricing. NurseGrid Manager charges $5 per staff member per month and Deputy $5 to $9 per user per month. SimpleScheduleAI charges a flat $1,000 to $1,500 per month by roster size. When we checked in September 2026, the other five either had no pricing page or blocked the check
+- Three of the eight publish pricing. NurseGrid Manager charges $5 per staff member per month and Deputy $5 to $9 per user per month. SimpleScheduleAI publishes two prices: its service is a flat $1,000 to $1,500 per month by roster size, and its software is $10 per user per month. When we checked in September 2026, the other five either had no pricing page or blocked the check
 - For staff-facing use at a small hospital, NurseGrid is the strongest nurse-built app, with one reviewer-flagged caveat: manager-side schedule edits now require a desktop login
 - A polished general app like Deputy can flag a missing training, but the pages we read do not describe charge nurse checks or survey documentation. Those stay on the manager's desk. Enterprise suites like UKG bury a 25-nurse department in configuration instead
-- SimpleScheduleAI takes the no-app route: an AI-native nurse scheduling service that sends each schedule as a PDF and an Excel file for the manager to approve, with nothing to install or log in to
+- The SimpleScheduleAI service takes the no-app route: each schedule arrives as a PDF and an Excel file for the manager to approve, with nothing to install or log in to
+- SimpleScheduleAI software takes the app route: the same AI engine, run by your own manager, with a nurse portal in the phone's browser for schedules, leave and swap requests, and per diem availability
 - For a nurse tracking their own shifts, free personal calendar apps such as the [NurseGrid app](https://nursegrid.com/for-nurses/nursegrid-app/) and [MYDUTY](https://apps.apple.com/us/app/myduty-nurse-calendar/id990247742) do the job; they do not build a hospital's schedule
 
 ## Table of Contents
@@ -74,7 +75,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
     </thead>
     <tbody>
       <tr>
-        <td class="border border-slate-300 px-4 py-2 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="border border-slate-300 px-4 py-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="border border-slate-300 px-4 py-2">Small-hospital service; approve from any device</td>
         <td class="border border-slate-300 px-4 py-2">Yes, small rural hospitals</td>
         <td class="border border-slate-300 px-4 py-2">No app: PDF and Excel sent to you, approve by reply</td>
@@ -82,6 +83,14 @@ Two buying intents get tangled under this keyword, and they lead to different sh
         <td class="border border-slate-300 px-4 py-2">Flat $1,000 to $1,500/mo</td>
       </tr>
       <tr class="bg-slate-50">
+        <td class="border border-slate-300 px-4 py-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="border border-slate-300 px-4 py-2">Small hospitals that run scheduling in-house</td>
+        <td class="border border-slate-300 px-4 py-2">Yes, small rural hospitals</td>
+        <td class="border border-slate-300 px-4 py-2">Nurse portal in the phone's browser; manager approves requests</td>
+        <td class="border border-slate-300 px-4 py-2">Ranked shortlist with reasons</td>
+        <td class="border border-slate-300 px-4 py-2">$10/user/mo (published)</td>
+      </tr>
+      <tr>
         <td class="border border-slate-300 px-4 py-2 font-medium">NurseGrid Manager</td>
         <td class="border border-slate-300 px-4 py-2">Self-serve nurse scheduling</td>
         <td class="border border-slate-300 px-4 py-2">Yes, nurse-specific</td>
@@ -89,7 +98,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
         <td class="border border-slate-300 px-4 py-2">Broadcast to qualified staff</td>
         <td class="border border-slate-300 px-4 py-2">$5/staff member/mo (published)</td>
       </tr>
-      <tr>
+      <tr class="bg-slate-50">
         <td class="border border-slate-300 px-4 py-2 font-medium">Aladtec</td>
         <td class="border border-slate-300 px-4 py-2">Public safety scheduling, per its own pages</td>
         <td class="border border-slate-300 px-4 py-2">No (built for public safety)</td>
@@ -97,7 +106,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
         <td class="border border-slate-300 px-4 py-2">Manual overtime check</td>
         <td class="border border-slate-300 px-4 py-2">Pricing page blocked our check</td>
       </tr>
-      <tr class="bg-slate-50">
+      <tr>
         <td class="border border-slate-300 px-4 py-2 font-medium">SmartLinx</td>
         <td class="border border-slate-300 px-4 py-2">Senior care and post-acute, per its own pages</td>
         <td class="border border-slate-300 px-4 py-2">Senior-care focus (configurable)</td>
@@ -105,7 +114,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
         <td class="border border-slate-300 px-4 py-2">Configurable automation</td>
         <td class="border border-slate-300 px-4 py-2">No pricing page</td>
       </tr>
-      <tr>
+      <tr class="bg-slate-50">
         <td class="border border-slate-300 px-4 py-2 font-medium">QGenda</td>
         <td class="border border-slate-300 px-4 py-2">Physician + nurse scheduling</td>
         <td class="border border-slate-300 px-4 py-2">Yes (enterprise)</td>
@@ -113,7 +122,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
         <td class="border border-slate-300 px-4 py-2">Configurable</td>
         <td class="border border-slate-300 px-4 py-2">No pricing page</td>
       </tr>
-      <tr class="bg-slate-50">
+      <tr>
         <td class="border border-slate-300 px-4 py-2 font-medium">OnShift</td>
         <td class="border border-slate-300 px-4 py-2">Senior care facilities</td>
         <td class="border border-slate-300 px-4 py-2">Senior-care focus, not acute</td>
@@ -121,7 +130,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
         <td class="border border-slate-300 px-4 py-2">Broadcast model</td>
         <td class="border border-slate-300 px-4 py-2">No pricing page</td>
       </tr>
-      <tr>
+      <tr class="bg-slate-50">
         <td class="border border-slate-300 px-4 py-2 font-medium">Deputy</td>
         <td class="border border-slate-300 px-4 py-2">General shift workforces</td>
         <td class="border border-slate-300 px-4 py-2">No (general workforce)</td>
@@ -129,7 +138,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
         <td class="border border-slate-300 px-4 py-2">Broadcast model</td>
         <td class="border border-slate-300 px-4 py-2">$5 to $9/user/mo (published)</td>
       </tr>
-      <tr class="bg-slate-50">
+      <tr>
         <td class="border border-slate-300 px-4 py-2 font-medium">UKG (Kronos)</td>
         <td class="border border-slate-300 px-4 py-2">Large hospital systems</td>
         <td class="border border-slate-300 px-4 py-2">Yes (enterprise)</td>
@@ -141,7 +150,7 @@ Two buying intents get tangled under this keyword, and they lead to different sh
   </table>
 </div>
 
-One note on the pricing column. Three of the eight publish their rates: NurseGrid Manager lists $5 per staff member per month, Deputy lists $5 to $9 per user per month depending on plan, and SimpleScheduleAI publishes flat monthly pricing. When we checked on September 22, 2026, the other five either had no pricing page or blocked our check. An unpublished price is not a red flag by itself, but it can signal an enterprise sales process sized for bigger buyers, the same [vendor size signals](/blog/nurse-scheduling-software-minimum-employees) that tell a small hospital whether a product was built with it in mind. For per-user apps, do the math before the demo: $5 per user per month across a 25-nurse roster is $1,500 a year, an illustrative figure, before counting the manual work the app leaves behind.
+One note on the pricing column. Three of the eight publish their rates. NurseGrid Manager lists $5 per staff member per month, and Deputy lists $5 to $9 per user per month depending on plan. SimpleScheduleAI publishes both of its prices: a flat monthly price for the service, and $10 per user per month for the software. When we checked on September 22, 2026, the other five either had no pricing page or blocked our check. An unpublished price is not a red flag by itself, but it can signal an enterprise sales process sized for bigger buyers, the same [vendor size signals](/blog/nurse-scheduling-software-minimum-employees) that tell a small hospital whether a product was built with it in mind. For per-user apps, do the math before the demo: $5 per user per month across a 25-nurse roster is $125 a month, an illustrative figure, before counting the manual work the app leaves behind.
 
 ## What Makes a Nurse Scheduling App Different From a General Scheduling App?
 
@@ -189,7 +198,11 @@ The operational layer is where the midnight test lives. A [callout](/blog/how-to
 
 <img src="/images/blog/best-nurse-scheduling-app/SimpleScheduleAI.webp" alt="SimpleScheduleAI scheduling interface" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is not a traditional app, and the distinction is deliberate. It is an [AI-native nurse scheduling service](/ai-nurse-scheduling): the AI builds the schedule against your unit's compliance and fairness rules, our scheduling team checks it, and the nurse manager approves. Each schedule arrives as a PDF and an Excel file, and you approve it by reply, so it works from a phone as easily as a desktop. Nobody at the hospital logs in to anything.
+SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-software), sold two ways: as a service, or as software the hospital's own team runs. This entry covers both, the service first.
+
+#### SimpleScheduleAI service
+
+The service is not a traditional app, and the distinction is deliberate. It is an [AI-native nurse scheduling service](/ai-nurse-scheduling): the AI builds the schedule against your unit's compliance and fairness rules, our scheduling team checks it, and the nurse manager approves. Each schedule arrives as a PDF and an Excel file, and you approve it by reply, so it works from a phone as easily as a desktop. With the service, nobody at the hospital logs in to anything.
 
 **Best for:** Small rural hospitals where the nurse manager is clinically active and wants scheduling handled, not another app to run.
 
@@ -202,12 +215,34 @@ SimpleScheduleAI is not a traditional app, and the distinction is deliberate. It
 
 **Key limitations:**
 
-- Not a self-serve scheduling app. If your hospital wants to build and manage schedules internally, this is not the right fit
-- Designed for small facilities. Not built for large hospitals or multi-site systems
+- The service is not a self-serve scheduling app. If your hospital wants to build and manage schedules internally, the service is not the right fit, but SimpleScheduleAI software, below, is
+- The service is designed for small facilities. It is not built for large hospitals or multi-site systems
 
 **Verdict:** The strongest option for a small hospital that wants the scheduling handled and minimal time in any scheduling tool. Walk the cycle on [how it works](/how-it-works).
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees.
+
+#### SimpleScheduleAI software
+
+SimpleScheduleAI software is the same AI engine and the same 23 automated rule checks, run by your own nurse manager in the browser. Each nurse gets a portal in their phone's browser, with nothing to download from an app store. Nurses see their schedule, send leave and swap requests, and per diem nurses keep their availability current. The manager approves every request.
+
+**Best for:** Small hospitals where the nurse manager wants to run the weekly schedule in-house and wants nurses to see it on their phones.
+
+**Key advantages:**
+
+- With the software, a guided setup session maps your unit rules with the manager once, and you are live in about four weeks
+- The AI builds each draft, and 23 automated rule checks (14 safety, 9 fairness) validate it before the manager approves
+- When a nurse calls out, the engine ranks eligible replacements by skill match, unit competency, charge coverage, and overtime risk
+- No installation, no integration project, and no IT department required
+
+**Key limitations:**
+
+- The manager runs the weekly cycle and reviews each draft. If you want each draft built and checked for you, that is the service
+- The software does not connect to payroll or your EHR. The schedule exports to Excel
+
+**Verdict:** The fit for a small hospital that wants a nurse scheduling app its nurses open on their phones, with the manager in charge of the schedule. See [the software](/product).
+
+**Cost:** $10 per user per month, or $100 per user per year. Every nurse on the active roster is a user, per diem included. Managers are free. No setup fees.
 
 ### 2. [NurseGrid Manager](https://nursegrid.com)
 
@@ -371,16 +406,17 @@ UKG offers a full enterprise mobile workforce app spanning scheduling, time and 
 
 The two axes that decide this purchase rarely move together. The most polished apps are the least nurse-specific, and the most nurse-specific platforms often carry enterprise weight.
 
-| Platform         | Mobile experience                          | Nurse-specificity                        |
-| ---------------- | ------------------------------------------ | ---------------------------------------- |
-| SimpleScheduleAI | No app: PDF and Excel, approve by reply    | Built for small-hospital nursing         |
-| NurseGrid        | Staff app strong; manager edits on desktop | Nurse-specific by design                 |
-| Deputy           | Most polished general app                  | General workforce, minimal nursing logic |
-| SmartLinx        | Full mobile suite                          | Healthcare-configurable, IT required     |
-| QGenda           | Mature provider app                        | Physician-first, nursing secondary       |
-| OnShift          | Mobile-first                               | Senior care, not acute nursing           |
-| Aladtec          | Functional access                          | Multi-department, configurable           |
-| UKG              | Full enterprise mobile                     | Enterprise health systems                |
+| Platform                  | Mobile experience                          | Nurse-specificity                        |
+| ------------------------- | ------------------------------------------ | ---------------------------------------- |
+| SimpleScheduleAI service  | No app: PDF and Excel, approve by reply    | Built for small-hospital nursing         |
+| SimpleScheduleAI software | Nurse portal in the phone's browser        | Built for small-hospital nursing         |
+| NurseGrid                 | Staff app strong; manager edits on desktop | Nurse-specific by design                 |
+| Deputy                    | Most polished general app                  | General workforce, minimal nursing logic |
+| SmartLinx                 | Full mobile suite                          | Healthcare-configurable, IT required     |
+| QGenda                    | Mature provider app                        | Physician-first, nursing secondary       |
+| OnShift                   | Mobile-first                               | Senior care, not acute nursing           |
+| Aladtec                   | Functional access                          | Multi-department, configurable           |
+| UKG                       | Full enterprise mobile                     | Enterprise health systems                |
 
 A great app that knows nothing about nursing moves the coordination problem to your phone and leaves every other layer on the manager's desk. A nurse-specific tool with a weaker app still beats a polished generic one for clinical scheduling, because the layers it covers are the expensive ones.
 
@@ -398,7 +434,7 @@ A great app that knows nothing about nursing moves the coordination problem to y
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Schedules built for you. No app to run.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI builds fair schedules for your manager to approve from any device. Flat pricing, first schedule inside two weeks.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service builds fair schedules for your manager to approve from any device. Flat monthly pricing for the service, first schedule inside two weeks.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -415,7 +451,7 @@ Free tiers and staff-facing apps cover schedule viewing and swap communication, 
 
 **Q: Is SimpleScheduleAI an app I download from an app store?**
 
-No. SimpleScheduleAI is a scheduling service with nothing to install and nothing to log in to. Each schedule arrives as a PDF and an Excel file, and the manager approves it by reply from any phone or computer. The day-to-day shifts from building schedules in an app to approving schedules built for you.
+No. Nothing from SimpleScheduleAI comes from an app store. The SimpleScheduleAI service has nothing to install and nothing to log in to. Each schedule arrives as a PDF and an Excel file, and the manager approves it by reply from any phone or computer. With the service, the day-to-day shifts from building schedules in an app to approving schedules built for you. SimpleScheduleAI software runs in the browser instead: the manager runs the schedule, and nurses use a portal in their phone's browser to see their schedule and send leave and swap requests.
 
 **Q: We are moving from long-term care to acute care. Does OnShift carry over?**
 

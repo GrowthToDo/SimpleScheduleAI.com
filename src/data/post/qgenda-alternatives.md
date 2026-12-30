@@ -21,7 +21,7 @@ metadata:
   description: 'Four QGenda alternatives for a 25-bed critical access hospital, compared on cost, setup, and small-hospital fit. QGenda is built for large provider groups, not CAHs.'
 ---
 
-QGenda is the dominant physician scheduling platform that has expanded into nursing. For a 25-bed Critical Access Hospital that needs only nursing scheduling, the physician-scheduling overhead is paid complexity that delivers no operational return. SimpleScheduleAI is an AI-native, nursing-only alternative built for Texas Critical Access Hospitals where the nurse manager cannot absorb QGenda's configuration burden alongside clinical duties.
+QGenda is the dominant physician scheduling platform that has expanded into nursing. For a 25-bed Critical Access Hospital that needs only nursing scheduling, the physician-scheduling overhead is paid complexity that delivers no operational return. The SimpleScheduleAI service is an AI-native, nursing-only alternative built for Texas Critical Access Hospitals where the nurse manager cannot absorb QGenda's configuration burden alongside clinical duties.
 
 One routing note before the comparison. QGenda made its name in physician scheduling, and many people searching for QGenda alternatives are replacing it on that side: physician shift and on-call coverage. That lane has its own vendors, led by Lightning Bolt from PerfectServe, Amion from Doximity, and TigerConnect, and its own rules (call fairness, privileges, ED response times), which our guide to [physician and medical-staff scheduling at small hospitals](/blog/physician-medical-staff-scheduling-small-hospital) lays out. This guide covers the other half of the search. If you are replacing QGenda for nurse scheduling at a small hospital, the four options below were chosen for exactly that job.
 
@@ -51,7 +51,7 @@ This guide compares four QGenda alternatives for a Critical Access Hospital, wit
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-For a 25-bed critical access hospital, the best QGenda alternatives drop physician-group scale and fit nurse scheduling a single nurse manager can run. ShiftWizard is the strongest self-serve hospital-nursing fit. TCP/Aladtec sets up faster, if TCP will support it for hospital nursing. SimpleScheduleAI handles the scheduling work as a managed service when platform administration is the real constraint.
+For a 25-bed critical access hospital, the best QGenda alternatives drop physician-group scale and fit nurse scheduling a single nurse manager can run. ShiftWizard is the strongest self-serve hospital-nursing fit. TCP/Aladtec sets up faster, if TCP will support it for hospital nursing. The SimpleScheduleAI service handles the scheduling work for you when platform administration is the real constraint.
 
 QGenda's customer base skews toward physician group practices and larger health systems. For a 25-bed Critical Access Hospital evaluating it, often because a regional health system extended a contract, the question is whether QGenda's scale and feature depth fit a facility with one nurse manager and no scheduling coordinator.
 
@@ -154,11 +154,17 @@ For a critical access hospital, scheduling requirements differ from what QGenda 
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Capterra: 4.2/5 (13 reviews; small sample)</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Days</td>
       </tr>
-      <tr class="align-top">
-        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI</td>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Critical Access Hospitals, Texas</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">3 to 5 business days</td>
+      </tr>
+      <tr class="align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Small hospitals that run scheduling in-house</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">About 4 weeks, guided setup</td>
       </tr>
     </tbody>
   </table>
@@ -170,9 +176,9 @@ The four strongest QGenda alternatives for a Critical Access Hospital are Simple
 
 ## 1. SimpleScheduleAI
 
-<img src="/images/blog/qgenda-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/qgenda-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [healthcare staff scheduling](/nurse-scheduling-software) service built specifically for Critical Access Hospitals in Texas. Unlike a self-serve platform, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a specialist handles setup from an Excel roster upload (3 to 5 business days), checks each draft, and maintains the system as the roster changes.
+SimpleScheduleAI is AI-native [healthcare staff scheduling](/nurse-scheduling-software) software for Critical Access Hospitals, with a focus on Texas, sold two ways: as a service or as software your own team runs. This entry is about the service, which is new and has no public G2 or Capterra reviews yet. Unlike a self-serve platform, the service requires no configuration work from the nurse manager. The AI builds draft schedules each cycle, while a specialist handles setup from an Excel roster upload (3 to 5 business days), checks each draft, and maintains the system as the roster changes.
 
 Two things are built in as the default: the [40-hour weekly FLSA overtime threshold](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) and a log of every schedule change are part of the standard service rather than configuration the nurse manager has to maintain. The service does not produce [CMS CoP §485.635](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals) reports. See the AI build a schedule and the compliance checks run live in the [interactive simulator](/simulator).
 
@@ -188,13 +194,15 @@ Two things are built in as the default: the [40-hour weekly FLSA overtime thresh
 
 **Key limitations:**
 
-- Managed service model means the nurse manager receives draft schedules rather than building them directly; less real-time control than QGenda's self-serve model
-- No staff-facing mobile app; if nurse self-service features are a priority, a hybrid approach with a separate communication tool is worth evaluating
+- The service model means the nurse manager receives draft schedules rather than building them directly; less real-time control than QGenda's self-serve model
+- The service has no staff-facing app; if nurse self-service features are a priority, SimpleScheduleAI software has a nurse portal in the phone's browser for schedules, leave and swap requests, and per diem availability, and the manager approves each request
 - Not designed for physician on-call scheduling, resident scheduling, or the multi-specialty workflows QGenda specializes in
 
-**Verdict:** The strongest alternative for a CAH where the nurse manager is the only person managing scheduling and cannot sustain a platform configuration burden alongside clinical duties. SimpleScheduleAI eliminates both the implementation and ongoing overhead that makes QGenda difficult to operate at small-hospital scale. [See how it works](/how-it-works).
+**Verdict:** The strongest alternative for a CAH where the nurse manager is the only person managing scheduling and cannot sustain a platform configuration burden alongside clinical duties. The SimpleScheduleAI service eliminates both the implementation and ongoing overhead that makes QGenda difficult to operate at small-hospital scale. [See how it works](/how-it-works).
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
+
+**SimpleScheduleAI software:** the same AI engine for a hospital that wants to run scheduling itself. It costs $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free. With the software, a guided setup session gets you live in about four weeks, and then the manager runs the weekly cycle. Nurses use a portal in their phone's browser. [See the software](/product).
 
 ## 2. TCP Scheduling (Aladtec)
 
@@ -341,7 +349,7 @@ QGenda is worth keeping in four situations. If any of these describes your hospi
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:35%">QGenda</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -410,7 +418,7 @@ QGenda is worth keeping in four situations. If any of these describes your hospi
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Done Paying Enterprise Prices for a System Built for a 500-Bed Hospital?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built specifically for critical access hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA overtime tracking and a schedule change log are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service is built specifically for critical access hospitals. It onboards in 3 to 5 business days and delivers your first schedule inside two weeks with zero IT involvement. FLSA overtime tracking and a schedule change log are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -439,7 +447,7 @@ For a full breakdown of [nurse scheduling software](/nurse-scheduling-software) 
 
 **What is the best alternative to QGenda?**
 
-It depends on which half of QGenda you are replacing. For physician shift and on-call scheduling, the established names are Lightning Bolt from PerfectServe, Amion from Doximity, and TigerConnect. For nurse scheduling at a small hospital, the four options in this guide fit better: SimpleScheduleAI for a service model built for critical access hospitals, TCP Scheduling or ShiftWizard for self-serve platforms, and NurseGrid Manager for a manager who builds the schedule and shares it by phone app. Consider TCP only if it confirms it supports hospital nursing.
+It depends on which half of QGenda you are replacing. For physician shift and on-call scheduling, the established names are Lightning Bolt from PerfectServe, Amion from Doximity, and TigerConnect. For nurse scheduling at a small hospital, the four options in this guide fit better: the SimpleScheduleAI service for a service model built for critical access hospitals, TCP Scheduling, ShiftWizard or SimpleScheduleAI software for self-serve platforms, and NurseGrid Manager for a manager who builds the schedule and shares it by phone app. Consider TCP only if it confirms it supports hospital nursing.
 
 **Is QGenda appropriate for a critical access hospital?**
 

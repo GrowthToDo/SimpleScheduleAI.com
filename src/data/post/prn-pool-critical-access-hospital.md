@@ -121,7 +121,7 @@ Other states set their own rules. Our [state guide to mandatory nurse overtime](
 
 Scheduling software can handle the date-keeping and the math: collecting available dates, building the schedule around them, ranking who to call and checking hours against overtime. Recruiting, credential verification, orientation and paying for the hours actually worked stay with HR, your credentialing process and your payroll or time clock system.
 
-| PRN pool job                                           | Who usually handles it               | Does SimpleScheduleAI do it?                                                          |
+| PRN pool job                                           | Who usually handles it               | Does the SimpleScheduleAI service do it?                                              |
 | ------------------------------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------- |
 | Recruiting PRN nurses                                  | HR and the nurse manager             | No                                                                                    |
 | License and certification checks, including expiry     | HR or a credentialing system         | No                                                                                    |
@@ -136,7 +136,7 @@ When you ask a vendor about PRN support, ask about each row separately. A tool c
 
 ## How Does SimpleScheduleAI Handle a PRN Pool?
 
-SimpleScheduleAI is an AI-native nurse scheduling service: AI builds your schedule, our scheduling team checks it, you approve. The full cycle is on [how it works](/how-it-works). Each nurse's employment type, staff, per diem or agency, is part of the roster we set up at onboarding. Your PRN nurses never log in to anything.
+The SimpleScheduleAI service is AI-native nurse scheduling: AI builds your schedule, our scheduling team checks it, you approve. The full cycle is on [how it works](/how-it-works). Each nurse's employment type, staff, per diem or agency, is part of the roster we set up at onboarding. With the service, your PRN nurses never log in to anything. In SimpleScheduleAI software, which your own team runs, per diem nurses keep their availability current in a portal in their phone's browser.
 
 We track each PRN nurse's available dates from what your hospital sends us, including which PRN nurses have not sent theirs for the cycle. When the schedule is built, a PRN nurse is only placed on dates they offered; our [AI nurse scheduling](/ai-nurse-scheduling) guide explains how drafts are built. When a nurse calls out, you log it with our team and get a ranked shortlist, with straight-time candidates ahead of anyone who would go into overtime. You pick the nurse, and we update the schedule and send the corrected copy.
 

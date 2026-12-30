@@ -30,7 +30,7 @@ This guide compares 6 Smart Square alternatives for a Critical Access Hospital, 
 - symplr Smart Square, formerly Avantas Smart Square, is positioned for health systems and the enterprise, with no documented Critical Access Hospital, rural, or 25-bed-or-fewer reference customers. For a Critical Access Hospital, the right alternative is a tool sized to a single 25-bed facility rather than a multi-facility system, runnable without a labor-management analyst.
 - Smart Square holds 4.5/5 on Capterra (19 reviews; small sample).[1] The companion symplr Workforce time-and-attendance product holds 3.9/5 on Capterra (13 reviews; small sample).[2]
 - Smart Square has real strengths: it won Best in KLAS for Scheduling: Nurse and Staff in both 2025 and 2026, and its predictive-analytics depth is built for large multi-facility systems. Those strengths are aimed at health-system scale, not a single Critical Access Hospital.
-- For a Critical Access Hospital that needs the scheduling handled rather than a more powerful tool to do it itself, SimpleScheduleAI, AI-native nurse scheduling software delivered as a service, is the alternative that builds the schedule for you. For facilities that want self-serve software at a smaller scale, several options below fit a 25-bed roster better than an enterprise platform.
+- For a Critical Access Hospital that needs the scheduling handled rather than a more powerful tool to do it itself, SimpleScheduleAI, AI-native nurse scheduling software delivered as a service, is the alternative that builds the schedule for you. For facilities that want self-serve software at a smaller scale, several options below fit a 25-bed roster better than an enterprise platform, including SimpleScheduleAI software, which the hospital's own manager runs.
 - Whichever direction you go, ask any vendor for a current reference customer at Critical Access Hospital scale and confirm CMS [§485.635](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.635) documentation handling directly, because product pages rarely document single-CAH deployment fit.
 
 ## Table of Contents
@@ -49,7 +49,7 @@ This guide compares 6 Smart Square alternatives for a Critical Access Hospital, 
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions About Smart Square Alternatives](#frequently-asked-questions-about-smart-square-alternatives)
 
-For a Critical Access Hospital, the best Smart Square alternatives are scheduling tools sized to a single 25-bed facility rather than a multi-hospital system, and runnable without a labor-management analyst on staff. SimpleScheduleAI is the managed-service option when the goal is removing the scheduling work entirely. ShiftWizard and NurseGrid Manager are the self-serve hospital-nursing options at a scale a CAH can actually staff.
+For a Critical Access Hospital, the best Smart Square alternatives are scheduling tools sized to a single 25-bed facility rather than a multi-hospital system, and runnable without a labor-management analyst on staff. The SimpleScheduleAI service is the option when the goal is removing the scheduling work entirely. ShiftWizard and NurseGrid Manager are the self-serve hospital-nursing options at a scale a CAH can actually staff.
 
 A note on scope: this guide uses "small rural hospital" as the broad SEO category, but the primary fit case is the Critical Access Hospital, the federally designated facility class with 25 inpatient beds or fewer, a rural location, and CMS §485.635 staffing documentation obligations. Where a section applies more broadly (Smartlinx targets 50-100 beds, for example), the bed-size range is named directly.
 
@@ -113,10 +113,16 @@ The table below covers customer focus, public ratings, and setup time across the
         <td class="py-3 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Critical Access Hospitals, Texas</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">3 to 5 business days</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Small hospitals that run scheduling in-house</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">About 4 weeks, guided setup</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">ShiftWizard</td>
@@ -158,9 +164,9 @@ The six strongest Smart Square alternatives for a Critical Access Hospital are S
 
 ## 1. [SimpleScheduleAI](/)
 
-<img src="/images/blog/smart-square-alternatives-small-rural-hospitals/SimpleScheduleAI.webp" alt="SimpleScheduleAI managed nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/smart-square-alternatives-small-rural-hospitals/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is a new service, without public Capterra or G2 reviews yet. It is a managed [nurse scheduling service](/how-it-works) built specifically for Critical Access Hospitals in Texas. Where Smart Square is a self-serve enterprise platform configured and maintained by labor-management staff, SimpleScheduleAI requires no configuration work from the nurse manager: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
+SimpleScheduleAI is AI-native nurse scheduling software for Critical Access Hospitals, with a focus on Texas, sold two ways: as a [nurse scheduling service](/how-it-works) or as software your own team runs. This entry is about the service, which is new and has no public Capterra or G2 reviews yet. Where Smart Square is a self-serve enterprise platform configured and maintained by labor-management staff, the service requires no configuration work from the nurse manager. The AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
 The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. Every schedule change is logged with what changed and when. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold. The [AI nurse scheduling](/ai-nurse-scheduling) engine produces a Fairness Optimized schedule each cycle and, when it saves money without losing coverage, a Cost Optimized one. Watch the AI fill a weekly grid and rank callout replacements in the [live simulator](/simulator).
 
@@ -176,15 +182,17 @@ The service implements the hospital's rules, maintains them as staff changes occ
 
 **Key limitations:**
 
-- Managed service model means less direct manager control than a self-serve platform; schedule changes go through the service rather than being adjustable in real time by the manager
-- No staff-facing mobile app; nurses do not view schedules or submit shift trades directly through SimpleScheduleAI. If nurse-facing mobile self-scheduling is a priority, evaluate a self-serve platform or pair SimpleScheduleAI with a separate staff communication tool
+- The service model means less direct manager control than a self-serve platform; schedule changes go through the service rather than being adjustable in real time by the manager
+- The service has no staff-facing app; nurses do not view schedules or submit shift trades through the service. SimpleScheduleAI software has a nurse portal in the phone's browser for schedules, leave and swap requests, and per diem availability, and the manager approves each request
 - Not designed for multi-facility health systems or complex physician scheduling beyond nursing; this is the opposite end of the scale from Smart Square by design
 
-**Verdict:** The strongest alternative for a Critical Access Hospital that evaluated Smart Square and concluded it was built for health-system scale rather than a single 25-bed facility. SimpleScheduleAI removes the scheduling work entirely instead of providing a more configurable tool. [See how it works](/how-it-works) for CAHs that want to test before committing.
+**Verdict:** The strongest alternative for a Critical Access Hospital that evaluated Smart Square and concluded it was built for health-system scale rather than a single 25-bed facility. The SimpleScheduleAI service removes the scheduling work entirely instead of providing a more configurable tool. [See how it works](/how-it-works) for CAHs that want to test before committing.
 
 **Ratings:** New service; no public Capterra or G2 reviews yet.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
+
+**SimpleScheduleAI software:** the same AI engine for a hospital that wants to run scheduling itself. It costs $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free. With the software, a guided setup session gets you live in about four weeks, and then the manager runs the weekly cycle. Nurses use a portal in their phone's browser. [See the software](/product).
 
 ## 2. [ShiftWizard](https://www.shiftwizard.com)
 
@@ -428,7 +436,7 @@ If all four conditions apply, the switch cost and learning curve of an alternati
 
 ## How SimpleScheduleAI Compares to Smart Square?
 
-The core difference is scale and operating model. Smart Square is a self-serve enterprise platform built for health systems and run by labor-management staff. SimpleScheduleAI is an AI-native nurse scheduling service sized to a single Critical Access Hospital, where a scheduling specialist handles setup, rule maintenance, and draft generation. The table below maps that difference across what a 25-bed CAH actually cares about. For a deeper treatment of the model difference, see [managed scheduling service vs. scheduling software](/blog/managed-service-vs-scheduling-software).
+The core difference is scale and operating model. Smart Square is a self-serve enterprise platform built for health systems and run by labor-management staff. The SimpleScheduleAI service is AI-native nurse scheduling sized to a single Critical Access Hospital, where a scheduling specialist handles setup, rule maintenance, and draft generation. The table below maps that difference across what a 25-bed CAH actually cares about. For a deeper treatment of the model difference, see [managed scheduling service vs. scheduling software](/blog/managed-service-vs-scheduling-software).
 
 <div class="not-prose">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -436,7 +444,7 @@ The core difference is scale and operating model. Smart Square is a self-serve e
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:35%">symplr Smart Square</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -448,7 +456,7 @@ The core difference is scale and operating model. Smart Square is a self-serve e
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Operating model</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Self-serve platform, customer-run</td>
-        <td class="py-3 text-primary">Managed service, specialist-run</td>
+        <td class="py-3 text-primary">Service, specialist-run</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Staff needed to run it</td>
@@ -494,7 +502,7 @@ The core difference is scale and operating model. Smart Square is a self-serve e
   </table>
 </div>
 
-The core tradeoff between Smart Square and SimpleScheduleAI is scale fit, not feature count. Smart Square is a strong platform for what it is built for: multi-facility health systems with staff to run it and cross-facility demand to optimize. SimpleScheduleAI is built for the opposite end of the scale, a single Critical Access Hospital with no scheduling staff.
+The core tradeoff between Smart Square and SimpleScheduleAI is scale fit, not feature count. Smart Square is a strong platform for what it is built for: multi-facility health systems with staff to run it and cross-facility demand to optimize. The SimpleScheduleAI service is built for the opposite end of the scale, a single Critical Access Hospital with no scheduling staff.
 
 For a nurse manager at a 25-bed CAH who also takes clinical shifts, an enterprise platform's value largely depends on capabilities a single facility does not use, while the operating overhead still applies. For a hospital inside a large health system, Smart Square's analytics depth is the point and a single-facility managed service would not fit.
 
@@ -520,7 +528,7 @@ For a nurse manager at a 25-bed CAH who also takes clinical shifts, an enterpris
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Smart Square sized for a health system? Built for a single Critical Access Hospital.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI is an AI-native nurse scheduling service for one 25-bed Critical Access Hospital. No labor-management analyst, no configuration burden, a log of every schedule change, and callout shortlists ranked by overtime risk. Built for CAH nurse managers who also take clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">The SimpleScheduleAI service is AI-native nurse scheduling for one 25-bed Critical Access Hospital. No labor-management analyst, no configuration burden, a log of every schedule change, and callout shortlists ranked by overtime risk. Built for CAH nurse managers who also take clinical shifts.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
@@ -562,7 +570,7 @@ Yes. Smart Square was sold as Avantas Smart Square. symplr acquired it from AMN 
 
 **Is Smart Square or SimpleScheduleAI better for a small or rural hospital?**
 
-It depends on whether the hospital is a single facility or part of a system. Smart Square is positioned for health systems and the enterprise, with no documented Critical Access Hospital or rural reference customers, and it won Best in KLAS for Scheduling: Nurse and Staff in 2025 and 2026 at that scale. SimpleScheduleAI is an AI-native nurse scheduling service sized to a single 25-bed Critical Access Hospital and run by a scheduling specialist rather than the hospital. For one standalone rural CAH with no scheduling staff, SimpleScheduleAI fits the scale more directly. For a hospital inside a multi-facility system, Smart Square's analytics depth is the point. Confirm Smart Square's CAH fit directly with the vendor.
+It depends on whether the hospital is a single facility or part of a system. Smart Square is positioned for health systems and the enterprise, with no documented Critical Access Hospital or rural reference customers, and it won Best in KLAS for Scheduling: Nurse and Staff in 2025 and 2026 at that scale. The SimpleScheduleAI service is sized to a single 25-bed Critical Access Hospital and run by a scheduling specialist rather than the hospital. For one standalone rural CAH with no scheduling staff, the SimpleScheduleAI service fits the scale more directly. For a hospital inside a multi-facility system, Smart Square's analytics depth is the point. Confirm Smart Square's CAH fit directly with the vendor.
 
 **Does Smart Square work for a 25-bed Critical Access Hospital?**
 
@@ -574,7 +582,7 @@ Among the options reviewed, the general workforce tools have the most transparen
 
 **How long does an enterprise scheduling platform take to implement at a small hospital?**
 
-Implementation time for an enterprise platform at a small hospital is not published by the vendor and should be confirmed directly, because enterprise rollouts are typically scoped for health systems rather than a single 25-bed facility. By contrast, a managed service like SimpleScheduleAI starts from an Excel roster upload and produces a first draft in days, because the service handles setup rather than the hospital configuring the platform itself.
+Implementation time for an enterprise platform at a small hospital is not published by the vendor and should be confirmed directly, because enterprise rollouts are typically scoped for health systems rather than a single 25-bed facility. By contrast, the SimpleScheduleAI service starts from an Excel roster upload and delivers the first schedule inside two weeks, because the service handles setup rather than the hospital configuring the platform itself.
 
 **Is Smart Square HIPAA compliant?**
 

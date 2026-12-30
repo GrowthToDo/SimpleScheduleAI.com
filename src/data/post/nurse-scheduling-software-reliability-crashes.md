@@ -124,7 +124,7 @@ We ask these questions of ourselves in the next section. Not every answer is yes
 
 ## How Does SimpleScheduleAI Handle a Scheduling Outage?
 
-SimpleScheduleAI is an AI-native nurse scheduling service for [critical access hospital scheduling](/critical-access-hospital-scheduling). The AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. The [AI nurse scheduling](/ai-nurse-scheduling) guide explains how the drafts are built. Your nurses never log into our software. Each cycle you get the schedule as a PDF and an Excel file. So the posted schedule already lives in your own files and on your unit wall.
+SimpleScheduleAI sells two ways: as a service, or as software your own team runs. This section is about the service, our AI-native nurse scheduling service for [critical access hospital scheduling](/critical-access-hospital-scheduling). The AI builds the schedule, our scheduling team checks it, and the nurse manager approves it. The [AI nurse scheduling](/ai-nurse-scheduling) guide explains how the drafts are built. With the service, your nurses never log in to anything. Each cycle you get the schedule as a PDF and an Excel file. So the posted schedule already lives in your own files and on your unit wall.
 
 If our system is down, the schedule you already have does not change. You can print it, email it and post it without us. The Excel file includes a sheet listing each nurse's shifts, which drops straight into a downtime kit. Staff phone numbers are not in it, so keep your own phone list.
 
@@ -132,12 +132,14 @@ When something is blocking coverage, you call or text a named contact on a direc
 
 One honest limitation: mid-cycle changes run through us. When a nurse calls out, you log it with our team, and the system returns the top three replacement candidates with reasons. If our system is down at that moment, you can still reach a person. The ranked shortlist itself waits until our system is back, and we do not promise a recovery time. Your written callout call order covers the gap. Keep it in the kit.
 
-Here is how SimpleScheduleAI answers the four vendor questions above:
+Here is how the SimpleScheduleAI service answers the four vendor questions above:
 
 - **Where does my schedule live if your system is down?** In your own files, as the PDF and Excel you received.
 - **Who do I call, and how fast do they answer?** A named contact on a direct number. Coverage-blocking issues go to the front of the queue.
 - **Do you publish a status page or an uptime figure?** No, as of September 2026. That is a second limitation.
 - **Can I export the schedule myself?** You do not log in to pull an export. You receive the full schedule file every cycle and keep every copy.
+
+SimpleScheduleAI software works differently: the manager and the nurses log in, and the manager exports the schedule to Excel each cycle. Put the same four questions to us about the software before you choose it.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -156,7 +158,7 @@ Here is how SimpleScheduleAI answers the four vendor questions above:
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">A schedule you already hold, and a named person to call</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI delivers each cycle as a PDF and an Excel file, and coverage-blocking issues go to the front of our queue.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service delivers each cycle as a PDF and an Excel file, and coverage-blocking issues go to the front of our queue.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

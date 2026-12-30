@@ -31,7 +31,7 @@ This guide compares 6 UKG alternatives for a Critical Access Hospital that needs
 - [UKG serves over 3,500 healthcare organizations](https://www.ukg.com/industry-solutions/healthcare) in the US. Many Critical Access Hospitals (CAHs) are on UKG because a regional health system extended an enterprise contract to affiliated facilities, not because UKG was selected for CAH-scale needs.
 - Based on our interviews with CAH nurse managers, most facilities on UKG use only a fraction of the platform's features while carrying the full operational overhead: IT configuration, ongoing rule maintenance, and a support model designed for enterprise IT staff.
 - The practical self-serve alternatives for a Critical Access Hospital leaving UKG are Aladtec (minimal IT, 2-4 weeks; 4.5/5 on G2 with 94 reviews, 4.6/5 on Capterra with 17 reviews, though Capterra reviewers skew toward EMS and public safety rather than hospital nursing) and SmartLinx (mid-market, healthcare-specific, 3-4 months with IT capacity). Aladtec is worth evaluating only if TCP confirms it supports hospital nursing. A managed service is the third path for CAHs with limited IT and no ongoing scheduling administration bandwidth.
-- For a CAH leaving UKG because of complexity, Aladtec goes live in 2-4 weeks with minimal IT involvement, if TCP confirms it will support Aladtec for hospital nursing. For a hospital that needs more built-in compliance logic and has IT capacity for a 3-4 month implementation, SmartLinx is the step-down option. For limited IT and no ongoing scheduling administration on the nurse manager's plate, SimpleScheduleAI handles both the setup and the weekly scheduling work.
+- For a CAH leaving UKG because of complexity, Aladtec goes live in 2-4 weeks with minimal IT involvement, if TCP confirms it will support Aladtec for hospital nursing. For a hospital that needs more built-in compliance logic and has IT capacity for a 3-4 month implementation, SmartLinx is the step-down option. For limited IT and no ongoing scheduling administration on the nurse manager's plate, the SimpleScheduleAI service handles both the setup and the weekly scheduling work.
 - Switching requires checking contract terms, exporting roster data, and running parallel for one scheduling cycle. A managed service handles most of the transition logistics on its end.
 
 ## Table of Contents
@@ -48,7 +48,7 @@ This guide compares 6 UKG alternatives for a Critical Access Hospital that needs
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-For a critical access hospital leaving UKG, the best alternatives replace an enterprise suite with something a 25-bed hospital can actually run. Aladtec goes live in 2 to 4 weeks with minimal IT, if TCP will support it for hospitals. SmartLinx is the step-down for hospitals with IT capacity for a 3 to 4 month setup, and SimpleScheduleAI handles both setup and the weekly scheduling work with no IT team.
+For a critical access hospital leaving UKG, the best alternatives replace an enterprise suite with something a 25-bed hospital can actually run. Aladtec goes live in 2 to 4 weeks with minimal IT, if TCP will support it for hospitals. SmartLinx is the step-down for hospitals with IT capacity for a 3 to 4 month setup, and the SimpleScheduleAI service handles both setup and the weekly scheduling work with no IT team.
 
 UKG is used at CAHs in two ways. The first is a health system enterprise contract where the CAH was included without a separate evaluation. The second is an administrator who purchased an enterprise solution without accounting for the operational overhead required to run it. In both cases, the result is the same: a 25-bed hospital is nominally on UKG but using a fraction of its features, with a nurse manager who has built manual workarounds because the full system is too complex to configure and maintain.
 
@@ -112,7 +112,7 @@ Beyond the purchase price, the operational cost of running UKG at CAH scale is s
 
 ## What Are the 3 Best UKG Alternatives for Critical Access Hospitals?
 
-The three best UKG alternatives for a Critical Access Hospital are SimpleScheduleAI, Aladtec, and SmartLinx. SimpleScheduleAI is the only managed service and the only option that requires no IT involvement and no ongoing configuration work from the nurse manager. Aladtec goes live in 2-4 weeks with minimal IT, but TCP markets it to public safety agencies, so confirm hospital support first. SmartLinx is a step down from UKG in complexity, not a full simplification, and fits hospitals in the 50-200 bed range with IT capacity.
+The three best UKG alternatives for a Critical Access Hospital are SimpleScheduleAI, Aladtec, and SmartLinx. The SimpleScheduleAI service is the only managed service here and the only option that requires no IT involvement and no ongoing configuration work from the nurse manager. Aladtec goes live in 2-4 weeks with minimal IT, but TCP markets it to public safety agencies, so confirm hospital support first. SmartLinx is a step down from UKG in complexity, not a full simplification, and fits hospitals in the 50-200 bed range with IT capacity.
 
 <div class="not-prose my-8">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
@@ -148,11 +148,18 @@ The three best UKG alternatives for a Critical Access Hospital are SimpleSchedul
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">50-200 beds, with IT support</td>
       </tr>
       <tr>
-        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-semibold text-primary align-top">SimpleScheduleAI</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-semibold text-primary align-top">SimpleScheduleAI service</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Managed service</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Inside two weeks</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">None</td>
         <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">CAH-native, up to 25 beds</td>
+      </tr>
+      <tr>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 font-semibold text-primary align-top">SimpleScheduleAI software</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Self-serve software</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">About 4 weeks, guided setup</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">None; no installation or integration</td>
+        <td class="border border-slate-300 dark:border-slate-700 px-4 py-2 text-slate-700 dark:text-slate-300 align-top">Small hospitals that run scheduling in-house</td>
       </tr>
     </tbody>
   </table>
@@ -160,9 +167,9 @@ The three best UKG alternatives for a Critical Access Hospital are SimpleSchedul
 
 ## 1. SimpleScheduleAI
 
-<img src="/images/blog/ukg-alternatives-small-hospitals/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/ukg-alternatives-small-hospitals/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is an AI-native nurse scheduling service built specifically for Critical Access Hospitals. There is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it, and it is delivered inside two weeks, after 3 to 5 business days of onboarding. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking, a log of every schedule change, and charge nurse coverage checks are built-in defaults, not configuration options.
+SimpleScheduleAI is AI-native nurse scheduling software for Critical Access Hospitals, sold two ways: as a service or as software your own team runs. This entry is about the service, where there is no platform to configure or maintain. The nurse manager uploads a staff roster in Excel format, the AI builds the first schedule, our team checks it, and it is delivered inside two weeks, after 3 to 5 business days of onboarding. [FLSA](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) overtime threshold tracking, a log of every schedule change, and charge nurse coverage checks are built-in defaults, not configuration options.
 
 The nurse manager reviews and approves schedules and handles callout coverage using the automated ranked replacement list. Weekly scheduling time drops to an estimated 1-2 hours. No IT involvement. No implementation project. For a CAH coming off UKG, a managed service is typically the fastest path to operational simplicity.
 
@@ -178,13 +185,15 @@ The nurse manager reviews and approves schedules and handles callout coverage us
 
 **Key limitations:**
 
-- Managed service model means the nurse manager receives draft schedules rather than building them directly; less real-time control than a self-serve platform
-- No staff-facing mobile app; if nurse self-service shift pickup is a priority, a hybrid approach is worth evaluating
+- The service model means the nurse manager receives draft schedules rather than building them directly; less real-time control than a self-serve platform
+- The service has no staff-facing app; if nurse self-service is a priority, SimpleScheduleAI software has a nurse portal in the phone's browser for schedules, leave and swap requests, and per diem availability, and the manager approves each request
 - Not designed for the enterprise-scale workforce analytics that UKG provides
 
-**Verdict:** The most direct path from UKG to operational simplicity for a 25-bed CAH. Where UKG requires IT infrastructure and HRIS staff to function correctly, SimpleScheduleAI requires only a current roster file and manager review time. [Try the scheduling demo](/simulator), or [see how it works](/how-it-works).
+**Verdict:** The most direct path from UKG to operational simplicity for a 25-bed CAH. Where UKG requires IT infrastructure and HRIS staff to function correctly, the SimpleScheduleAI service requires only a current roster file and manager review time. [Try the scheduling demo](/simulator), or [see how it works](/how-it-works).
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
+
+**SimpleScheduleAI software:** the same AI engine for a hospital that wants to run scheduling itself. It costs $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free. With the software, a guided setup session gets you live in about four weeks, and then the manager runs the weekly cycle. Nurses use a portal in their phone's browser. [See the software](/product).
 
 ## 2. Aladtec by TCP Software
 
@@ -299,7 +308,7 @@ If none of these conditions apply, a 25-bed CAH cannot run UKG correctly, and th
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100 align-top" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100 align-top" style="width:35%">UKG</th>
-        <th class="text-left py-3 font-semibold text-primary align-top" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary align-top" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -368,7 +377,7 @@ If none of these conditions apply, a 25-bed CAH cannot run UKG correctly, and th
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Replace UKG with Something That Actually Fits a 25-Bed Hospital</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI onboards in 3 to 5 business days and delivers your first schedule inside two weeks, with zero IT involvement. FLSA overtime tracking and a schedule change log are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service onboards in 3 to 5 business days and delivers your first schedule inside two weeks, with zero IT involvement. FLSA overtime tracking and a schedule change log are included by default. Schedule a free assessment to see how the transition works for your facility.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

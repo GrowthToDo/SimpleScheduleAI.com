@@ -176,7 +176,7 @@ What you can do with this research is push back. If anyone proposes moving your 
 
 ## How Does SimpleScheduleAI Handle Skill Mix?
 
-SimpleScheduleAI is an [AI-native nurse scheduling](/ai-nurse-scheduling) service for Texas hospitals of 25 beds or fewer. AI-native means the schedule is built by software rather than by a person filling in a grid, but it is run as a service: the AI builds each schedule, our scheduling team checks it, and your nurse manager approves it before anyone sees it. Your nurses never log in to anything.
+SimpleScheduleAI's [AI-native nurse scheduling](/ai-nurse-scheduling) service is built for Texas hospitals of 25 beds or fewer. AI-native means the schedule is built by software rather than by a person filling in a grid, but it is run as a service: the AI builds each schedule, our scheduling team checks it, and your nurse manager approves it before anyone sees it. With the service, your nurses never log in to anything. SimpleScheduleAI also sells the same engine as software your own team runs, where nurses use a portal in their phone's browser.
 
 Every nurse on your roster is recorded with their role, employment type, contracted hours as a full-time equivalent (FTE), competency level, what they are cross-trained for, and whether you have approved them to take charge. You tell us those last two. They are your judgment about your own staff, not ours.
 

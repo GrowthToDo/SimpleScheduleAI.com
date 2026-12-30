@@ -29,7 +29,7 @@ This guide compares 6 OnShift alternatives for a CAH that runs acute inpatient n
 
 - OnShift, a ShiftKey brand, was designed for long-term care and senior living workforce scheduling, and says so in its own words: "100% dedicated to the long-term post-acute care and senior living industry." Its caregiver engagement and shift-pickup model fits stable long-term care census patterns, which is a different operational model than acute care hospital nursing.
 - Before keeping OnShift, a Critical Access Hospital should ask three operational questions. How fast can a qualified replacement be confirmed during a callout? Does the schedule check hospital nursing rules, such as a charge nurse on every shift? And do those rules block a bad assignment, or only warn about it?
-- SimpleScheduleAI is the strongest alternative for a Texas Critical Access Hospital that wants the scheduling done for it. Every draft is checked against 14 safety rules, including charge coverage and ICU and ER competency, and callouts get a ranked shortlist from our team with overtime risk shown.
+- The SimpleScheduleAI service is the strongest alternative for a Texas Critical Access Hospital that wants the scheduling done for it. Every draft is checked against 14 safety rules, including charge coverage and ICU and ER competency, and callouts get a ranked shortlist from our team with overtime risk shown.
 - For hospitals that want self-serve software, Aladtec fills open shifts by seniority and hours worked, but it is worth evaluating only if TCP confirms it would sell and support Aladtec for hospital nursing. SmartLinx, like OnShift, sells to senior care, and fits a hospital that also runs skilled nursing or assisted living beds.
 - QGenda is the right choice when the actual problem is consolidating physician and nursing scheduling onto one platform. UKG is the enterprise-tier option only when a parent health system mandates it and supplies the implementation resources.
 - General workforce tools such as [Deputy](/blog/deputy-alternatives-healthcare) and nurse-facing apps such as NurseGrid Manager solve narrower problems. Before relying on either as the primary scheduling system, ask each vendor to show how it handles charge coverage and skill mix.
@@ -53,7 +53,7 @@ This guide compares 6 OnShift alternatives for a CAH that runs acute inpatient n
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions About OnShift Alternatives](#frequently-asked-questions-about-onshift-alternatives)
 
-For a 25-bed Critical Access Hospital, the best OnShift alternatives are tools built around acute care callouts and hospital nursing rules rather than long-term care caregiver engagement. SimpleScheduleAI is the option when the goal is removing the scheduling work entirely. Aladtec is a self-serve option, if TCP confirms it supports hospital nursing. SmartLinx suits a hospital that also runs senior care beds.
+For a 25-bed Critical Access Hospital, the best OnShift alternatives are tools built around acute care callouts and hospital nursing rules rather than long-term care caregiver engagement. The SimpleScheduleAI service is the option when the goal is removing the scheduling work entirely. Aladtec is a self-serve option, if TCP confirms it supports hospital nursing. SmartLinx suits a hospital that also runs senior care beds.
 
 OnShift built its scheduling product around the operational reality of long-term care: relatively stable patient census, predictable caregiver availability patterns, and a workforce that responds well to engagement-first tools. Under ShiftKey, development has centered on that same long-term care market and on connecting facilities to the ShiftKey marketplace for open shifts.
 
@@ -109,10 +109,16 @@ The table below covers customer focus, public ratings, and setup time across the
         <td class="py-3 text-slate-600 dark:text-slate-400">Confirm with vendor</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Critical Access Hospitals, Texas</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">Onboarding 3 to 5 business days; first schedule inside two weeks</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Small hospitals that run scheduling in-house</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">About 4 weeks, guided setup</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Aladtec by <a class="underline" href="/blog/best-tcp-alternative-for-cah">TCP</a></td>
@@ -156,11 +162,11 @@ The six strongest OnShift alternatives for a Critical Access Hospital are Simple
 
 <img src="/images/blog/onshift-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling software for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-software), delivered as a service: the AI builds the schedule, a scheduling team checks it, the nurse manager approves. It is built for Critical Access Hospitals in Texas, and it is new, without public G2 or Capterra reviews yet. The nurse manager does no configuration work: the scheduling team sets it up from an Excel roster, configures the rules with you at onboarding, and checks each draft.
+SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-software), sold two ways: as software your own team runs, or as a service. This entry is about the service: AI builds your schedule, our scheduling team checks it, you approve. The service is built for Critical Access Hospitals, with a focus on Texas, and it is new, without public G2 or Capterra reviews yet. The nurse manager does no configuration work: the scheduling team sets it up from an Excel roster, configures the rules with you at onboarding, and checks each draft.
 
 When a nurse calls out, the manager gets a ranked shortlist. Nurses who would stay under 40 hours this week come first, and each name shows its competency level against the nurse who called out. If the nurse who called out held charge, anyone not charge-qualified is marked ineligible, and if nobody qualifies the shortlist says so. Every schedule change is logged with what changed and when.
 
-SimpleScheduleAI runs on a different operating model from OnShift, a self-serve platform the manager configures and runs. SimpleScheduleAI moves the schedule building to the scheduling team and leaves the nurse manager with review and approval decisions. See [how it works](/how-it-works) for the full workflow, and the [AI nurse scheduling](/ai-nurse-scheduling) approach behind the drafts. Watch the AI build a schedule and run its rule checks in the [interactive simulator](/simulator).
+The SimpleScheduleAI service runs on a different operating model from OnShift, a self-serve platform the manager configures and runs. The service moves the schedule building to the scheduling team and leaves the nurse manager with review and approval decisions. See [how it works](/how-it-works) for the full workflow, and the [AI nurse scheduling](/ai-nurse-scheduling) approach behind the drafts. Watch the AI build a schedule and run its rule checks in the [interactive simulator](/simulator).
 
 **Best for:** Critical Access Hospitals evaluating OnShift alternatives because callout speed and hospital nursing rules, such as charge coverage and ICU and ER competency, are the primary unmet needs.
 
@@ -176,7 +182,7 @@ SimpleScheduleAI runs on a different operating model from OnShift, a self-serve 
 
 - Less direct manager control than OnShift's self-serve platform; schedule changes go through the scheduling team rather than being edited by the manager
 - The callout shortlist shows each nurse's competency level but does not remove a nurse whose level is too low for the unit, so the final check stays with the person making the call
-- No staff-facing mobile app; nurses do not view schedules or submit shift trades directly through SimpleScheduleAI. If nurse-facing self-scheduling is a priority, evaluate a self-serve platform or pair SimpleScheduleAI with a separate staff communication tool
+- The service has no staff-facing app; nurses do not view schedules or submit shift trades through the service. SimpleScheduleAI software has a nurse portal in the phone's browser for schedules, leave and swap requests, and per diem availability, and the manager approves each request
 - It does not track credentials or certification expiry dates, and it has no time clock
 - Not designed for hospitals with a large long-term care component that need the caregiver engagement features OnShift was built around
 
@@ -184,7 +190,9 @@ SimpleScheduleAI runs on a different operating model from OnShift, a self-serve 
 
 **Ratings:** New service; no public G2 or Capterra listing yet.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
+
+**SimpleScheduleAI software:** the same AI engine for a hospital that wants to run scheduling itself. It costs $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free. With the software, a guided setup session gets you live in about four weeks, and then the manager runs the weekly cycle. Nurses use a portal in their phone's browser. [See the software](/product).
 
 ## 2. [Aladtec](https://www.aladtec.com)
 
@@ -419,7 +427,7 @@ If all three conditions apply, the switch cost and learning curve of an alternat
 
 ## How SimpleScheduleAI Compares to OnShift?
 
-The core difference is target environment and operating model. OnShift is a self-serve platform designed for long-term care, where caregiver engagement and predictable shift pickup are the primary model. SimpleScheduleAI is an AI-native nurse scheduling service designed for Critical Access Hospitals, where acute care callouts, charge coverage and skill mix are the primary requirements. The table below maps that difference across what a 25-bed CAH actually cares about.
+The core difference is target environment and operating model. OnShift is a self-serve platform designed for long-term care, where caregiver engagement and predictable shift pickup are the primary model. The SimpleScheduleAI service is AI-native nurse scheduling designed for Critical Access Hospitals, where acute care callouts, charge coverage and skill mix are the primary requirements. The table below maps that difference across what a 25-bed CAH actually cares about.
 
 <div class="not-prose">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -427,7 +435,7 @@ The core difference is target environment and operating model. OnShift is a self
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:35%">OnShift</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -526,7 +534,7 @@ OnShift is a ShiftKey brand. ShiftKey announced its full integration of OnShift 
 
 **What does OnShift cost compared to alternatives?**
 
-OnShift does not publish pricing publicly, so confirm current pricing directly with the vendor. Among the alternatives, NurseGrid Manager publishes $5 per staff member per month. Aladtec, SmartLinx, QGenda, and UKG require quotes. SimpleScheduleAI, by contrast, uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees. Compare on total operating model as well as list price, because a service that does the scheduling and self-serve software cover different work.
+OnShift does not publish pricing publicly, so confirm current pricing directly with the vendor. Among the alternatives, NurseGrid Manager publishes $5 per staff member per month. Aladtec, SmartLinx, QGenda, and UKG require quotes. The SimpleScheduleAI service, by contrast, uses flat monthly pricing: $1,000 for up to 20 nurses and $1,500 for 21 to 40 nurses, with no per-nurse or setup fees. Compare on total operating model as well as list price, because a service that does the scheduling and self-serve software cover different work.
 
 **Is OnShift HIPAA compliant?**
 

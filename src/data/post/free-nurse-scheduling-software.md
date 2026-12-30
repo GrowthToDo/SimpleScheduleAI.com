@@ -149,11 +149,11 @@ So the $0 software line tells you what the license costs, not what scheduling co
 
 ## How Does SimpleScheduleAI Help a Critical Access Hospital?
 
-SimpleScheduleAI is nurse scheduling software we build and operate ourselves, delivered as a service: the AI builds the schedule, our scheduling team checks it, and you approve. It is built specifically for Texas Critical Access Hospitals, and it covers the half of the job that free tools leave open, schedule generation, FLSA overtime threshold tracking, assignment by competency level and charge qualification, ranked callout coverage shortlists, fairness tracking, and a record of every schedule change. This is the same approach behind our work in [AI nurse scheduling](/ai-nurse-scheduling) for small hospitals.
+SimpleScheduleAI is nurse scheduling software we build ourselves and sell two ways: as a service, or as software your own team runs. This section describes the service, where the AI builds the schedule, our scheduling team checks it, and you approve. The service is built specifically for Texas Critical Access Hospitals, and it covers the half of the job that free tools leave open, schedule generation, FLSA overtime threshold tracking, assignment by competency level and charge qualification, ranked callout coverage shortlists, fairness tracking, and a record of every schedule change. This is the same approach behind our work in [AI nurse scheduling](/ai-nurse-scheduling) for small hospitals.
 
 You start by uploading your existing roster from Excel. We turn that into a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one, and your nurse manager approves the one that fits the week. When a nurse calls out, you log it with our team and get a ranked shortlist instead of a phone tree, with nurses who would stay under 40 hours first and each nurse's competency level shown against the nurse who called out. [Try the scheduling demo](/simulator).
 
-One honest limitation: if your primary need is a staff-facing app where nurses log in to swap shifts and submit availability on their own, that is not what SimpleScheduleAI is. It is a management-side service for the nurse manager, not a self-service portal for staff. Tools like NurseGrid serve that staff-facing job well.
+One honest limitation: if your primary need is a staff-facing app where nurses log in to swap shifts and submit availability on their own, that is not what the SimpleScheduleAI service is. The service works on the management side for the nurse manager, with no portal for staff. SimpleScheduleAI software does have a nurse portal: nurses open it in their phone's browser to see their schedule, send leave and swap requests, and give per diem availability, and the manager approves each request. Tools like NurseGrid also serve that staff-facing job well.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -201,7 +201,7 @@ A CAH can use a free tool for the schedule-building step. Some free tools warn a
 
 **Q: How much does paid nurse scheduling software cost for a small hospital?**
 
-Pricing varies by model, and our [nurse scheduling software pricing](/blog/nurse-scheduling-software-pricing) guide breaks down per-seat, enterprise, and flat-fee structures side by side. Per-seat tools like NurseGrid Manager charge a monthly fee for each team member; check the vendor's product page for the current rate. SimpleScheduleAI uses flat pricing instead: $1,000 per month for up to 20 nurses and $1,500 per month for 21 to 40, with no per-seat math. Confirm current pricing on the pricing page before budgeting.
+Pricing varies by model, and our [nurse scheduling software pricing](/blog/nurse-scheduling-software-pricing) guide breaks down per-seat, enterprise, and flat-fee structures side by side. Per-seat tools like NurseGrid Manager charge a monthly fee for each team member; check the vendor's product page for the current rate. The SimpleScheduleAI service uses flat pricing instead: $1,000 per month for up to 20 nurses and $1,500 per month for 21 to 40, with no per-seat math. SimpleScheduleAI software is priced per user, at $10 per user per month, with managers free. Confirm current pricing on the pricing page before budgeting.
 
 **Q: What is the hidden cost of free nurse scheduling tools?**
 

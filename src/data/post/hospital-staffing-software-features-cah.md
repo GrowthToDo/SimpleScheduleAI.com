@@ -97,7 +97,7 @@ The evaluation process for CAHs must prioritize deployment speed and independenc
 <th class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left text-slate-900 dark:text-slate-100 align-top">Feature</th>
 <th class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left text-slate-900 dark:text-slate-100 align-top">What It Does</th>
 <th class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left text-slate-900 dark:text-slate-100 align-top">Enterprise Platforms</th>
-<th class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left text-slate-900 dark:text-slate-100 align-top">SimpleScheduleAI</th>
+<th class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left text-slate-900 dark:text-slate-100 align-top">SimpleScheduleAI service</th>
 </tr>
 </thead>
 <tbody class="text-slate-700 dark:text-slate-300">
@@ -149,11 +149,11 @@ The evaluation process for CAHs must prioritize deployment speed and independenc
 
 ## How SimpleScheduleAI Handles Hospital Staffing
 
-SimpleScheduleAI is an [AI-native nurse scheduling service](/ai-nurse-scheduling) that delivers all seven features above with no IT involvement. Onboarding takes 3 to 5 business days via Excel upload. FLSA overtime threshold tracking, callout coverage shortlists, and a log of every schedule change are built in, not configured. On fairness, the scheduler balances weekends within each schedule. Holidays are balanced against the team's average for the year, and your hospital's holiday list is set at onboarding. The scheduler does not balance night shifts, but we can send a per-nurse night count for any period we built, on request.
+SimpleScheduleAI's [AI-native nurse scheduling service](/ai-nurse-scheduling) delivers all seven features above with no IT involvement. Onboarding takes 3 to 5 business days via Excel upload. FLSA overtime threshold tracking, callout coverage shortlists, and a log of every schedule change are built in, not configured. On fairness, the scheduler balances weekends within each schedule. Holidays are balanced against the team's average for the year, and your hospital's holiday list is set at onboarding. The scheduler does not balance night shifts, but we can send a per-nurse night count for any period we built, on request.
 
 The service model means a scheduling specialist handles setup and ongoing support, not the nurse manager. The nurse manager reviews and approves schedule drafts; they do not operate the software. [How it works](/how-it-works) walks through the weekly rhythm.
 
-One honest note: if your facility needs features outside these seven, specifically EHR integration, staff self-service portals, or multi-site management, SimpleScheduleAI is not the right fit. Those features exist in enterprise platforms like UKG or symplr Smart Square, which are designed for larger systems. We are explicit about who we are built for.
+One honest note: if your facility needs features outside these seven, specifically EHR integration or multi-site management, SimpleScheduleAI is not the right fit. Those features exist in enterprise platforms like UKG or symplr Smart Square, which are designed for larger systems. If the gap is a staff portal, the service has none, but SimpleScheduleAI software gives nurses a portal in their phone's browser for schedules, leave and swap requests, and per diem availability. We are explicit about who we are built for.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -168,11 +168,11 @@ One honest note: if your facility needs features outside these seven, specifical
 2. **Turn the table above into your demo scorecard.** Seven rows, one column per vendor. If a demo spends its time on dashboards instead of these rows, that tells you who the product was built for.
 3. **Ask the implementation question first.** "Can we produce a posted schedule within two weeks without involving IT?" If the answer includes an integration project, stop the evaluation there.
 4. **Ask for the callout walkthrough.** "A nurse calls out at 5 AM before a 7 AM shift. Show me exactly what your software does." A ranked, competency-checked replacement list is the right answer; "the manager checks availability in the system" is not.
-5. **If you run a Texas Critical Access Hospital, see the service version.** SimpleScheduleAI delivers the capabilities above as a service. [How it works](/how-it-works) shows the weekly rhythm from roster upload to posted schedule.
+5. **If you run a Critical Access Hospital, see the service version.** SimpleScheduleAI delivers the capabilities above as a service. [How it works](/how-it-works) shows the weekly rhythm from roster upload to posted schedule.
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Need the short list, not the enterprise platform?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI delivers all seven capabilities, with no IT involvement and no configuration project.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service delivers all seven capabilities, with no IT involvement and no configuration project.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>
@@ -192,7 +192,7 @@ The software should track each nurse's scheduled hours for the current workweek 
 It should. Per-diem nurses have different availability patterns, different minimum-commitment rules, and a different place in the callout priority order. Software that treats per-diem and full-time staff identically will mismanage the callout coverage process.
 
 **How much does hospital staffing software typically cost for a 25-bed hospital?**
-Most healthcare scheduling vendors do not publish pricing, so ask each one for a written quote that names any implementation fee. SimpleScheduleAI publishes its [pricing](/pricing): a flat $1,000 to $1,500 per month by roster size, with no per-nurse fees and no implementation project.
+Most healthcare scheduling vendors do not publish pricing, so ask each one for a written quote that names any implementation fee. SimpleScheduleAI publishes both of its [prices](/pricing). The service is a flat $1,000 to $1,500 per month by roster size, with no implementation project. The software is $10 per user per month, with managers free.
 
 ## Sources
 

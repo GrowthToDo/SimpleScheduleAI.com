@@ -35,7 +35,7 @@ This guide compares 6 alternatives for a Critical Access Hospital that needs nur
 - NurseGrid holds 4.2/5 on Capterra (13 reviews; small sample).[1] Treat single-source ratings on a small sample as directional, not definitive, and probe the manager workflow specifically in any demo.
 - The six strongest alternatives reviewed here are SimpleScheduleAI, ShiftWizard, [TCP](/blog/best-tcp-alternative-for-cah) Scheduling (Aladtec), Deputy, Homebase, and When I Work. The right pick depends on whether compliance automation, hospital-nursing fit, or cost reduction is the priority.
 - A hybrid is viable for CAHs that value nurse self-service: keep a communication tool for the staff-facing layer and run a compliance-focused service or platform for scheduling management and CMS documentation.
-- SimpleScheduleAI is the managed-service option: the AI builds the schedule, our scheduling team checks and maintains it, and the manager approves it. The honest tradeoff is no nurse-facing mobile app, so confirm whether staff self-service is a hard requirement before switching.
+- The SimpleScheduleAI service is the done-for-you option: the AI builds the schedule, our scheduling team checks and maintains it, and the manager approves it. The honest tradeoff is that the service has no nurse-facing app. SimpleScheduleAI software, which the manager runs, gives nurses a portal in their phone's browser for schedules, leave and swap requests.
 
 ## Table of Contents
 
@@ -125,10 +125,16 @@ The table below covers customer focus, public ratings, and setup time across Nur
         <td class="py-3 text-slate-600 dark:text-slate-400">Hours to days</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Critical Access Hospitals, Texas</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">3 to 5 business days</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-2 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Small hospitals that run scheduling in-house</td>
+        <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">About 4 weeks, guided setup</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">ShiftWizard</td>
@@ -170,11 +176,11 @@ The six strongest NurseGrid alternatives for a Critical Access Hospital are Simp
 
 ## 1. [SimpleScheduleAI](/)
 
-<img src="/images/blog/nursegrid-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling managed service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
+<img src="/images/blog/nursegrid-alternatives/SimpleScheduleAI.webp" alt="SimpleScheduleAI nurse scheduling service for critical access hospitals" width="1200" height="630" loading="lazy" class="rounded-lg border border-slate-200 my-4" />
 
-SimpleScheduleAI is a new service, without public G2 or Capterra reviews yet. It is a managed [nurse scheduling software](/nurse-scheduling-software) service built specifically for Critical Access Hospitals in Texas. Unlike a nurse-facing app, the work is on the manager side: the AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
+SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-software) for Critical Access Hospitals, with a focus on Texas, sold two ways: as a service or as software your own team runs. This entry is about the service, which is new and has no public G2 or Capterra reviews yet. Unlike a nurse-facing app, the service works on the manager side. The AI builds draft schedules each cycle, while a scheduling specialist handles setup from an Excel roster upload, checks each draft, and maintains the system as the roster changes.
 
-Where NurseGrid serves the nurse communication layer, SimpleScheduleAI covers the manager-side scheduling and compliance layer that a CAH cannot leave uncovered. The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. Every schedule change is logged with what changed and when. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/flsa) overtime threshold. See [how the managed service works](/how-it-works) and how [AI nurse scheduling](/ai-nurse-scheduling) is applied at CAH scale. Watch the AI fill a weekly grid and rank callout replacements in the [live simulator](/simulator).
+Where NurseGrid serves the nurse communication layer, the SimpleScheduleAI service covers the manager-side scheduling and compliance layer that a CAH cannot leave uncovered. The service implements the hospital's rules, maintains them as staff changes occur, and updates them when policies change. Every schedule change is logged with what changed and when. Callout replacement generates a ranked shortlist cross-referenced against current-week hours and the 40-hour weekly [FLSA](https://www.dol.gov/agencies/whd/flsa) overtime threshold. See [how the service works](/how-it-works) and how [AI nurse scheduling](/ai-nurse-scheduling) is applied at CAH scale. Watch the AI fill a weekly grid and rank callout replacements in the [interactive demo](/simulator).
 
 **Best for:** Critical Access Hospitals leaving NurseGrid because the manager-side workflow, a record of schedule changes, and callout overtime checks are not covered by a nurse-facing app.
 
@@ -188,15 +194,17 @@ Where NurseGrid serves the nurse communication layer, SimpleScheduleAI covers th
 
 **Key limitations:**
 
-- No nurse-facing mobile app. Nurses do not view schedules or submit shift trades directly through SimpleScheduleAI. If the nurse-facing mobile experience is the primary reason your facility uses NurseGrid, that function does not transfer; pair SimpleScheduleAI with a separate staff communication tool or evaluate a self-serve platform
-- Managed service model means less real-time manager control than a self-serve tool; mid-week changes route through the service rather than being edited instantly
+- The service has no nurse-facing app. Nurses do not view schedules or submit shift trades through the service. If the nurse-facing mobile experience is the primary reason your facility uses NurseGrid, that function does not transfer to the service. Pair the service with a separate staff communication tool, or look at SimpleScheduleAI software, whose nurse portal runs in the phone's browser
+- The service model means less real-time manager control than a self-serve tool; mid-week changes route through the service rather than being edited instantly
 - Not designed for hospitals with complex multi-department or physician scheduling needs beyond nursing
 
-**Verdict:** The strongest alternative for a CAH nurse manager who leaves NurseGrid because the manager-side scheduling and compliance burden has exceeded what one person can manage while also taking clinical shifts. The honest gap is the missing nurse app; weigh that against the compliance and time return. [See how it works](/how-it-works).
+**Verdict:** The strongest alternative for a CAH nurse manager who leaves NurseGrid because the manager-side scheduling and compliance burden has exceeded what one person can manage while also taking clinical shifts. The honest gap is that the service has no nurse app; weigh that against the compliance and time return. [See how it works](/how-it-works).
 
 **Ratings:** New service; no public G2 or Capterra listing yet.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost:** Flat monthly service price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. One price per hospital, no setup fees.
+
+**SimpleScheduleAI software:** the same AI engine for a hospital that wants to run scheduling itself. It costs $10 per user per month or $100 per user per year; every nurse on the active roster is a user, and managers are free. With the software, a guided setup session gets you live in about four weeks, and then the manager runs the weekly cycle. Nurses use a portal in their phone's browser. [See the software](/product).
 
 ## 2. [ShiftWizard](https://www.shiftwizard.com)
 
@@ -448,7 +456,7 @@ If all four conditions hold, the switch cost and staff retraining of an alternat
 
 ## How SimpleScheduleAI Compares to NurseGrid?
 
-The core difference is scope and operating model. NurseGrid is a self-serve, nurse-facing app for the communication layer. SimpleScheduleAI is an AI-native nurse scheduling service where a specialist handles manager-side setup, rule maintenance, draft generation, and the schedule change log. The table below maps that difference across the requirements a 25-bed CAH cares about.
+The core difference is scope and operating model. NurseGrid is a self-serve, nurse-facing app for the communication layer. The SimpleScheduleAI service is AI-native nurse scheduling where a specialist handles manager-side setup, rule maintenance, draft generation, and the schedule change log. The table below maps that difference across the requirements a 25-bed CAH cares about.
 
 <div class="not-prose">
   <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words">
@@ -456,7 +464,7 @@ The core difference is scope and operating model. NurseGrid is a self-serve, nur
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:30%">Feature</th>
         <th class="text-left py-3 pr-2 font-semibold text-slate-900 dark:text-slate-100" style="width:35%">NurseGrid</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:35%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -488,7 +496,7 @@ The core difference is scope and operating model. NurseGrid is a self-serve, nur
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Nurse-facing mobile app</td>
         <td class="py-3 pr-2 text-slate-600 dark:text-slate-400">Yes, core strength (iOS-focused)</td>
-        <td class="py-3 text-primary">No nurse-facing app</td>
+        <td class="py-3 text-primary">None in the service; the software has a phone-browser nurse portal</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-2 font-medium text-slate-900 dark:text-slate-100">Configuration maintenance</td>
@@ -509,7 +517,7 @@ The core difference is scope and operating model. NurseGrid is a self-serve, nur
   </table>
 </div>
 
-The core tradeoff is scope versus self-service. NurseGrid gives nurses a clean mobile experience and keeps the manager in direct control, but it does not cover the manager-side compliance functions a CAH is accountable for. SimpleScheduleAI covers those functions and removes the construction work, but it has no nurse-facing app, so the staff communication layer has to be handled separately.
+The core tradeoff is scope versus self-service. NurseGrid gives nurses a clean mobile experience and keeps the manager in direct control, but it does not cover the manager-side compliance functions a CAH is accountable for. The SimpleScheduleAI service covers those functions and removes the construction work, but the service has no nurse-facing app, so the staff communication layer has to be handled separately.
 
 For a nurse manager at a 25-bed CAH who takes clinical shifts, the manager-side compliance burden is usually the binding constraint, not the nurse app. For a facility where nurse self-service is the entire reason NurseGrid is in place, a hybrid, keeping NurseGrid for staff communication and adding a compliance-focused service for scheduling management, is the more realistic path.
 
@@ -535,7 +543,7 @@ For a nurse manager at a 25-bed CAH who takes clinical shifts, the manager-side 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Leaving NurseGrid? Built for the manager side NurseGrid doesn't cover.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI builds your nurse schedules, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts. Setup takes 3 to 5 business days from your Excel roster.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">The SimpleScheduleAI service builds your nurse schedules, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts. Setup takes 3 to 5 business days from your Excel roster.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
@@ -577,7 +585,7 @@ FLSA 8-and-80 overtime tracking is not documented on NurseGrid's product page. N
 
 **Does switching from NurseGrid to a managed service require IT support?**
 
-No. SimpleScheduleAI onboards from an Excel roster upload in 3 to 5 business days with no IT involvement. There is no integration to configure and no system credentials to manage. The specialist handles the full setup from the roster file, which is why a CAH with limited IT can switch without internal technical resources.
+No. The SimpleScheduleAI service onboards from an Excel roster upload in 3 to 5 business days with no IT involvement. There is no integration to configure and no system credentials to manage. The specialist handles the full setup from the roster file, which is why a CAH with limited IT can switch without internal technical resources.
 
 ---
 
