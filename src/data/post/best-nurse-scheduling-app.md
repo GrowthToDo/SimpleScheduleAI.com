@@ -434,7 +434,7 @@ A great app that knows nothing about nursing moves the coordination problem to y
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Schedules built for you. No app to run.</p>
-  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service builds fair schedules for your manager to approve from any device. Flat monthly pricing for the service, first schedule inside two weeks.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service builds fair schedules for your manager to approve from any device. Flat monthly pricing for the service, first schedule inside two weeks. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

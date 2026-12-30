@@ -533,7 +533,7 @@ Competency requirements for the unit are applied before a per diem nurse is offe
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Per diem scheduling built for Critical Access Hospitals</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI ranks full-time and per diem replacements together, checking availability and each nurse's scheduled hours against the 40-hour overtime threshold. Every per diem shift filled through a callout goes into the audit trail. Built for rosters where per diem nurses are essential, not supplemental.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI ranks full-time and per diem replacements together, checking availability and each nurse's scheduled hours against the 40-hour overtime threshold. Every per diem shift filled through a callout goes into the audit trail. Built for rosters where per diem nurses are essential, not supplemental. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

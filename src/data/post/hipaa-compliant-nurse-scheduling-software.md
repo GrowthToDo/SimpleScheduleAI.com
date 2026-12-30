@@ -177,7 +177,7 @@ This clean separation is simpler to audit, simpler to explain to a surveyor, and
 
 ## How SimpleScheduleAI Handles HIPAA Compliance
 
-SimpleScheduleAI is designed to keep patient data out of the scheduling workflow entirely. The managed service uses [AI nurse scheduling](/ai-nurse-scheduling) that operates on workforce data only: nurse roster records (names, certifications, availability, hours), shift coverage requirements (how many nurses of which credential type are needed per shift), and callout replacement logic (who is qualified and overtime-safe to cover a gap). For a closer look at [how the managed service works](/how-it-works), the process runs from Excel roster upload to an approved schedule without a patient identifier ever entering the system.
+SimpleScheduleAI is designed to keep patient data out of the scheduling workflow entirely. The SimpleScheduleAI service uses [AI nurse scheduling](/ai-nurse-scheduling) that operates on workforce data only: nurse roster records (names, certifications, availability, hours), shift coverage requirements (how many nurses of which credential type are needed per shift), and callout replacement logic (who is qualified and overtime-safe to cover a gap). For a closer look at [how the service works](/how-it-works), the process runs from Excel roster upload to an approved schedule without a patient identifier ever entering the system.
 
 No patient identifiers enter the system. Patient-to-nurse assignments are made at the unit level by the charge nurse and documented in the EHR. The scheduling system's output is the staffing roster for each shift, not patient assignments.
 
@@ -204,7 +204,7 @@ For more on how [critical access hospital scheduling](/critical-access-hospital-
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Want scheduling that keeps patient data out of the workflow?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI runs on workforce data only, so patient identifiers never enter the scheduling system, and it will sign a BAA if your facility's policy requires one.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI runs on workforce data only, so patient identifiers never enter the scheduling system, and it will sign a BAA if your facility's policy requires one. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

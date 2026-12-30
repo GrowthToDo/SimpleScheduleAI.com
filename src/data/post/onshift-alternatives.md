@@ -512,7 +512,7 @@ For a hospital that is mostly acute care, the difference in what each product wa
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Built for what OnShift wasn't designed for</p>
-    <p class="text-muted dark:text-slate-300 mt-1">Ranked callout replacements from our team, charge coverage and ICU and ER competency checked on every draft, and hours tracked against the 40-hour weekly FLSA overtime threshold. Built for Texas hospitals of 25 beds or fewer.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">Ranked callout replacements from our team, charge coverage and ICU and ER competency checked on every draft, and hours tracked against the 40-hour weekly FLSA overtime threshold. Built for Texas hospitals of 25 beds or fewer. Start with a 30-day free pilot, counted from your first schedule.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

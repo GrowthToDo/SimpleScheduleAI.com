@@ -128,7 +128,7 @@ The safe reading of the "should" is to write the roles in anyway. It is a short 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
   <p class="text-muted text-sm mb-6">
-    SimpleScheduleAI is an AI-native nurse scheduling service for hospitals your size. AI builds your schedule, our scheduling team checks it, you approve.
+    SimpleScheduleAI is an AI-native nurse scheduling service for hospitals your size. AI builds your schedule, our scheduling team checks it, you approve. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

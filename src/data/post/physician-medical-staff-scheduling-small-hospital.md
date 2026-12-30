@@ -189,7 +189,7 @@ SimpleScheduleAI is not the right fit for physician-group scheduling, or for a f
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI handles the nursing half: coverage, callouts, and overtime tracking. We build the schedule, you approve it.
+    See how SimpleScheduleAI handles the nursing half: coverage, callouts, and overtime tracking. We build the schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

@@ -196,7 +196,7 @@ One honest boundary: everything in this guide works in Excel, and a disciplined 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Stop guessing who to call at 2 AM</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI ranks every qualified replacement by skill match and overtime risk, with the manager making the final call. Every approved change lands in a timestamped log automatically.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI ranks every qualified replacement by skill match and overtime risk, with the manager making the final call. Every approved change lands in a timestamped log automatically. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

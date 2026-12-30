@@ -126,7 +126,7 @@ The hospital maintains training and certification records and decides which nurs
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Build the schedule around the nurses you have</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI uses your roster and unit eligibility information to build the schedule and rank replacements for callouts.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI uses your roster and unit eligibility information to build the schedule and rank replacements for callouts. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

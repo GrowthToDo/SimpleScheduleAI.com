@@ -206,7 +206,7 @@ If you are weighing us against the field, the [comparison guide](/blog/best-nurs
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
   <p class="text-muted text-sm mb-6">
     Flat monthly pricing for the service, with no per-nurse fees.
-    AI builds your schedule, our scheduling team checks it, you approve. No IT.
+    AI builds your schedule, our scheduling team checks it, you approve. No IT. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

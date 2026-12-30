@@ -116,7 +116,7 @@ One honest limitation: it is built for Texas critical access hospitals and small
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI flags any shift left without a nurse before the schedule posts, so a 485.631 gap shows up before a survey asks. We build the schedule, you approve it.
+    See how SimpleScheduleAI flags any shift left without a nurse before the schedule posts, so a 485.631 gap shows up before a survey asks. We build the schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

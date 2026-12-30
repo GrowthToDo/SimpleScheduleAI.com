@@ -197,7 +197,7 @@ Related operational guides: [How Small Rural Hospitals Without an IT Department 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Hospital staff scheduling, run for you</p>
-    <p class="text-muted dark:text-slate-300 mt-1">With the SimpleScheduleAI service, the AI builds your nurse schedules and our team checks them, records every schedule change in an audit trail, and sends ranked callout replacement lists. Built for Texas Critical Access Hospitals with only limited IT and a nurse manager who also takes clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">With the SimpleScheduleAI service, the AI builds your nurse schedules and our team checks them, records every schedule change in an audit trail, and sends ranked callout replacement lists. Built for Texas Critical Access Hospitals with only limited IT and a nurse manager who also takes clinical shifts. Start with a 30-day free pilot, counted from your first schedule.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

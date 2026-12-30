@@ -138,7 +138,7 @@ One honest limitation: if you need a quick one-off grid and are comfortable chec
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI turns a schedule draft into a postable one, with coverage, hours, and skill-mix rules checked before you approve it. We build the schedule, you approve it.
+    See how SimpleScheduleAI turns a schedule draft into a postable one, with coverage, hours, and skill-mix rules checked before you approve it. We build the schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

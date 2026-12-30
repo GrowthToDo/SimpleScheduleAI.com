@@ -321,7 +321,7 @@ One honest limitation: a managed AI scheduling service is not the right fit for 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">AI scheduling built for Critical Access Hospitals</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI applies constraint-aware scheduling to CAH nursing rosters, delivering a finished schedule inside two weeks and ranked callout replacements when a nurse calls out. Built to remove the computational scheduling burden from nurse managers who also take clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI applies constraint-aware scheduling to CAH nursing rosters, delivering a finished schedule inside two weeks and ranked callout replacements when a nurse calls out. Built to remove the computational scheduling burden from nurse managers who also take clinical shifts. Start with a 30-day free pilot, counted from your first schedule.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary px-6 py-3 text-white font-semibold transition-colors dark:bg-primary dark:hover:bg-primary/50">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

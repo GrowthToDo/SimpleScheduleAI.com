@@ -205,7 +205,7 @@ The limitations are real and worth stating: the SimpleScheduleAI service is not 
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Built for 20-bed hospitals, not scaled down from 500-bed systems.</p>
-  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service onboards in 3 to 5 business days via Excel upload. No IT team needed. Flat monthly pricing for the service, built for Texas Critical Access Hospitals, with no per-nurse fees.</p>
+  <p class="text-muted text-sm mb-6">The SimpleScheduleAI service onboards in 3 to 5 business days via Excel upload. No IT team needed. Flat monthly pricing for the service, built for Texas Critical Access Hospitals, with no per-nurse fees. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

@@ -208,7 +208,7 @@ You can watch the AI build a schedule and rank callout replacements in the [inte
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how the SimpleScheduleAI service distributes weekends and holidays against a running per-nurse count, and fills nights first because they are hardest to cover, whichever scheduling model you run. We build the schedule, you approve it.
+    See how the SimpleScheduleAI service distributes weekends and holidays against a running per-nurse count, and fills nights first because they are hardest to cover, whichever scheduling model you run. We build the schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

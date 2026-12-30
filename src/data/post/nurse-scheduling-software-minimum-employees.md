@@ -153,7 +153,7 @@ One honest limitation: the service is built for facilities of 25 beds and under,
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">No minimum. Built for 18 nurses, not 180.</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is purpose-built for Texas Critical Access Hospitals. Flat monthly service pricing by roster size, no IT setup, first schedule in under two weeks.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI is purpose-built for Texas Critical Access Hospitals. Flat monthly service pricing by roster size, no IT setup, first schedule in under two weeks. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

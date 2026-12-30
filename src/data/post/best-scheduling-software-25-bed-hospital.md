@@ -510,7 +510,7 @@ Some honest limitations. The service is not the right fit for hospitals over 50 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Built specifically for 25-bed Critical Access Hospitals</p>
-    <p class="text-muted dark:text-slate-300 mt-1">AI builds your schedule, our scheduling team checks it, you approve. Ranked callout shortlists, and a record of every change.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">AI builds your schedule, our scheduling team checks it, you approve. Ranked callout shortlists, and a record of every change. Start with a 30-day free pilot, counted from your first schedule.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

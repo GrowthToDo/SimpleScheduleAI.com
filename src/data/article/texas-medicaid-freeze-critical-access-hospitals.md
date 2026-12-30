@@ -190,7 +190,7 @@ These programs are approved one year at a time. September 16 settled this year's
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
   <p class="text-muted text-sm mb-6">
     SimpleScheduleAI is an AI-native nurse scheduling service for hospitals your size. We build the
-    schedule, your nurse manager approves it.
+    schedule, your nurse manager approves it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

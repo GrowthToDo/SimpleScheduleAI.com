@@ -528,7 +528,7 @@ For a nurse manager at a 25-bed CAH who also takes clinical shifts, an enterpris
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Smart Square sized for a health system? Built for a single Critical Access Hospital.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">The SimpleScheduleAI service is AI-native nurse scheduling for one 25-bed Critical Access Hospital. No labor-management analyst, no configuration burden, a log of every schedule change, and callout shortlists ranked by overtime risk. Built for CAH nurse managers who also take clinical shifts.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">The SimpleScheduleAI service is AI-native nurse scheduling for one 25-bed Critical Access Hospital. No labor-management analyst, no configuration burden, a log of every schedule change, and callout shortlists ranked by overtime risk. Built for CAH nurse managers who also take clinical shifts. Start with a 30-day free pilot, counted from your first schedule.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

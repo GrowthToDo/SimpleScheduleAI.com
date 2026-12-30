@@ -194,7 +194,7 @@ SimpleScheduleAI is not the right fit for a hospital that wants one tool to run 
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI handles the inpatient nursing schedule: coverage, callouts, and weekly hours. We build the nurse schedule, you approve it.
+    See how SimpleScheduleAI handles the inpatient nursing schedule: coverage, callouts, and weekly hours. We build the nurse schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

@@ -265,7 +265,7 @@ Write the answers down before any demo. A demo shows what the software can do. T
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-blue-200">Built for one Critical Access Hospital, not a 47-hospital system</p>
-    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI's service builds your nurse schedules, logs every schedule change, and sends ranked callout replacement lists. No IT, no configuration, no enterprise rollout.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">SimpleScheduleAI's service builds your nurse schedules, logs every schedule change, and sends ranked callout replacement lists. No IT, no configuration, no enterprise rollout. Start with a 30-day free pilot, counted from your first schedule.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary px-6 py-3 text-white font-semibold hover:bg-secondary transition-colors">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

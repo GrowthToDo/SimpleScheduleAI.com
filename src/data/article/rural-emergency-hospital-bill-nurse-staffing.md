@@ -184,7 +184,7 @@ One honest limitation: we can only work with the availability that exists. If a 
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
   <p class="text-muted text-sm mb-6">
     See how SimpleScheduleAI builds a schedule against your unit's coverage rules. We build it, you
-    approve it.
+    approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

@@ -138,7 +138,7 @@ Here is what we do not do. We do not set your staffing plan or interpret your st
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI builds the staffing levels you set as census bands into every draft and flags short shifts before you publish. We build the schedule, you approve it.
+    See how SimpleScheduleAI builds the staffing levels you set as census bands into every draft and flags short shifts before you publish. We build the schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/pricing"

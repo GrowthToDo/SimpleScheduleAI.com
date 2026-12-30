@@ -224,7 +224,7 @@ On callouts, log the callout with us and the system generates the top 3 replacem
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how each schedule gets built, checked and approved before it posts.
+    See how each schedule gets built, checked and approved before it posts. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

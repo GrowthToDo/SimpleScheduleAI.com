@@ -160,7 +160,7 @@ Trying to implement all four at once is how a critical access hospital's WFM pro
 
 Enterprise healthcare workforce management software is typically priced per employee per month, billed across the entire staff roster, with implementation and integration fees on top. Most vendors do not publish a fixed price, so a 25-bed critical access hospital usually receives a custom quote that scales with headcount and module selection. Treat any quoted per-employee rate as a starting tier rather than the all-in cost.
 
-For a critical access hospital, the per-employee model means paying for the full roster before the platform produces value, plus an implementation project. SimpleScheduleAI's service, for comparison, has a flat monthly price by roster size: $1,000 a month for up to 20 nurses and $1,500 for 21 to 40 nurses. A flat price tied to the nurses scheduled makes the cost predictable and removes the implementation project. When you compare options, ask each vendor for the total annual cost including setup, not just the headline per-employee rate.
+For a critical access hospital, the enterprise model means paying for every employee on staff, not only the nurses you schedule, plus an implementation project before the platform produces value. SimpleScheduleAI offers two ways to buy, both priced on the nurses you schedule. The service is one flat price per hospital: $1,000 a month for up to 20 nurses and $1,500 for 21 to 40 nurses. The [software](/product) is $10 per user per month, where every nurse on the active roster counts as a user and managers are free, with a guided setup instead of an integration project. When you compare options, ask each vendor for the total annual cost including setup, not just the headline per-employee rate.
 
 ## Which Is Better, Enterprise WFM or a Critical Access Hospital Approach?
 
@@ -240,7 +240,7 @@ One honest limitation: if your WFM challenge is primarily a staffing shortage ra
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Ready to reduce overtime and handle callouts without the Sunday evening scramble?</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI handles the weekly schedule build so your nurse manager does not have to.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI handles the weekly schedule build so your nurse manager does not have to. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

@@ -247,7 +247,7 @@ For a side-by-side comparison of the practical alternatives, see our [UKG altern
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Right-size your scheduling platform to a 25-bed reality</p>
-  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built for the operational scale UKG ignores: 25 beds, limited IT, nurse manager also on clinical shifts. Flat monthly pricing for the service. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">SimpleScheduleAI is built for the operational scale UKG ignores: 25 beds, limited IT, nurse manager also on clinical shifts. Flat monthly pricing for the service. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4"><a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team →</a></p>
 </div>

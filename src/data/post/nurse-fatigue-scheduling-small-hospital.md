@@ -168,7 +168,7 @@ Not right for: a hospital with a staffing office that already audits worked hour
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Rest and hours limits in every schedule</p>
-  <p class="text-muted text-sm mb-6">AI builds your schedule, our scheduling team checks it, you approve. Rest and hours limits are built into every schedule.</p>
+  <p class="text-muted text-sm mb-6">AI builds your schedule, our scheduling team checks it, you approve. Rest and hours limits are built into every schedule. Start with a 30-day free pilot, counted from your first schedule.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

@@ -543,7 +543,7 @@ For a nurse manager at a 25-bed CAH who takes clinical shifts, the manager-side 
 <div class="not-prose mt-10 rounded-xl bg-primary/5 border border-primary/20 px-8 py-7 flex flex-col gap-4">
   <div>
     <p class="text-lg font-bold text-default dark:text-slate-100">Leaving NurseGrid? Built for the manager side NurseGrid doesn't cover.</p>
-    <p class="text-muted dark:text-slate-300 mt-1">The SimpleScheduleAI service builds your nurse schedules, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts. Setup takes 3 to 5 business days from your Excel roster.</p>
+    <p class="text-muted dark:text-slate-300 mt-1">The SimpleScheduleAI service builds your nurse schedules, logs every schedule change, and ranks callout replacements by overtime risk. Designed for CAH nurse managers who cannot maintain a scheduling system while also taking clinical shifts. Setup takes 3 to 5 business days from your Excel roster. Start with a 30-day free pilot, counted from your first schedule.</p>
   </div>
   <a href="/how-it-works" class="inline-block self-start rounded-lg bg-primary hover:bg-secondary dark:bg-primary/50 dark:hover:bg-primary px-6 py-3 text-white font-semibold transition-colors">See how it works</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>

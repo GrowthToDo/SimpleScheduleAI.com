@@ -47,3 +47,22 @@ for open shifts (app 1.31+), the manager decides.
 
 test:scripts, check-blog --all (0 failures), --pages (WARN only), astro check (0 errors),
 build, smoke-routes, site-hygiene: all green on the final build.
+
+## Same day, later: 30-day free pilot line in every live post (150 files)
+
+Founder go on 2026-12-30 ("Do it today, add the pilot line, change those 2 blogs"). One sentence
+added to the end of the description line in each post's single CTA box: "Start with a 30-day free
+pilot, counted from your first schedule." All 124 live posts and 26 articles, every one
+service-led, so none takes the software trial line. Done the same day as the launch edits so the
+82 posts edited in the launch keep one edit date for the 28-day read. Plan and batch ranking:
+`docs/seo/free-start-post-rollout-plan.md` (the batches were not needed).
+
+Two posts the launch audit had passed also got a wording fix:
+`healthcare-workforce-management-cah` (cost section argued against per-employee pricing next to
+our own per-user software; now it criticises paying for every employee on staff and names both
+offers) and `hipaa-compliant-nurse-scheduling-software` ("the managed service" self-label, 2
+places).
+
+Checks: check-blog posts 0 failures (word-count WARNs on two posts tipped over their range by the
+11 words, nothing else new), articles 0 failures, build 318 pages, smoke-routes pass, localhost
+eyeball of the CTA box and the cost paragraph.

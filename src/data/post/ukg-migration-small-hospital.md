@@ -216,7 +216,7 @@ SimpleScheduleAI is not the right fit for a hospital that wants one vendor for s
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    Flat monthly pricing for the service. No IT setup. AI builds your schedule, our scheduling team checks it, you approve.
+    Flat monthly pricing for the service. No IT setup. AI builds your schedule, our scheduling team checks it, you approve. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

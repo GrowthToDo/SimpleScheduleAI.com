@@ -273,7 +273,7 @@ One honest limitation: SimpleScheduleAI does not set your staffing plan or inter
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI builds your committee-approved staffing plan into every draft and flags below-plan shifts before you publish. AI builds your schedule, our scheduling team checks it, you approve.
+    See how SimpleScheduleAI builds your committee-approved staffing plan into every draft and flags below-plan shifts before you publish. AI builds your schedule, our scheduling team checks it, you approve. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

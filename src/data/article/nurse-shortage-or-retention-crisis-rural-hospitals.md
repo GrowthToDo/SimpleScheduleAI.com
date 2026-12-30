@@ -136,7 +136,7 @@ One honest limitation: scheduling discipline improves retention, but it does not
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI spreads weekends, holidays, and callouts fairly so the nurses you already have decide to stay. We build the schedule, you approve it.
+    See how SimpleScheduleAI spreads weekends, holidays, and callouts fairly so the nurses you already have decide to stay. We build the schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"

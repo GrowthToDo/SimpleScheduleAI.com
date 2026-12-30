@@ -139,7 +139,7 @@ You can read the full process on our [nurse scheduling software](/nurse-scheduli
     Running a Critical Access Hospital in Texas?
   </p>
   <p class="text-muted text-sm mb-6">
-    See how SimpleScheduleAI spreads weekends, holidays, and overtime fairly and flags an overloaded nurse before it forces someone out. We build the schedule, you approve it.
+    See how SimpleScheduleAI spreads weekends, holidays, and overtime fairly and flags an overloaded nurse before it forces someone out. We build the schedule, you approve it. Start with a 30-day free pilot, counted from your first schedule.
   </p>
   <a
     href="/how-it-works"
