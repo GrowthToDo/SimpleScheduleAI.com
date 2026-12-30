@@ -42,7 +42,7 @@ Before any live-post edit, check `docs/seo/change-log/` for an active measuremen
 
 First command of any publish session: `npm run publish-gate <slug> -- --status`. Order: research brief -> draft -> mechanical gate -> inbound links -> proofread -> fact-check (new facts; on live-post edits also every changed claim) -> themes pass -> GEO review on a local build -> founder image check on the local build -> Claude final check -> founder approval -> test:scripts -> commit (hook verifies) -> push -> founder live review -> IndexNow/GSC only on his separate go-ahead.
 
-The gate enforces the order: Claude's final check counts only after the other reviews and only when Claude records it; approval counts only after the GEO review, the image check and the final check; a changed text or hero image stales them. The pre-commit hook blocks a draft flip that is not green. A green gate is required, never sufficient. Also run the two checks under "Mandatory release checks outside the manifest" in `docs/seo/pre-publish-checklist.md`.
+The gate enforces the order: Claude's final check counts only after the other reviews and the image check, and only when Claude records it; approval counts only after the GEO review, the image check and the final check; a changed text or hero image stales them. The pre-commit hook blocks a draft flip that is not green. A green gate is required, never sufficient. Also run `scripts/auto-publish.js --check-file <file>` (read-only extras, pipeline phase 3) and the two checks under "Mandatory release checks outside the manifest" in `docs/seo/pre-publish-checklist.md`.
 
 ## Working rules
 

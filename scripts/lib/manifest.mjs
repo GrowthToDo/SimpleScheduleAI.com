@@ -46,7 +46,7 @@ export const BLOCKING_RECORDED = [
 export const FINAL_CHECK_BY = 'claude';
 // A row counts only when recorded AFTER every row listed for it.
 export const MUST_FOLLOW = {
-  claudeFinalCheck: ['proofread', 'factCheck', 'geoReview'],
+  claudeFinalCheck: ['proofread', 'factCheck', 'geoReview', 'imageEyeball'],
   founderApproval: ['geoReview', 'imageEyeball', 'claudeFinalCheck'],
 };
 export const APPROVAL_AFTER = MUST_FOLLOW.founderApproval;

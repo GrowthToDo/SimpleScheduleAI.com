@@ -86,3 +86,20 @@ test('a text edit after the final check stales it', () => {
   assert.equal(row(m, 'claudeFinalCheck').fresh, false);
   assert.equal(manifestStatus(m, H).green, false);
 });
+
+// Codex review 2026-12-30: GEO -> final check -> image check -> approval went
+// ALL GREEN, so the final check was not last. It must follow the image check.
+test('final check recorded before the image check does not count', () => {
+  clock = 0;
+  const m = loadManifest('p', fs.mkdtempSync(path.join(os.tmpdir(), 'fc-')));
+  for (const f of MECHANICAL_FIELDS) setMechanical(m, f, 'PASS', 'm1');
+  rec(m, 'founderQuestions', 'ANSWERED', 'founder');
+  rec(m, 'proofread', 'READY', 'reviewer');
+  rec(m, 'factCheck', 'PASS', 'checker');
+  rec(m, 'geoReview', 'PASS', 'codex');
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  rec(m, 'imageEyeball', 'OK', 'founder', 'v1', { imageHash: 'img1' });
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(manifestStatus(m, H).green, false);
+  assert.match(row(m, 'claudeFinalCheck').why, /before imageEyeball/);
+});
