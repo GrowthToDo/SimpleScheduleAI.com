@@ -22,7 +22,7 @@ metadata:
 ## Key Takeaways
 
 - **The 2026 W-2 includes a new overtime entry.** The W-2 is the annual wage and tax statement a hospital gives employees. Payroll lists the extra overtime pay federal law requires in [Box 12 with code TT](https://www.irs.gov/instructions/iw2w3).
-- **The deduction covers the extra premium required by federal overtime law.** At time and a half, only the extra half of the hourly rate counts.
+- **The deduction covers the extra premium required by federal overtime law.** At time and a half, only the extra half of the hourly rate counts toward the deduction. The nurse's ordinary hourly pay for those hours does not.
 - **The workweek matters.** Under the 40-hour rule, 36 hours in each of two weeks gives no overtime. Working 48 hours in one week and 24 in the next gives eight overtime hours.
 - **Some hospitals use 8 and 80 instead.** Under the optional federal arrangement, overtime applies after eight hours in a workday and after 80 hours in a 14-day period.
 - **Check the pay rate.** Night or weekend shift differentials can increase the regular rate (the hourly figure used to calculate overtime).
@@ -52,7 +52,7 @@ The [federal income tax deduction](https://www.law.cornell.edu/uscode/text/26/22
 
 The [IRS August 2026 fact sheet, FS-2026-13](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf), explains the distinction. A nurse with a regular rate of $40 earns $60 for one hour paid at time and a half. Of that $60, $40 is the ordinary hourly rate. The additional $20 is the federally required premium.
 
-Starting with the 2026 tax year, payroll reports the full qualifying overtime premium paid during the year on the W-2. The [IRS guidance](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf) caps the deduction at $12,500 for an individual return or $25,000 for a joint return. The deduction shrinks above $150,000 of income ($300,000 for joint filers), measured using the IRS's modified adjusted gross income figure. Overtime pay generally remains subject to federal income tax withholding, Social Security and Medicare taxes under the [IRS W-2 instructions](https://www.irs.gov/instructions/iw2w3).
+Starting with the 2026 tax year, payroll reports the full qualifying overtime premium paid during the year on the W-2. The next section works through an example: one callout swap that adds $160 to that figure. The [IRS guidance](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf) caps the deduction at $12,500 for an individual return or $25,000 for a joint return. The deduction shrinks above $150,000 of income ($300,000 for joint filers), measured using the IRS's modified adjusted gross income figure. Overtime pay generally remains subject to federal income tax withholding, Social Security and Medicare taxes under the [IRS W-2 instructions](https://www.irs.gov/instructions/iw2w3).
 
 The number in Box 12 is the starting amount for the nurse's tax return. It is not the amount of tax she saves. Leave the tax calculation to the nurse and her tax preparer.
 
@@ -84,12 +84,9 @@ Compare the published schedule with the shifts the nurse actually worked after c
   </table>
 </div>
 
-Here is how payroll gets the $160 from her timecards:
+What happens to the $160? The hospital pays it to her in her paycheck as part of her overtime pay. Her eight overtime hours at $60 come to $480: $320 is her ordinary pay and $160 is the premium. Tax is still withheld from all of it as usual. If the hospital pays it in 2026, payroll adds the $160 to her running total for code TT. Her W-2 then shows the total of every premium like this paid during the year.
 
-1. The nurse works 48 hours in week 1. Subtract 40 hours, leaving eight overtime hours.
-2. The extra half of the $40 regular rate is $20 per overtime hour.
-3. Multiply eight overtime hours by $20. The qualifying premium is $160.
-4. The nurse works 24 hours in week 2, which contributes no further federal overtime. If the premium is paid in 2026, it adds $160 to the annual code TT amount.
+When the nurse files her tax return, she can subtract that total when working out the income she pays federal income tax on, within the cap and income limit above. The deduction does not give her the $160 back. It lowers her taxable income by up to $160 for this week's overtime.
 
 Moving one shift into week one created eight overtime hours that would be missed if the manager looked only at the published schedule or the two-week total. Payroll must use actual hours worked in each workweek.
 
@@ -97,23 +94,37 @@ Our [guide to what counts as nursing overtime](/blog/what-is-nursing-overtime) e
 
 ## Does Extra Shift Pay Count Toward the Overtime Deduction?
 
-Extra shift pay counts toward the deduction only if federal law requires that part of the payment as overtime. A nurse might receive extra pay for an open shift, a holiday or night work. Payroll must distinguish those payments from required overtime pay.
+Extra shift pay counts toward the deduction only when federal law requires that part of the payment as overtime. A hospital can choose to pay more, but the extra does not count. The table compares five kinds of extra pay for a nurse whose base pay is $40 an hour. The table assumes the nurse is on the weekly 40-hour rule. The figures are illustrative, not a customer result.
 
-Question 16 of [IRS FS-2026-13](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf) explains how to handle premiums that exceed federal requirements. For example, if a hospital pays double time for an FLSA overtime hour, only the extra amount required by federal law qualifies. At a $40 regular rate, double time pays $80 for the hour: $40 ordinary pay plus $40 extra. Federal law requires an additional $20 for that overtime hour, so only $20 qualifies.
+<div class="not-prose overflow-x-auto my-6">
+  <table class="w-full text-xs sm:text-sm border-collapse table-fixed break-words align-top">
+    <thead class="bg-slate-100 dark:bg-slate-800">
+      <tr>
+        <th class="text-left p-3 border border-slate-200 dark:border-slate-700">What the nurse worked</th>
+        <th class="text-left p-3 border border-slate-200 dark:border-slate-700">Extra pay from the hospital</th>
+        <th class="text-left p-3 border border-slate-200 dark:border-slate-700">Federal overtime premium owed</th>
+        <th class="text-left p-3 border border-slate-200 dark:border-slate-700">Counts toward the deduction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="p-3 border border-slate-200 dark:border-slate-700">An hour over 40 in the week, paid at double time</td><td class="p-3 border border-slate-200 dark:border-slate-700">$40 above her base pay ($80 for the hour)</td><td class="p-3 border border-slate-200 dark:border-slate-700">$20 (half of $40)</td><td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">$20</td></tr>
+      <tr><td class="p-3 border border-slate-200 dark:border-slate-700">A picked-up shift with a pickup bonus, in a 36-hour week</td><td class="p-3 border border-slate-200 dark:border-slate-700">The bonus</td><td class="p-3 border border-slate-200 dark:border-slate-700">None, because the week stays under 40 hours</td><td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">$0</td></tr>
+      <tr><td class="p-3 border border-slate-200 dark:border-slate-700">Hours past 8 in a day, paid at time and a half by hospital policy, in a 36-hour week</td><td class="p-3 border border-slate-200 dark:border-slate-700">$20 for each hour past 8</td><td class="p-3 border border-slate-200 dark:border-slate-700">None, because the week stays under 40 hours</td><td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">$0</td></tr>
+      <tr><td class="p-3 border border-slate-200 dark:border-slate-700">Holiday hours paid at $60, in a week over 40</td><td class="p-3 border border-slate-200 dark:border-slate-700">$20 for each holiday hour</td><td class="p-3 border border-slate-200 dark:border-slate-700">$20 for each hour over 40</td><td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Only the part of the holiday premium used to pay that $20</td></tr>
+      <tr><td class="p-3 border border-slate-200 dark:border-slate-700">The 48-hour callout week, with a $4 night differential on every hour</td><td class="p-3 border border-slate-200 dark:border-slate-700">$4 for every hour</td><td class="p-3 border border-slate-200 dark:border-slate-700">$22 for each of the 8 overtime hours (half of $44)</td><td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">$176 for the week ($22 x 8)</td></tr>
+    </tbody>
+  </table>
+</div>
 
-Under the weekly rule, suppose a nurse works only 36 hours and receives a bonus for taking a shift. No federal overtime is due for that week, so the bonus does not qualify by itself. The same applies to extra daily pay under hospital policy when no federal overtime is due.
+The table follows three rules:
 
-A [holiday premium paid at time and a half or more](https://www.law.cornell.edu/uscode/text/29/207) can count toward the overtime owed that week. For example, a nurse usually earning $40 an hour who earns $60 an hour for holiday work receives an extra $20 per holiday hour. If the hospital uses $20 of that premium to pay $20 of required federal overtime, [that $20 counts toward the deduction](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf). Extra pay beyond the federal requirement does not count toward the deduction.
+1. **Only the amount federal law requires counts.** Question 16 of [IRS FS-2026-13](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf) says that when a hospital pays more than required, such as double time, only the required premium counts. A pickup bonus or daily overtime pay in a week that never goes past 40 hours counts for nothing, because no federal overtime is owed that week.
+2. **A holiday premium can stand in for overtime pay.** Federal law lets a hospital use a [holiday premium paid at time and a half or more](https://www.law.cornell.edu/uscode/text/29/207) toward the overtime it owes that week. Only the part used that way [counts toward the deduction](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf).
+3. **Shift pay raises the regular rate.** The [Department of Labor's health care overtime guidance](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) says the regular rate includes shift differentials and bonuses the hospital promised for meeting conditions, with exceptions defined by law. A higher regular rate means a higher overtime premium.
 
-The [Department of Labor's health care overtime guidance](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) explains how to calculate the regular rate. It includes shift differentials (extra hourly pay for certain shifts) and bonuses that the employer promises for meeting conditions, with exceptions defined by law. Suppose the nurse in the callout example earns $40 an hour plus $4 extra for nights. She gets that extra $4 for all 48 hours in week one, with no other pay adjustments.
+The last row uses the callout example. With the night differential, her regular rate is $40 + $4 = $44 an hour. Half of $44 is $22, and eight overtime hours at $22 come to $176. If payroll works out the premium from $40 instead of $44, it pays $160, and $16 is still owed to the nurse. If payroll pays the missing $16 in 2026, the qualifying premium for that week totals $176. If payroll pays it in January 2027, the $16 belongs on the 2027 W-2.
 
-1. Her regular rate is $40 + $4 = $44 an hour.
-2. Half of $44 is $22. Multiply by eight overtime hours: $176.
-3. If payroll calculates the premium from $40 instead of $44, it pays $160. The difference is $176 - $160 = $16 still owed to the nurse.
-
-If payroll pays the missing $16 in 2026, the qualifying premium for that week totals $176. If payroll pays the correction in January 2027, the additional $16 belongs on the 2027 W-2. The figures are illustrative, not a customer result.
-
-A manager can confirm the shift and hours. Payroll should calculate the correct rate and resolve any short payment.
+A manager can confirm the shift and hours. Payroll should calculate the correct rate and pay any shortfall.
 
 ## What If the Hospital Uses the 8 and 80 Overtime System?
 

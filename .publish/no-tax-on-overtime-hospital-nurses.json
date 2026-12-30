@@ -5,43 +5,43 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:10.166Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:47.952Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:10.453Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:48.230Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:11.843Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:50.008Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:11.853Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:50.025Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:11.853Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:50.025Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:11.853Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:50.025Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:11.854Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:50.026Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-30T06:26:11.854Z",
-      "contentHash": "643a1f1e60f1953a6d1201941aa585c9ce2c2174af87725e139ec3c098b544bc"
+      "checkedAt": "2026-12-30T06:50:50.027Z",
+      "contentHash": "c0ef25d1b63c83bea2a1eb297f648bdd38a4d77a7feb33898afacd2ab991ac35"
     }
   },
   "recorded": {
@@ -54,26 +54,26 @@
     "factCheck": {
       "value": "PASS",
       "setBy": "claude-main-recheck",
-      "setAt": "2026-12-30T06:26:09.816Z",
-      "contentHash": "e4a774a9524912d1e14ff02d004ad71c88e6ed137cbaf5ca9ca93f9e6e772c44"
+      "setAt": "2026-12-30T06:48:54.970Z",
+      "contentHash": "2579741f312131af9f4cae47dc45d0dbd13beaf27fbb8430441d8c472effe547"
     },
     "founderApproval": {
       "value": "YES",
       "setBy": "founder",
-      "setAt": "2026-12-30T06:26:09.957Z",
-      "contentHash": "e4a774a9524912d1e14ff02d004ad71c88e6ed137cbaf5ca9ca93f9e6e772c44"
+      "setAt": "2026-12-30T06:50:47.618Z",
+      "contentHash": "2579741f312131af9f4cae47dc45d0dbd13beaf27fbb8430441d8c472effe547"
     },
     "proofread": {
       "value": "READY",
       "setBy": "feature-dev:code-reviewer",
-      "setAt": "2026-12-30T06:26:09.677Z",
-      "contentHash": "e4a774a9524912d1e14ff02d004ad71c88e6ed137cbaf5ca9ca93f9e6e772c44"
+      "setAt": "2026-12-30T06:48:54.830Z",
+      "contentHash": "2579741f312131af9f4cae47dc45d0dbd13beaf27fbb8430441d8c472effe547"
     },
     "imageEyeball": {
       "value": "OK",
       "setBy": "founder",
-      "setAt": "2026-12-30T06:10:35.502Z",
-      "contentHash": "cb1aa443cc51acb93124679184c2fc4ca526ab72b3643d92f73362a4f4f4f25f"
+      "setAt": "2026-12-30T06:50:47.749Z",
+      "contentHash": "2579741f312131af9f4cae47dc45d0dbd13beaf27fbb8430441d8c472effe547"
     }
   },
   "overrides": [],
