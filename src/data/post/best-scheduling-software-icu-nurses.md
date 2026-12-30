@@ -133,11 +133,18 @@ The table below reports what each vendor documents on its own website, checked i
     </thead>
     <tbody>
       <tr>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">SimpleScheduleAI</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">SimpleScheduleAI service</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Texas hospitals of 25 beds or fewer</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">A rule: every ICU shift gets one of your most experienced nurses, and no orientee works the ICU</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Your census ranges set the RN count; a busier census level on a shift raises it</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Ranked shortlist: nurses who stay under 40 hours first, each shown with their level against the nurse who called out</td>
+      </tr>
+      <tr>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">SimpleScheduleAI software</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Hospitals that want to run scheduling themselves</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The same ICU rule as the service</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The same census ranges as the service</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The same ranked shortlist; your manager works it</td>
       </tr>
       <tr>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">NurseGrid Manager</td>
@@ -220,11 +227,13 @@ SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-soft
 - Each schedule is built ahead of time from the census level on each shift. It does not read a live census from your EHR.
 - Competency levels are your hospital's judgment. No rule reads certifications such as CCRN or ACLS, and nothing tracks expiry dates. Keep those in your credentialing system.
 - It staffs shifts. Which nurse takes which two patients stays with your charge nurse.
-- The service covers Texas only, and it does not schedule physicians or intensivists.
+- The service focuses on Texas Critical Access Hospitals, though hospitals in other states are welcome, and it does not schedule physicians or intensivists.
 
-**Verdict:** The strongest fit if your ICU risk is a night with nobody experienced on, and nobody at your hospital has time to maintain scheduling rules. Look elsewhere if you need physician scheduling in the same system or you are outside Texas. Our [AI nurse scheduling](/ai-nurse-scheduling) overview explains how each draft is built.
+**Verdict:** The strongest fit if your ICU risk is a night with nobody experienced on, and nobody at your hospital has time to maintain scheduling rules. Look elsewhere if you need physician scheduling in the same system. Hospitals outside Texas are welcome, but their state's own staffing laws are not built into the rule checks. Our [AI nurse scheduling](/ai-nurse-scheduling) overview explains how each draft is built.
 
-**Cost:** $1,000 a month for up to 20 nurses, $1,500 for 21 to 40. One price per hospital, not per nurse.
+**Cost (service):** $1,000 a month for up to 20 nurses, $1,500 for 21 to 40. One price per hospital, not per nurse.
+
+**SimpleScheduleAI software:** A hospital that wants to run scheduling itself can buy the same AI engine and rules as [self-serve software](/product). The software costs $10 per user per month or $100 per user per year, every nurse on the active roster counts as a user, and managers are free. A guided setup takes about 4 weeks, then the nurse manager runs the weekly cycle. Nurses get a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability, and the manager approves each request.
 
 ## 2. NurseGrid Manager
 
@@ -502,7 +511,7 @@ Some platforms say they factor in licensure, and UKG says an add-on enforces lic
 SimpleScheduleAI does by rule. Every ICU shift gets a Level 4 or 5 RN, and if none is available the draft says so. A Level 1 nurse is never placed there. None of the other seven platforms here documents a pairing rule like that on the pages we read. Ask each one to show you on a demo.
 
 **Q: What is the cheapest ICU nurse scheduling software for a small hospital?**
-NurseGrid Manager publishes the lowest price here, $5 per staff member per month, which is $125 a month for 25 staff. SimpleScheduleAI is $1,000 a month for up to 20 nurses, with the schedule built and checked for you. The other six do not publish prices.
+NurseGrid Manager publishes the lowest price here, $5 per staff member per month, which is $125 a month for 25 staff. SimpleScheduleAI's service is $1,000 a month for up to 20 nurses, with the schedule built and checked for you. SimpleScheduleAI's self-serve software is $10 per user per month, which is $250 a month for 25 nurses. The other six do not publish prices.
 
 ## Sources
 

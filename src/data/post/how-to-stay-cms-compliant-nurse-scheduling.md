@@ -220,7 +220,7 @@ Nursing-specific platforms such as NurseGrid Manager are better suited to health
 
 For a CAH that has had a CMS finding related to staffing documentation, a change record kept as the cycle runs closes most of the gap between the posted schedule and the final one.
 
-Some honest limitations. SimpleScheduleAI is not the right fit for hospitals outside Texas. It does not track credentials or license expiry dates, and it has no time clock, so time and attendance stay in your payroll system. The hospital still owns its staffing levels and its final compliance review.
+Some honest limitations. Our focus is Texas Critical Access Hospitals. Hospitals in other states can talk to us too, but their state's own staffing laws are not built into the rule checks. SimpleScheduleAI does not track credentials or license expiry dates, and it has no time clock, so time and attendance stay in your payroll system. The hospital still owns its staffing levels and its final compliance review.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -241,7 +241,7 @@ Some honest limitations. SimpleScheduleAI is not the right fit for hospitals out
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4">Prefer to talk first? <a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team</a>.</p>
 </div>

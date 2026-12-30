@@ -144,7 +144,7 @@ The comparison often framed as "software cost vs. Excel (free)" misses the point
 
 ## How SimpleScheduleAI Helps?
 
-SimpleScheduleAI is not a software platform you configure yourself, it's an AI-native nurse scheduling service where our AI builds the schedule, our scheduling team checks it, and your nurse manager approves the final schedule. That distinction matters for critical access hospitals that don't have an IT department, a workforce management specialist, or time to implement new software.
+SimpleScheduleAI's main offer is an AI-native nurse scheduling service you do not configure yourself: our AI builds the schedule, our scheduling team checks it, and your nurse manager approves the final schedule. That distinction matters for critical access hospitals that don't have an IT department, a workforce management specialist, or time to implement new software. SimpleScheduleAI also sells self-serve [scheduling software](/product) for hospitals that want to run scheduling themselves, with a guided setup session.
 
 Our AI builds the weekly schedule and our scheduling team checks it, handling the initial setup, callout coverage logic, and compliance checks. The nurse manager stays in the loop at every approval point without carrying the 8-12 hour weekly burden. We also flag projected overtime against the 40-hour weekly FLSA threshold before the schedule posts. See the AI build a schedule and rank callout replacements in the [live simulator](/simulator).
 

@@ -166,7 +166,7 @@ SimpleScheduleAI is an AI-native nurse scheduling service: the AI builds the sch
 
 When a nurse calls out, the service produces a replacement shortlist ranked by skill match, competency for the unit, charge coverage, and overtime risk, with straight-time nurses first. A person at the hospital still places the call and confirms the replacement, because the on-call charge nurse knows context the data does not. Every schedule change is logged with a timestamp.
 
-One honest limitation: this is an operated service for Texas Critical Access Hospitals of 25 beds and under. If your facility has a dedicated scheduling staff and wants to run the tool in-house, a self-serve generator fits that workflow better than we do. For how the drafts get built underneath, see [AI nurse scheduling](/ai-nurse-scheduling), and for the end-to-end walkthrough see [how it works](/how-it-works).
+One honest limitation: the service runs the schedule for you, and its focus is Texas Critical Access Hospitals of 25 beds and under. If your facility has a dedicated scheduling staff and wants to run the tool in-house, the service is not the fit, but our self-serve [scheduling software](/product) is. For how the drafts get built underneath, see [AI nurse scheduling](/ai-nurse-scheduling), and for the end-to-end walkthrough see [how it works](/how-it-works).
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>

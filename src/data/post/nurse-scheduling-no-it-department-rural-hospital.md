@@ -7,8 +7,8 @@ title: 'Nurse Scheduling at a Rural Hospital With No IT Department: 6 Models'
 excerpt: >
   Rural hospitals without an IT department still build a nurse schedule every cycle.
   This guide walks through the six models actually used at Critical Access Hospitals,
-  the hidden cost of each, and where SimpleScheduleAI fits as a Texas-only managed
-  service that requires no software installation.
+  the hidden cost of each, and where SimpleScheduleAI fits as a Texas-focused
+  scheduling service that requires no software installation.
 image: https://images.unsplash.com/photo-1670191247079-f9713ae06dcf?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
 category: Healthcare Operations
 postType: mofu
@@ -99,16 +99,16 @@ The hidden cost depends on the vendor. Most managed offerings do not include a n
 
 ## How SimpleScheduleAI Fits This Model
 
-SimpleScheduleAI is available to Critical Access Hospitals in Texas only, so the managed-service detail below describes one state and one licensing context.
+SimpleScheduleAI's focus is Texas Critical Access Hospitals, so the service detail below describes one state and one licensing context. Hospitals in other states can talk to us too, but their state's own staffing laws are not built into the rule checks.
 
 The service takes an [Excel roster upload](/how-it-works) rather than requiring the nurse manager to encode every rule in a portal. Onboarding is 3 to 5 business days from upload and the first approved draft arrives inside two weeks: our AI builds the draft, our scheduling team checks it, and the nurse manager approves it. The scheduler tracks each nurse's running hours against the 40-hour weekly FLSA overtime threshold and references [FLSA Fact Sheet #54](https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime) [3] for the healthcare-specific framework. [Try the scheduling demo](/simulator). Every draft, swap, and callout replacement is logged into a change log by default, ready when a [CMS surveyor reviews staffing schedules](https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_w_cah.pdf) [1]. That logging makes the surveyor-ready record a byproduct of the workflow rather than a Saturday reconstruction. The service is built for Texas HHSC hospital licensing context [4], not for hospitals in states with different staffing-ratio statutes. For the underlying engine, see our [AI nurse scheduling](/ai-nurse-scheduling) overview, and for the CAH-specific framing, the [nurse scheduling software](/nurse-scheduling-software) and [Critical Access Hospital scheduling](/critical-access-hospital-scheduling) hubs.
 
-One honest limitation: SimpleScheduleAI is not the right fit for hospitals outside Texas, for facilities above 50 beds with their own dedicated HR scheduling team, or for nurse managers who specifically want their staff to self-schedule directly in a portal without manager review. For the self-scheduling tradeoff specifically, see [self-scheduling problems at a Critical Access Hospital](/blog/self-scheduling-problems-critical-access-hospital). For the broader CAH staffing software landscape, see [hospital staff scheduling software for Critical Access](/blog/hospital-staff-scheduling-software-critical-access).
+One honest limitation: the service is not the right fit for facilities above 50 beds with their own dedicated HR scheduling team. Neither SimpleScheduleAI offer suits nurse managers who want their staff to self-schedule directly in a portal without manager review. A hospital that wants to run scheduling itself is not a fit for the service, but our self-serve [scheduling software](/product) is. Its nurses use a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability, and the manager approves every request. For the self-scheduling tradeoff specifically, see [self-scheduling problems at a Critical Access Hospital](/blog/self-scheduling-problems-critical-access-hospital). For the broader CAH staffing software landscape, see [hospital staff scheduling software for Critical Access](/blog/hospital-staff-scheduling-software-critical-access).
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
   <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">
-    Five of the six models above are already in use at small rural hospitals without an IT department, and the nurse manager makes each one work through extra hours, not through tool quality. The honest question for an administrator is not which tool is best, it is which model lets the nurse manager spend Saturday on her family instead of rebuilding the cycle. A managed service is the only model where the build work itself leaves the hospital. The Texas boundary on SimpleScheduleAI is a real constraint, not a marketing line, and any rural hospital outside Texas should evaluate the other five mechanisms against the same Saturday test.
+    Five of the six models above are already in use at small rural hospitals without an IT department, and the nurse manager makes each one work through extra hours, not through tool quality. The honest question for an administrator is not which tool is best, it is which model lets the nurse manager spend Saturday on her family instead of rebuilding the cycle. A managed service is the only model where the build work itself leaves the hospital. SimpleScheduleAI's Texas focus is real, not a marketing line. A rural hospital outside Texas can still talk to us. Its state's own staffing laws are not built into our rule checks, so it should also weigh the other five models against the same Saturday test.
   </p>
 </div>
 
@@ -122,7 +122,7 @@ One honest limitation: SimpleScheduleAI is not the right fit for hospitals outsi
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">Flat monthly pricing. No per-nurse fees. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
+  <p class="text-muted text-sm mb-6">Flat monthly pricing for the service, with no per-nurse fees. No IT setup. Our AI builds the schedule, our scheduling team checks it, you approve it.</p>
   <a href="/how-it-works" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See how it works →</a>
   <p class="text-muted text-xs mt-4">Prefer to talk first? <a href="https://cal.com/gautham-8bdvdx/30min" class="underline">Book a call with our team</a>.</p>
 </div>
@@ -155,9 +155,9 @@ Scheduling software is a tool the nurse manager logs into and configures herself
 
 Every draft, every swap, and every callout replacement is logged automatically into an audit trail keyed to the worked schedule. When a CMS surveyor reviews staffing schedules, the trail is exportable as a cycle-level document. The record is a byproduct of the workflow rather than a separate report the nurse manager has to assemble before the survey window.
 
-**Q: Does SimpleScheduleAI work outside Texas?**
+**Q: Does SimpleScheduleAI work for hospitals in other states?**
 
-Not currently. The service is calibrated to Texas hospital licensing context, the Texas FLSA framework for healthcare overtime, and the operational profile of a Texas Critical Access Hospital. Hospitals in other states are welcome to read the operational content on the blog, but the service is Texas-only at this stage.
+Yes. Hospitals in other states are welcome, though Texas Critical Access Hospitals are our focus. The service is calibrated to Texas hospital licensing context, the FLSA framework for healthcare overtime, and the operational profile of a Texas Critical Access Hospital. Another state's own staffing laws are not built into the rule checks, so a hospital outside Texas keeps checking those rules itself.
 
 **Q: How long does a managed scheduling service take to go live at a 25-bed CAH?**
 

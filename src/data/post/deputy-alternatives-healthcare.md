@@ -103,11 +103,18 @@ SimpleScheduleAI is built for hospital nurse scheduling. Aladtec is a public saf
         <td class="py-3 text-slate-600 dark:text-slate-400">$5 to $9 per user</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
-        <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI</td>
+        <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI service</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Texas hospitals of 25 beds or fewer</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">New service; no public reviews yet</td>
         <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Checked on every draft: 14 safety rules</td>
         <td class="py-3 text-slate-600 dark:text-slate-400">$1,000 to $1,500 flat</td>
+      </tr>
+      <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
+        <td class="py-3 pr-4 font-semibold text-primary">SimpleScheduleAI software</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Hospitals that want to run scheduling themselves</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">New software; no public reviews yet</td>
+        <td class="py-3 pr-4 text-slate-600 dark:text-slate-400">Checked on every draft: 14 safety rules</td>
+        <td class="py-3 text-slate-600 dark:text-slate-400">$10 per user</td>
       </tr>
       <tr class="border-b border-slate-100 dark:border-slate-800 align-top">
         <td class="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">Aladtec</td>
@@ -179,13 +186,15 @@ The hospital installs nothing. The nurse manager sends the roster in Excel. The 
 - Higher cost than Deputy for a small roster.
 - It does not track credentials or certification expiry dates, and it has no time clock or payroll connection, both of which Deputy offers.
 - It applies the 40-hour weekly FLSA threshold only, and does not support the 8-and-80 overtime method.
-- The service covers Texas only, and it does not schedule physicians.
+- The service focuses on Texas Critical Access Hospitals, though hospitals in other states are welcome, and it does not schedule physicians.
 
 **Verdict:** The strongest Deputy alternative for a Texas hospital whose nursing rules are being checked by hand. The extra cost pays for the rule checks and the scheduling work, which Deputy leaves to the nurse manager.
 
 **Ratings:** New service; no public reviews yet.
 
-**Cost:** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+**Cost (service):** Flat monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse or setup fees.
+
+**SimpleScheduleAI software:** A hospital that wants to run scheduling itself can buy the same AI engine as [self-serve software](/product). The software costs $10 per user per month or $100 per user per year, every nurse on the active roster counts as a user, and managers are free. A guided setup takes about 4 weeks, then the nurse manager runs the weekly cycle. Nurses get a portal in their phone's browser for their schedule, leave and swap requests, and per diem availability, and the manager approves each request.
 
 ## 2. [Aladtec](https://www.aladtec.com)
 
@@ -356,7 +365,7 @@ SimpleScheduleAI is purpose-built for clinical nurse scheduling, and Deputy is a
       <tr class="border-b-2 border-slate-200 dark:border-slate-700">
         <th class="text-left py-3 pr-4 font-semibold text-slate-700 dark:text-slate-300" style="width:40%">Feature</th>
         <th class="text-left py-3 pr-4 font-semibold text-slate-700 dark:text-slate-300" style="width:30%">Deputy</th>
-        <th class="text-left py-3 font-semibold text-primary" style="width:30%">SimpleScheduleAI</th>
+        <th class="text-left py-3 font-semibold text-primary" style="width:30%">SimpleScheduleAI service</th>
       </tr>
     </thead>
     <tbody>
@@ -456,7 +465,7 @@ Partly. Deputy's healthcare setup guide documents training tags that "identify t
 
 **What is the cost difference between Deputy and healthcare scheduling software?**
 
-For 20 users, Deputy's published plans cost $100 to $180 a month ($5 to $9 per user), with a $30 monthly minimum. Aladtec's price is not published; TCP quotes on request. [NurseGrid](/blog/nursegrid-alternatives) Manager publishes $5 per staff member per month. SmartLinx does not publish pricing. SimpleScheduleAI uses flat monthly pricing, $1,000 for up to 20 nurses and $1,500 for 21 to 40. Set the difference against the hours your nurse manager spends checking the schedule by hand.
+For 20 users, Deputy's published plans cost $100 to $180 a month ($5 to $9 per user), with a $30 monthly minimum. Aladtec's price is not published; TCP quotes on request. [NurseGrid](/blog/nursegrid-alternatives) Manager publishes $5 per staff member per month. SmartLinx does not publish pricing. SimpleScheduleAI's service uses flat monthly pricing, $1,000 for up to 20 nurses and $1,500 for 21 to 40. SimpleScheduleAI's self-serve software is $10 per user per month, which is $200 a month for 20 nurses. Set the difference against the hours your nurse manager spends checking the schedule by hand.
 
 **Does Deputy work for hospital scheduling if I configure it correctly?**
 

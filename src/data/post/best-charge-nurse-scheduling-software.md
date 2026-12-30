@@ -119,10 +119,16 @@ The table below reports what each vendor documents on its own website, checked i
     </thead>
     <tbody>
       <tr>
-        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">SimpleScheduleAI</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">SimpleScheduleAI service</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Texas hospitals of 25 beds or fewer</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Charge qualification is one of 14 safety rules every draft is checked against; a charge gap needs a stated reason before it posts</td>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Ranked, with charge qualification weighted in; says so plainly when nobody available qualifies, rather than offering an invalid name</td>
+      </tr>
+      <tr>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">SimpleScheduleAI software</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">Hospitals that want to run scheduling themselves</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The same charge rule as the service</td>
+        <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">The same ranked list; your manager works it</td>
       </tr>
       <tr>
         <td class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 font-medium">NurseGrid Manager</td>
@@ -193,11 +199,13 @@ SimpleScheduleAI is AI-native [nurse scheduling software](/nurse-scheduling-soft
 
 - Charge competency stays with the hospital. SimpleScheduleAI reads who is cleared from the roster and schedules accordingly, but it holds no training records, sign-off dates, or expiry dates, so the clinical judgment about who is ready remains where it belongs.
 - Spreading charge across shifts is not the same as counting it over time. Weekend distribution carries across cycles and holidays are balanced against the team average, but nobody's running charge total is tracked, so comparing charge hours per nurse is still a manual review. The checklist below has the count.
-- The service covers Texas only, and it does not schedule physicians. A hospital scheduling both in one system will want a different tool.
+- The service focuses on Texas Critical Access Hospitals, though hospitals in other states are welcome, and it does not schedule physicians. A hospital scheduling both in one system will want a different tool.
 
-**Verdict:** The strongest option if charge coverage is the thing that keeps failing and you do not have someone to own scheduling rules full time. Weaker if you need physician scheduling in the same system, or if you are outside Texas.
+**Verdict:** The strongest option if charge coverage is the thing that keeps failing and you do not have someone to own scheduling rules full time. Weaker if you need physician scheduling in the same system. Hospitals outside Texas are welcome, but their state's own staffing laws are not built into the rule checks.
 
-**Cost:** $1,000 a month for up to 20 nurses, $1,500 for 21 to 40. One price per hospital, not per nurse.
+**Cost (service):** $1,000 a month for up to 20 nurses, $1,500 for 21 to 40. One price per hospital, not per nurse.
+
+**SimpleScheduleAI software:** The same engine and rules, sold as [self-serve software](/product) for a hospital that runs scheduling itself. It costs $10 per user per month or $100 per user per year; nurses on the active roster count as users, and managers are free. Setup takes about 4 weeks with a guided session. Nurses get a phone-browser portal for requests, and the manager approves each one.
 
 ## 2. NurseGrid Manager
 

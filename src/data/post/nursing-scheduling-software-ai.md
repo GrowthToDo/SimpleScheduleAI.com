@@ -145,15 +145,15 @@ Being honest about AI limitations matters. CAH administrators need accurate expe
 
 SimpleScheduleAI uses AI to generate, each cycle, a Fairness Optimized schedule and, when it saves money without losing coverage, a Cost Optimized one for Texas Critical Access Hospitals. The drafts account for the 40-hour weekly FLSA overtime threshold, unit competency and charge qualification, per-diem availability, and fairness distribution metrics. If the terms feel interchangeable, our explainer on [nurse rostering versus scheduling software](/blog/nurse-rostering-vs-scheduling-software) sorts out where building the roster ends and producing the weekly schedule begins.
 
-Critically, SimpleScheduleAI is an AI-native nurse scheduling service, not a self-serve AI tool. A scheduling specialist handles the initial configuration and any later rule changes; the nurse manager does not interact with the AI directly. The output is human-readable draft schedules delivered for review, not an AI interface the manager has to learn.
+Critically, the SimpleScheduleAI service is not a self-serve AI tool. A scheduling specialist handles the initial configuration and any later rule changes; the nurse manager does not interact with the AI directly. The output is human-readable draft schedules delivered for review, not an AI interface the manager has to learn. SimpleScheduleAI also sells self-serve [scheduling software](/product) for hospitals that want to run scheduling themselves, with a guided setup session.
 
 When a nurse calls out, the AI ranking system produces a replacement list within seconds. The nurse manager reviews the top-ranked candidates and makes the contact. The decision remains human; the research is automated. See the AI build the schedule and rank a callout shortlist live in the [interactive simulator](/simulator).
 
 One honest limitation: the scheduling engine does not learn your facility on its own. It follows the rules set up with you at onboarding, so the first few cycles can surface a rule that needs adjusting, and our scheduling team makes that change. We say this upfront rather than after you have signed on.
 
-Pricing is flat by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. See [how it works](/how-it-works) for the full build-and-approve flow.
+The service's pricing is flat by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40 nurses. No per-nurse fees, no setup fees. See [how it works](/how-it-works) for the full build-and-approve flow.
 
-This is not the right fit for every hospital. If your CAH already has a scheduling coordinator with software that works, or you are over 25 beds or outside Texas, an enterprise platform is the better path. We will tell you that on the first call.
+The service is not the right fit for every hospital. If your CAH already has a scheduling coordinator with software that works, or you are over 25 beds, an enterprise platform is a better path than the service. We will tell you that on the first call. Our focus is Texas Critical Access Hospitals. Hospitals in other states can talk to us too; their state's own staffing laws are not built into the rule checks.
 
 <div class="not-prose my-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 dark:border-amber-400 px-6 py-5">
   <p class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300 mb-2">Our Take</p>
@@ -172,7 +172,7 @@ This is not the right fit for every hospital. If your CAH already has a scheduli
 
 <div class="not-prose my-12 rounded-xl bg-primary/5 border border-primary/20 px-8 py-10 text-center">
   <p class="text-lg font-semibold text-default mb-2">Running a Critical Access Hospital in Texas?</p>
-  <p class="text-muted text-sm mb-6">AI builds your schedule. Your nurse manager reviews and approves it. Flat monthly pricing, no IT setup.</p>
+  <p class="text-muted text-sm mb-6">AI builds your schedule. Your nurse manager reviews and approves it. Flat monthly pricing for the service, no IT setup.</p>
   <a href="/pricing" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200">See pricing →</a>
   <p class="mt-4 mb-0 text-sm"><a href="https://cal.com/gautham-8bdvdx/30min" class="text-primary underline">Book a call with our team →</a></p>
 </div>

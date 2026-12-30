@@ -179,7 +179,7 @@ Comments are due by January 11, 2027. The Federal Register published the rule on
 5. CMS Transmittal 247, State Operations Manual Appendix W, tag C-0896, September 18, 2026. [cms.gov](https://www.cms.gov/files/document/r247soma.pdf)
 6. Regulations.gov comment docket for the proposed rule, docket CMS-2026-3631. [regulations.gov](https://www.regulations.gov/docket/CMS-2026-3631)
 
-A note on who wrote this. We build [nurse scheduling software](/nurse-scheduling-software) for critical access hospitals in Texas, and we are not the right fit for a hospital outside Texas or above 25 beds. Nothing we sell makes a hospital compliant with this rule, and we are not going to pretend otherwise: protocols, training and comments to CMS are the hospital's work. If you want to know what we actually do, start with [how it works](/how-it-works), or read our background pages on [critical access hospital scheduling](/critical-access-hospital-scheduling) and [AI nurse scheduling](/ai-nurse-scheduling).
+A note on who wrote this. We build [nurse scheduling software](/nurse-scheduling-software) with a focus on critical access hospitals in Texas. Hospitals outside Texas are welcome, and our scheduling service is built for hospitals of 25 beds or fewer. Nothing we sell makes a hospital compliant with this rule, and we are not going to pretend otherwise: protocols, training and comments to CMS are the hospital's work. If you want to know what we actually do, start with [how it works](/how-it-works), or read our background pages on [critical access hospital scheduling](/critical-access-hospital-scheduling) and [AI nurse scheduling](/ai-nurse-scheduling).
 
 ---
 
