@@ -191,7 +191,18 @@ These repeatedly slip past agent passes. Check each explicitly.
 - [ ] **Pricing line is consistent** — canonical wording (matches live /pricing): `**Cost:** Flat
       monthly price by roster size: $1,000/month for up to 20 nurses, $1,500/month for 21 to 40
       nurses. No per-nurse fees, no setup fees.` Table short form: `$1,000 to $1,500/mo flat`.
-      Never "Contact for current rates" or "starts at $X".
+      Never "Contact for current rates" or "starts at $X". Where the software is named (a buyer
+      guide's "SimpleScheduleAI software" row, or a labelled software line), its price line is the
+      facts dossier's software line: `**Cost:** $10 per user per month, or $100 per user per year.
+      Every nurse on the active roster is a user, per diem included. Managers are free. No setup
+      fees.` Table short form: `$10 per user per month`. Never "no per-nurse fees" next to a
+      per-user price.
+- [ ] **One main offer, plus one labelled line (founder 2026-12-30)**: name the post's main offer
+      (the service unless it is about the app). Every claim and price uses that offer's wording
+      (`docs/seo/positioning-registry.md`). The other offer appears only as the registry
+      `cross-offer` line or a labelled comparison row, and never borrows the main offer's benefits
+      or price. The 40-nurse cap is stated only with "service"; Texas reads as our focus, never
+      "not a fit outside Texas".
 - [ ] **8-and-80 nuance on flagged lines**: the gate blocks SSAI-attributed 8-and-80 claims;
       educational descriptions, "ask the vendor" questions, and competitor lines stay untouched.
       When 8-and-80 ships, the rule reverses (see commit eeefa9f for the softening pattern).

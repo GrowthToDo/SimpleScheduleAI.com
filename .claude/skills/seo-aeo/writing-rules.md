@@ -1,7 +1,9 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
      Content is VERBATIM from the original; the router skill says when to load this file.
      Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
-     the authority, this file explains the intent. -->
+     the authority, this file explains the intent.
+     Edited 2026-12-30 (two-offer model): the self-label rule and the schema checklist
+     line are not verbatim; each says so. -->
 
 # Writing rules (on-page copy, do/don't, hard-won defect rules)
 
@@ -164,7 +166,7 @@ These shipped on a live post once and are now prevented. Some are gated by `chec
 - **Each section earns its place (no concept-level repetition).** State a definition, a test, or an exemption ONCE in the body. Key Takeaways, FAQ, "Our Take", and "What to Do This Week" are the only places a core point may recap. If section after section re-derives the same idea, you are padding — cut it (this also keeps the post in its post-type word range). This extends the "no phrase repeated 3+ times" rule to whole concepts.
 - **Tight excerpt (gated).** 1-3 short sentences, none over 40 words (`check-blog` WARNs past 40). It is a distinct hook, not a restatement of the intro or a KT bullet.
 - **Image must topic-match (eyeball, not just pool-membership).** A laptop/phone/app-screen image on a compliance, regulatory, or clinical-topic post reads as off-topic even though it is a valid unused pool image. Match the pool entry's `topics` to the post subject; prefer institutional/facility/paperwork imagery for compliance posts.
-- **Never self-label "managed service" (gated).** SSAI's self-label is "AI-native nurse scheduling service" (or "nurse scheduling software we build and operate, delivered as a service"). "SimpleScheduleAI is a managed service" trips `check-blog`. Category/comparison/title use ("managed service vs software") is fine.
+- **Never self-label "managed service" (gated).** SSAI's self-labels are "AI-native nurse scheduling service" for the service (or "nurse scheduling software we build and operate, delivered as a service") and "AI-native nurse scheduling software" for the app at /product (two offers since 2026-12-30). "SimpleScheduleAI is a managed service" trips `check-blog`. Category/comparison/title use ("managed service vs software") is fine.
 - **Every external source link must resolve (network gate).** Government URLs move silently (a CMS PDF on `/files/document/...` becomes `/downloads/...`). Run `npm run check-links <PATH>` before publish; the offline gate cannot see a dead citation.
 
 ### 3.6 Worked examples, excerpts and example links (added 2026-12-21, founder's live review)
@@ -333,7 +335,7 @@ reader is not a searcher-watcher, they ARE the searcher.
 [ ] Primary keyword in first 100 words
 [ ] All H2/H3 headings phrased as questions with 40–70 word capsule answers
 [ ] FAQ section with FAQPage schema (product/landing pages)
-[ ] Appropriate JSON-LD schema (BlogPosting for blogs, SoftwareApplication for product)
+[ ] Appropriate JSON-LD schema (BlogPosting for blogs; SoftwareApplication on /product only; Service on /pricing; edited 2026-12-30)
 [ ] BreadcrumbList schema (all inner pages)
 [ ] Author byline with credentials (blog posts — NOT "SimpleScheduleAI Team")
 [ ] All stats and claims hyperlink to primary source

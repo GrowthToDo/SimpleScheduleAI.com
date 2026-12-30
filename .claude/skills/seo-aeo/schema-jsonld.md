@@ -1,7 +1,9 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
      Content is VERBATIM from the original; the router skill says when to load this file.
      Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
-     the authority, this file explains the intent. -->
+     the authority, this file explains the intent.
+     Edited 2026-12-30 (two-offer model): 5.1 and 5.2 rewritten and 5.2b added; not
+     verbatim. -->
 
 # Structured data (JSON-LD schema patterns)
 
@@ -14,14 +16,33 @@ Validate at: https://search.google.com/test/rich-results
 
 ### 5.1 Organization Schema (Global — every page)
 
+Brand-level (2026-12-30): the description names the company and both offers, and
+`makesOffer` points at each offer's own markup. One Organization only; no invented
+ratings. Add a listing to `sameAs` only after that listing is fixed.
+
 ```json
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://simplescheduleai.com/#organization",
   "name": "SimpleScheduleAI",
   "url": "https://simplescheduleai.com",
   "logo": "https://simplescheduleai.com/images/logo.png",
-  "description": "AI-native nurse scheduling service for critical access hospitals in Texas.",
+  "description": "AI-native nurse scheduling for Texas Critical Access Hospitals, sold two ways: a scheduling service our team runs, or software your own team runs.",
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "SimpleScheduleAI AI-native nurse scheduling service",
+      "itemOffered": { "@id": "https://simplescheduleai.com/pricing#service" },
+      "url": "https://simplescheduleai.com/pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "SimpleScheduleAI AI-native nurse scheduling software",
+      "itemOffered": { "@id": "https://simplescheduleai.com/product#software" },
+      "url": "https://simplescheduleai.com/product"
+    }
+  ],
   "foundingDate": "2024",
   "contactPoint": {
     "@type": "ContactPoint",
@@ -32,30 +53,91 @@ Validate at: https://search.google.com/test/rich-results
 }
 ```
 
-### 5.2 SoftwareApplication Schema (How It Works / Product page)
+### 5.2 SoftwareApplication Schema (/product ONLY)
+
+Since 2026-12-30 only /product carries a SoftwareApplication. No other page (not
+/how-it-works, not the /nurse-scheduling-software buyer's guide) may carry one, or the
+site shows two software records named SimpleScheduleAI at two prices. Two offers,
+monthly and annual, never a price range. Prices and terms come from the facts dossier.
 
 ```json
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "SimpleScheduleAI",
+  "@id": "https://simplescheduleai.com/product#software",
+  "name": "SimpleScheduleAI Nurse Scheduling Software",
+  "provider": { "@id": "https://simplescheduleai.com/#organization" },
   "applicationCategory": "BusinessApplication",
   "applicationSubCategory": "Healthcare Scheduling Software",
   "operatingSystem": "Web",
-  "url": "https://simplescheduleai.com",
-  "description": "AI-powered nurse scheduling software for critical access hospitals.",
+  "url": "https://simplescheduleai.com/product",
+  "description": "AI-native nurse scheduling software that a hospital's own team runs.",
   "audience": {
     "@type": "Audience",
     "audienceType": "Nurse Managers, Directors of Nursing, CAH Administrators"
   },
   "featureList": [
     "AI-generated nurse schedules",
-    "Three draft options: balanced, fairness-optimized, cost-optimized",
-    "Real-time callout replacement shortlist",
+    "23 automated rule checks: 14 safety, 9 fairness",
+    "Ranked callout replacement shortlist",
     "Excel roster upload",
-    "Texas overtime compliance tracking",
-    "Audit trail logging"
+    "40-hour weekly FLSA overtime threshold tracking",
+    "Change log of schedule changes"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Monthly plan",
+      "price": "10",
+      "priceCurrency": "USD",
+      "description": "Every nurse on the active roster is a user; managers are free.",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "10",
+        "priceCurrency": "USD",
+        "unitText": "per user per month"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Annual plan",
+      "price": "100",
+      "priceCurrency": "USD",
+      "description": "Every nurse on the active roster is a user; managers are free.",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "100",
+        "priceCurrency": "USD",
+        "unitText": "per user per year"
+      }
+    }
   ]
+}
+```
+
+### 5.2b Service Schema (/pricing)
+
+The service keeps a Service record on /pricing (never a SoftwareApplication). Flat
+price per hospital by roster size; never "per nurse". No `areaServed: Texas`: Texas is our
+focus, not a limit (founder, 2026-12-30).
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://simplescheduleai.com/pricing#service",
+  "name": "SimpleScheduleAI AI-Native Nurse Scheduling Service",
+  "description": "AI-native nurse scheduling service for Texas Critical Access Hospitals. Flat monthly price per hospital by roster size.",
+  "provider": { "@id": "https://simplescheduleai.com/#organization" },
+  "serviceType": "Nurse Scheduling",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "1000",
+    "highPrice": "1500",
+    "offerCount": "2",
+    "description": "Flat monthly price per hospital, by roster size"
+  }
 }
 ```
 

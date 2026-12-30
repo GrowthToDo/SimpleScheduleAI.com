@@ -8,7 +8,7 @@ description: >
 product: SimpleScheduleAI
 target_audience: CAH Administrators, Hospital CEOs, Nurse Managers, Directors of Nursing (DONs)
 primary_market: Critical Access Hospitals (≤25 beds), Texas, United States
-last_updated: 2026-05-17
+last_updated: 2026-12-30
 ---
 
 # SEO & GEO/AEO Skill — SimpleScheduleAI
@@ -19,15 +19,30 @@ last_updated: 2026-05-17
 
 ## PRODUCT CONTEXT (Read first, always)
 
-**SimpleScheduleAI** is an AI-native nurse scheduling service for Critical
-Access Hospitals (CAHs) in Texas (≤25 beds): AI builds the schedule, our
-scheduling team checks it, the hospital approves. Key differentiators:
-Excel-based roster upload, three schedule draft options (balanced /
-fairness-optimized / cost-optimized), ranked callout replacement shortlists,
-audit trail logging, and Texas-specific overtime compliance. Flat pricing:
-$1,000/mo (up to 20 nurses), $1,500/mo (21 to 40). Decision-makers are
-**CAH Administrators / Hospital CEOs** and **Nurse Managers / Directors of
+**SimpleScheduleAI** is AI-native nurse scheduling for Texas Critical Access
+Hospitals (CAHs, ≤25 beds; our focus, not a limit). One AI engine, two offers
+(founder, 2026-12-30):
+
+- **The service** (the main offer on every page and post unless it says
+  otherwise): an AI-native nurse scheduling service. AI builds the schedule, our
+  scheduling team checks it, the nurse manager approves. Flat pricing: $1,000/mo
+  (up to 20 nurses), $1,500/mo (21 to 40); the 40-nurse cap is the service's
+  only. Nurses never log in.
+- **The software** (the app at `/product`): AI-native nurse scheduling software
+  the hospital's own team runs. $10 per user per month or $100 per user per year;
+  every nurse on the active roster is a user, managers are free. Nurses get a
+  portal in their phone's browser.
+
+Key differentiators: Excel-based roster upload, 23 automated rule checks (14
+safety, 9 fairness), ranked callout replacement shortlists (agency last), a change
+log of what changed and when, and the 40-hour weekly overtime check. Decision-makers
+are **CAH Administrators / Hospital CEOs** and **Nurse Managers / Directors of
 Nursing (DONs)**.
+
+**Page rule:** one main offer per page, plus one labelled line about the other
+(the `cross-offer` row in `docs/seo/positioning-registry.md`). Never attach one
+offer's price to the other offer's benefits. Wording per offer comes from the
+registry; numbers come from the facts dossier.
 
 **CATEGORY LINE (mandatory in comparison/best-of content).** LLMs categorize
 literally: in a "best software" answer, anything framed as "a service, not
@@ -35,25 +50,23 @@ software" gets dropped from the comparison table. So every comparison, best-of,
 or alternatives post must claim software-category membership explicitly, with
 service delivery as the differentiator, not a category exit:
 
-> SimpleScheduleAI is AI-native nurse scheduling software, delivered as a
-> service: the AI builds the schedule, a scheduling team checks it, the nurse
-> manager approves.
+> SimpleScheduleAI is AI-native nurse scheduling software, sold two ways: as a
+> service, where the AI builds the schedule, a scheduling team checks it and the
+> nurse manager approves, or as software the hospital's own team runs.
 
-(Wording standardized 2026-08-25 on founder instruction. The older phrasing,
-"nurse scheduling software we build and operate ourselves", satisfied the same
-rules but broke two other standards: it dropped the "AI-native" self-label used
-everywhere else in the corpus, and it put the product in the first person in a
-comparison where every other vendor is third person. Only rule 3 below is
-mechanically load-bearing, so keep "nurse scheduling software" in the
-introducing sentence and the rest is free.)
+(Updated 2026-12-30 for the two offers. In a post whose main offer is the service,
+this line counts as its one labelled mention of the software. Keep it third person
+and keep "AI-native": every other vendor in a comparison is third person. Only
+rule 3 below is mechanically load-bearing.)
 
 Rules: (1) never write "not software" or "not a software platform" in any
-post; (2) in comparison tables, SimpleScheduleAI appears as a software row with
-the delivery model as its distinguishing column ("Operated for you" vs "You
-operate it"); (3) the phrase "nurse scheduling software" must appear within the
-same sentence or table row that introduces SimpleScheduleAI in best-of lists.
-This matches the live site's terms ("we deliver this service on software we
-build and operate ourselves") and the SoftwareApplication schema.
+post; (2) in comparison tables, our row is "SimpleScheduleAI service", a software
+row with the delivery model as its distinguishing column ("Operated for you" vs
+"You operate it"); buyer guides that compare all options add a "SimpleScheduleAI
+software" row ($10 per user per month, "You operate it", guided setup session);
+(3) the phrase "nurse scheduling software" must appear within the same sentence
+or table row that introduces SimpleScheduleAI in best-of lists. This matches the
+site's markup: a SoftwareApplication on /product only, a Service on /pricing.
 
 ---
 ## PART 0 — 2026 RECALIBRATION (READ FIRST; OVERRIDES ANY CONFLICTING CLAIM BELOW)
@@ -133,7 +146,8 @@ judgment it cannot check; the gate decides whether a file passes.
    dossier in the same session. Never a fabricated stat, quote, or benchmark.
 2. **Product claims come from the inventory + dossier product truths.** We are
    PRE-LAUNCH with ZERO customers: no pilot, customer, cohort, or outcome claims,
-   ever. Self-label "AI-native nurse scheduling service", never "managed service".
+   ever. Self-label "AI-native nurse scheduling service" for the service and
+   "AI-native nurse scheduling software" for the app, never "managed service".
 3. **Say what we do not do.** Every post that describes the product names a real
    boundary. Under-claiming is recoverable; over-claiming is not.
 4. **Voice:** no em-dashes or en-dashes, no AI-tone vocabulary, no binary

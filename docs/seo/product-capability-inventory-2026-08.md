@@ -36,16 +36,21 @@
 The repo is one codebase serving two commercial modes. **A capability existing in
 code does not make it claimable in service copy.** Classify before you write.
 
-- **SERVICE mode** (what we sell today, flat $1,000 to $1,500/month): the AI
+- **SERVICE mode** (the AI-native nurse scheduling service, flat $1,000 to $1,500/month): the AI
   builds the schedule, our scheduling team checks it, the hospital's nurse
   manager approves. The hospital's NURSES never touch software. Anything whose
   value depends on a nurse logging in does not exist for a service customer.
-- **PRODUCT mode** (the unlisted `/product` page, $10/user/month): the hospital
-  operates the software itself and nurses do log in.
+- **PRODUCT mode** (the app at `/product`, the AI-native nurse scheduling software,
+  $10 per user per month or $100 per user per year): the hospital operates the
+  software itself and nurses log in to a portal in their phone's browser. Since
+  2026-12-30 both offers are sold side by side (founder); nurse logins for a real
+  hospital (app item 103) are treated as done for launch planning by founder
+  decision, not by a code check. Re-verify in the app repo before the first paying
+  app customer.
 
 | Area | Mode | How to claim it |
 | --- | --- | --- |
-| Scheduling engine: three drafts, hard constraints, boundary-aware rest and weekend carryover, seeded runs (not rebuildable, see 2026-12-14 note), understaffed-with-reasons | BOTH | Service copy claims the OUTPUT ("the schedule you approve already respects..."), not the console |
+| Scheduling engine: a Fairness Optimized draft plus a Cost Optimized one when it qualifies (since app 1.28.0; the old "three drafts" is stale), hard constraints, boundary-aware rest and weekend carryover, seeded runs (not rebuildable, see 2026-12-14 note), understaffed-with-reasons | BOTH | Service copy claims the OUTPUT ("the schedule you approve already respects..."), not the console |
 | Callout ranking and coverage requests, charge-gap warning, escalation record | BOTH | Service: "when a nurse calls out you get a ranked shortlist". Do not describe buttons |
 | PRN availability as a HARD constraint in generation | BOTH | Strong service claim: a per-diem nurse is never scheduled on a date they did not offer |
 | Manager records PRN availability on behalf of a nurse; missing-submission flag | BOTH | Service: our team keeps it current from what the hospital tells us. Product: the manager clicks |
@@ -205,7 +210,7 @@ Nurse API access is an explicit ordered allow-list in `src/lib/auth/roles.ts` (`
 | Status | Capability | Evidence |
 | --- | --- | --- |
 | **SHIPPED** | Automated schedule generation across a manager-defined date range and unit, run as a background job with progress percentage and phase text. | `src/lib/engine/scheduler/runner.ts`, `src/app/api/scenarios/generate/route.ts`, `generation_job` table in `src/db/schema.ts` |
-| **SHIPPED** | **Three draft schedule options** produced per run — "Balanced", "Fairness Optimized", "Cost Optimized" — each scored on Coverage / Fairness / Cost / Preference / Skill Mix plus an overall score. Balanced is applied automatically; the manager can apply a different one. | `src/lib/engine/scheduler/runner.ts` (three `db.insert(scenario)` blocks), `src/lib/engine/scheduler/weight-profiles.ts`, `src/app/scenarios/page.tsx` |
+| **SHIPPED (superseded since app 1.28.0, 2026-12-20: Fairness Optimized plus a Cost Optimized option only when it qualifies; no Balanced, never "three drafts" in new copy)** | **Three draft schedule options** produced per run — "Balanced", "Fairness Optimized", "Cost Optimized" — each scored on Coverage / Fairness / Cost / Preference / Skill Mix plus an overall score. Balanced is applied automatically; the manager can apply a different one. | `src/lib/engine/scheduler/runner.ts` (three `db.insert(scenario)` blocks), `src/lib/engine/scheduler/weight-profiles.ts`, `src/app/scenarios/page.tsx` |
 | **SHIPPED** | Generation is **deterministic given the same inputs**: a base seed is generated per job and written to the audit log. **Corrected 2026-12-14:** only the seed, counts and scores are logged, not the inputs; the seed is fed back in only by tests; regenerating deletes earlier scenarios (`runner.ts:579`). So an old draft CANNOT be rebuilt from the log. Claim only that the latest draft is kept next to the posted version (`scenario.assignmentSnapshot`). | `runner.ts` — `const baseSeed = Date.now() & 0x7fffffff;` … `newState: { …, baseSeed, seed: balancedSeed }` |
 | **SHIPPED** | Understaffed shifts are reported back with **human-readable reasons** per shift rather than silently left blank. | `src/lib/engine/scheduler/greedy.ts` → `collectRejectionReasonsSummary()`; `src/lib/engine/scheduler/eligibility.ts` → `getRejectionReasons()` |
 | **SHIPPED** | Self-check for scheduler bugs: shifts left short *without* a documented hard-rule reason despite available staff are flagged as "SUSPICIOUS" in the audit entry. | `src/lib/engine/scheduler/validate-output.ts`, called from `runner.ts` |

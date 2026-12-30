@@ -354,6 +354,14 @@
     "note": "Near-collision with blog post nurse-scheduling-software-pricing (\"nurse scheduling software pricing\"). Page targets SSAI service pricing intent; post targets category cost-guide intent. Verify no cannibalization."
   },
   {
+    "slug": "product",
+    "type": "page",
+    "url": "/product",
+    "primaryKeyword": "simplescheduleai app",
+    "pillar": "/nurse-scheduling-software",
+    "note": "Added 2026-12-30 (two-offer launch). The app's own page, brand-led title \"SimpleScheduleAI Nurse Scheduling App: $10 per User\". Brand intent, so it does not compete with the non-brand head terms: /nurse-scheduling-software owns \"nurse scheduling software\" (buyer's guide) and /blog/best-nurse-scheduling-app owns \"nurse scheduling app\". \"nurse scheduling app pricing\" was checked first and WARNs on four entries (containment with nurse-scheduling-app; word overlap with /pricing, nurse-scheduling-software-pricing and the login-problems post); keep it as a secondary term on the page, not the primary. \"simplescheduleai app\" passed check-keyword-registry with no collisions on 2026-12-30. Page stays noindex until the founder's go-live switch."
+  },
+  {
     "slug": "qgenda-alternatives",
     "type": "post",
     "url": "/blog/qgenda-alternatives",
