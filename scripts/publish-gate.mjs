@@ -22,6 +22,8 @@ const FIELD_ALIASES = {
   factcheck: 'factCheck',
   'fact-check': 'factCheck',
   'geo-review': 'geoReview',
+  'final-check': 'claudeFinalCheck',
+  'claude-final-check': 'claudeFinalCheck',
   geo: 'geoReview',
   'image-eyeball': 'imageEyeball',
   'founder-approval': 'founderApproval',
@@ -274,6 +276,10 @@ async function main() {
     }
     if (!ACCEPTED[field].includes(value)) {
       console.error(`${field} does not accept "${value}". Accepted: ${ACCEPTED[field].join(', ')}`);
+      process.exit(2);
+    }
+    if (field === 'claudeFinalCheck' && byArg !== 'claude') {
+      console.error('claudeFinalCheck is recorded only by Claude: --set final-check=PASS --by claude');
       process.exit(2);
     }
     const manifest = loadManifest(slug, root, collection);

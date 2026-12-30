@@ -1,0 +1,88 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { loadManifest, setMechanical, setRecorded, manifestStatus, MECHANICAL_FIELDS } from '../lib/manifest.mjs';
+
+// Founder 2026-12-30: "keep the last final check with you". Claude reviews
+// everything Codex produced, last, before the founder approves. These fixtures
+// try to get a post green without that check, with someone else recording it,
+// or with the check done before the other reviews finished.
+
+const H = { mechanicalHash: 'm1', verdictHash: 'v1', imageHash: 'img1' };
+let clock = 0;
+const rec = (m, field, value, by, hash = 'v1', extra = {}) => {
+  setRecorded(m, field, value, by, hash, extra);
+  m.recorded[field].setAt = new Date(Date.UTC(2026, 11, 30, 10, clock++)).toISOString();
+};
+
+function reviewed() {
+  clock = 0;
+  const m = loadManifest('p', fs.mkdtempSync(path.join(os.tmpdir(), 'fc-')));
+  for (const f of MECHANICAL_FIELDS) setMechanical(m, f, 'PASS', 'm1');
+  rec(m, 'founderQuestions', 'ANSWERED', 'founder');
+  rec(m, 'proofread', 'READY', 'reviewer');
+  rec(m, 'factCheck', 'PASS', 'checker');
+  rec(m, 'geoReview', 'PASS', 'codex');
+  rec(m, 'imageEyeball', 'OK', 'founder', 'v1', { imageHash: 'img1' });
+  return m;
+}
+const row = (m, f) => manifestStatus(m, H).rows.find((r) => r.field === f);
+
+test('green only with Claude final check after the reviews and before approval', () => {
+  const m = reviewed();
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(manifestStatus(m, H).green, true);
+});
+
+test('no final check: not green', () => {
+  const m = reviewed();
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(manifestStatus(m, H).green, false);
+  assert.equal(row(m, 'claudeFinalCheck').status, 'MISSING');
+});
+
+test('only Claude can record the final check', () => {
+  const m = reviewed();
+  for (const who of ['codex', 'founder', 'orchestrator', 'unknown', 'Claude-ish'])
+    assert.throws(() => setRecorded(m, 'claudeFinalCheck', 'PASS', who, 'v1'), /only by claude/);
+  // A hand-edited manifest row by someone else still does not count.
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  m.recorded.claudeFinalCheck.setBy = 'codex';
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(manifestStatus(m, H).green, false);
+  assert.match(row(m, 'claudeFinalCheck').why, /claude/);
+});
+
+test('final check done before the GEO review does not count', () => {
+  clock = 0;
+  const m = loadManifest('p', fs.mkdtempSync(path.join(os.tmpdir(), 'fc-')));
+  for (const f of MECHANICAL_FIELDS) setMechanical(m, f, 'PASS', 'm1');
+  rec(m, 'founderQuestions', 'ANSWERED', 'founder');
+  rec(m, 'proofread', 'READY', 'reviewer');
+  rec(m, 'factCheck', 'PASS', 'checker');
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  rec(m, 'geoReview', 'PASS', 'codex');
+  rec(m, 'imageEyeball', 'OK', 'founder', 'v1', { imageHash: 'img1' });
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(manifestStatus(m, H).green, false);
+  assert.match(row(m, 'claudeFinalCheck').why, /before geoReview/);
+});
+
+test('approval before the final check does not count', () => {
+  const m = reviewed();
+  rec(m, 'founderApproval', 'YES', 'founder');
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  assert.equal(manifestStatus(m, H).green, false);
+  assert.match(row(m, 'founderApproval').why, /before claudeFinalCheck/);
+});
+
+test('a text edit after the final check stales it', () => {
+  const m = reviewed();
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude', 'v0-older-text');
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(row(m, 'claudeFinalCheck').fresh, false);
+  assert.equal(manifestStatus(m, H).green, false);
+});

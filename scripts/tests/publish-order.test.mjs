@@ -22,6 +22,7 @@ function readyExceptOrder() {
   setRecorded(m, 'founderQuestions', 'ANSWERED', 'founder', 'v1');
   setRecorded(m, 'proofread', 'READY', 'reviewer', 'v1');
   setRecorded(m, 'factCheck', 'PASS', 'checker', 'v1');
+  for (const f of ['founderQuestions', 'proofread', 'factCheck']) at(m, f, '2026-12-30T09:00:00.000Z');
   return m;
 }
 
@@ -29,9 +30,11 @@ test('the right order is green: GEO review and image check, then approval', () =
   const m = readyExceptOrder();
   setRecorded(m, 'geoReview', 'PASS', 'geo', 'v1');
   setRecorded(m, 'imageEyeball', 'OK', 'founder', 'v1', { imageHash: 'img1' });
+  setRecorded(m, 'claudeFinalCheck', 'PASS', 'claude', 'v1');
   setRecorded(m, 'founderApproval', 'YES', 'founder', 'v1');
   at(m, 'geoReview', '2026-12-30T10:00:00.000Z');
   at(m, 'imageEyeball', '2026-12-30T10:05:00.000Z');
+  at(m, 'claudeFinalCheck', '2026-12-30T10:07:00.000Z');
   at(m, 'founderApproval', '2026-12-30T10:10:00.000Z');
   assert.equal(manifestStatus(m, H).green, true);
 });
@@ -87,6 +90,8 @@ test('re-approving after both checks makes it green again', () => {
   at(m, 'geoReview', '2026-12-30T10:00:00.000Z');
   at(m, 'imageEyeball', '2026-12-30T10:05:00.000Z');
   assert.equal(manifestStatus(m, H).green, false);
+  setRecorded(m, 'claudeFinalCheck', 'PASS', 'claude', 'v1');
+  at(m, 'claudeFinalCheck', '2026-12-30T10:07:00.000Z');
   setRecorded(m, 'founderApproval', 'YES', 'founder', 'v1');
   at(m, 'founderApproval', '2026-12-30T10:10:00.000Z');
   assert.equal(manifestStatus(m, H).green, true);
@@ -156,6 +161,7 @@ test('CLI: swapping the local hero image file after the check turns the gate red
   for (const s of ['founder-questions=ANSWERED', 'proofread=READY', 'factcheck=PASS', 'geo-review=PASS'])
     gate(root, ['subject', '--set', s]);
   gate(root, ['subject', '--set', 'image-eyeball=OK']);
+  gate(root, ['subject', '--set', 'final-check=PASS', '--by', 'claude']);
   const before = gate(root, ['subject', '--set', 'founder-approval=YES']);
   // Mechanical rows may or may not be green in this bare fixture; what matters
   // is the image row: fresh now, stale after the bytes change.

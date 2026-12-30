@@ -40,12 +40,13 @@ Before any live-post edit, check `docs/seo/change-log/` for an active measuremen
 
 ## Blog pipeline (the skill has the detail)
 
-First command of any publish session: `npm run publish-gate <slug> -- --status`. Order: research brief -> draft -> mechanical gate -> inbound links -> proofread -> fact-check (new facts; on live-post edits also every changed claim) -> themes pass -> GEO review on a local build -> founder image check on the local build -> founder approval -> test:scripts -> commit (hook verifies) -> push -> founder live review -> IndexNow/GSC only on his separate go-ahead.
+First command of any publish session: `npm run publish-gate <slug> -- --status`. Order: research brief -> draft -> mechanical gate -> inbound links -> proofread -> fact-check (new facts; on live-post edits also every changed claim) -> themes pass -> GEO review on a local build -> founder image check on the local build -> Claude final check -> founder approval -> test:scripts -> commit (hook verifies) -> push -> founder live review -> IndexNow/GSC only on his separate go-ahead.
 
-The gate enforces the order: approval counts only when recorded after the GEO review and the image check, and a changed text or hero image stales them. The pre-commit hook blocks a draft flip that is not green. A green gate is required, never sufficient. Also run the two checks under "Mandatory release checks outside the manifest" in `docs/seo/pre-publish-checklist.md`.
+The gate enforces the order: Claude's final check counts only after the other reviews and only when Claude records it; approval counts only after the GEO review, the image check and the final check; a changed text or hero image stales them. The pre-commit hook blocks a draft flip that is not green. A green gate is required, never sufficient. Also run the two checks under "Mandatory release checks outside the manifest" in `docs/seo/pre-publish-checklist.md`.
 
 ## Working rules
 
+- Claude does the final check on everything Codex produces (founder 2026-12-30), not only posts: code, scripts, tests, instruction files, skills, docs, listings copy and PandeyG OS logs. Codex finishes its own checks, then reports what it changed, the commands it ran and what it could not verify; the work is not done, committed or pushed until Claude has read the diff itself and re-run the tests. For posts the gate enforces this (`final-check`, recorded only by claude).
 - Checklist items need evidence: scripts for mechanical rules (never re-check a green row by hand), a quoted line or a run lookup for judgment items. If blocked or unsure, ask before skipping.
 - A finding names the check that already ran; otherwise call it a hypothesis and name the test. Every count comes from a command.
 - A wording change is a repo sweep: grep every variant across src/, public/, guidance docs, skills and listings copy, fix every hit in one pass, and add the phrase to `scripts/tests/stale-terms.test.mjs` if it can come back.

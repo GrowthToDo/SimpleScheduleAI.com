@@ -64,6 +64,7 @@ test('--set records verdicts; full green exits 0', () => {
   gate(root, ['subject', '--set', 'factcheck=NOT_REQUIRED']);
   gate(root, ['subject', '--set', 'geo-review=PASS']);
   gate(root, ['subject', '--set', 'image-eyeball=OK']);
+  gate(root, ['subject', '--set', 'final-check=PASS', '--by', 'claude']);
   const r = gate(root, ['subject', '--set', 'founder-approval=YES']);
   assert.equal(r.code, 0);
   assert.match(r.out, /ALL GREEN/);
@@ -101,6 +102,7 @@ test('recorded verdicts survive a draft/date flip: proofread stays FRESH, mechan
   gate(root, ['subject', '--set', 'factcheck=NOT_REQUIRED']);
   gate(root, ['subject', '--set', 'geo-review=PASS']);
   gate(root, ['subject', '--set', 'image-eyeball=OK']);
+  gate(root, ['subject', '--set', 'final-check=PASS', '--by', 'claude']);
   gate(root, ['subject', '--set', 'founder-approval=YES']);
 
   // Flip draft: false -> true and bump publishDate/updateDate — a process
@@ -173,6 +175,9 @@ test('ALL GREEN names the non-blocking rows still open', () => {
   gate(root, ['subject', '--set', 'geo-review=PASS']);
   let r = gate(root, ['subject', '--set', 'image-eyeball=OK']);
   assert.doesNotMatch(r.out, /ALL GREEN/);
+  r = gate(root, ['subject', '--set', 'final-check=PASS', '--by', 'codex']);
+  assert.match(r.out, /recorded only by Claude/);
+  gate(root, ['subject', '--set', 'final-check=PASS', '--by', 'claude']);
   r = gate(root, ['subject', '--set', 'founder-approval=YES']);
   assert.match(r.out, /ALL GREEN/);
   assert.match(r.out, /Still open \(does not block the commit\): indexNow, gscSitemap/);

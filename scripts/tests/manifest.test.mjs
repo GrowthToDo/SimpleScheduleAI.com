@@ -32,6 +32,7 @@ test('status: all green only when every blocking field is fresh PASS', () => {
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', h);
   setRecorded(m, 'geoReview', 'PASS', 'geo', h);
   setRecorded(m, 'imageEyeball', 'OK', 'founder', h);
+  setRecorded(m, 'claudeFinalCheck', 'PASS', 'claude', h);
   setRecorded(m, 'founderApproval', 'YES', 'founder', h);
   assert.equal(manifestStatus(m, h).green, true);
   // content change -> stale -> not green
@@ -55,12 +56,12 @@ test('non-blocking recorded fields do not affect green', () => {
           ? 'READY'
           : f === 'factCheck'
             ? 'PASS'
-            : f === 'geoReview'
+            : f === 'geoReview' || f === 'claudeFinalCheck'
               ? 'PASS'
               : f === 'imageEyeball'
                 ? 'OK'
                 : 'YES',
-      'x',
+      f === 'claudeFinalCheck' ? 'claude' : 'x',
       h
     );
   assert.equal(manifestStatus(m, h).green, true); // indexNow/gscSitemap unset, still green
@@ -84,6 +85,7 @@ test('manifestStatus accepts a {mechanicalHash, verdictHash} object: mechanical 
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', vHash);
   setRecorded(m, 'geoReview', 'PASS', 'geo', vHash);
   setRecorded(m, 'imageEyeball', 'OK', 'founder', vHash);
+  setRecorded(m, 'claudeFinalCheck', 'PASS', 'claude', vHash);
   setRecorded(m, 'founderApproval', 'YES', 'founder', vHash);
 
   // Both hashes match their respective fields -> green.
@@ -105,6 +107,7 @@ test('founderQuestions: blocks until ANSWERED or WAIVED, and a post edit does no
   setRecorded(m, 'factCheck', 'NOT_REQUIRED', 'orchestrator', h);
   setRecorded(m, 'geoReview', 'PASS', 'geo', h);
   setRecorded(m, 'imageEyeball', 'OK', 'founder', h);
+  setRecorded(m, 'claudeFinalCheck', 'PASS', 'claude', h);
   setRecorded(m, 'founderApproval', 'YES', 'founder', h);
   assert.equal(manifestStatus(m, h).green, false); // founderQuestions missing
   assert.throws(() => setRecorded(m, 'founderQuestions', 'MAYBE', 'founder', h), /Accepted: ANSWERED, WAIVED/);

@@ -17,6 +17,7 @@ export const RECORDED_FIELDS = [
   'factCheck',
   'geoReview',
   'imageEyeball',
+  'claudeFinalCheck',
   'founderApproval',
   'indexNow',
   'gscSitemap',
@@ -36,9 +37,19 @@ export const BLOCKING_RECORDED = [
   'factCheck',
   'geoReview',
   'imageEyeball',
+  'claudeFinalCheck',
   'founderApproval',
 ];
-export const APPROVAL_AFTER = ['geoReview', 'imageEyeball'];
+// claudeFinalCheck (founder 2026-12-30, "keep the last final check with you"):
+// Claude reviews everything, last, after the other reviews and before approval.
+// Only a row recorded by claude counts.
+export const FINAL_CHECK_BY = 'claude';
+// A row counts only when recorded AFTER every row listed for it.
+export const MUST_FOLLOW = {
+  claudeFinalCheck: ['proofread', 'factCheck', 'geoReview'],
+  founderApproval: ['geoReview', 'imageEyeball', 'claudeFinalCheck'],
+};
+export const APPROVAL_AFTER = MUST_FOLLOW.founderApproval;
 
 // founderQuestions (added 2026-11-17) records that the brief's founder questions
 // were answered or waived. It is set BEFORE drafting, so it is a verdict on the
@@ -55,6 +66,7 @@ export const ACCEPTED = {
   proofread: ['READY'],
   factCheck: ['PASS', 'NOT_REQUIRED'],
   geoReview: ['PASS'],
+  claudeFinalCheck: ['PASS'],
   imageEyeball: ['OK'],
   founderApproval: ['YES'],
   indexNow: ['DONE'],
@@ -84,6 +96,8 @@ export function setRecorded(manifest, field, value, by, contentHash, extra = {})
   if (!RECORDED_FIELDS.includes(field)) throw new Error(`Unknown recorded field: ${field}`);
   if (!ACCEPTED[field].includes(value))
     throw new Error(`${field} does not accept "${value}". Accepted: ${ACCEPTED[field].join(', ')}`);
+  if (field === 'claudeFinalCheck' && by !== FINAL_CHECK_BY)
+    throw new Error(`claudeFinalCheck is recorded only by claude (--by claude), not "${by}"`);
   manifest.recorded[field] = { value, setBy: by || 'unknown', setAt: new Date().toISOString(), contentHash, ...extra };
 }
 
@@ -133,12 +147,19 @@ export function manifestStatus(manifest, hashes) {
     if (fresh && f === 'imageEyeball' && imageHash !== undefined) fresh = e.imageHash === imageHash;
     let ok = !!e && ACCEPTED[f].includes(e.value) && fresh;
     let why;
-    if (ok && f === 'founderApproval') {
-      for (const before of APPROVAL_AFTER) {
+    if (ok && f === 'claudeFinalCheck' && e.setBy !== FINAL_CHECK_BY) {
+      ok = false;
+      why = `recorded by "${e.setBy}"; only claude records the final check`;
+    }
+    if (ok && MUST_FOLLOW[f]) {
+      for (const before of MUST_FOLLOW[f]) {
         const b = manifest.recorded[before];
         if (b && b.setAt > e.setAt) {
           ok = false;
-          why = `approval was recorded before ${before}; re-approve after it`;
+          why =
+            f === 'founderApproval'
+              ? `approval was recorded before ${before}; re-approve after it`
+              : `recorded before ${before}; run the final check again after it`;
           break;
         }
       }
