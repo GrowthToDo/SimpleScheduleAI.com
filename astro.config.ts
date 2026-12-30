@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -17,6 +18,20 @@ import { unified } from '@astrojs/markdown-remark';
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Sitemap <lastmod> for posts and Newsroom articles: the frontmatter updateDate, else publishDate.
+const contentLastmod = new Map<string, string>();
+for (const [dir, prefix] of [
+  ['src/data/post', '/blog/'],
+  ['src/data/article', '/articles/'],
+]) {
+  for (const file of fs.readdirSync(path.join(__dirname, dir))) {
+    if (!/\.mdx?$/.test(file)) continue;
+    const frontmatter = fs.readFileSync(path.join(__dirname, dir, file), 'utf8').split('---')[1] ?? '';
+    const date = (frontmatter.match(/^updateDate:\s*(\S+)/m) ?? frontmatter.match(/^publishDate:\s*(\S+)/m))?.[1];
+    if (date) contentLastmod.set(prefix + file.replace(/\.mdx?$/, ''), new Date(date).toISOString());
+  }
+}
 
 const hasExternalScripts = true;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
@@ -55,7 +70,6 @@ export default defineConfig({
         // Matches ONLY a trailing all-digits segment, so real post slugs are untouched.
         !/\/blog\/\d+\/?$/.test(page) &&
         !page.includes('/ask') &&
-        !page.includes('/simulator') &&
         // Unlisted product-positioning page (noindex); remove this line together
         // with the robots noindex in product.astro when the founder flips the
         // positioning experiment live (see docs/seo/positioning-registry.md runbook).
@@ -70,6 +84,10 @@ export default defineConfig({
         !page.includes('/alternatives/') &&
         // Private directory of all unlisted pages (noindex in unlisted.astro)
         !page.includes('/unlisted'),
+      serialize(item) {
+        const lastmod = contentLastmod.get(new URL(item.url).pathname.replace(/\/$/, ''));
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
     mdx(),
     svelte(),

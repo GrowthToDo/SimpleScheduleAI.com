@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-07-15T00:00:00Z
 updateDate: 2026-12-29T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Best Per Diem Nurse Scheduling Software: 2026 Guide'
+title: 'Best Per Diem Nurse Scheduling Software: 2027 Guide'
 excerpt: >
   Compare eight per diem scheduling tools on availability, callout lists and price.
   A tool that sends open shifts to nurses is useful if the hospital has time to build its own schedule.

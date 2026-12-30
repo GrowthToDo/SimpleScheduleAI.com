@@ -60,7 +60,7 @@ const newsArticleSchema = {
     name: 'SimpleScheduleAI',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://simplescheduleai.com/images/logo.png',
+      url: 'https://simplescheduleai.com/icon-512.png',
     },
   },
   mainEntityOfPage: {
@@ -90,7 +90,7 @@ function extractFaqs(body: string): { question: string; answer: string }[] {
     if (qMatch) {
       const answerLines: string[] = [];
       let j = i + 1;
-      while (j < lines.length && !lines[j].match(/^\*\*/)) {
+      while (j < lines.length && !lines[j].match(/^(\*\*|#{1,6}\s|---|\*\*\*|___|<|_\[)/)) {
         if (lines[j].trim()) answerLines.push(lines[j].trim());
         j++;
       }

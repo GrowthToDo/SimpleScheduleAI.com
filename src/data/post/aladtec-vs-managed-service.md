@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-05-11T00:00:00Z
 updateDate: 2026-11-09T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Aladtec vs. Managed Service for Critical Access Hospitals (2026)'
+title: 'Aladtec vs. Managed Service for Critical Access Hospitals (2027)'
 excerpt: >
   Aladtec, which TCP now markets to public safety agencies, gives a nurse manager a scheduling tool
   to use. A managed scheduling service delivers

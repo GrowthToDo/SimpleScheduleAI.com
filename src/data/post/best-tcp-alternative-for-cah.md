@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-04-28T00:00:00Z
 updateDate: 2026-10-19T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Best TCP Scheduling Alternative for Critical Access Hospitals (2026)'
+title: 'Best TCP Scheduling Alternative for Critical Access Hospitals (2027)'
 excerpt: >
   TCP TimeClock+ is a time and attendance platform with basic scheduling built in. For Critical
   Access Hospitals where the nurse manager builds schedules on top of clinical duties, the best

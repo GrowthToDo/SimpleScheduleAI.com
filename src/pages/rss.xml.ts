@@ -2,6 +2,7 @@ import { getRssString } from '@astrojs/rss';
 
 import { SITE, METADATA, APP_BLOG } from 'astrowind:config';
 import { fetchPosts } from '~/utils/blog';
+import { fetchArticles } from '~/utils/articles';
 import { getPermalink } from '~/utils/permalinks';
 
 export const GET = async () => {
@@ -12,7 +13,9 @@ export const GET = async () => {
     });
   }
 
-  const posts = await fetchPosts();
+  const posts = [...(await fetchPosts()), ...(await fetchArticles())].sort(
+    (a, b) => b.publishDate.valueOf() - a.publishDate.valueOf()
+  );
 
   const rss = await getRssString({
     title: `${SITE.name}’s Blog`,

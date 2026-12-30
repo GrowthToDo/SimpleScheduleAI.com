@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-04-26T00:00:00Z
 updateDate: 2026-10-20T00:00:00Z
 author: 'Pradeep Pandey'
-title: '4 Best ShiftWizard Alternatives for Critical Access Hospitals (2026)'
+title: '4 Best ShiftWizard Alternatives for Critical Access Hospitals (2027)'
 excerpt: >
   Ready to move off ShiftWizard? The four realistic alternatives for a Critical Access Hospital, compared on setup burden, callout coverage, and what switching actually involves.
 image: https://images.unsplash.com/photo-1758653500481-a1b46b5b63d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80

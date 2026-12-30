@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-09-08T00:00:00Z
 updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'What Is NurseGrid Manager? Pricing, Coverage Alerts and Callouts Reviewed (2026)'
+title: 'What Is NurseGrid Manager? Pricing, Coverage Alerts and Callouts Reviewed (2027)'
 excerpt: >
   NurseGrid Manager costs $5 per staff member a month and turns a cell red when a position is short before you publish. Ranking a callout replacement and keeping the weekend count fair are still the nurse manager's job.
 image: ~/assets/images/pool/phone-tree-01.webp

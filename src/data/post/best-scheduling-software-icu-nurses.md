@@ -2,7 +2,7 @@
 draft: false
 publishDate: 2026-11-03T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Best ICU Nurse Scheduling Software for Small Hospitals (2026)'
+title: 'Best ICU Nurse Scheduling Software for Small Hospitals (2027)'
 excerpt: >
   An ICU night can be fully staffed on paper and still have nobody experienced on it. We read what
   eight scheduling platforms document about that problem, and where their pages go quiet.

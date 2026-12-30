@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-05-17T00:00:00Z
 updateDate: 2026-05-18T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'In-House Health vs. SimpleScheduleAI for Critical Access Hospitals (2026)'
+title: 'In-House Health vs. SimpleScheduleAI for Critical Access Hospitals (2027)'
 excerpt: >
   In-House Health is an AI scheduling platform the hospital operates itself, positioned for larger
   nursing teams in bigger hospitals. SimpleScheduleAI is an AI-native nurse scheduling service built

@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-09-09T00:00:00Z
 updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'QGenda vs ShiftWizard vs SimpleScheduleAI: Who Each One Is Built For (2026)'
+title: 'QGenda vs ShiftWizard vs SimpleScheduleAI: Who Each One Is Built For (2027)'
 excerpt: >
   QGenda schedules providers across an enterprise. ShiftWizard schedules nursing units inside a health system. Neither sells to a hospital with 25 beds and one nurse manager, and their own pages say so.
 image: ~/assets/images/pool/payroll-desk-03.webp

@@ -175,9 +175,7 @@
 
   function track(event: string, extra: Record<string, unknown> = {}) {
     if (typeof window === 'undefined') return;
-    const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event, demo: 'nurse-scheduler', ...extra });
+    sendEvent(event, { demo: 'nurse-scheduler', ...extra });
   }
 
   const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

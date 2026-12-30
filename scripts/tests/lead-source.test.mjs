@@ -115,6 +115,7 @@ test('Partytown forwards gtag, and no form pushes to dataLayer itself (Google ig
     'src/components/ui/forms/ContactForm.astro',
     'src/components/ui/forms/TemplateRequestForm.astro',
     'src/components/widgets/ROICalculatorWidget.svelte',
+    'src/components/demo-scheduler/DemoScheduler.svelte',
   ]) {
     assert.match(read(p), /generate_lead/);
     assert.doesNotMatch(read(p), /dataLayer/, p);

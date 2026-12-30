@@ -2,7 +2,7 @@
 publishDate: 2026-08-19T00:00:00Z
 updateDate: 2026-10-19T00:00:00Z
 author: 'Pradeep Pandey'
-title: '4 Best M7 Health Alternatives for Small Hospitals (2026)'
+title: '4 Best M7 Health Alternatives for Small Hospitals (2027)'
 excerpt: >
   M7 now markets to critical access hospitals, so the old question of who each vendor sells to is
   settled. A narrower one still decides a small hospital purchase. Who is building the schedule in

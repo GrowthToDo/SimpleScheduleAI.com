@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-08-25T00:00:00Z
 updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Best Charge Nurse Scheduling Software: A 2026 Guide'
+title: 'Best Charge Nurse Scheduling Software: A 2027 Guide'
 excerpt: >
   When a staff nurse calls out you can backfill from the whole roster. When the charge nurse calls
   out, the list of people cleared to run the shift might be four names long. Here is what eight

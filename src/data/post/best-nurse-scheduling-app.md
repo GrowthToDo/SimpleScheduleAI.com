@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-08-06T00:00:00Z
 updateDate: 2026-08-06T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Best Nurse Scheduling App for Small Hospitals in 2026'
+title: 'Best Nurse Scheduling App for Small Hospitals in 2027'
 excerpt: >
   "Nurse scheduling app" means two things: an app a nurse uses to track their own
   shifts, and a system a hospital uses to build them. This guide covers both, and

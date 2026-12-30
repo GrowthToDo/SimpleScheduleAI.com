@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-06-14T00:00:00Z
 updateDate: 2026-12-22T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Nurse Scheduling Software Pricing: 2026 Cost Guide'
+title: 'Nurse Scheduling Software Pricing: 2027 Cost Guide'
 excerpt: >
   Most nurse scheduling vendors will not tell you what they charge until you sit through a sales
   call. We opened ten pricing pages to see which ones show a number at all, and what a small

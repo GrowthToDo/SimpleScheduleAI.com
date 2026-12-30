@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-07-13T00:00:00Z
 updateDate: 2026-12-10T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Best Nurse Scheduling Software for Texas Hospitals in 2026'
+title: 'Best Nurse Scheduling Software for Texas Hospitals in 2027'
 excerpt: >
   Texas hospitals face a specific compliance environment: FLSA overtime including the healthcare
   8-and-80 option, Texas HHSC licensing, and CMS rules for the state's 92 Critical

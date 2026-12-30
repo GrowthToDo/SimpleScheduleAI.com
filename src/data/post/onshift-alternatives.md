@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-05-23T00:00:00Z
 updateDate: 2026-11-03T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Best OnShift Alternatives for Critical Access Hospitals (2026)'
+title: 'Best OnShift Alternatives for Critical Access Hospitals (2027)'
 excerpt: >
   OnShift says it is "100% dedicated" to long-term and senior care. A small hospital running
   inpatient nursing needs callouts covered by a qualified nurse within the hour. Here are six

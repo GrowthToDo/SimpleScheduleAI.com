@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-05-23T00:00:00Z
 updateDate: 2026-11-03T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Hospital Staff Scheduling Software for Small Hospitals (2026)'
+title: 'Hospital Staff Scheduling Software for Small Hospitals (2027)'
 excerpt: >
   Most hospital staff scheduling software is built for large systems, so it creates more overhead
   than it removes at a small hospital running on 15 to 25 nurses and one working nurse manager.

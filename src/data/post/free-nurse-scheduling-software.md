@@ -3,7 +3,7 @@ draft: false
 publishDate: 2026-06-27T00:00:00Z
 updateDate: 2026-12-12T00:00:00Z
 author: 'Pradeep Pandey'
-title: 'Free Nurse Scheduling Software, Plus a Free Excel Template (2026)'
+title: 'Free Nurse Scheduling Software, Plus a Free Excel Template (2027)'
 excerpt: >
   A free nurse schedule template built for a small hospital unit, and an honest look at what the free scheduling apps cover before you commit a unit to one.
 image: https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80
