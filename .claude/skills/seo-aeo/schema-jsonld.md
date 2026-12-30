@@ -49,7 +49,11 @@ ratings. Add a listing to `sameAs` only after that listing is fixed.
     "contactType": "customer support",
     "email": "support@simplescheduleai.com"
   },
-  "sameAs": ["https://www.linkedin.com/company/simplescheduleai", "https://twitter.com/simplescheduleai"]
+  "sameAs": [
+    "https://www.linkedin.com/company/simplescheduleai",
+    "https://www.crunchbase.com/organization/simplescheduleai",
+    "https://www.g2.com/sellers/simple-schedule-ai"
+  ]
 }
 ```
 
@@ -132,6 +136,7 @@ rules are built for Texas (see the comment in `src/layouts/Layout.astro`).
   "description": "AI-native nurse scheduling service for Texas Critical Access Hospitals. Flat monthly price per hospital by roster size.",
   "provider": { "@id": "https://simplescheduleai.com/#organization" },
   "serviceType": "Nurse Scheduling",
+  "areaServed": { "@type": "State", "name": "Texas" },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "USD",

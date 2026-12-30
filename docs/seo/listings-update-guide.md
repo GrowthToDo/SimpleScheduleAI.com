@@ -108,7 +108,8 @@ company profiles.
 
   > SimpleScheduleAI is AI-native nurse scheduling software that a hospital runs in-house. It is
   > designed for Critical Access Hospitals and other small hospitals. Our focus is Texas; hospitals
-  > in other states are welcome, and there is no roster minimum or cap.
+  > in other states are welcome, though we have not built in other states' staffing laws. There
+  > is no roster minimum or cap.
   >
   > You start from the staff Excel you already keep. The AI builds a fair schedule as your draft,
   > working from coverage and skill mix, competency levels for ICU and ER shifts, charge coverage,
@@ -117,8 +118,8 @@ company profiles.
   > possible without covering less, it also shows a Cost option and what that option would change.
   > Your manager chooses, approves and exports the schedule to Excel.
   >
-  > When a nurse calls out, log the callout and the app ranks up to 3 eligible replacements in under
-  > two minutes, with reasons. Nurses without overtime come first and agency comes last. You make
+  > When a nurse calls out, log the callout and the app ranks up to 3 eligible replacements, with
+  > reasons. Nurses without overtime come first and agency comes last. You make
   > the call; the app never calls or texts nurses. Schedule edits are kept in a change log.
   >
   > Nurses get a portal in their phone's browser, with nothing to download. They see their schedule,
@@ -134,7 +135,7 @@ company profiles.
   > Prefer our team to build and check every schedule for you? SimpleScheduleAI also runs nurse
   > scheduling as a service, priced per hospital.
   >
-  > SimpleScheduleAI is pre-launch, so there are no customer results to cite yet. You can try a
+  > SimpleScheduleAI is on sale, with no customers or results to cite yet. You can try a
   > public interactive demo with no signup.
 
 - **"What's included" bullets (Capterra and GetApp pricing box):**
@@ -189,17 +190,18 @@ contract." (It said 2 months; founder 2026-12-30: 30 days everywhere.)
 - **About:**
 
   > SimpleScheduleAI makes AI-native nurse scheduling for Critical Access Hospitals, with Texas as
-  > our focus; hospitals in other states are welcome. There are two ways to buy. With the
-  > scheduling service, our AI builds each schedule, our scheduling team checks it, and your nurse
-  > manager approves it, for one flat price per hospital, starting with a 30-day free pilot. With
-  > the software, your own team runs the same AI engine in the browser for $10 per user per month,
-  > with a 30-day free trial. Every schedule is checked against 23 rules, 14 for safety and 9 for
+  > our focus; hospitals in other states are welcome, though we have not built in other states'
+  > staffing laws. There are two ways to buy. With the scheduling service, our AI builds each
+  > schedule, our scheduling team checks it, and your nurse manager approves it, for one flat price
+  > per hospital, starting with a 30-day free pilot counted from your first schedule. With the
+  > software, your own team runs the same AI engine in the browser for $10 per user per month,
+  > managers free, with a 30-day free trial counted from go-live. Every schedule is checked against 23 rules, 14 for safety and 9 for
   > fairness.
 
 - **Website:** https://simplescheduleai.com (the homepage)
 - **Location:** Covina, CA, United States (440 N Barranca Ave #3696, Covina, CA 91723). Not Texas
   City and not India.
-- **Founded / stage:** pre-launch. **Employees:** 1-10. **Founder:** Pradeep Pandey, co-founder.
+- **Founded / stage:** early stage: both offers on sale, no customers yet. **Employees:** 1-10. **Founder:** Pradeep Pandey, co-founder.
 
 ### Never on any listing
 

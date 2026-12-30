@@ -159,7 +159,7 @@ Embed these throughout copy, tables, and schema:
 - Up to 30% reduction in overtime costs through predictive scheduling
 - Up to 25% reduction in appointment no-show rates via automated reminders
 
-Every number is EITHER hyperlinked to a primary source ("Research shows [metric] [link]") OR framed as a transparent, labeled illustrative assumption ("at a $50/hr loaded rate, [math] - an illustrative figure, not a customer result"). SSAI is pre-launch; never attribute metrics to customers or a cohort.
+Every number is EITHER hyperlinked to a primary source ("Research shows [metric] [link]") OR framed as a transparent, labeled illustrative assumption ("at a $50/hr loaded rate, [math] - an illustrative figure, not a customer result"). SSAI has no customers yet; never attribute metrics to customers or a cohort.
 
 ### 4.7 Multimodal Content Strategy
 
@@ -214,7 +214,7 @@ Four patterns to apply on the post types noted. Keep them honest, scannable, and
 
 ### A. Worked math (honest)
 
-Do the arithmetic for the reader using transparent, explicitly-labeled assumptions. Never present it as a customer result (SSAI is pre-launch, no customers).
+Do the arithmetic for the reader using transparent, explicitly-labeled assumptions. Never present it as a customer result (SSAI has no customers yet).
 
 - Format: "At a $50/hr loaded rate, 8 hours/week of manual scheduling is about $400/week, roughly $20,800/year. This is an illustrative figure at the stated rate, not a customer outcome."
 - Always state the assumption (rate, hours, headcount) inline, and label the result illustrative.

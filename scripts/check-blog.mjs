@@ -355,10 +355,40 @@ const RETIRED_PILOT_STRINGS = [
 // The only free start is 30 days: the service's 30-day free pilot (counted from
 // the first schedule) and the software's 30-day free trial (counted from
 // go-live). Source: docs/seo/positioning-registry.md, `free-start` row.
-const PILOT_LENGTH_RE = /\b(\d+|two|three|six)[- ](day|week|month)s?[- ](?:free[- ])?(pilot|trial)\b/gi;
-// Posts published on or after this date carry the free-start line (founder
-// 2026-12-30: pages now, every new post from here on, older posts slowly).
-export const FREE_START_REQUIRED_FROM = '2026-12-31';
+const PILOT_LENGTH_RE =
+  /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|fifteen|thirty|sixty|ninety)[- ](day|week|month)s?[- ](?:free[- ])?(pilot|trial)\b/gi;
+const isThirtyDays = (n, unit) => (n === '30' || n.toLowerCase() === 'thirty') && unit.toLowerCase() === 'day';
+
+// The CTA box: a <div> whose class carries both `rounded-xl` and `bg-primary/5`
+// (in any order), or the older template's `rounded-xl bg-blue-50`. Each box is
+// returned whole, matched to its own closing </div> by depth. Info boxes write
+// `rounded-xl border ... bg-blue-50` and are not CTA boxes.
+export function findCtaBoxes(text) {
+  const boxes = [];
+  const openRe = /<div\b[^>]*\bclass=["']([^"']*)["'][^>]*>/gi;
+  let m;
+  while ((m = openRe.exec(text))) {
+    const cls = m[1].split(/\s+/);
+    const isBox =
+      (cls.includes('rounded-xl') && cls.includes('bg-primary/5')) || /\brounded-xl bg-blue-50\b/.test(m[1]);
+    if (!isBox) continue;
+    const tagRe = /<div\b[^>]*>|<\/div>/gi;
+    tagRe.lastIndex = m.index + m[0].length;
+    let depth = 1;
+    let end = text.length;
+    let tag;
+    while ((tag = tagRe.exec(text))) {
+      depth += tag[0][1] === '/' ? -1 : 1;
+      if (depth === 0) {
+        end = tag.index + tag[0].length;
+        break;
+      }
+    }
+    boxes.push(text.slice(m.index, end));
+    openRe.lastIndex = end;
+  }
+  return boxes;
+}
 
 // Setup-timeline canon violations (HARD). SERVICE mode carries exactly two
 // numbers and they are never interchangeable: onboarding is 3 to 5 BUSINESS
@@ -1488,7 +1518,7 @@ function check(file) {
   // 12a1. Free-start length (HARD): a pilot or trial of any length but 30 days.
   body.forEach((line, i) => {
     for (const m of line.matchAll(PILOT_LENGTH_RE)) {
-      if (!(m[1] === '30' && m[2].toLowerCase() === 'day')) {
+      if (!isThirtyDays(m[1], m[2])) {
         fail(
           `Free-start length "${m[0]}": the only offer is a 30-day free pilot or trial`,
           bodyOffset + i + 1,
@@ -1498,31 +1528,50 @@ function check(file) {
     }
   });
 
-  // 12a1b. Free-start line required on new posts (FAIL live, WARN draft). It
-  //        must sit in the CTA box and name the offer that box sells: a box whose
-  //        button goes to /product needs "30-day free trial", any other box
-  //        needs "30-day free pilot". The box runs from its background class to
-  //        the booking link inside it. With no box, the whole body is checked
-  //        (12b already fails a missing CTA).
+  // 12a1b. Free-start line in the CTA box (FAIL live, WARN draft), on every
+  //        post since the 2026-12-30 rollout. The box's primary button (the
+  //        12b labels) sets the offer: "See the software"/"See the app" to
+  //        /product needs "30-day free trial"; "See pricing"/"See how it works"
+  //        needs "30-day free pilot". One offer per box, and the booking link
+  //        sits inside the box. Text is read with tags stripped and whitespace
+  //        collapsed, so a line break inside the phrase does not matter.
   {
-    const pub = fm ? unquote(fm.publishDate || '').slice(0, 10) : '';
-    if (pub && pub >= FREE_START_REQUIRED_FROM) {
-      const start = bodyText.search(/rounded-xl bg-(?:primary\/5|blue-50)\b/);
-      let box = bodyText;
-      if (start >= 0) {
-        const book = bodyText.indexOf(BOOKING_URL_FRAGMENT, start);
-        box = bodyText.slice(start, book > start ? book : start + 2500);
+    const problems = [];
+    const boxes = findCtaBoxes(bodyText);
+    if (boxes.length === 0) {
+      problems.push('No free-start line: no CTA box found to carry it');
+    } else {
+      const box = boxes[0];
+      let software = false;
+      for (const a of box.matchAll(/<a\b[^>]*href=["']([^"'#?]*)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+        const label = a[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+        if (/See (pricing|how it works|the software|the app)/i.test(label)) {
+          software = a[1] === '/product';
+          break;
+        }
       }
-      const software = /href=["']\/product["'#?]/i.test(box);
-      const want = software ? /30-day free trial/i : /30-day free pilot/i;
-      if (!want.test(box)) {
-        const label = software
-          ? '"30-day free trial" (the box sells the software)'
-          : '"30-day free pilot" (the box sells the service)';
-        const msg = `No free-start line in the CTA box: posts dated ${FREE_START_REQUIRED_FROM} or later need ${label} inside it`;
-        if (fm && unquote(fm.draft || '') === 'true') warn(msg, 0, '');
-        else fail(msg, 0, '');
+      const text = box.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const hasPilot = /30-day free pilot/i.test(text);
+      const hasTrial = /30-day free trial/i.test(text);
+      if (hasPilot && hasTrial) {
+        problems.push('Free-start conflict: the CTA box names both the pilot and the trial; one offer per box');
+      } else if (software ? !hasTrial : !hasPilot) {
+        problems.push(
+          `No free-start line in the CTA box: it needs ${
+            software
+              ? '"30-day free trial" (its button sells the software)'
+              : '"30-day free pilot" (its button sells the service)'
+          }`
+        );
       }
+      if (!box.includes(BOOKING_URL_FRAGMENT)) {
+        problems.push('CTA box has no booking link inside it: "Book a call with our team" belongs in the box');
+      }
+    }
+    const isDraft = fm && unquote(fm.draft || '') === 'true';
+    for (const msg of problems) {
+      if (isDraft) warn(msg, 0, '');
+      else fail(msg, 0, '');
     }
   }
 
@@ -1588,7 +1637,7 @@ function check(file) {
   // without that being a second CTA box). `rounded-xl bg-blue-50` is the older
   // template box: still counted so a copy pasted from an old template is caught.
   // Info boxes write `rounded-xl border ... bg-blue-50`, so they do not match.
-  const ctaBoxCount = (bodyText.match(/rounded-xl bg-(?:primary\/5|blue-50)\b/g) || []).length;
+  const ctaBoxCount = findCtaBoxes(bodyText).length;
   if (ctaBoxCount > 1) {
     fail(`More than one CTA box (${ctaBoxCount}): exactly one CTA box per post, after "What to Do This Week"`, 0, '');
   }

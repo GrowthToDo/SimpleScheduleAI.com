@@ -62,23 +62,69 @@ test('12a: "30-day free pilot" passes; other lengths and the old 60-day pilot fa
   assert.match(runGate('Our 60-day pilot.'), /Retired free-pilot/);
 });
 
-test('12a1b: posts dated from the cutoff need the free-start line; older posts do not', () => {
-  assert.match(runGate('No offer line.', 'publishDate: 2027-01-05\n'), /No free-start line/);
-  assert.doesNotMatch(runGate('Begin with a 30-day free pilot.', 'publishDate: 2027-01-05\n'), /No free-start line/);
-  assert.doesNotMatch(runGate('No offer line.', 'publishDate: 2026-11-01\n'), /No free-start line/);
+const box = (
+  inner,
+  href = '/how-it-works',
+  label = 'See how it works',
+  cls = 'not-prose my-10 rounded-xl bg-primary/5 px-8',
+  book = true
+) =>
+  `<div class="${cls}">\n<div>\n<p class="text-muted">${inner}</p>\n</div>\n<a href="${href}">${label} →</a>\n${
+    book ? '<a href="https://cal.com/gautham-8bdvdx/30min">Book a call with our team</a>\n' : ''
+  }</div>`;
+
+test('12a1b: every live post needs the line in its CTA box; a draft only warns', () => {
+  assert.match(runGate('No box here.'), /No free-start line/);
+  assert.match(runGate(box('Our team builds it.'), 'publishDate: 2026-11-01\n'), /✗.*No free-start line/);
+  assert.doesNotMatch(
+    runGate(box('Start with a 30-day free pilot.'), 'publishDate: 2026-11-01\n'),
+    /free-start|Free-start/
+  );
 });
 
-const box = (inner, href = '/how-it-works') =>
-  `<div class="not-prose my-10 rounded-xl bg-primary/5 px-8">\n<p class="text-muted">${inner}</p>\n<a href="${href}">See how it works</a>\n<a href="https://cal.com/gautham-8bdvdx/30min">Book a call with our team</a>\n</div>`;
-const NEW = 'publishDate: 2027-01-05\n';
-
 test('12a1b: the line must be inside the CTA box, not elsewhere in the post', () => {
-  assert.doesNotMatch(runGate(box('Start with a 30-day free pilot.'), NEW), /No free-start line/);
-  assert.match(runGate('Start with a 30-day free pilot.\n\n' + box('Our team builds it.'), NEW), /No free-start line/);
+  assert.match(runGate('Start with a 30-day free pilot.\n\n' + box('Our team builds it.')), /No free-start line/);
 });
 
 test('12a1b: a /product box needs the trial, a service box needs the pilot', () => {
-  assert.match(runGate(box('Start with a 30-day free pilot.', '/product'), NEW), /30-day free trial/);
-  assert.doesNotMatch(runGate(box('Try it with a 30-day free trial.', '/product'), NEW), /No free-start line/);
-  assert.match(runGate(box('Try it with a 30-day free trial.'), NEW), /30-day free pilot/);
+  assert.match(runGate(box('Start with a 30-day free pilot.', '/product', 'See the software')), /30-day free trial/);
+  assert.doesNotMatch(runGate(box('A 30-day free trial.', '/product', 'See the software')), /free-start|Free-start/);
+  assert.match(runGate(box('A 30-day free trial.')), /30-day free pilot/);
+});
+
+test('12a1b: a service box with a secondary /product link still needs the pilot', () => {
+  const b = box('Start with a 30-day free pilot. Or <a href="/product">try the app</a>.');
+  assert.doesNotMatch(runGate(b), /free-start|Free-start/);
+});
+
+test('12a1b: a line break inside the phrase still counts', () => {
+  assert.doesNotMatch(runGate(box('Start with a 30-day free\n    pilot.')), /free-start|Free-start/);
+});
+
+test('12a1b: reordered classes still find the box, so text outside it does not count', () => {
+  const b = box('Our team builds it.', '/how-it-works', 'See how it works', 'px-8 bg-primary/5 not-prose rounded-xl');
+  assert.match(runGate('Start with a 30-day free pilot.\n\n' + b), /No free-start line/);
+});
+
+test('12a1b: both offers in one box fail', () => {
+  assert.match(runGate(box('A 30-day free pilot or a 30-day free trial.')), /Free-start conflict/);
+});
+
+test('12a1b: the booking link must sit inside the box', () => {
+  const b = box('Start with a 30-day free pilot.', '/how-it-works', 'See how it works', undefined, false);
+  assert.match(
+    runGate(b + '\n\n<a href="https://cal.com/gautham-8bdvdx/30min">Book a call with our team</a>'),
+    /no booking link inside/
+  );
+});
+
+test('12a1b: the older bg-blue-50 box is still found', () => {
+  const b = box('Start with a 30-day free pilot.', '/pricing', 'See pricing', 'rounded-xl bg-blue-50 px-8');
+  assert.doesNotMatch(runGate(b), /free-start|Free-start/);
+});
+
+test('12a1: spelled-out lengths other than thirty days fail', () => {
+  assert.match(runGate('A one-month free pilot.'), /Free-start length/);
+  assert.match(runGate('A fourteen-day free trial.'), /Free-start length/);
+  assert.doesNotMatch(runGate('A thirty-day free pilot.'), /Free-start length/);
 });

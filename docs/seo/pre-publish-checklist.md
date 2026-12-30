@@ -13,8 +13,9 @@ Run these; fix every HARD FAILURE; a human never re-verifies a green row by hand
 
 - `npm run check-blog src/data/post/<slug>.md` — offline gate. HARD-FAILS: em/en-dashes; the full
   AI-tone phrase list; inline `<svg>`; blank line inside `<div>` blocks; retired `/pilot` CTA
-  strings; any free pilot or trial that is not 30 days, and (posts dated 2026-12-31 or later) a
-  missing "30-day free pilot" / "30-day free trial" line; the CTA pattern (one primary button + Book-a-call text link, exactly one CTA box);
+  strings; any free pilot or trial that is not 30 days; a CTA box without the free-start line
+  matched to its button ("30-day free pilot" for See pricing / See how it works, "30-day free
+  trial" for See the software), with both lines in one box, or without the booking link inside it; the CTA pattern (one primary button + Book-a-call text link, exactly one CTA box);
   italic-linked author bio format; all three pillar links (`/nurse-scheduling-software`, `/critical-access-hospital-scheduling`, `/ai-nurse-scheduling`) + `/how-it-works`; canonical-matches-slug;
   TOC anchor/heading integrity + broken jump links; merged heading + stray glued `?`; no "CAH" in
   headings, table headers, or figcaptions; stray MDX (`import`, `astro:assets`) in `.md`;
@@ -124,7 +125,7 @@ These repeatedly slip past agent passes. Check each explicitly.
       language near a competitor name.
 - [ ] **No anecdote presented as a real event.** Any opening scenario is framed illustratively
       ("Consider a common scenario...") and stays conditional ("can", "may"); never narrate a
-      specific case as fact. SSAI is pre-launch: never cite pilot observations, cohorts, or
+      specific case as fact. SSAI has no customers yet: never cite pilot observations, cohorts, or
       customer results.
 - [ ] **No phrase, metaphor, claim, or CTA repeated 3+ times** across sections. Vary or cut.
 - [ ] **Each body section adds NEW information; no concept re-explained across 3+ body sections.**

@@ -1,7 +1,9 @@
 # 30-day free pilot line in existing posts: rollout plan (2026-12-30)
 
 **Status: DONE 2026-12-30 in one pass, all 150 files** (founder: "Do it today"). The batches below
-were not used; they stay as the click ranking. Still to do: the "After batch 3" steps.
+were not used; they stay as the click ranking. The "After batch 3" steps are done too: check-blog
+12a1b has no date cutoff and checks the line inside each post's CTA box, matched to its offer; the
+template and the facts dossier say the rollout is finished.
 
 Founder 2026-12-30: the 30-day free pilot goes on pages and CTAs now and into every new post
 (check-blog 12a1b), and into existing blogs and articles "slowly over the coming days". This plan
