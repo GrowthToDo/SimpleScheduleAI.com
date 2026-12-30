@@ -400,5 +400,5 @@ Dropped, with reasons:
 
 ### Detection pass 2026-12-30
 
-- **PICKED FOR DRAFT (founder approved, 30 Dec)** — No Tax on Overtime for Hospital Nurses (5 × 3 × 4 × 1 = 60, editorial, no search volume measured). First mandatory 2026 W-2 code TT reporting; due Feb 1, 2027. Same six 12-hour shifts split 3+3 or 4+2 means $0 vs $160 qualifying premium at $40 regular rate. [Brief](briefs/2026-12-no-tax-on-overtime-hospital-nurses.md).
-- Dropped repeated rural health grants, old Sherman hospital closure, general Medicaid changes: no stronger new CAH scheduling hook. No paid SERP. Draft only; no publication approval.
+- **PUBLISHED (founder approved, 30 Dec, a7325c9a)** — No Tax on Overtime for Hospital Nurses (5 × 3 × 4 × 1 = 60, editorial, no search volume measured). First mandatory 2026 W-2 code TT reporting; due Feb 1, 2027. Same six 12-hour shifts split 3+3 or 4+2 means $0 vs $160 qualifying premium at $40 regular rate. [Brief](briefs/2026-12-no-tax-on-overtime-hospital-nurses.md).
+- Dropped repeated rural health grants, old Sherman hospital closure, general Medicaid changes: no stronger new CAH scheduling hook. No paid SERP. Live article and both inbound links verified 30 Dec. Founder live review and image approval pending; do not submit for indexing until approved.

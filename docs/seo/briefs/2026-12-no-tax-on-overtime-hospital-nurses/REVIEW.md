@@ -7,3 +7,7 @@
 - Final automatic gate all blocking rows PASS; image founder eyeball, IndexNow, GSC remain open. Draft locally flipped only with explicit approval. 185/185 script tests and production build 318 pages pass on exact release. Static HTML SHA-256 `af5cffeffd3144e86e595e15def8de56a66dacd317478024ee216499a6a4820c`, H1 1, canonical, no escaped div strings, sitemap and two inbound links present. [GEO analysis](GEO-ANALYSIS.md), desktop/mobile capture and render-check.json. Image is licensed illustrative Pexels stock, not a payroll event; let founder view live.
 - Inbound only: how-to-reduce-nurse-overtime, last change Nov 18 and verdict Dec 29; position-control-nursing, last edit Dec 1, 28-day window elapsed; note Jan reading may overlap link. No edit to held what-is-nursing-overtime or Texas overtime compliance. No other live-page copy changed. Change-log notes due after deployment.
 - Founder image/later indexing are separate: do not mark or submit without requested live review.
+
+## Live release
+
+Pushed a7325c9a to main; public article returned HTTP 200 and contained the final unpaid-overtime wording and $176 example. Public HTML SHA-256 `464ab061c16090c93b82f78df7086d576a345244fbc8f5d48c107b81f8296ba1`. Both approved inbound sources returned 200 with the article link. Founder notified with live URL. Change-log notes recorded after verified release; Position Control measurement caveat explicit. CI run 52691342862. Founder live read, image eyeball and indexing still pending.
