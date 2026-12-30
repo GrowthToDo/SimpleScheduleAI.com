@@ -67,3 +67,18 @@ test('12a1b: posts dated from the cutoff need the free-start line; older posts d
   assert.doesNotMatch(runGate('Begin with a 30-day free pilot.', 'publishDate: 2027-01-05\n'), /No free-start line/);
   assert.doesNotMatch(runGate('No offer line.', 'publishDate: 2026-11-01\n'), /No free-start line/);
 });
+
+const box = (inner, href = '/how-it-works') =>
+  `<div class="not-prose my-10 rounded-xl bg-primary/5 px-8">\n<p class="text-muted">${inner}</p>\n<a href="${href}">See how it works</a>\n<a href="https://cal.com/gautham-8bdvdx/30min">Book a call with our team</a>\n</div>`;
+const NEW = 'publishDate: 2027-01-05\n';
+
+test('12a1b: the line must be inside the CTA box, not elsewhere in the post', () => {
+  assert.doesNotMatch(runGate(box('Start with a 30-day free pilot.'), NEW), /No free-start line/);
+  assert.match(runGate('Start with a 30-day free pilot.\n\n' + box('Our team builds it.'), NEW), /No free-start line/);
+});
+
+test('12a1b: a /product box needs the trial, a service box needs the pilot', () => {
+  assert.match(runGate(box('Start with a 30-day free pilot.', '/product'), NEW), /30-day free trial/);
+  assert.doesNotMatch(runGate(box('Try it with a 30-day free trial.', '/product'), NEW), /No free-start line/);
+  assert.match(runGate(box('Try it with a 30-day free trial.'), NEW), /30-day free pilot/);
+});

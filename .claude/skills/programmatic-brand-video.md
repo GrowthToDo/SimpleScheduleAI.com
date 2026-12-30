@@ -240,6 +240,6 @@ The example this skill was extracted from. Swap every value for your own product
   ```
   Fonts: Fraunces (display 600, `-0.02em`) + Inter (UI) — the site pairing.
 - **Real data:** vendored the product's pure scheduling `engine.ts` + `data.ts`, so the on-screen week is genuine.
-- **6 beats:** Hook ("A nurse just called out. Again.") → Build ("Your AI builds the schedule." + week grid) → Compliance ("21 rules. Checked automatically.") → Callout ("Filled in under two minutes.") → Verified ("The AI builds it. Our team checks it. You approve.") → Outro ("Scheduling, done." + CTA, holds).
+- **6 beats:** Hook ("A nurse just called out. Again.") → Build ("Your AI builds the schedule." + week grid) → Compliance ("21 rules. Checked automatically.") → Callout ("Filled in under two minutes.") → Verified ("The AI builds it. Our team checks it. You approve.") → Outro ("Scheduling, done." + CTA, holds). This is the first cut, kept as a saved version; the live site videos since say 23 rules, and "under two minutes" belongs only in the /product video (founder ruling 2026-12-28).
 - **Multi-format fix:** the 7-row week grid clips on 16:9 → a `cols` prop on `ScheduleGrid` (`cols={vertical ? 1 : 2}`, splitting Mon–Thu | Fri–Sun), gated on `vertical` so the vertical render is untouched.
 - **Positioning rules obeyed:** "AI-native nurse scheduling service" (not "managed service" as self-label); no fabricated stats, no pilot-customer or credential-tracking claims.

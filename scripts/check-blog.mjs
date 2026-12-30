@@ -359,7 +359,6 @@ const PILOT_LENGTH_RE = /\b(\d+|two|three|six)[- ](day|week|month)s?[- ](?:free[
 // Posts published on or after this date carry the free-start line (founder
 // 2026-12-30: pages now, every new post from here on, older posts slowly).
 export const FREE_START_REQUIRED_FROM = '2026-12-31';
-const FREE_START_RE = /30-day free (pilot|trial)/i;
 
 // Setup-timeline canon violations (HARD). SERVICE mode carries exactly two
 // numbers and they are never interchangeable: onboarding is 3 to 5 BUSINESS
@@ -1471,13 +1470,14 @@ function check(file) {
     if (!bodyText.includes(`(${r.path})`)) fail(`Required link missing: ${r.label}`, 0, '');
   }
 
-  // 12a. Retired free-pilot language must not appear in the body (INVERTED from
-  //      the old "require /pilot" rule — the free pilot is retired).
+  // 12a. Retired pilot language (the 2026 spring 60-day pilot and its /pilot
+  //      application page) must not appear in the body. The 30-day free pilot
+  //      that came back on 2026-12-30 is allowed; 12a1 polices its length.
   RETIRED_PILOT_STRINGS.forEach((needle) => {
     body.forEach((line, i) => {
       if (line.includes(needle)) {
         fail(
-          `Retired free-pilot reference "${needle}" (pilot is retired)`,
+          `Retired free-pilot reference "${needle}" (the old 60-day pilot and /pilot page are retired; the current offer is the 30-day free pilot)`,
           bodyOffset + i + 1,
           line.trim().slice(0, 120)
         );
@@ -1498,13 +1498,31 @@ function check(file) {
     }
   });
 
-  // 12a1b. Free-start line required on new posts (FAIL live, WARN draft).
+  // 12a1b. Free-start line required on new posts (FAIL live, WARN draft). It
+  //        must sit in the CTA box and name the offer that box sells: a box whose
+  //        button goes to /product needs "30-day free trial", any other box
+  //        needs "30-day free pilot". The box runs from its background class to
+  //        the booking link inside it. With no box, the whole body is checked
+  //        (12b already fails a missing CTA).
   {
     const pub = fm ? unquote(fm.publishDate || '').slice(0, 10) : '';
-    if (pub && pub >= FREE_START_REQUIRED_FROM && !FREE_START_RE.test(bodyText)) {
-      const msg = `No free-start line: posts dated ${FREE_START_REQUIRED_FROM} or later mention the "30-day free pilot" (service) or "30-day free trial" (software) in the CTA`;
-      if (fm && unquote(fm.draft || '') === 'true') warn(msg, 0, '');
-      else fail(msg, 0, '');
+    if (pub && pub >= FREE_START_REQUIRED_FROM) {
+      const start = bodyText.search(/rounded-xl bg-(?:primary\/5|blue-50)\b/);
+      let box = bodyText;
+      if (start >= 0) {
+        const book = bodyText.indexOf(BOOKING_URL_FRAGMENT, start);
+        box = bodyText.slice(start, book > start ? book : start + 2500);
+      }
+      const software = /href=["']\/product["'#?]/i.test(box);
+      const want = software ? /30-day free trial/i : /30-day free pilot/i;
+      if (!want.test(box)) {
+        const label = software
+          ? '"30-day free trial" (the box sells the software)'
+          : '"30-day free pilot" (the box sells the service)';
+        const msg = `No free-start line in the CTA box: posts dated ${FREE_START_REQUIRED_FROM} or later need ${label} inside it`;
+        if (fm && unquote(fm.draft || '') === 'true') warn(msg, 0, '');
+        else fail(msg, 0, '');
+      }
     }
   }
 

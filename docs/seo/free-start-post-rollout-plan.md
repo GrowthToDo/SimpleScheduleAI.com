@@ -19,8 +19,10 @@ title, no headings, no body text.
 
 ## Why in batches, and what it does to measurement
 
-- Every one of these files was edited on 2026-12-30 in the two-offer launch. The SEO desk holds
-  each page for 28 days and cannot read a per-page verdict when a second edit overlaps the first.
+- 82 of the 150 files got the two-offer wording on 2026-12-30 (git diff 9b6fda00..HEAD); the other 68
+  were left alone. The SEO desk holds each page for 28 days and cannot read a per-page verdict when a
+  second edit overlaps the first, so for the 82 the line is cleanest added the same day. For the 68,
+  the date makes no difference to measurement.
 - A sentence in the CTA box sits below the article and is unlikely to move rankings
   (a hypothesis; the test is the launch read against `docs/seo/data/two-offer-baseline-2026-12/`).
   Its job is conversion, which we measure by `generate_lead` and `book_call_click` events from blog

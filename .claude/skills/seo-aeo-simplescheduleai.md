@@ -145,9 +145,10 @@ judgment it cannot check; the gate decides whether a file passes.
    wording. A new fact gets verified against a primary source and added to the
    dossier in the same session. Never a fabricated stat, quote, or benchmark.
 2. **Product claims come from the inventory + dossier product truths.** We are
-   PRE-LAUNCH with ZERO customers: no pilot, customer, cohort, or outcome claims,
-   ever. Self-label "AI-native nurse scheduling service" for the service and
-   "AI-native nurse scheduling software" for the app, never "managed service".
+   on sale with ZERO customers so far: no pilot result, customer, cohort, or outcome
+   claims, ever (offering the 30-day free start is fine). Self-label "AI-native
+   nurse scheduling service" for the service and "AI-native nurse scheduling
+   software" for the app, never "managed service".
 3. **Say what we do not do.** Every post that describes the product names a real
    boundary. Under-claiming is recoverable; over-claiming is not.
 4. **Voice:** no em-dashes or en-dashes, no AI-tone vocabulary, no binary

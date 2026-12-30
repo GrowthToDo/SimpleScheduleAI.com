@@ -1,5 +1,5 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
-     Content is VERBATIM from the original; the router skill says when to load this file.
+     Content was VERBATIM from the original (some lines edited 2026-12-30 for the two-offer model; git log has the diff); the router skill says when to load this file.
      Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
      the authority, this file explains the intent. -->
 
@@ -116,7 +116,8 @@ can AI help with hospital nurse scheduling?
 | -------------------------------------------------------- | ---------------------------------------------- | ------------------- |
 | Homepage `/`                                             | simplescheduleai, nurse scheduling AI          | Must-have           |
 | Pillar `/critical-access-hospital-scheduling`            | nurse scheduling for critical access hospitals | Must-have           |
-| Product `/nurse-scheduling-software`                     | AI nurse scheduling software                   | Must-have           |
+| Software `/product`                                      | simplescheduleai app                           | Must-have           |
+| Buyer's guide `/nurse-scheduling-software`               | AI nurse scheduling software                   | Must-have           |
 | How It Works `/how-it-works`                             | how does AI nurse scheduling work              | Must-have           |
 | ROI Calculator `/roi`                                    | nurse scheduling ROI                           | Must-have           |
 | Pricing `/pricing`                                       | Flat pricing + book a call                     | Must-have           |

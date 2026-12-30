@@ -1,5 +1,5 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
-     Content is VERBATIM from the original; the router skill says when to load this file.
+     Content was VERBATIM from the original (some lines edited 2026-12-30 for the two-offer model; git log has the diff); the router skill says when to load this file.
      Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
      the authority, this file explains the intent. -->
 
@@ -113,7 +113,7 @@ HTML — NOT injected by JavaScript. AI crawlers and Googlebot may not execute J
 <!-- META DESCRIPTION: 140-160 chars -->
 <meta
   name="description"
-  content="AI-powered nurse scheduling for critical access hospitals. Reduce overtime, handle callouts instantly, stay Texas-compliant. Built for CAH nurse managers."
+  content="AI-native nurse scheduling for critical access hospitals. Our team builds and checks your schedule, or your own team runs the software. Built for nurse managers."
 />
 
 <link rel="canonical" href="https://simplescheduleai.com/nurse-scheduling-software" />

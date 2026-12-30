@@ -2,8 +2,8 @@
      Content is VERBATIM from the original; the router skill says when to load this file.
      Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
      the authority, this file explains the intent.
-     Edited 2026-12-30 (two-offer model): 5.1 and 5.2 rewritten and 5.2b added; not
-     verbatim. -->
+     Edited 2026-12-30 (two-offer model): 5.1 and 5.2 rewritten, 5.2b added, logo,
+     email and callout FAQ corrected; not verbatim. -->
 
 # Structured data (JSON-LD schema patterns)
 
@@ -27,7 +27,7 @@ ratings. Add a listing to `sameAs` only after that listing is fixed.
   "@id": "https://simplescheduleai.com/#organization",
   "name": "SimpleScheduleAI",
   "url": "https://simplescheduleai.com",
-  "logo": "https://simplescheduleai.com/images/logo.png",
+  "logo": "https://simplescheduleai.com/icon-512.png",
   "description": "AI-native nurse scheduling for Texas Critical Access Hospitals, sold two ways: a scheduling service our team runs, or software your own team runs.",
   "makesOffer": [
     {
@@ -47,7 +47,7 @@ ratings. Add a listing to `sameAs` only after that listing is fixed.
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer support",
-    "email": "hello@simplescheduleai.com"
+    "email": "support@simplescheduleai.com"
   },
   "sameAs": ["https://www.linkedin.com/company/simplescheduleai", "https://twitter.com/simplescheduleai"]
 }
@@ -118,8 +118,10 @@ monthly and annual, never a price range. Prices and terms come from the facts do
 ### 5.2b Service Schema (/pricing)
 
 The service keeps a Service record on /pricing (never a SoftwareApplication). Flat
-price per hospital by roster size; never "per nurse". No `areaServed: Texas`: Texas is our
-focus, not a limit (founder, 2026-12-30).
+price per hospital by roster size; never "per nurse". `areaServed`: the Organization says
+"United States" (Texas is our focus, not a limit, founder 2026-12-30), while the service
+records on /, /how-it-works and /pricing keep `State: Texas`, because the service's staffing
+rules are built for Texas (see the comment in `src/layouts/Layout.astro`).
 
 ```json
 {
@@ -164,7 +166,7 @@ focus, not a limit (founder, 2026-12-30).
       "name": "How does SimpleScheduleAI handle last-minute nurse callouts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When a nurse calls out, SimpleScheduleAI instantly generates a ranked replacement shortlist from available, qualified staff — factoring in overtime rules, fairness, and Texas compliance. The nurse manager receives the list and can notify replacements directly, reducing coverage time from hours to minutes."
+        "text": "When a nurse calls out, the hospital tells our team, and we send a ranked shortlist of available, qualified nurses, checked against overtime and fairness rules. The nurse manager chooses who to call. In the software at /product, the manager logs the callout and the app ranks the shortlist."
       }
     }
   ]
@@ -190,7 +192,7 @@ focus, not a limit (founder, 2026-12-30).
   "publisher": {
     "@type": "Organization",
     "name": "SimpleScheduleAI",
-    "logo": { "@type": "ImageObject", "url": "https://simplescheduleai.com/images/logo.png" }
+    "logo": { "@type": "ImageObject", "url": "https://simplescheduleai.com/icon-512.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://simplescheduleai.com/blog/post-slug" },
   "image": "https://simplescheduleai.com/images/blog/post-image.png",

@@ -142,7 +142,8 @@ These repeatedly slip past agent passes. Check each explicitly.
       every instance of the claim (excerpt, Key Takeaways, body, tables, FAQ, Sources) — never
       fix only the reported line numbers. Update the source LABEL whenever its URL changes.
 - [ ] **"managed service" self-label reword reads naturally.** The gate WARNs; the self-label is
-      "AI-native nurse scheduling service" (category/comparison/title use of "managed service" is
+      "AI-native nurse scheduling service" for the service and "AI-native nurse scheduling software"
+      for the app at /product (category/comparison/title use of "managed service" is
       fine). After fixing a flagged line, confirm the sentence still reads well.
 - [ ] **Method-post product-claim trap (3rd founder catch, 2026-08-02).** When the post TEACHES an
       editorial method (A/B/C holiday blocks, a worked framework, a decision protocol), the

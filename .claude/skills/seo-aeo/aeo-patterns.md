@@ -1,5 +1,5 @@
 <!-- Split out of seo-aeo-simplescheduleai.md on 2026-08-10 for progressive disclosure.
-     Content is VERBATIM from the original; the router skill says when to load this file.
+     Content was VERBATIM from the original (some lines edited 2026-12-30 for the two-offer model; git log has the diff); the router skill says when to load this file.
      Mechanical rules restated here are ENFORCED by scripts/check-blog.mjs — the gate is
      the authority, this file explains the intent. -->
 
@@ -117,10 +117,10 @@ AI engines extract clearly structured comparison tables reliably.
       <td>None</td>
     </tr>
     <tr>
-      <td><strong>SimpleScheduleAI</strong></td>
-      <td>1–2 hrs/week</td>
+      <td><strong>SimpleScheduleAI service</strong></td>
+      <td>1 to 2 hrs/week (estimate)</td>
       <td>Low</td>
-      <td>Instant ranked list</td>
+      <td>Ranked shortlist from our team</td>
       <td>Audit trail + TX</td>
     </tr>
   </tbody>
@@ -241,7 +241,7 @@ Every comparison and buyer-guide post gets a dedicated H2 with 5 to 7 explained,
 A scannable list mapping "scenario -> recommended fit -> one-line why", organized by hospital profile or bed size.
 
 - Format for extraction (a flat list or a simple table), not buried inside card components.
-- Example rows: "Under 25 beds, no IT staff -> operated-for-you scheduling -> the team builds and checks the schedule, you approve"; "25 to 75 beds, has an IT lead -> self-serve software -> in-house owner can run a platform".
+- Example rows: "No time to build the schedule -> the SimpleScheduleAI service -> our team builds and checks it, you approve"; "A manager who wants to run it in-house -> the SimpleScheduleAI software -> your team builds the schedule in the app". Split by who does the work, never by bed size: the software has no roster cap and is designed for small hospitals too.
 - One line per scenario. Keep the "why" concrete and specific to the profile.
 
 ---

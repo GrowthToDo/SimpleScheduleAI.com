@@ -163,7 +163,9 @@ Founder 2026-12-28, corrected the same day: "remove product claims" means the
 self-serve app (product mode: /product, the per-user price, app features sold as
 software). It does NOT mean the service. An educational post keeps its one
 sanctioned "How SimpleScheduleAI ..." section near the end and the standard CTA
-with its free-assessment line. That section describes only the service, in
+with its free-start line (since 2026-12-30 the "30-day free pilot" line, which
+replaced the free-assessment line; the software's "30-day free trial" only in a
+software-led post). That section describes only the service, in
 service-mode wording from the capability inventory and the facts dossier: our AI
 builds the draft, our team checks it, the hospital approves it, the callout
 shortlist our team sends, and what stays with the hospital. Engine facts the
