@@ -1532,9 +1532,11 @@ function check(file) {
   //        post since the 2026-12-30 rollout. The box's primary button (the
   //        12b labels) sets the offer: "See the software"/"See the app" to
   //        /product needs "30-day free trial"; "See pricing"/"See how it works"
-  //        needs "30-day free pilot". One offer per box, and the booking link
-  //        sits inside the box. Text is read with tags stripped and whitespace
-  //        collapsed, so a line break inside the phrase does not matter.
+  //        needs "30-day free pilot". The primary button and the booking link
+  //        must both be real <a> links inside the box (a URL typed as text does
+  //        not count), and the button's label must match its page. One offer per
+  //        box. Text is read with tags stripped and whitespace collapsed, so a
+  //        line break inside the phrase does not matter.
   {
     const problems = [];
     const boxes = findCtaBoxes(bodyText);
@@ -1542,14 +1544,35 @@ function check(file) {
       problems.push('No free-start line: no CTA box found to carry it');
     } else {
       const box = boxes[0];
-      let software = false;
-      for (const a of box.matchAll(/<a\b[^>]*href=["']([^"'#?]*)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-        const label = a[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-        if (/See (pricing|how it works|the software|the app)/i.test(label)) {
-          software = a[1] === '/product';
+      const links = [...box.matchAll(/<a\b[^>]*href=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)].map((a) => ({
+        href: a[1],
+        path: a[1].replace(/^https?:\/\/(www\.)?simplescheduleai\.com/i, '').replace(/[?#].*$/, '') || '/',
+        label: a[2]
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim(),
+      }));
+      const PRIMARY = [
+        { re: /See pricing/i, path: '/pricing' },
+        { re: /See how it works/i, path: '/how-it-works' },
+        { re: /See the (software|app)/i, path: '/product' },
+      ];
+      let primary = null;
+      for (const l of links) {
+        const kind = PRIMARY.find((k) => k.re.test(l.label));
+        if (kind) {
+          primary = { ...l, want: kind.path };
           break;
         }
       }
+      if (!primary) {
+        problems.push(
+          'CTA box has no primary button inside it: "See pricing", "See how it works" or "See the software" must be a link in the box'
+        );
+      } else if (primary.path !== primary.want) {
+        problems.push(`CTA button "${primary.label}" links to ${primary.path}; that label belongs to ${primary.want}`);
+      }
+      const software = primary ? primary.want === '/product' : false;
       const text = box.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       const hasPilot = /30-day free pilot/i.test(text);
       const hasTrial = /30-day free trial/i.test(text);
@@ -1564,7 +1587,10 @@ function check(file) {
           }`
         );
       }
-      if (!box.includes(BOOKING_URL_FRAGMENT)) {
+      const booking = links.some(
+        (l) => l.href.includes(BOOKING_URL_FRAGMENT) && /Book a call with our team/i.test(l.label)
+      );
+      if (!booking) {
         problems.push('CTA box has no booking link inside it: "Book a call with our team" belongs in the box');
       }
     }

@@ -118,6 +118,31 @@ test('12a1b: the booking link must sit inside the box', () => {
   );
 });
 
+test('12a1b: the primary button must be inside the box', () => {
+  const inner =
+    '<p>Start with a 30-day free pilot.</p>\n<a href="https://cal.com/gautham-8bdvdx/30min">Book a call with our team</a>';
+  const b = `<div class="rounded-xl bg-primary/5 px-8">\n${inner}\n</div>`;
+  assert.match(runGate('<a href="/how-it-works">See how it works</a>\n\n' + b), /no primary button inside/);
+});
+
+test('12a1b: a button label must match its page', () => {
+  assert.match(runGate(box('Start with a 30-day free pilot.', '/product', 'See pricing')), /belongs to \/pricing/);
+});
+
+test('12a1b: a booking URL typed as text inside the box does not count', () => {
+  const b = box(
+    'Start with a 30-day free pilot. https://cal.com/gautham-8bdvdx/30min',
+    '/how-it-works',
+    'See how it works',
+    undefined,
+    false
+  );
+  assert.match(
+    runGate(b + '\n\n<a href="https://cal.com/gautham-8bdvdx/30min">Book a call with our team</a>'),
+    /no booking link inside/
+  );
+});
+
 test('12a1b: the older bg-blue-50 box is still found', () => {
   const b = box('Start with a 30-day free pilot.', '/pricing', 'See pricing', 'rounded-xl bg-blue-50 px-8');
   assert.doesNotMatch(runGate(b), /free-start|Free-start/);
