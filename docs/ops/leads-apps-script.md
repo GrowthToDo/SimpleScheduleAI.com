@@ -56,6 +56,15 @@ The steps below are kept for the next change.
 The contact page and simulator script needs no change: those two forms put the same four lines at the end of
 the message. The label words are shared with `src/utils/lead-source.ts` and the lead tracker's `intake.py`.
 
+## Update of 2026-12-30: service callout wording in the ROI email
+
+**Done on 2026-12-30** in the founder's Chrome (as pradeep.pandey99@gmail.com), at his request: in the live
+project ("Untitled project", owner Gautham) two lines of `breakdownHtml` changed, nothing else. "Agency" now
+says "we send up to 3 ranked replacements within 1 hour in business hours and 3 hours after hours" (was "a
+ranked list in under two minutes", a claim only /product may make), and the fee row says "Our service fee".
+Saved, then Deploy > Manage deployments > Leads v4 > New version: version 13, same deployment and URL. Not
+live-tested (a test sends a real email and adds a sheet row); the next real breakdown request will show it.
+
 ## Update of 2026-12-23: steps for Gautham
 
 **Done on 2026-12-23** in the founder's Chrome: code updated with the live settings kept, deployed as Leads v4 version 11 (same URL), headers added in AA1:AC1 of "Calculator Breakdowns". Live test from /roi (21 to 40 nurses, sliders at 0) returned "sent" and wrote 21 to 40 nurses / 18000 / -18000; the test row was then deleted.
@@ -305,13 +314,13 @@ function breakdownHtml(lead, c) {
     '<h2 style="font-size:16px;margin:18px 0 6px">Where SimpleScheduleAI helps</h2>',
     '<p style="margin:0 0 6px"><b>Manager time.</b> Most of those hours can go back to the floor. We estimate 1 to 2 hours of review a week remain.</p>',
     '<p style="margin:0 0 6px"><b>Overtime.</b> Overtime shows up on the draft, before anyone works it. When someone calls out, nurses who can cover without going into overtime are ranked first.</p>',
-    '<p style="margin:0 0 6px"><b>Agency.</b> When someone calls out, you get a ranked list in under two minutes. Your own nurses come first. Agency comes last.</p>',
+    '<p style="margin:0 0 6px"><b>Agency.</b> When someone calls out, we send up to 3 ranked replacements within 1 hour in business hours and 3 hours after hours. Your own nurses come first. Agency comes last.</p>',
     '<p style="margin:0 0 6px"><b>Turnover.</b> Weekends and holidays are shared evenly, so the same few nurses don\'t carry them.</p>',
     '<h2 style="font-size:16px;margin:18px 0 6px">Your what-if, in cash</h2>',
     '<p style="margin:0 0 6px">Your own assumption: ' + i.coverShifts + ' agency shifts a month covered by your own nurses, and ' + i.avoidOt + ' overtime hours a week avoided.</p>',
     '<table style="width:100%;border-collapse:collapse">',
     '<tr><td style="padding:6px 0">Agency and overtime you said you could avoid</td><td style="padding:6px 0;text-align:right"><b>' + $(c.whatIf) + '/yr</b></td></tr>',
-    '<tr><td style="padding:6px 0;border-bottom:1px solid #e4ddd1">Our fee (' + esc(c.plan.label) + ', ' + $(c.plan.monthly) + ' a month for 12 months)</td><td style="padding:6px 0;border-bottom:1px solid #e4ddd1;text-align:right"><b>-' + $(c.fee) + '/yr</b></td></tr>',
+    '<tr><td style="padding:6px 0;border-bottom:1px solid #e4ddd1">Our service fee (' + esc(c.plan.label) + ', ' + $(c.plan.monthly) + ' a month for 12 months)</td><td style="padding:6px 0;border-bottom:1px solid #e4ddd1;text-align:right"><b>-' + $(c.fee) + '/yr</b></td></tr>',
     '<tr><td style="padding:8px 0"><b>Net cash result</b></td><td style="padding:8px 0;text-align:right;font-size:18px"><b>' + neg(c.net) + '/yr</b></td></tr>',
     '</table>',
     (c.net < 0 ? '<p style="margin:4px 0 0">With these numbers, the service may not pay for itself in cash. Your manager\'s time is the other part of the case, shown below.</p>' : ''),
