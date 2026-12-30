@@ -98,7 +98,23 @@ export function setRecorded(manifest, field, value, by, contentHash, extra = {})
     throw new Error(`${field} does not accept "${value}". Accepted: ${ACCEPTED[field].join(', ')}`);
   if (field === 'claudeFinalCheck' && by !== FINAL_CHECK_BY)
     throw new Error(`claudeFinalCheck is recorded only by claude (--by claude), not "${by}"`);
-  manifest.recorded[field] = { value, setBy: by || 'unknown', setAt: new Date().toISOString(), contentHash, ...extra };
+  // seq = the order rows were recorded in; unlike setAt it never ties (Codex
+  // review 2026-12-30: two rows at the same instant hid a wrong order).
+  const seq = Math.max(0, ...Object.values(manifest.recorded).map((r) => (r && r.seq) || 0)) + 1;
+  manifest.recorded[field] = {
+    value,
+    setBy: by || 'unknown',
+    setAt: new Date().toISOString(),
+    seq,
+    contentHash,
+    ...extra,
+  };
+}
+
+/** True when row `b` was recorded after row `e` (by seq; setAt for older rows without one). */
+function recordedAfter(b, e) {
+  if (Number.isInteger(b.seq) && Number.isInteger(e.seq)) return b.seq > e.seq;
+  return b.setAt > e.setAt;
 }
 
 /**
@@ -154,7 +170,7 @@ export function manifestStatus(manifest, hashes) {
     if (ok && MUST_FOLLOW[f]) {
       for (const before of MUST_FOLLOW[f]) {
         const b = manifest.recorded[before];
-        if (b && b.setAt > e.setAt) {
+        if (b && recordedAfter(b, e)) {
           ok = false;
           why =
             f === 'founderApproval'

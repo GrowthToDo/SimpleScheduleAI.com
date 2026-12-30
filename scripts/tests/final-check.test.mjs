@@ -103,3 +103,53 @@ test('final check recorded before the image check does not count', () => {
   assert.equal(manifestStatus(m, H).green, false);
   assert.match(row(m, 'claudeFinalCheck').why, /before imageEyeball/);
 });
+
+// Codex review 2026-12-30: with identical timestamps the time comparison could
+// not tell order, so a wrong order went green. Each row now carries the order
+// it was recorded in (seq), which never ties.
+function sameInstant(order) {
+  const m = loadManifest('p', fs.mkdtempSync(path.join(os.tmpdir(), 'fc-')));
+  for (const f of MECHANICAL_FIELDS) setMechanical(m, f, 'PASS', 'm1');
+  const args = {
+    founderQuestions: ['ANSWERED', 'founder'],
+    proofread: ['READY', 'reviewer'],
+    factCheck: ['PASS', 'checker'],
+    geoReview: ['PASS', 'codex'],
+    imageEyeball: ['OK', 'founder'],
+    claudeFinalCheck: ['PASS', 'claude'],
+    founderApproval: ['YES', 'founder'],
+  };
+  for (const f of order) {
+    const [v, by] = args[f];
+    setRecorded(m, f, v, by, 'v1', f === 'imageEyeball' ? { imageHash: 'img1' } : {});
+    m.recorded[f].setAt = '2026-12-30T10:00:00.000Z';
+  }
+  return manifestStatus(m, H).green;
+}
+const RIGHT = [
+  'founderQuestions',
+  'proofread',
+  'factCheck',
+  'geoReview',
+  'imageEyeball',
+  'claudeFinalCheck',
+  'founderApproval',
+];
+
+test('identical timestamps: the right recording order is green', () => {
+  assert.equal(sameInstant(RIGHT), true);
+});
+
+test('identical timestamps: a wrong recording order is still red', () => {
+  const swap = (a, b) => {
+    const o = [...RIGHT];
+    const i = o.indexOf(a);
+    const j = o.indexOf(b);
+    [o[i], o[j]] = [o[j], o[i]];
+    return o;
+  };
+  assert.equal(sameInstant(swap('claudeFinalCheck', 'founderApproval')), false);
+  assert.equal(sameInstant(swap('imageEyeball', 'claudeFinalCheck')), false);
+  assert.equal(sameInstant(swap('geoReview', 'claudeFinalCheck')), false);
+  assert.equal(sameInstant(swap('proofread', 'claudeFinalCheck')), false);
+});
