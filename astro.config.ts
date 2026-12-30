@@ -70,10 +70,6 @@ export default defineConfig({
         // Matches ONLY a trailing all-digits segment, so real post slugs are untouched.
         !/\/blog\/\d+\/?$/.test(page) &&
         !page.includes('/ask') &&
-        // Unlisted product-positioning page (noindex); remove this line together
-        // with the robots noindex in product.astro when the founder flips the
-        // positioning experiment live (see docs/seo/positioning-registry.md runbook).
-        !page.includes('/product') &&
         // Retired pillar (301s to /nurse-scheduling-software) and internal decks
         !page.includes('/healthcare-staff-scheduling') &&
         !page.includes('/slide') &&
