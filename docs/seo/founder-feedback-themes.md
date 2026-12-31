@@ -1,4 +1,4 @@
-# Founder feedback themes: the final-check file
+# Founder feedback themes: the themes-pass file
 
 Every theme here came from founder feedback on a real post. **Process rule
 (publish-pipeline.md phases 2 and 8): read the core list and every group whose

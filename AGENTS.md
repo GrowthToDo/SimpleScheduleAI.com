@@ -46,7 +46,7 @@ The gate enforces the order: Claude's final check counts only after the other re
 
 ## Working rules
 
-- Claude does the final check on everything Codex produces (founder 2026-12-30), not only posts: code, scripts, tests, instruction files, skills, docs, listings copy and PandeyG OS logs. Codex finishes its own checks, then reports what it changed, the commands it ran and what it could not verify; the work is not done, committed or pushed until Claude has read the diff itself and re-run the tests. For posts the gate enforces this (`final-check`, recorded only by claude).
+- Claude does the final check on everything Codex produces (founder 2026-12-30), not only posts: code, scripts, tests, instruction files, skills, docs, listings copy and PandeyG OS logs. Codex finishes its own checks, then reports what it changed, the commands it ran and what it could not verify; the work is not done, committed or pushed until Claude has read the diff itself and re-run the tests. For posts the pre-commit hook enforces this: a draft flip needs the whole gate green, and an edit to a live post needs `final-check` (recorded only by claude) on the staged text.
 - Checklist items need evidence: scripts for mechanical rules (never re-check a green row by hand), a quoted line or a run lookup for judgment items. If blocked or unsure, ask before skipping.
 - A finding names the check that already ran; otherwise call it a hypothesis and name the test. Every count comes from a command.
 - A wording change is a repo sweep: grep every variant across src/, public/, guidance docs, skills and listings copy, fix every hit in one pass, and add the phrase to `scripts/tests/stale-terms.test.mjs` if it can come back.

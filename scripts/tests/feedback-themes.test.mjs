@@ -4,8 +4,9 @@ import fs from 'node:fs';
 
 // Founder 2026-12-30: the themes file had grown to 32 themes and ~4,000 words,
 // read in full twice per post. It was cut to a rule plus a check per theme, in
-// a core list and trigger groups, with every example moved word for word to
-// founder-feedback-examples.md. These checks keep it that way.
+// a core list and trigger groups, with the examples moved to founder-feedback-examples.md (T32 and
+// T33 are summarised there: their full text is in the no-tax-on-overtime brief's FOUNDER-NOTES.md, and
+// their general rules are in review-lessons.md, Newsroom). These checks keep the structure in place.
 
 const THEMES = 'docs/seo/founder-feedback-themes.md';
 const EXAMPLES = 'docs/seo/founder-feedback-examples.md';

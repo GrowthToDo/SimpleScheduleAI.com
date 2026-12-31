@@ -65,6 +65,32 @@ test('root instruction files stay within budget', () => {
   }
 });
 
+// Ratchet (2026-12-31 review): the files below grew back during the cleanup itself. Each limit is its size
+// that day plus a little room. Growing past one needs a visible edit here; cut or move detail first, and
+// raise a limit only on the founder's say.
+const GUIDANCE_BUDGET = {
+  'docs/seo/review-lessons.md': 17000,
+  '.claude/skills/publish-pipeline.md': 17000,
+  'docs/seo/pre-publish-checklist.md': 31000,
+  '.claude/skills/seo-aeo/writing-rules.md': 24500,
+  '.claude/skills/seo-aeo-simplescheduleai.md': 13000,
+  '.claude/skills/trendjacking-articles.md': 9700,
+  'docs/seo/GOVERNANCE.md': 8600,
+};
+const THEMES_WORD_BUDGET = 2000; // the whole themes file, intro and trigger lines included
+
+test('guidance files stay within their ratchet budgets', () => {
+  const over = [];
+  for (const [f, max] of Object.entries(GUIDANCE_BUDGET)) {
+    const n = Buffer.byteLength(read(f));
+    if (n > max) over.push(`${f} is ${n} B, budget ${max} B`);
+  }
+  const words = read('docs/seo/founder-feedback-themes.md').split(/\s+/).filter(Boolean).length;
+  if (words > THEMES_WORD_BUDGET)
+    over.push(`founder-feedback-themes.md is ${words} words, budget ${THEMES_WORD_BUDGET}`);
+  assert.deepEqual(over, [], 'cut or move detail before raising a budget:\n' + over.join('\n'));
+});
+
 test('every repo path named in the root files exists', () => {
   for (const f of Object.keys(ROOT_BUDGET)) {
     const paths = [...read(f).matchAll(/`((?:\.claude|\.agents|docs|scripts|src)\/[^`<>* ]+)`/g)].map((m) => m[1]);

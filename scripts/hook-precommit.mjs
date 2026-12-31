@@ -2,8 +2,8 @@
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseFrontmatter } from './lib/publish-shared.mjs';
-import { loadManifest, saveManifest } from './lib/manifest.mjs';
+import { parseFrontmatter, verdictHash } from './lib/publish-shared.mjs';
+import { loadManifest, saveManifest, FINAL_CHECK_BY } from './lib/manifest.mjs';
 
 const CONTENT_RE = /^src\/data\/(post|article)\/[^/]+\.mdx?$/;
 
@@ -33,6 +33,38 @@ export function detectDraftFlips(nameStatus, readStaged, readHead) {
 
 const slugOf = (p) => path.basename(p).replace(/\.mdx?$/, '');
 
+/**
+ * Edits to posts that are live before and after the commit (founder 2026-12-31: "OK" to gating them).
+ * Only a change the reader can see counts: verdictHash ignores draft:, publishDate: and updateDate:.
+ */
+export function detectLiveEdits(nameStatus, readStaged, readHead) {
+  const edits = [];
+  for (const { status, path: p } of nameStatus) {
+    const norm = p.replace(/\\/g, '/');
+    const match = CONTENT_RE.exec(norm);
+    if (!match || status === 'D') continue;
+    const headText = readHead(norm);
+    if (headText === undefined) continue; // a new file is a flip, gated above
+    const stagedText = readStaged(norm);
+    if (parseFrontmatter(stagedText).data.draft === true) continue; // being unpublished or still a draft
+    if (parseFrontmatter(headText).data.draft === true) continue; // a flip, gated by the full gate
+    const vHash = verdictHash(stagedText);
+    if (vHash === verdictHash(headText)) continue;
+    edits.push({ path: norm, slug: slugOf(norm), collection: match[1], vHash });
+  }
+  return edits;
+}
+
+/** A live edit passes only with Claude's final check recorded against the staged text. */
+export function liveEditProblem(manifest, vHash) {
+  const e = manifest.recorded && manifest.recorded.claudeFinalCheck;
+  if (!e) return 'no final check recorded';
+  if (e.value !== 'PASS') return `final check is ${e.value}`;
+  if (e.setBy !== FINAL_CHECK_BY) return `final check recorded by "${e.setBy}", not claude`;
+  if (e.contentHash !== vHash) return 'final check was recorded on different text; run it again on this edit';
+  return null;
+}
+
 function main() {
   const root = process.cwd();
   try {
@@ -50,9 +82,19 @@ function main() {
       return r.status === 0 ? r.stdout : undefined;
     };
     const flips = detectDraftFlips(ns, readStaged, readHead);
-    if (flips.length === 0) process.exit(0);
+    const liveEdits = detectLiveEdits(ns, readStaged, readHead);
+    if (flips.length === 0 && liveEdits.length === 0) process.exit(0);
 
     let blocked = false;
+    for (const { slug, collection, vHash } of liveEdits) {
+      const why = liveEditProblem(loadManifest(slug, root, collection), vHash);
+      if (!why) continue;
+      console.log(`\npre-commit live-post edit: ${slug}: ${why}`);
+      console.log(
+        `  Claude records it after reading the diff: node scripts/publish-gate.mjs ${slug} --set final-check=PASS --by claude`
+      );
+      blocked = true;
+    }
     for (const { path: p, slug } of flips) {
       console.log(`\npre-commit publish gate: ${slug}`);
       const r = spawnSync('node', [path.join(root, 'scripts', 'publish-gate.mjs'), p], { stdio: 'inherit' });
@@ -61,7 +103,7 @@ function main() {
     if (!blocked) process.exit(0);
 
     if (process.env.PUBLISH_OVERRIDE === '1') {
-      for (const { slug, collection } of flips) {
+      for (const { slug, collection } of [...flips, ...liveEdits]) {
         const m = loadManifest(slug, root, collection);
         m.overrides.push({
           override: true,

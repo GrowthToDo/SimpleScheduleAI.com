@@ -4,7 +4,7 @@ Phase E artifact. The primary GEO KPI is **AI Share of Voice**: of the target pr
 
 ## Monthly routine
 
-1. **Multi-index** (after any publish/deploy): `npm run indexnow`; GSC resubmit `sitemap-index.xml` + `sitemap-0.xml` (google-search-console MCP `submit_sitemap`); Bing `submit_feed` `sitemap-index.xml` (bing-webmaster MCP).
+1. **Multi-index** (after a publish or deploy, and only on the founder's separate go-ahead, founder 2026-12-30): `npm run indexnow`; GSC resubmit `sitemap-index.xml` + `sitemap-0.xml` (google-search-console MCP `submit_sitemap`); Bing `submit_feed` `sitemap-index.xml` (bing-webmaster MCP).
 2. **GSC performance** (google-search-console MCP): `get_performance_overview` 90d; `get_search_analytics` by `query` and by `page` (row_limit 25). Log totals, top pages, and the outcome checks below.
 3. **AI-citation** (dataforseo MCP `ai_optimization_llm_response`, `web_search:true`): run the 5 prompts below on ChatGPT `gpt-5` and Perplexity `sonar-pro`. For each: cited domain? recommended product? competitors surfaced? Approx cost ~$0.15/run.
 4. Append results as a new dated section. Update the trend line.
@@ -100,7 +100,7 @@ Read:
 
 ### Action items (priority order)
 
-1. **Run `npm run indexnow` + Bing Webmaster `submit_url` for all 3 pillars + top 5 BOFU posts.** Address ChatGPT regression.
+1. **Run `npm run indexnow` + Bing Webmaster `submit_url` for all 3 pillars + top 5 BOFU posts.** <!-- stale-ok: dated action list from 2026; IndexNow now needs the founder's separate go-ahead --> Address ChatGPT regression.
 2. **Write `Schedule360 alternatives for Critical Access Hospitals`** — ChatGPT recommends Schedule360 in 3 of 5 prompts and we have zero content positioning against it.
 3. **Force re-fetch of `/blog/smart-square-alternatives-small-rural-hospitals`** via Bing Webmaster — currently not indexed for P5.
 4. **Write `Nurse scheduling at hospitals with no IT department`** — direct answer to P2. We have fragments in CAH pillar but no dedicated page.

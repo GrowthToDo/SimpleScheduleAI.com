@@ -5,7 +5,7 @@ description: Load before writing, editing, or QA-ing a /articles "Newsroom" tren
 
 # Trendjacking Articles (the /articles Newsroom method)
 
-The goal is DR: be the first site to thoroughly answer a rising, ICP-adjacent, thin-competition question, hosted in `/articles`, so others cite us. This is rank-and-wait (no outreach): publish fast, gate, internally link, IndexNow. Strategy lives in `docs/seo/articles-trendjacking-plan.md`; this skill is the operational checklist.
+The goal is DR: be the first site to thoroughly answer a rising, ICP-adjacent, thin-competition question, hosted in `/articles`, so others cite us. This is rank-and-wait (no outreach): publish fast, gate, internally link, then IndexNow only on the founder's separate go-ahead. Strategy lives in `docs/seo/articles-trendjacking-plan.md`; this skill is the operational checklist.
 
 Read `.claude/skills/seo-aeo-simplescheduleai.md` too. Nearly every blog rule applies here; this file only adds what is different for a news/analysis piece.
 
@@ -52,7 +52,7 @@ Scan the last 7-14 days for rising items. Sources: Google Trends (DataForSEO), G
 
 ## Step 5 - Publish (only on explicit go-ahead)
 
-Newsroom pieces stay `draft: true` until the founder explicitly greenlights the publish (same rule as blogs). On go-ahead: flip `draft: false`, add the "Newsroom" nav link (held out of `src/navigation.ts` until the first piece is live), internally link the piece from 2-3 related evergreen `/blog` posts, then submit via IndexNow (Bing) + GSC. Target rising-topic-to-published within 24-48h.
+Newsroom pieces stay `draft: true` until the founder explicitly greenlights the publish (same rule as blogs). On go-ahead: flip `draft: false`, add the "Newsroom" nav link (held out of `src/navigation.ts` until the first piece is live), internally link the piece from 2-3 related evergreen `/blog` posts. Submit to IndexNow (Bing) and GSC only on the founder's separate go-ahead (founder 2026-12-30). Target rising-topic-to-published within 24-48h.
 
 ## Step 6 - Measure (monthly)
 

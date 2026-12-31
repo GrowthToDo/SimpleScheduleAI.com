@@ -14,6 +14,14 @@ import path from 'node:path';
 // listing shows today, so it can be found and fixed) carries the marker
 // `stale-ok` with a reason.
 
+const INDEXNOW_CMD =
+  /\bsubmit\w*\s+(?:it\s+|them\s+)?(?:via\s+|to\s+)?indexnow|npm run indexnow|internally link, indexnow/i;
+const GO_AHEAD = /\bgo[- ]?ahead\b/i;
+export function indexNowStepWithoutGoAhead(lines, i) {
+  if (!INDEXNOW_CMD.test(lines[i])) return false;
+  return !GO_AHEAD.test(lines.slice(Math.max(0, i - 2), i + 1).join(' '));
+}
+
 const TERMS = [
   { re: /\bpre-?launch\b/i, why: 'both offers are on sale since 2026-12-30; say "no customers yet"' },
   {
@@ -27,7 +35,7 @@ const TERMS = [
   { re: /\b22 (automated rule checks|rule checks)\b/i, why: 'the app checks 23 rules (14 safety + 9 fairness)' },
   {
     re: /every week or two and refresh|stale dates = ai citation penalty|keep `?dateModified`? current/i,
-    why: 'dates move only on a real, verified edit (theme T12); never refresh for freshness',
+    why: 'dates move only on a real, verified edit (theme C15); never refresh for freshness',
   },
   { re: /134-167 word/i, why: 'no word-count capsule target; answer first in 40 to 70 words (writing-rules)' },
 ];
@@ -53,6 +61,9 @@ const GUIDANCE = [
   'docs/seo/blog-post-template.mdx',
   'docs/seo/product-capability-inventory-2026-08.md',
   'public/llms.txt',
+  'docs/seo/review-lessons.md',
+  'docs/seo/articles-trendjacking-plan.md',
+  'docs/seo/aeo-tracking.md',
 ];
 
 function walk(dir, exts, out = []) {
@@ -79,6 +90,12 @@ test('no retired wording in guidance docs, skills or site files', () => {
     const lines = fs.readFileSync(f, 'utf8').split('\n');
     lines.forEach((line, i) => {
       if (line.includes('stale-ok')) return;
+      // IndexNow: a submit step must say it waits for the founder's go-ahead (founder 2026-12-30). The
+      // condition often sits a line or two above the command in a wrapped list item, so look back two lines.
+      if (indexNowStepWithoutGoAhead(lines, i))
+        hits.push(
+          `${f}:${i + 1} IndexNow and GSC only on the founder's separate go-ahead: ${line.trim().slice(0, 90)}`
+        );
       for (const t of TERMS) if (t.re.test(line)) hits.push(`${f}:${i + 1} ${t.why}: ${line.trim().slice(0, 90)}`);
       const sitefile = f.startsWith('src/') || f.startsWith('public/');
       if (sitefile && !TWO_MIN_ALLOWED.has(f) && TWO_MIN.test(line))
@@ -86,4 +103,23 @@ test('no retired wording in guidance docs, skills or site files', () => {
     });
   }
   assert.deepEqual(hits, [], 'Retired wording found:\n' + hits.join('\n'));
+});
+
+test('the IndexNow check catches submit-on-publish steps and spares go-ahead lines', () => {
+  const flag = (text) => text.split('\n').some((_, i, ls) => indexNowStepWithoutGoAhead(ls, i));
+  for (const l of [
+    'then submit via IndexNow (Bing) + GSC.',
+    'publish fast, gate, internally link, IndexNow.',
+    '1. **Multi-index** (after any publish/deploy): `npm run indexnow`;',
+    'Submit them to IndexNow after the deploy',
+    'Ship it.\nThen deploy.\nThen run `npm run indexnow`.',
+  ])
+    assert.ok(flag(l), 'should flag: ' + l);
+  for (const l of [
+    'IndexNow/GSC only on his separate go-ahead.',
+    "Submit to IndexNow (Bing) and GSC only on the founder's separate go-ahead (founder 2026-12-30).",
+    "- [ ] IndexNow ONLY on the founder's separate go-ahead (founder 2026-12-30),\n      never automatically after deploy. Then run `npm run indexnow` and\n      resubmit the GSC sitemap.",
+    '- IndexNow: 38 URLs -> HTTP 200 OK.',
+  ])
+    assert.ok(!flag(l), 'should pass: ' + l);
 });

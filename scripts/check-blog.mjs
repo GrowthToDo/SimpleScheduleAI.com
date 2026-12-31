@@ -226,7 +226,7 @@ const UNCLEAR_REFERENT_OPENERS = [
 // It/Its are deliberately NOT in (a). Measured 2026-10-26 on 125 live files:
 // 743 of 1,328 raw hits were it/its, almost all with one clear noun in the
 // sentence just before ("When I Work is the budget option. It handles shift
-// scheduling..."). The founder's T16 cases are plural pronouns and this/that
+// scheduling..."). The founder's C4 (was T16) cases are plural pronouns and this/that
 // pointing back at a list, so it/its was dropped; a paragraph-initial "It is"
 // is still read by the paragraph check (2c).
 const REFERENT_PRONOUNS = new Set(['they', 'them', 'their']);

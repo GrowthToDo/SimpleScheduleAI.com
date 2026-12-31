@@ -356,7 +356,7 @@ vendor-skeptical, and often reading at 8 PM on a phone._
       flagged passages (workflow: [aeo-publish-gate.md](./aeo-publish-gate.md)). Most-likely
       flagged: the "How SimpleScheduleAI helps" block.
 
-## Pre-publish proofreading agent (final gate)
+## Pre-publish proofreading agent (the proofread)
 
 The operational flow — including the post-type reference matrix (which 3 canonical posts to diff
 against) and the manifest fields each verdict must set — lives in
