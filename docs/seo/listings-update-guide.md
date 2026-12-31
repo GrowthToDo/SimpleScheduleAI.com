@@ -4,7 +4,8 @@
 written. Next: the founder and Claude open every listing in one sitting, check each against this
 guide, fix what is wrong, and log it. This guide is the single source for listing copy; the older
 kits (`outreach/tier0-submission-kit.md`, `outreach/sprint-directory-kit-2026-11.md`,
-`directory-listing-sheet.md`) point here.
+`directory-listing-sheet.md`) point here. **What is wrong on each live listing today (logo, screenshots,
+every field), checked 2026-12-31: `listings-audit-2026-12-31.md`.** Work from that list in its order.
 
 ## The rule for every listing
 
@@ -68,8 +69,8 @@ Source: `docs/seo/two-offer-audit-2026-12-30.md` section 6. Quotes there date fr
 | 8 | Wellfound | Company, labelled as the service | "SimplescheduleAI"; "AI-powered nurse scheduling managed service" | Fix the spelling; company one-liner without "managed service" (stale-ok: quotes the live listing) |
 | 9 | BuildVoyage | App | "22 automated rule checks" | 23 (14 safety, 9 fairness); add the service line (stale-ok: quotes the live listing) |
 | 10 | F6S | Company (unverified) | Location "Texas City, TX" | Company text; location Covina, CA |
-| 11 | SoftwareSuggest, Exafol, ebool | App | Not found or unverified | Check when live |
-| 12 | ITQlick, TopBestAlternatives, Elion, SoftwareWorld, TechnologyCounter | App (assumed) | Old copy: "22 automated rule checks", "three scored draft options", "Nurses need no accounts" | Check each; app text plus the service line where editable (stale-ok: quotes the live listing) |
+| 11 | SoftwareSuggest, Exafol, ebool | App | Submitted 2026-11-17, not published on 2026-12-31 | Check against the app blocks when live |
+| 12 | ITQlick, TopBestAlternatives, Elion, TechnologyCounter (SoftwareWorld unreadable, $99) | None | Never submitted: no page on 2026-12-31 | New submission only, with the app blocks |
 | 13 | Product Hunt | Maker profile only | Launch deferred | At launch: app text, link /product |
 | keep | SourceForge, Slashdot, AlternativeTo | Service | n/a | Keep as they are |
 | 14 | GoodFirms | Service with pilot | Offers a 2-month free pilot | Change to the 30-day free pilot, counted from the first schedule |
