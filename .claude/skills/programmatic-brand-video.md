@@ -232,7 +232,7 @@ Keep copy concrete and product-true; obey the product's own positioning/claims r
 
 The example this skill was extracted from. Swap every value for your own product.
 
-- **Project:** `d:/Pradeep/Personal/Projects/ssai-launch-video/` (separate from the website repo). Compositions `SSAILaunchVertical` (1080×1920) + `SSAILaunchLandscape` (1920×1080), both `DURATION = 860` @ 30 fps (~28.7s). Renders in `out/`.
+- **Project:** `~/Projects/ssai-launch-video/` on the Mac (was `d:/Pradeep/Personal/Projects/ssai-launch-video/` on Windows), separate from the website repo. **Live now (since 2026-12-23):** hero v2d on the homepage and product film v4g on /product (`public/videos/ssai-hero-v2d.mp4`, `ssai-product-v4g.mp4`); both say 23 rules (14 safety + 9 fairness). Saved versions are never edited: improvements go into a new version. The first cut below is history. Compositions `SSAILaunchVertical` (1080×1920) + `SSAILaunchLandscape` (1920×1080), both `DURATION = 860` @ 30 fps (~28.7s). Renders in `out/`.
 - **Brand (warm editorial), copied from the site's `CustomStyles.astro`:**
   ```ts
   ink:'#1a2332'  ivory:'#faf7f2'  green:'#2d5a4a'  greenOnDark:'#8ec9b1'  amber:'#b45309'  red:'#b91c1c'
@@ -240,6 +240,6 @@ The example this skill was extracted from. Swap every value for your own product
   ```
   Fonts: Fraunces (display 600, `-0.02em`) + Inter (UI) — the site pairing.
 - **Real data:** vendored the product's pure scheduling `engine.ts` + `data.ts`, so the on-screen week is genuine.
-- **6 beats:** Hook ("A nurse just called out. Again.") → Build ("Your AI builds the schedule." + week grid) → Compliance ("21 rules. Checked automatically.") → Callout ("Filled in under two minutes.") → Verified ("The AI builds it. Our team checks it. You approve.") → Outro ("Scheduling, done." + CTA, holds). This is the first cut, kept as a saved version; the live site videos since say 23 rules, and "under two minutes" belongs only in the /product video (founder ruling 2026-12-28).
+- **6 beats:** Hook ("A nurse just called out. Again.") → Build ("Your AI builds the schedule." + week grid) → Compliance ("21 rules. Checked automatically.", the count at the time; now 23) → Callout ("Filled in under two minutes.") → Verified ("The AI builds it. Our team checks it. You approve.") → Outro ("Scheduling, done." + CTA, holds). This is the first cut, kept as a saved version; the live site videos since say 23 rules, and "under two minutes" belongs only in the /product video (founder ruling 2026-12-28).
 - **Multi-format fix:** the 7-row week grid clips on 16:9 → a `cols` prop on `ScheduleGrid` (`cols={vertical ? 1 : 2}`, splitting Mon–Thu | Fri–Sun), gated on `vertical` so the vertical render is untouched.
 - **Positioning rules obeyed:** "AI-native nurse scheduling service" (not "managed service" as self-label); no fabricated stats, no pilot-customer or credential-tracking claims.

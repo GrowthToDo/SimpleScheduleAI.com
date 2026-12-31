@@ -14,12 +14,20 @@ import path from 'node:path';
 // listing shows today, so it can be found and fixed) carries the marker
 // `stale-ok` with a reason.
 
+// A step that submits to IndexNow or the GSC sitemap must say it waits for the founder's separate go-ahead
+// (founder 2026-12-30). The condition often sits a line or two above the command in a wrapped list item, so
+// the check reads two lines back. "Without the go-ahead" is not permission (Codex review 2026-12-31), unless
+// it is itself forbidden ("never ... without the founder's go-ahead").
 const INDEXNOW_CMD =
-  /\bsubmit\w*\s+(?:it\s+|them\s+)?(?:via\s+|to\s+)?indexnow|npm run indexnow|internally link, indexnow/i;
+  /\b(?:re)?submit\w*\s+(?:it\s+|them\s+)?(?:via\s+|to\s+)?indexnow|npm run indexnow|internally link, indexnow|\b(?:re)?submit\w*\s+(?:the\s+|a\s+)?(?:gsc\s+|search console\s+)?sitemap/i;
 const GO_AHEAD = /\bgo[- ]?ahead\b/i;
+const WITHOUT_GO_AHEAD = /\bwithout\b[^.;]{0,40}\bgo[- ]?ahead\b/i;
+const FORBIDS_WITHOUT = /\b(?:never|do not|don't|not)\b[^.;]{0,60}\bwithout\b/i;
 export function indexNowStepWithoutGoAhead(lines, i) {
   if (!INDEXNOW_CMD.test(lines[i])) return false;
-  return !GO_AHEAD.test(lines.slice(Math.max(0, i - 2), i + 1).join(' '));
+  const window = lines.slice(Math.max(0, i - 2), i + 1).join(' ');
+  if (WITHOUT_GO_AHEAD.test(window) && !FORBIDS_WITHOUT.test(window)) return true;
+  return !GO_AHEAD.test(window);
 }
 
 const TERMS = [
@@ -113,6 +121,9 @@ test('the IndexNow check catches submit-on-publish steps and spares go-ahead lin
     '1. **Multi-index** (after any publish/deploy): `npm run indexnow`;',
     'Submit them to IndexNow after the deploy',
     'Ship it.\nThen deploy.\nThen run `npm run indexnow`.',
+    'Submit GSC sitemap after publishing.',
+    'Run npm run indexnow without the founder go-ahead.',
+    'Resubmit the sitemap in Search Console once it deploys.',
   ])
     assert.ok(flag(l), 'should flag: ' + l);
   for (const l of [
@@ -120,6 +131,8 @@ test('the IndexNow check catches submit-on-publish steps and spares go-ahead lin
     "Submit to IndexNow (Bing) and GSC only on the founder's separate go-ahead (founder 2026-12-30).",
     "- [ ] IndexNow ONLY on the founder's separate go-ahead (founder 2026-12-30),\n      never automatically after deploy. Then run `npm run indexnow` and\n      resubmit the GSC sitemap.",
     '- IndexNow: 38 URLs -> HTTP 200 OK.',
+    "Never run `npm run indexnow` without the founder's separate go-ahead.",
+    "Resubmit the GSC sitemap only on the founder's separate go-ahead.",
   ])
     assert.ok(!flag(l), 'should pass: ' + l);
 });

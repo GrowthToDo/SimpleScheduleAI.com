@@ -104,3 +104,16 @@ test('a live edit passes only with a fresh PASS recorded by claude', () => {
   );
   assert.equal(liveEditProblem(m({ value: 'PASS', setBy: 'claude', contentHash: v }), v), null);
 });
+
+import { overrideReason } from '../hook-precommit.mjs';
+
+test('the emergency override needs a real reason', () => {
+  assert.equal(overrideReason(undefined), null);
+  assert.equal(overrideReason('   '), null);
+  assert.equal(overrideReason('why'), null);
+  assert.equal(overrideReason('unspecified'), null);
+  assert.equal(
+    overrideReason('  sweep of 150 posts: pilot line, reviewed by Claude  '),
+    'sweep of 150 posts: pilot line, reviewed by Claude'
+  );
+});

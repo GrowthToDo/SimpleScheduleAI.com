@@ -31,6 +31,12 @@ export function detectDraftFlips(nameStatus, readStaged, readHead) {
   return flips;
 }
 
+/** The override's reason, trimmed, or null when it is missing or too short to say anything (Codex review 2026-12-31). */
+export function overrideReason(raw) {
+  const r = (raw || '').trim();
+  return r.length >= 10 && r.toLowerCase() !== 'unspecified' ? r : null;
+}
+
 const slugOf = (p) => path.basename(p).replace(/\.mdx?$/, '');
 
 /**
@@ -103,12 +109,17 @@ function main() {
     if (!blocked) process.exit(0);
 
     if (process.env.PUBLISH_OVERRIDE === '1') {
+      const reason = overrideReason(process.env.PUBLISH_OVERRIDE_REASON);
+      if (!reason) {
+        console.log('\nPUBLISH_OVERRIDE=1 needs a reason: PUBLISH_OVERRIDE_REASON="why" (at least 10 characters).');
+        process.exit(1);
+      }
       for (const { slug, collection } of [...flips, ...liveEdits]) {
         const m = loadManifest(slug, root, collection);
         m.overrides.push({
           override: true,
           at: new Date().toISOString(),
-          reason: process.env.PUBLISH_OVERRIDE_REASON || 'unspecified',
+          reason,
         });
         saveManifest(m, root);
         execFileSync('git', ['add', path.join('.publish', `${slug}.json`)]);
