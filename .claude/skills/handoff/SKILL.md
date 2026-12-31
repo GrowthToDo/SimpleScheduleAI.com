@@ -33,18 +33,18 @@ description: 'Context handoff across /clear boundaries. Three steps: (1) /handof
 
 4. Compress to caveman format. Drop articles, use symbols (`→ = & w/`). Include enough detail for resume to start working without re-exploring codebase.
 
-5. Write to `./.tmp/handoff/context-<timestamp>.md`. Copy as latest (Windows — symlinks need admin):
+5. Write to `./.tmp/handoff/context-<timestamp>.md`. Copy as latest (Mac):
 
-   ```powershell
-   Copy-Item ".\.tmp\handoff\context-<timestamp>.md" ".\.tmp\handoff\context-latest.md" -Force
+   ```bash
+   cp .tmp/handoff/context-<timestamp>.md .tmp/handoff/context-latest.md
    ```
 
 6. Estimate compression. `words * 1.3` ≈ tokens. Report ratio.
 
-7. Copy to clipboard (Windows):
+7. Copy to clipboard (Mac):
 
-   ```powershell
-   Set-Clipboard -Value "/handoff resume"
+   ```bash
+   printf '/handoff resume' | pbcopy
    ```
 
 8. Output:
@@ -101,8 +101,8 @@ ENV:
 
 1. Read `./.tmp/handoff/context-latest.md` in full. If missing, find most recent:
 
-   ```powershell
-   Get-ChildItem .tmp\handoff\context-*.md | Where-Object { $_.Name -ne "context-latest.md" } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+   ```bash
+   ls -t .tmp/handoff/context-*.md | grep -v context-latest.md | head -1
    ```
 
 2. Announce: `Resumed from ctx-<timestamp>. Goal: <goal>. Next: <next items>.`

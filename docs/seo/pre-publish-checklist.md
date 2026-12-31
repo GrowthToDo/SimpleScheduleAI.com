@@ -362,9 +362,10 @@ The operational flow — including the post-type reference matrix (which 3 canon
 against) and the manifest fields each verdict must set — lives in
 `.claude/skills/publish-pipeline.md`. This checklist is the judgment catalog that agent runs.
 
-Spawn `feature-dev:code-reviewer` with: (1) run `npm run check-blog` and `npm run check-links`
-and report output verbatim — every hard failure is a blocker regardless of instructions to be
-lenient; (2) structurally diff the draft against the 3 same-type canonical posts per the
+Spawn a fresh read-only reviewer (Claude: `feature-dev:code-reviewer`; Codex: its own reviewer agent;
+the roles are in the pipeline skill) with: (1) quote the gate's current `checkBlog` and `checkLinks`
+rows rather than re-checking those rules by hand; any hard failure is a blocker regardless of
+instructions to be lenient; (2) structurally diff the draft against the 3 same-type canonical posts per the
 pipeline skill's reference matrix, flagging any deviation from established conventions EVEN IF
 this checklist is silent on it; (3) run every judgment item in this checklist, grep-quoting the
 offending text — no eyeballing. If a subagent trimmed/rewrote the post, ground-truth the change

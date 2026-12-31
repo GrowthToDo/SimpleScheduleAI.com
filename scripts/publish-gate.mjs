@@ -216,6 +216,21 @@ export function imageFingerprint(text, root) {
   return fs.existsSync(abs) ? contentHash(fs.readFileSync(abs)) : 'missing';
 }
 
+/**
+ * The GEO review needs the shared seo-geo skill, which lives outside the repo (~/.claude/library) and is
+ * linked in per Mac, so a fresh clone lacks it. Say so at --status, the first command of a publish session,
+ * not at the GEO step (Codex review 2026-12-31). Advisory: it never changes the exit code.
+ */
+export function geoSkillNotes(root, exists = (p) => fs.existsSync(p)) {
+  const missing = ['.claude/skills/seo-geo', '.agents/skills/seo-geo'].filter(
+    (p) => !exists(path.join(root, p, 'SKILL.md'))
+  );
+  return missing.map(
+    (p) =>
+      `NOTE: ${p} is missing or a broken link: the GEO review needs it. Link it to ~/.claude/library/skills/seo-geo before drafting.`
+  );
+}
+
 export function printStatus(manifest, hashes) {
   const { green, rows } = manifestStatus(manifest, hashes);
   console.log(`\nPublish manifest: ${manifest.slug} (${manifest.collection})`);
@@ -290,6 +305,7 @@ async function main() {
   }
 
   if (args.includes('--status')) {
+    for (const line of geoSkillNotes(root)) console.log(line);
     const manifest = loadManifest(slug, root, collection);
     process.exit(printStatus(manifest, hashes) ? 0 : 1);
   }

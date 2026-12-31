@@ -23,6 +23,10 @@ const INDEXNOW_CMD =
   /\b(?:re)?submit\w*\s+(?:it\s+|them\s+)?(?:via\s+|to\s+)?indexnow|npm run indexnow|internally link, indexnow|\b(?:re)?submit\w*\s+(?:the\s+|a\s+)?(?:gsc\s+|search console\s+)?sitemap/i;
 // The founder's own word is "separate": the go-ahead to publish does not cover IndexNow or GSC.
 const GO_AHEAD = /\bseparate\s+go[- ]?ahead\b/i;
+// ...and that separate go-ahead must not be the one to publish (Codex review 2026-12-31: "separate go-ahead to
+// publish, then submit the GSC sitemap automatically" passed), and the submit is never "automatic".
+const PUBLISH_GO_AHEAD = /\bgo[- ]?ahead\s+(?:to|for)\s+(?:publish|publishing|the publish|go(?:ing)? live|launch)/i;
+const AUTOMATIC = /\b(?:re)?submit\w*\b[^.;]{0,60}\bautomatic(?:ally)?\b|\bautomatic(?:ally)?\s+(?:re)?submit/i;
 const WITHOUT_GO_AHEAD = /\bwithout\b[^.;]{0,40}\bgo[- ]?ahead\b/i;
 const FORBIDS_WITHOUT = /\b(?:never|do not|don't|not)\b[^.;]{0,60}\bwithout\b/i;
 const UNIT_START = /^\s*(?:[-*+]\s|\d+[.)]\s|#|\||```)/;
@@ -46,6 +50,7 @@ export function indexNowProblems(text) {
   return instructionUnits(text).filter(({ text: t }) => {
     if (t.includes('stale-ok') || !INDEXNOW_CMD.test(t)) return false;
     if (WITHOUT_GO_AHEAD.test(t) && !FORBIDS_WITHOUT.test(t)) return true;
+    if (PUBLISH_GO_AHEAD.test(t) || AUTOMATIC.test(t)) return true;
     return !GO_AHEAD.test(t);
   });
 }
@@ -148,6 +153,9 @@ test('the IndexNow check catches submit-on-publish steps and spares go-ahead lin
     "IndexNow only on the founder's separate go-ahead.\n\nAfter deploy, run `npm run indexnow`.",
     // the go-ahead to publish is not the separate one (old trendjacking step 5)
     'On go-ahead: flip `draft: false`, internally link the piece, then submit via IndexNow (Bing) + GSC.',
+    // Codex review 2026-12-31: the separate go-ahead is the one to publish
+    "Get the founder's separate go-ahead to publish, then submit the GSC sitemap automatically.",
+    "After the founder's separate go-ahead, submit to IndexNow automatically on every deploy.",
   ])
     assert.ok(flag(l), 'should flag: ' + l);
   for (const l of [

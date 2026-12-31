@@ -61,6 +61,17 @@ export function detectLiveEdits(nameStatus, readStaged, readHead) {
   return edits;
 }
 
+/** The manifest as staged for this commit, or null when it is not in the index. */
+export function stagedManifest(slug, readStagedOrNull) {
+  const text = readStagedOrNull(`.publish/${slug}.json`);
+  if (text === null) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
 /** A live edit passes only with Claude's final check recorded against the staged text. */
 export function liveEditProblem(manifest, vHash) {
   const e = manifest.recorded && manifest.recorded.claudeFinalCheck;
@@ -83,6 +94,10 @@ function main() {
         return { status: status[0], path: rest[rest.length - 1] };
       });
     const readStaged = (p) => execFileSync('git', ['show', `:${p}`], { encoding: 'utf8' });
+    const readStagedOrNull = (p) => {
+      const r = spawnSync('git', ['show', `:${p}`], { encoding: 'utf8' });
+      return r.status === 0 ? r.stdout : null;
+    };
     const readHead = (p) => {
       const r = spawnSync('git', ['show', `HEAD:${p}`], { encoding: 'utf8' });
       return r.status === 0 ? r.stdout : undefined;
@@ -93,7 +108,11 @@ function main() {
 
     let blocked = false;
     for (const { slug, collection, vHash } of liveEdits) {
-      const why = liveEditProblem(loadManifest(slug, root, collection), vHash);
+      // The manifest that counts is the one in this commit, not the working file (Codex review 2026-12-31).
+      const staged = stagedManifest(slug, readStagedOrNull);
+      const why = staged
+        ? liveEditProblem(staged, vHash)
+        : 'the manifest is not staged: git add .publish/' + slug + '.json';
       if (!why) continue;
       console.log(`\npre-commit live-post edit: ${slug}: ${why}`);
       console.log(

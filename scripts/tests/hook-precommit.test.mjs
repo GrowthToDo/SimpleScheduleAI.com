@@ -117,3 +117,33 @@ test('the emergency override needs a real reason', () => {
     'sweep of 150 posts: pilot line, reviewed by Claude'
   );
 });
+
+import { stagedManifest } from '../hook-precommit.mjs';
+
+test('a live edit reads the manifest staged with it, not the working file', () => {
+  const row = { recorded: { claudeFinalCheck: { value: 'PASS', setBy: 'claude', contentHash: 'h' } } };
+  assert.deepEqual(
+    stagedManifest('a', (p) => (p === '.publish/a.json' ? JSON.stringify(row) : null)),
+    row
+  );
+  assert.equal(
+    stagedManifest('a', () => null),
+    null
+  );
+  assert.equal(
+    stagedManifest('a', () => '{not json'),
+    null
+  );
+});
+
+import { geoSkillNotes } from '../publish-gate.mjs';
+
+test('publish-gate --status names a missing seo-geo skill link', () => {
+  assert.deepEqual(
+    geoSkillNotes('/r', () => true),
+    []
+  );
+  const notes = geoSkillNotes('/r', (p) => !p.includes('.agents/'));
+  assert.equal(notes.length, 1);
+  assert.match(notes[0], /\.agents\/skills\/seo-geo is missing/);
+});
