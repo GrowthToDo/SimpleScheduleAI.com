@@ -15,19 +15,39 @@ import path from 'node:path';
 // `stale-ok` with a reason.
 
 // A step that submits to IndexNow or the GSC sitemap must say it waits for the founder's separate go-ahead
-// (founder 2026-12-30). The condition often sits a line or two above the command in a wrapped list item, so
-// the check reads two lines back. "Without the go-ahead" is not permission (Codex review 2026-12-31), unless
-// it is itself forbidden ("never ... without the founder's go-ahead").
+// (founder 2026-12-30). Instructions wrap over lines, and the condition can come before or after the command,
+// so the check reads one whole instruction at a time: a list item, a table row or a paragraph (Codex review
+// 2026-12-31: a one-line check missed "Submit the GSC\nsitemap" and flagged a go-ahead on the next line).
+// "Without the go-ahead" is not permission, unless it is itself forbidden ("never ... without the go-ahead").
 const INDEXNOW_CMD =
   /\b(?:re)?submit\w*\s+(?:it\s+|them\s+)?(?:via\s+|to\s+)?indexnow|npm run indexnow|internally link, indexnow|\b(?:re)?submit\w*\s+(?:the\s+|a\s+)?(?:gsc\s+|search console\s+)?sitemap/i;
-const GO_AHEAD = /\bgo[- ]?ahead\b/i;
+// The founder's own word is "separate": the go-ahead to publish does not cover IndexNow or GSC.
+const GO_AHEAD = /\bseparate\s+go[- ]?ahead\b/i;
 const WITHOUT_GO_AHEAD = /\bwithout\b[^.;]{0,40}\bgo[- ]?ahead\b/i;
 const FORBIDS_WITHOUT = /\b(?:never|do not|don't|not)\b[^.;]{0,60}\bwithout\b/i;
-export function indexNowStepWithoutGoAhead(lines, i) {
-  if (!INDEXNOW_CMD.test(lines[i])) return false;
-  const window = lines.slice(Math.max(0, i - 2), i + 1).join(' ');
-  if (WITHOUT_GO_AHEAD.test(window) && !FORBIDS_WITHOUT.test(window)) return true;
-  return !GO_AHEAD.test(window);
+const UNIT_START = /^\s*(?:[-*+]\s|\d+[.)]\s|#|\||```)/;
+
+/** Splits text into instructions: list items, table rows, headings and paragraphs, with their first line. */
+export function instructionUnits(text) {
+  const units = [];
+  let cur = null;
+  text.split('\n').forEach((line, i) => {
+    if (!line.trim()) return void (cur = null);
+    if (!cur || UNIT_START.test(line)) {
+      cur = { line: i + 1, parts: [] };
+      units.push(cur);
+    }
+    cur.parts.push(line.trim());
+  });
+  return units.map((u) => ({ line: u.line, text: u.parts.join(' ').replace(/\u2019/g, "'") }));
+}
+
+export function indexNowProblems(text) {
+  return instructionUnits(text).filter(({ text: t }) => {
+    if (t.includes('stale-ok') || !INDEXNOW_CMD.test(t)) return false;
+    if (WITHOUT_GO_AHEAD.test(t) && !FORBIDS_WITHOUT.test(t)) return true;
+    return !GO_AHEAD.test(t);
+  });
 }
 
 const TERMS = [
@@ -95,15 +115,12 @@ function files() {
 test('no retired wording in guidance docs, skills or site files', () => {
   const hits = [];
   for (const f of files()) {
-    const lines = fs.readFileSync(f, 'utf8').split('\n');
+    const text = fs.readFileSync(f, 'utf8');
+    for (const u of indexNowProblems(text))
+      hits.push(`${f}:${u.line} IndexNow and GSC only on the founder's separate go-ahead: ${u.text.slice(0, 90)}`);
+    const lines = text.split('\n');
     lines.forEach((line, i) => {
       if (line.includes('stale-ok')) return;
-      // IndexNow: a submit step must say it waits for the founder's go-ahead (founder 2026-12-30). The
-      // condition often sits a line or two above the command in a wrapped list item, so look back two lines.
-      if (indexNowStepWithoutGoAhead(lines, i))
-        hits.push(
-          `${f}:${i + 1} IndexNow and GSC only on the founder's separate go-ahead: ${line.trim().slice(0, 90)}`
-        );
       for (const t of TERMS) if (t.re.test(line)) hits.push(`${f}:${i + 1} ${t.why}: ${line.trim().slice(0, 90)}`);
       const sitefile = f.startsWith('src/') || f.startsWith('public/');
       if (sitefile && !TWO_MIN_ALLOWED.has(f) && TWO_MIN.test(line))
@@ -114,7 +131,7 @@ test('no retired wording in guidance docs, skills or site files', () => {
 });
 
 test('the IndexNow check catches submit-on-publish steps and spares go-ahead lines', () => {
-  const flag = (text) => text.split('\n').some((_, i, ls) => indexNowStepWithoutGoAhead(ls, i));
+  const flag = (text) => indexNowProblems(text).length > 0;
   for (const l of [
     'then submit via IndexNow (Bing) + GSC.',
     'publish fast, gate, internally link, IndexNow.',
@@ -124,6 +141,13 @@ test('the IndexNow check catches submit-on-publish steps and spares go-ahead lin
     'Submit GSC sitemap after publishing.',
     'Run npm run indexnow without the founder go-ahead.',
     'Resubmit the sitemap in Search Console once it deploys.',
+    // Codex review 2026-12-31: a command wrapped over lines
+    'Submit the GSC\nsitemap\nafter publishing.',
+    // the go-ahead in one list item does not cover the next item, or the next paragraph
+    "- Submit the GSC sitemap only on the founder's separate go-ahead.\n- Then run `npm run indexnow`.",
+    "IndexNow only on the founder's separate go-ahead.\n\nAfter deploy, run `npm run indexnow`.",
+    // the go-ahead to publish is not the separate one (old trendjacking step 5)
+    'On go-ahead: flip `draft: false`, internally link the piece, then submit via IndexNow (Bing) + GSC.',
   ])
     assert.ok(flag(l), 'should flag: ' + l);
   for (const l of [
@@ -133,6 +157,13 @@ test('the IndexNow check catches submit-on-publish steps and spares go-ahead lin
     '- IndexNow: 38 URLs -> HTTP 200 OK.',
     "Never run `npm run indexnow` without the founder's separate go-ahead.",
     "Resubmit the GSC sitemap only on the founder's separate go-ahead.",
+    // Codex review 2026-12-31: the condition after the command, wrapped, with a curly apostrophe
+    'Submit the GSC sitemap\nonly after the founder\u2019s\nseparate go-ahead.',
+    'Submit the GSC sitemap ' + '(stale-ok: quoted old step) after publishing.',
   ])
     assert.ok(!flag(l), 'should pass: ' + l);
+  assert.deepEqual(
+    indexNowProblems('# Heading\n\ntext\n\n- one\n- Submit the GSC\n  sitemap after deploy.').map((p) => p.line),
+    [6]
+  );
 });
