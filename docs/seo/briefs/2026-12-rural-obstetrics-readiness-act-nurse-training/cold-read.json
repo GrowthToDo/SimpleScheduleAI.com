@@ -1,98 +1,30 @@
 {
-  "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+  "icp": "Nurse manager at a 25-bed rural hospital",
   "intent": "act",
   "sections": [
-    {
-      "heading": "Key Takeaways",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "Table of Contents",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "What Would the Rural Obstetrics Readiness Act Fund?",
-      "rereadCount": 1,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "How Does Texas A&M Train Rural Emergency Teams?",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "Does Required Nurse Training on a Day Off Count as Work?",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "How Much Overtime Does Nurse Training Add to a 36-Hour Week?",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "Who Covers Patients During an Obstetric Drill?",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "Our Take",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "What to Do This Week",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "Frequently Asked Questions",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": false
-    },
-    {
-      "heading": "Sources",
-      "rereadCount": 0,
-      "answeredItsQuestion": true,
-      "quitHere": true
-    }
+    {"heading": "Key Takeaways", "rereadCount": 0, "answeredItsQuestion": true, "quitHere": false},
+    {"heading": "Table of Contents", "rereadCount": 0, "answeredItsQuestion": true, "quitHere": false},
+    {"heading": "What Does the Rural Obstetrics Readiness Act Authorize?", "rereadCount": 1, "answeredItsQuestion": true, "quitHere": false},
+    {"heading": "How Does Texas A&M Train Rural Emergency Teams?", "rereadCount": 0, "answeredItsQuestion": true, "quitHere": false},
+    {"heading": "Does Required Nurse Training on a Day Off Count as Work?", "rereadCount": 2, "answeredItsQuestion": true, "quitHere": false},
+    {"heading": "How Much Overtime Does Nurse Training Add to a 36-Hour Week?", "rereadCount": 0, "answeredItsQuestion": true, "quitHere": false},
+    {"heading": "Who Covers Patients During an Obstetric Drill?", "rereadCount": 1, "answeredItsQuestion": false, "quitHere": false},
+    {"heading": "What to Do This Week", "rereadCount": 1, "answeredItsQuestion": true, "quitHere": false},
+    {"heading": "Frequently Asked Questions", "rereadCount": 2, "answeredItsQuestion": true, "quitHere": true},
+    {"heading": "Sources", "rereadCount": 0, "answeredItsQuestion": true, "quitHere": false}
   ],
-  "undefinedTerms": [],
+  "undefinedTerms": ["8 and 80 (used in the first FAQ question before the answer explains it)", "weekly system / weekly rule", "documented competency", "award terms", "Rural Engagement Program", "birth simulator"],
   "mondayActions": [
-    "Confirm trainer dates, required team roles and whether a second team can attend separately.",
-    "Calculate total qualified relief hours (two nurses for four hours each requires eight hours), name relief staff and a backup, or choose agreed day-off training.",
-    "Tally trainees' and relief nurses' actual workweek hours.",
-    "Ask payroll to price incremental costs and compare shift and day-off options with administrator.",
-    "Check whether the night crew will attend and coverage remains safe."
+    "Ask the trainer which roles must attend together, how many can attend, and whether the drill can be repeated or split over two days",
+    "List who attends and when, and name a relief nurse (and a backup) for each assignment",
+    "Total each attending and relief nurse's hours for the week",
+    "Ask payroll for day-off pay including overtime and compare it with the cost of relief during a shift",
+    "Show the administrator both options on one page",
+    "Check whether the night crew would miss the training and ask for another date"
   ],
   "blockedActions": [
-    "Final dates require the trainer's availability, capacity and role requirements.",
-    "Final cost estimate requires payroll arrangement, rates and hours."
+    "Check award terms before budgeting: no award, program or place to find terms is named",
+    "Ask the trainer: no contact route beyond a link to the university's article"
   ],
-  "sha256": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510",
-  "revisionReview": {
-    "publishedCommit": "094f1bd025875c37bb34eff9f4fd4aa2a78ee2f6",
-    "publishedVerdictHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b",
-    "priorIndependentReadSha256": "ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f",
-    "priorIndependentScore": 86.8,
-    "method": "Focused reread of the published text and exact two-change diff; retained prior section observations where the source is unchanged. Not a newly scored independent cold read.",
-    "observations": [
-      "Key Takeaways: the overtime bullet ends at 42 hours for the same nurse; the irrelevant patient-handover sentence is absent. The single-point bullet is clearer.",
-      "Does Required Nurse Training on a Day Off Count as Work?: the four named legal conditions are exactly four numbered HTML list items, each separate, in the same order and with the same source. A first-pass reader can count all four.",
-      "The other headings, Monday actions, blockers, worked calculations, FAQ, funding nuance and Our Take are unchanged; the historical funding reread and Sources quit point therefore remain recorded."
-    ],
-    "liveHtmlSha256": "a30cf5e583c868c1daac6359582bca622ee55bced7cab0a806e3927020711089"
-  }
+  "sha256": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
 }

@@ -5,43 +5,43 @@
   "mechanical": {
     "checkBlog": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:53.708Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:16.657Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     },
     "prettier": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:54.287Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:16.929Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     },
     "checkLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:58.508Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:18.795Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     },
     "inboundLinks": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:58.528Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:18.805Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     },
     "image": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:58.528Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:18.805Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     },
     "dateSanity": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:58.528Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:18.805Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     },
     "factsDossier": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:58.529Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:18.806Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     },
     "keywordRegistry": {
       "status": "PASS",
-      "checkedAt": "2026-12-23T12:42:58.530Z",
-      "contentHash": "4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510"
+      "checkedAt": "2026-12-31T04:31:18.809Z",
+      "contentHash": "4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470"
     }
   },
   "recorded": {
@@ -54,20 +54,23 @@
     "factCheck": {
       "value": "PASS",
       "setBy": "verifier",
-      "setAt": "2026-12-23T12:42:53.319Z",
-      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+      "setAt": "2026-12-31T04:34:01.298Z",
+      "seq": 7,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
     },
     "proofread": {
       "value": "READY",
-      "setBy": "verifier",
-      "setAt": "2026-12-23T12:42:53.213Z",
-      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+      "setBy": "feature-dev:code-reviewer",
+      "setAt": "2026-12-31T04:33:30.978Z",
+      "seq": 4,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
     },
     "founderApproval": {
       "value": "YES",
       "setBy": "founder",
-      "setAt": "2026-12-23T12:43:04.993Z",
-      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+      "setAt": "2026-12-31T04:35:00.424Z",
+      "seq": 9,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
     },
     "indexNow": {
       "value": "DONE",
@@ -84,8 +87,24 @@
     "imageEyeball": {
       "value": "OK",
       "setBy": "founder",
-      "setAt": "2026-12-23T12:47:24.367Z",
-      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+      "setAt": "2026-12-31T04:33:31.245Z",
+      "seq": 6,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847",
+      "imageHash": "c5b04fff524a538bb018cca4742b8299a2b8249cc018ba10cb57165acdc6a7a5"
+    },
+    "geoReview": {
+      "value": "PASS",
+      "setBy": "seo-geo",
+      "setAt": "2026-12-31T04:33:31.112Z",
+      "seq": 5,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
+    },
+    "claudeFinalCheck": {
+      "value": "PASS",
+      "setBy": "claude",
+      "setAt": "2026-12-31T04:34:01.441Z",
+      "seq": 8,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
     }
   },
   "overrides": [],
@@ -94,36 +113,44 @@
       "version": 1,
       "intent": "act",
       "parts": {
-        "comprehension": 98.5,
-        "headings": 100,
-        "actionability": 71.4,
-        "attention": 90.9
+        "comprehension": 78.3,
+        "headings": 90,
+        "actionability": 75,
+        "attention": 90
       },
-      "overall": 86.8,
+      "overall": 81.1,
       "counts": {
-        "sections": 11,
-        "rereads": 1,
-        "undefinedTerms": 0,
-        "headingsAnswered": 11,
-        "mondayActions": 5,
+        "sections": 10,
+        "rereads": 7,
+        "undefinedTerms": 6,
+        "headingsAnswered": 9,
+        "mondayActions": 6,
         "blockedActions": 2,
         "quitPoints": 1
       },
-      "icp": "DON at a 25-bed rural hospital, reading once on a phone",
+      "icp": "Nurse manager at a 25-bed rural hospital",
       "publishDate": "2026-12-23T00:00:00Z",
       "postType": "mofu",
       "observations": {
-        "undefinedTerms": [],
+        "undefinedTerms": [
+          "8 and 80 (used in the first FAQ question before the answer explains it)",
+          "weekly system / weekly rule",
+          "documented competency",
+          "award terms",
+          "Rural Engagement Program",
+          "birth simulator"
+        ],
         "mondayActions": [
-          "Confirm trainer dates, required team roles and whether a second team can attend separately.",
-          "Calculate total qualified relief hours (two nurses for four hours each requires eight hours), name relief staff and a backup, or choose agreed day-off training.",
-          "Tally trainees' and relief nurses' actual workweek hours.",
-          "Ask payroll to price incremental costs and compare shift and day-off options with administrator.",
-          "Check whether the night crew will attend and coverage remains safe."
+          "Ask the trainer which roles must attend together, how many can attend, and whether the drill can be repeated or split over two days",
+          "List who attends and when, and name a relief nurse (and a backup) for each assignment",
+          "Total each attending and relief nurse's hours for the week",
+          "Ask payroll for day-off pay including overtime and compare it with the cost of relief during a shift",
+          "Show the administrator both options on one page",
+          "Check whether the night crew would miss the training and ask for another date"
         ],
         "blockedActions": [
-          "Final dates require the trainer's availability, capacity and role requirements.",
-          "Final cost estimate requires payroll arrangement, rates and hours."
+          "Check award terms before budgeting: no award, program or place to find terms is named",
+          "Ask the trainer: no contact route beyond a link to the university's article"
         ],
         "sections": [
           {
@@ -139,7 +166,7 @@
             "quitHere": false
           },
           {
-            "heading": "What Would the Rural Obstetrics Readiness Act Fund?",
+            "heading": "What Does the Rural Obstetrics Readiness Act Authorize?",
             "rereadCount": 1,
             "answeredItsQuestion": true,
             "quitHere": false
@@ -152,7 +179,7 @@
           },
           {
             "heading": "Does Required Nurse Training on a Day Off Count as Work?",
-            "rereadCount": 0,
+            "rereadCount": 2,
             "answeredItsQuestion": true,
             "quitHere": false
           },
@@ -164,38 +191,32 @@
           },
           {
             "heading": "Who Covers Patients During an Obstetric Drill?",
-            "rereadCount": 0,
-            "answeredItsQuestion": true,
-            "quitHere": false
-          },
-          {
-            "heading": "Our Take",
-            "rereadCount": 0,
-            "answeredItsQuestion": true,
+            "rereadCount": 1,
+            "answeredItsQuestion": false,
             "quitHere": false
           },
           {
             "heading": "What to Do This Week",
-            "rereadCount": 0,
+            "rereadCount": 1,
             "answeredItsQuestion": true,
             "quitHere": false
           },
           {
             "heading": "Frequently Asked Questions",
-            "rereadCount": 0,
+            "rereadCount": 2,
             "answeredItsQuestion": true,
-            "quitHere": false
+            "quitHere": true
           },
           {
             "heading": "Sources",
             "rereadCount": 0,
             "answeredItsQuestion": true,
-            "quitHere": true
+            "quitHere": false
           }
         ]
       },
-      "scoredAt": "2026-12-23T11:52:54.477Z",
-      "contentHash": "aef4568a9f9d98181c24879543ed79e15bcae705874e1a4aac3313e8c054d315"
+      "scoredAt": "2026-12-31T04:33:30.843Z",
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
     }
   }
 }

@@ -1,50 +1,91 @@
-# Rural Obstetrics Readiness Act | GEO analysis
+# Rural Obstetrics Readiness Act | Final-text GEO review, December 31, 2026
 
-**Baseline editorial readiness: 87/100 · December 23, 2026 · Second Claude review incorporated; focused live-revision review below.** Editorial assessment only; not a prediction of actual citations, ranking or Google eligibility.
+Source SHA-256 `4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470`
 
-- [Current live article](https://simplescheduleai.com/articles/rural-obstetrics-readiness-act-nurse-training), commit `094f1bd0`; published Markdown SHA-256 `4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510`; public HTTP GET SHA-256 `a30cf5e583c868c1daac6359582bca622ee55bced7cab0a806e3927020711089`. Current manifest verdictHash `cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b` passes proofread, fact-check, founder approval and all eight mechanical checks.
-- Baseline GEO audit of draft SHA-256 `ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f` used the shared seo-geo v2 skill and both references (Google AI guide, llms.txt evidence); no paid LLM probes. Desktop 1280×1100 and mobile 390×844 screenshots are from that earlier visual revision: [desktop](desktop.jpeg), [mobile](mobile.jpeg). The live version changes two passages only; no image, metadata, date, title or URL changes.
-- Focused live-revision validation: the irrelevant overtime takeaway sentence is gone, and the four legal conditions are four HTML ordered-list items, one per condition. The first paid-time paragraph is still 47 words; the whole answer is now 164 words, counted from the live HTML. HTTP 200, one H1, canonical, index/follow and Organization, NewsArticle, BreadcrumbList and FAQPage JSON-LD confirmed. NewsArticle still uses a relative image path; separate template repair is not authorized here. [GitHub checks passed](https://github.com/GrowthToDo/SimpleScheduleAI.com/actions/runs/51335119882).
-- The table and platform scores below are historical baseline assessments, not a new independent GEO score. The targeted structure/citability check shows the two founder fixes improve scannability and countability without changing the factual claim.
+**PASS, 83/100.** Independent seo-geo review of a fresh Astro build of the final text (318 pages). This supersedes the 86/100 review of revision `fff7a85c`, kept below. Editorial judgment, not a forecast of traffic or citations. No paid probes.
 
-## Weighted methodology
-| Dimension | Score | Contribution | Evidence |
-|---|---:|---:|---|
-| Citability | 96 | 24/25 | Explicit status in opening, independently verified eCFR legal text, concrete 36-hour and 8/80 comparisons and two-nurse coverage. Funding distinction requires careful read. |
-| Structure | 95 | 19/20 | Single H1, 7 TOC links, questions answered directly, readable table, 3 FAQs; no repeated date in body. |
-| Multiple formats | 60 | 9/15 | Licensed, relevant photo of nurses at station, accessible table; no fake documentary image, no unnecessary interactive tool. |
-| Authority | 80 | 16/20 | Founder byline, credentials, federal and Texas university primary evidence. Limited independently verified brand mentions. |
-| Technical accessibility | 95 | 19/20 | Static article and parseable schema, correct canonical, no horizontal overflow. Image in NewsArticle is a relative Astro asset URL; resolves on local host; verify deployed absolute resolution/Google interpretation before launch. |
-| **Total** | | **87/100** | Weighted editorial assessment; skill has no prescribed numeric pass threshold. |
+| Dimension | Points | Measured evidence |
+| --- | ---: | --- |
+| Citability | 22/25 | Question sections open with 41 to 62 words. Each opening answers its heading, the Act section only in part. |
+| Structure | 18/20 | One H1, five question H2s, seven working jump links, one table. Longest paragraph or list item is 122 words. |
+| Formats | 9/15 | One photo and one table. |
+| Authority | 16/20 | Named author and role, visible updated date, primary sources. Thin third-party brand evidence. |
+| Technical | 18/20 | Text in static HTML, canonical and index settings correct, sitemap lastmod December 31. |
 
-## Platform breakdown
-Google AI Overviews 88: answer-first original calculation, indexing/snippet eligibility after deployment. ChatGPT 84: named expert and evidence, sparse independently verified entity mentions. Perplexity 89: source text checked, citations direct. Bing Copilot 85: fully rendered article and crawler rules; IndexNow was pending at baseline. These are editorial scores, not measured visibility or platform probabilities.
+- The last Key Takeaways bullet is safe when quoted alone. "For these networks" limits the $15 million to the network program.
+- Not blocking: the section does not name the separate $17.3 million program in section 3 or the telehealth reauthorizations in section 4. Its first paragraph says "authorizes grants" and the spending caveat comes in the second paragraph.
+- Known template issues, out of scope: empty hero alt, relative schema image URL, one of three FAQ answers missing from schema.
 
-## Passage-level citability
+---
 
-Static HTML whitespace counts, excluding headings and Our Take; 134–167 is the skill's soft target, not a Google requirement.
+## Earlier review of revision `fff7a85c`, December 31, 2026
 
-| Main question | First paragraph | Answer section | Evidence |
-|---|---:|---:|---|
-| Funding | 44 | 141 | Date repeated only in intro; status and authorization vs actual funds remain separate. |
-| Texas A&M | 45 | 184 | Multidisciplinary full-team training; 4–6 hours, possible repeat days; verified free UNT preparatory course. |
-| Paid time (live revision) | 47 | 164 | Four countable federal tests in a numbered list, separate Texas extra-day permission, planned class does not trigger an exception. |
-| Weekly example | 41 | 203 | Illustrative 36 to 40/42, exact threshold leaves no margin, preserved table. |
-| Coverage | 62 | 160 | Two nurses leaving for four hours each require eight aggregate nurse-hours of qualified relief, still 12 worked each. |
+Source SHA-256 `fff7a85c3d106ce121202521815bdcdf5a5b5ad4b99dd8fa938fe05966bcebe6`
 
-The earlier independent cold-read confirmed all 11 headings answer expectations and no undefined terms. First FAQ now answers directly and scopes overtime results, not hours worked, to the weekly system. 97-word Our Take keeps decision/fallback. No need to compress genuinely useful answers to a target length. Eight source groups including actual readable eCFR sections.
+[Preview tested](http://127.0.0.1:4591/articles/rural-obstetrics-readiness-act-nurse-training/?review=fff7a85c) · [Review record](REVIEW.md) · [Desktop](desktop.jpeg) · [Phone](mobile.jpeg)
 
-## SSR, crawler access, licensing and llms.txt
-In the baseline audit, HTTP GET hash equaled the built file; H1 count 1; one correct canonical, index/follow, zero escaped div strings. Static text includes revised example, sources, byline and FAQ. Baseline preview sitemap included the article in the isolated build; initial release subsequently verified live. robots.txt and llms.txt return 200. robots allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended, CCBot, Applebot-Extended, Bytespider, TikTokSpider, cohere-ai, AI2Bot; wildcard allows Bingbot/Googlebot except /admin and /api. No rsl.xml or llms-full file in build; optional, no license inferred or claims of ranking effect. Google requires ordinary indexing/snippet eligibility; localhost cannot verify remote access.
+**Editorial readiness 86/100.** Applied the linked seo-geo v2 skill and both references to this build. The score describes the page in the preview. It does not estimate traffic, ranking or citation probability. No paid probes. The review at Git revision `50301c01` describes an older article.
 
-## Entity and schema
-Earlier same-day exact-brand source lookup found LinkedIn founder/company listings (sign-in barrier) and no verified exact-brand Wikipedia/Wikidata/Reddit/YouTube hit in its sample. No additional mentions made. Parsed Organization, NewsArticle, BreadcrumbList, FAQPage with three answers 741/973/305 chars. Article schema has current date, author, canonical and new local image. Actual visual image loaded at 400px on mobile; range on desktop checked. Excerpt remains alt per shared template; distinct alt field and absolute schema image URL are optional template-level improvements requiring separate scope, not modified in this draft.
+### Weighted assessment
 
-## Five highest-impact actions
-1. Monitor S. 380 signature and CMS proposal status; recheck before updates and revise affected claims and dates on any change.
-2. Founder text approved; both inbound links live. Current working manifest records founder image-eyeball OK; honor open measurement holds.
-3. Live canonical, index/follow and image verified; sitemap verified at initial release. Claude has recorded GSC sitemap and IndexNow DONE in the current working manifest after founder review.
-4. Keep clear scoped numbers and whole-team operational coverage; avoid repeated dates and unexplained jargon.
-5. Separate template improvements (alt and absolute image URL) from this draft. Do not force schema tricks or fake mentions.
+| Dimension | Rating | Weighted points | Basis |
+| --- | ---: | ---: | --- |
+| Citability | 96 | 24/25 | The White House documents the signing. Enrolled section 2 supports the amount and purpose. The shift comparison is original, reproducible and explicitly illustrative. |
+| Structure | 95 | 19/20 | One H1, five direct question sections, working contents links, table, numbered examples and three visible FAQ answers. The 8-and-80 answer is dense on a phone. |
+| Multiple formats | 60 | 9/15 | A clinical team photo and text table help readers scan. No video, calculator or program-specific graphic. |
+| Authority | 80 | 16/20 | Named author, hospital operations role, biography, dates, public records and university attribution. Sparse third-party brand evidence. |
+| Technical access | 90 | 18/20 | Static text and links, no crawler denial, working metadata. Existing FAQ omission, relative image reference and empty alt reduce completeness. |
+| **Total** | | **86/100** | 24 + 19 + 9 + 16 + 18 |
 
-Mobile document width/scroll width 390/390; table width/scroll width 342/342. New editorial image is RDNE Stock project nurse-station photo from Pexels, self-hosted WebP, not the real training event.
+### Platform assessment
+
+| Surface | Editorial score | Evidence and limit |
+| --- | ---: | --- |
+| Google AI Overviews | 88 | Clear title, ordinary crawlable links and direct support. The [Google guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) prioritizes useful content and normal eligibility. A local build cannot demonstrate indexing. |
+| ChatGPT | 83 | Organization, Person, concise figures and original calculation. Limited independent brand evidence. |
+| Perplexity | 89 | Primary legal sources and linked training description. Some readers may encounter a challenge on the university site. |
+| Bing Copilot | 84 | Server-rendered answers and discovery via the build sitemap. No submission or production visibility claim. |
+
+### Extractable answers
+
+BeautifulSoup parsed the compressed HTML without JavaScript. Counts use whitespace-separated visible tokens for consecutive blocks, excluding headings. The skill's 134–167 word range is a diagnostic. The project favors clarity over extra words.
+
+| Question | Opening words | Passage words | Evidence |
+| --- | ---: | ---: | --- |
+| What does the Act authorize? | 46 | 120 | “Congress must still approve the spending before any of that money becomes available.” The short section covers purpose, years and limits. No padding. |
+| Texas team training | 45 | 140 | First three paragraphs identify state support, four to six hours, rotation and the separate online session. |
+| Is training paid? | 47 | 164 | “Choosing the date doesn't make attendance voluntary.” The four conditions and Texas protections stay together. |
+| How much overtime? | 41 | 164 | Opening through the table. “A six-hour class adds two hours of overtime.” Inputs, calculation and assumptions travel together. |
+| Who covers patients? | 62 | 156 | “If each needs a separate relief nurse, that is eight hours of relief to arrange.” Includes qualification and backup. |
+
+The opening paragraphs all meet the 40–70 word project range. Before Sources, the article container yielded 21 external links to 16 distinct destinations in approximately 1,815 tokens including front matter displayed on the page, navigation within the article and the table. The method note distinguishes reported training duration from scheduling calculations. The first two paragraphs of the revised funding section distinguish federal authorization from spending approval on one read.
+
+### Crawler access, robots, llms.txt and licensing
+
+The served robots file returned 200. The article path was allowed for every agent tested with Python RobotFileParser.
+
+- Explicit access for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended, CCBot, Bytespider and cohere-ai.
+- Wildcard access for anthropic-ai, Googlebot and Bingbot. The exclusions cover /admin/ and /api/.
+- llms.txt returned 200 with H1, site summary, offers, pages, contact and LinkedIn. llms-full.txt and rsl.xml returned 404. No RSL reference in the HTML, response Link header, robots or llms.txt. No license inferred. Leave optional files alone. No ranking weight assigned to llms.txt.
+
+### Brand and author evidence
+
+Exact-brand searches with site filters returned the [company listing](https://www.linkedin.com/company/simplescheduleai) and [author listing](https://in.linkedin.com/in/pradeep-pandeyji). LinkedIn returned 999 directly. Search snippets may predate the two-offer rollout. The query sample did not establish Wikipedia, Wikidata, YouTube or Reddit presence. The page identifies Pradeep Pandey and links his bio. The reason to read is the relief-versus-overtime decision. No testimonial, clinical outcome or customer data.
+
+### Server rendering and schema
+
+The localhost GET returned 200 and matched the built HTML byte for byte. The production canonical appears once, index and follow are enabled, the isolated sitemap has one entry, and all editorial destinations and jump targets resolve locally. Static markup includes the signing, amounts, byline, table and three FAQ answers. No escaped divs. No JavaScript needed for the text. The public page still said “awaiting signature” when checked.
+
+Parsed Organization, NewsArticle with Person author, BreadcrumbList and FAQPage. Publication December 23 and modification December 31 match the source. Both structured answers match visible text. The CMS answer starts with an HTML link, which ends extraction in src/pages/articles/[...slug].astro. Live and local each emit two answers. The hero renders, but has empty alt and the article schema references a relative image URL. None of those shared behaviors were changed. No extra schema type recommended.
+
+### Five highest-impact actions
+
+1. Keep the signing notice beside the event and the enrolled text beside the funding figure. Recheck any public law number before release.
+2. Keep the explicit spending caveat with the amount in excerpts or future summaries. Never imply that training relief is reimbursed.
+3. Obtain founder image review, Claude's final check and founder approval in sequence before release.
+4. Consider a separate approved template review of image metadata and the FAQ extractor, with fixtures for leading HTML links.
+5. After authorized deployment verify the public canonical, full text, dates and sitemap. Wait for separate permission for indexing.
+
+### Reformatting judgment
+
+The revised question asks what the law authorizes. The original threshold table still fits 342 CSS pixels on a 390-pixel screen. No forced expansion of the funding answer. If a later readability edit is approved, separate the 8-and-80 example from the definition and clarify credit units with the provider. Those passages were protected here.

@@ -1,6 +1,7 @@
 ---
 draft: false
 publishDate: 2026-12-23T00:00:00Z
+updateDate: 2026-12-31T00:00:00Z
 author: 'Pradeep Pandey'
 title: 'Rural Obstetrics Readiness Act: When Does Nurse Training Mean Overtime?'
 excerpt: >
@@ -25,11 +26,11 @@ metadata:
 - **Six hours put the same nurse two hours over.** The nurse works 42 hours that week.
 - **Training during a shift needs a coverage plan.** If several team members leave the emergency room for a drill, plan qualified coverage for all their assignments.
 - **Texas already offers team training.** [Texas A&M Health](https://vitalrecord.tamu.edu/special-delivery-aggies-work-to-support-obstetrics-in-rural-communities/) brings obstetric emergency drills to rural hospitals. The care team practices together.
-- **The [Rural Obstetrics Readiness Act](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) would expand federal support for training.** The bill makes no promise to pay for a replacement nurse.
+- **The [Rural Obstetrics Readiness Act](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) authorizes more federal money for rural obstetric care, including training.** Congress must still approve the spending, and the law makes no promise to pay for a replacement nurse.
 
 ## Table of Contents
 
-- [What Would the Rural Obstetrics Readiness Act Fund?](#what-would-the-rural-obstetrics-readiness-act-fund)
+- [What Does the Rural Obstetrics Readiness Act Authorize?](#what-does-the-rural-obstetrics-readiness-act-authorize)
 - [How Does Texas A&M Train Rural Emergency Teams?](#how-does-texas-am-train-rural-emergency-teams)
 - [Does Required Nurse Training on a Day Off Count as Work?](#does-required-nurse-training-on-a-day-off-count-as-work)
 - [How Much Overtime Does Nurse Training Add to a 36-Hour Week?](#how-much-overtime-does-nurse-training-add-to-a-36-hour-week)
@@ -37,25 +38,23 @@ metadata:
 - [What to Do This Week](#what-to-do-this-week)
 - [Frequently Asked Questions](#frequently-asked-questions)
 
-[Congress passed the Rural Obstetrics Readiness Act on December 14, 2026](https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7114.htm). For small hospitals, one immediate question is how to cover the emergency department while the team trains.
+[The President signed the Rural Obstetrics Readiness Act into law on December 30, 2026](https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/). For small hospitals, one immediate question is how to cover the emergency department while the team trains.
 
 Suppose a Texas emergency nurse agrees to come in on a day off for a required obstetric drill. After three 12-hour shifts, the nurse can work four more hours before overtime starts under the weekly rule.
 
 If the team trains during a shift instead, check who can take their patients. A relief nurse who stays late to cover the drill could earn overtime too.
 
-## What Would the Rural Obstetrics Readiness Act Fund?
+## What Does the Rural Obstetrics Readiness Act Authorize?
 
-The [Rural Obstetrics Readiness Act](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) would help rural teams prepare for emergencies during pregnancy, delivery and after birth. Congress specifically included areas without specialty maternity care or a dedicated obstetric unit. The bill also covers ways for hospitals to work together, including by video.
+The [Rural Obstetrics Readiness Act](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) authorizes grants to help rural teams prepare for emergencies during pregnancy, delivery and after birth. Congress specifically included areas without specialty maternity care or a dedicated obstetric unit. The law also covers ways for hospitals to work together, including by video.
 
-The bill, S. 380, went to the President on December 18, according to the [official record](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s380.xml). As of December 23, it was awaiting signature.
+[Rural obstetric networks](https://www.law.cornell.edu/uscode/text/42/254c-1b) bring providers together to improve maternity care. Congress authorized $3 million a year for these networks through fiscal year 2027. For these networks, the new law authorizes [$15 million](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) a year for fiscal years 2028 through 2032. Fiscal year 2028 [starts October 1, 2027](https://www.law.cornell.edu/uscode/text/31/1102). Congress must still approve the spending before any of that money becomes available.
 
-[Rural obstetric networks](https://www.law.cornell.edu/uscode/text/42/254c-1b) bring providers together to improve maternity care. Congress currently authorizes $3 million a year for these networks. The bill would raise that to [$15 million](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) a year for fiscal years 2028 through 2032. Fiscal year 2028 [starts October 1, 2027](https://www.law.cornell.edu/uscode/text/31/1102). Congress would still have to vote on how much funding to provide.
-
-The bill mentions neither equipment nor replacement staff. Check award terms before budgeting for either expense.
+The law mentions neither equipment nor replacement staff. Check award terms before budgeting for either expense.
 
 ## How Does Texas A&M Train Rural Emergency Teams?
 
-[Texas A&M Health](https://vitalrecord.tamu.edu/special-delivery-aggies-work-to-support-obstetrics-in-rural-communities/) brings a birth simulator to rural emergency departments so the people who would respond to an emergency can practice together. Texas legislators funded the program through the university's Rural Engagement Program. Hospitals can ask about training now without waiting for S. 380.
+[Texas A&M Health](https://vitalrecord.tamu.edu/special-delivery-aggies-work-to-support-obstetrics-in-rural-communities/) brings a birth simulator to rural emergency departments so the people who would respond to an emergency can practice together. Texas legislators funded the program through the university's Rural Engagement Program. Hospitals can ask about training now without waiting for federal funding.
 
 In February 2026, Texas A&M Health's Lurel DeBrá described how nurses, physicians and other responders work through an emergency and then discuss what happened. Training usually takes four to six hours. Some hospitals choose two days so more staff can rotate through and teams can repeat a drill.
 
@@ -150,17 +149,17 @@ No. The overtime results in the 36-hour example apply only to a nurse on the wee
 
 **Q: Does a hospital without a maternity unit have to train staff for emergencies?**
 
-<a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618">Critical Access Hospitals must train staff annually on emergency protocols</a>, including obstetric emergencies. Each hospital identifies which staff need training. In November 2026, <a href="https://www.federalregister.gov/documents/2026/11/10/2026-22812/medicare-and-medicaid-programs-cutting-administrative-requirements-for-excellence-in-patient-care">the Centers for Medicare & Medicaid Services (CMS) proposed dropping that annual training requirement</a>. For hospitals that offer obstetric services, a <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.649">separate staff training rule</a> is due January 1, 2027. CMS proposed removing it too. A proposal alone changes neither rule. Our <a href="/articles/cms-care-rule-cah-emergency-training">CMS emergency training article</a> explains what still applies.
+<a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.618">Critical Access Hospitals must train staff annually on emergency protocols</a>, including obstetric emergencies. Each hospital identifies which staff need training. In November 2026, <a href="https://www.federalregister.gov/documents/2026/11/10/2026-22812/medicare-and-medicaid-programs-cutting-administrative-requirements-for-excellence-in-patient-care">the Centers for Medicare & Medicaid Services (CMS) proposed dropping that annual training requirement</a>. For hospitals that offer obstetric services, a <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-485/subpart-F/section-485.649">separate staff training rule</a> applies from January 1, 2027. CMS proposed removing it too. A proposal alone changes neither rule. Our <a href="/articles/cms-care-rule-cah-emergency-training">CMS emergency training article</a> explains what still applies.
 
 **Q: Does the Rural Obstetrics Readiness Act pay for nurses to cover a class?**
 
-The <a href="https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm">bill Congress passed</a> does not specify payment for relief nurses. Before putting a grant in the budget, ask the organization offering the training which costs it covers and what the hospital would have to pay.
+The <a href="https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm">Rural Obstetrics Readiness Act</a> does not specify payment for relief nurses. Before putting a grant in the budget, ask the organization offering the training which costs it covers and what the hospital would have to pay.
 
 **How we calculated the hours.** Texas A&M Health reported the session lengths. We used an illustrative three-shift week and a six-shift 14-day period to calculate overtime. The university did not report payroll results.
 
 ## Sources
 
-1. U.S. Congress, S. 380, [House passage, December 14, 2026](https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7114.htm), [enrolled bill](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) and [official action history](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s380.xml).
+1. U.S. Congress, S. 380, [House passage, December 14, 2026](https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7114.htm), [enrolled bill](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm), [presentation, December 18](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s380.xml) and [White House signing announcement, December 30](https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/).
 2. [U.S. Code, Title 42, section 254c-1b, rural obstetric network grants](https://www.law.cornell.edu/uscode/text/42/254c-1b) and [Title 31, section 1102, fiscal year](https://www.law.cornell.edu/uscode/text/31/1102), Cornell Law School.
 3. Lurel DeBrá, [Texas A&M Health's account of its rural obstetric training program](https://vitalrecord.tamu.edu/special-delivery-aggies-work-to-support-obstetrics-in-rural-communities/), February 4, 2026.
 4. U.S. Department of Labor, Code of Federal Regulations (CFR), [29 CFR 785.27, training time](https://www.law.cornell.edu/cfr/text/29/785.27) and [29 CFR 778.601, hospital overtime](https://www.law.cornell.edu/cfr/text/29/778.601). [U.S. Code, Title 29, section 207, federal overtime pay](https://www.law.cornell.edu/uscode/text/29/207). Cornell Law School.

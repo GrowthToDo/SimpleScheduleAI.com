@@ -2,6 +2,14 @@
 
 Newsroom, Tier 1, awareness. Local review only. Primary query “rural obstetrics readiness act”. Secondary question “Will a rural emergency nurse earn overtime for training on a day off?” Status before creation returned “Not found in any collection”. Both the head term and the variant with “nurse training” cleared npm run keyword-check. No matching rural obstetrics story in the 24 existing articles. No relevant interview debrief used.
 
+## December 31, 2026 correction to the published article
+
+Source SHA-256 `4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470`
+
+Pradeep authorized the S. 380 status and dependent wording correction only, including updateDate. Keep all other copy and the photo. The [White House announcement](https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/) and Congress.gov actions confirm the December 30 signing. GovInfo's status feed documents presentation only. The enrolled text remains the source for provisions. The earlier selection notes below describe the information available on December 23.
+
+The main offer stays the scheduling service. “See how it works” and the service pilot counted from the first schedule stay inside the existing CTA. The unchanged local RDNE Stock project photo shows two nurses at a station. [Desktop](2026-12-rural-obstetrics-readiness-act-nurse-training/desktop.jpeg) and [mobile](2026-12-rural-obstetrics-readiness-act-nurse-training/mobile.jpeg) show the new revision. Fresh founder image review is pending.
+
 ## Why this week
 
 The Dec 23 SEO Desk snapshot (seo-desk/data/snap/news.json, 00:46 UTC, 906 items, 18 feeds) covers Dec 9–23. newsroomCards returned 219 groups, 196 filtered and four updates, none picked. Raw items 265, 302, 285 and 286 showed Dec 10, 11, 15 and 17 reports. Some reports were grouped with unrelated litigation. Count the dated events, not the automated outlet totals. The House [passed S. 380](https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7114.htm) Dec 14. [GovInfo](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s380.xml) shows presentation Dec 18. No signature confirmed. Recheck before release.

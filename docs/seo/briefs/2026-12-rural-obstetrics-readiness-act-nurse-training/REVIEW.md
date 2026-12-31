@@ -1,55 +1,81 @@
-# Rural Obstetrics Readiness Act | Current review and project handoff
+# S. 380 signing correction | Final text, December 31, 2026
 
-**Live since December 23, 2026, commit 6405749a; latest published revision 094f1bd0.** [Rendered article](https://simplescheduleai.com/articles/rural-obstetrics-readiness-act-nurse-training) · [Source](../../../../src/data/article/rural-obstetrics-readiness-act-nurse-training.md) · [Desktop](desktop.jpeg) · [Mobile](mobile.jpeg) · [GEO report](GEO-ANALYSIS.md) · [Selection brief](../2026-12-rural-obstetrics-readiness-act-nurse-training.md).
+Source SHA-256 `4eaab42c1d5fdd589a5bdd061acd276387c17af88684dcde7cdcc4435b956470`
 
-## Exact revision
-Published Markdown SHA-256 `4fd02079c8db8f4d6cf04b41f8462a74f08f04f4f4c47d8d3082b18a524c3510`; commit `094f1bd025875c37bb34eff9f4fd4aa2a78ee2f6`; manifest verdictHash `cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b`; public HTML HTTP GET SHA-256 `a30cf5e583c868c1daac6359582bca622ee55bced7cab0a806e3927020711089`. The committed source and working source agree. Earlier review baseline: draft `ffb4fe9810ad2fe29e3f62936a39383209f9323a1b0302488c9a55da44ea9c5f`, first live source `52a1a51de1c682f70597fd85189e5a05c3f27c7f92d9e92832df98c3a6418335`, verdictHash `aef4568a9f9d98181c24879543ed79e15bcae705874e1a4aac3313e8c054d315`. [GitHub Actions](https://github.com/GrowthToDo/SimpleScheduleAI.com/actions/runs/51335119882) completed successfully, and the current publish manifest has fresh proofread READY, fact-check PASS, founder approval YES and eight mechanical PASS rows. Live GET returned HTTP 200 with one H1, canonical and index/follow; both founder corrections are present. The original independent cold-read score 86.8 and GEO 87/100 are historical baseline assessments; the changed passages have been rechecked below, not given a falsely fresh independent score. Desktop/mobile screenshots document the earlier visual revision; only text changed in this release. During this reconciliation the working manifest was updated by Claude: IndexNow DONE, GSC sitemap DONE and founder image-eyeball OK, all on the current verdict hash. These manifest changes belong to Claude and are outside this review-only commit.
+Changes after Codex's reviewed revision `fff7a85c`, all approved by Pradeep:
 
-## Accepted Claude feedback and checklist evidence
-| Check | Evidence |
-|---|---|
-| Topic and relevance | Chosen 64/125 under documented Newsroom scoring; timely House passage Dec 14, no competing existing article with original staffing and payroll example; unmeasured search demand explicitly acknowledged. Full topic shortlist and founder answers in brief. |
-| Reader-visible evidence | Both FAQ and Source 7 use direct eCFR §485.618 and §485.649 and label eCFR. Independent verifier confirmed actual rule text and applicability. Cornell references elsewhere retained. |
-| Opening and metadata | Linked Act and House passage date in first sentence; no repeat in funding section. “the nurse can work four more hours before overtime starts” and direct answer in 152-character description. Original title retained. |
-| Funding, status, authority | Bill S.380 presented Dec 18; Dec 23 still awaiting signature. Existing and proposed authorizations distinguished from awards; explicit neither equipment nor replacement staff. No speculation or unsupported customer claims. |
-| State program | Texas A&M on-site whole-team drills, 4–6 hours, some choose two days. UNT course carries 0.75 nursing continuing education credit, not a substitute for drills. No claim of paid outcome. |
-| Work/pay rules | Required training counts as time worked. Narrow Texas exceptions and extra-day refusal distinguished from payroll; 36+4=40 no margin and 36+6=42, two overtime hours on weekly rule. Original table retained. |
-| Relief example | “If each needs a separate relief nurse, that is eight hours of relief to arrange.” Two nurses each work 8 on floor and 4 in class; qualified capacity and backup for everyone. |
-| Founder voice | Our Take 97 words, patient coverage prioritized; agreed day off or split team over two days, asks what extra practice buys. No claimed firsthand experience. |
-| 8/80 FAQ | Starts “No. The overtime results in the 36-hour example apply only to a nurse on the weekly system.” Corrected suggested wording because hours worked remain the same under either rule. Six separate 12-hour days plus four/six class hours =76/78; class adds no overtime, original four daily overtime hours each. CMS FAQ retained with source URLs corrected. |
-| Product and source boundaries | Product only footer, Texas scope, no unsupported 8/80 feature or staffing/pay guarantee, founder credentials. Eight numbered sources, no competitor comparisons. |
-| Hero and visual | [Pexels free licensed RDNE Stock project photo](https://www.pexels.com/photo/nurse-in-blue-scrub-suit-holding-a-clipboard-6129151/) shows two nurses in blue scrubs at a nursing station, no procedures or distressed patients, no branded attire. Self-hosted 1200×675 WebP 44,842 bytes. Unique use found in this one article, registered source/family ward-team (nursing station setting); verified visual crop on both screenshots. Proper credit and illustrative note. Live rendering checked; image file unchanged. Founder live image-eyeball OK recorded in the current working manifest. |
-| Final QA and evidence | Current manifest proofread READY and fact-check PASS on the published verdict hash; mechanical checks include 2/2 inbound links. Prior mobile screenshot showed no overflow (342px table). Live canonical, H1 and schema rechecked; GEO and cold-read files identify the current source and distinguish prior assessment from the focused revision check. |
-| Remaining go-live checklist | No standalone named separate go-live file found in project; current publish pipeline/Newsroom steps 5–6, AEO gate and pre-publish After publishing applicable. Do not skip blocked inbound row, text/image approval, live checks or post-release submission. Before release recheck official S.380 and CMS proposal. Update status/all conditional “would” statements if signed and rerun exact revision checks. |
+| Before | After | Why |
+| --- | --- | --- |
+| "expands federal support for training. The law makes no promise to pay for a replacement nurse." | "authorizes more federal money for rural obstetric care, including training. Congress must still approve the spending, and the law makes no promise to pay for a replacement nurse." | The takeaway alone read as money available now. |
+| "The new law authorizes $15 million a year" | "For these networks, the new law authorizes $15 million a year" | Section 3 separately authorizes $17.3 million a year for another program, so $15 million is not the law's total. |
+| "is due January 1, 2027" (42 CFR 485.649 FAQ) | "applies from January 1, 2027" | Stays true after the date passes. |
 
-## Inbound links, live
-- **cms-care-rule-cah-emergency-training**, after “while nurses sit in training.”: “Our article on [covering the unit during obstetric training](/articles/rural-obstetrics-readiness-act-nurse-training) works through those hours.” November 11 & 16 measurement verdicts recorded before release (overlap noted).
-- **cms-c-0896-emergency-protocols-critical-access-hospitals**, end of question 1 under What Does C-0896 Mean for the Night Shift at a 25-Bed Hospital?: “If not, see [when a training day adds overtime](/articles/rural-obstetrics-readiness-act-nurse-training).” November 6 verdict already recorded as insufficient data; no open hold when published.
-- **what-is-nursing-overtime**, leave alone. Dec 12 correction, do not edit until judged on or after Jan 11, 2027. No intended link from it in this release.
+- Signing date read by Claude on Congress.gov all actions: "12/30/2026 Signed by President." Status: Became Law.
+- Proofread READY and cold read are on this text. GEO report: [GEO-ANALYSIS.md](GEO-ANALYSIS.md). The current review rows are in the publish manifest.
+- The desktop and phone images in this folder show revision `fff7a85c`. The layout and photo are the same.
 
-`npm run change-log -- list --since 2026-10-01` and previous due check verified these dates. Never link to an unpublished article. Both approved links were implemented and verified live in 6405749a.
+Codex's record for revision `fff7a85c` follows.
 
-## Files and continuity
+---
 
-Current project files for this article: original source; .publish record; brief; GEO-ANALYSIS.md, REVIEW.md, cold-read.json, desktop.jpeg, mobile.jpeg; articles-trendjacking-plan.md (earlier topic decision), keyword-registry.json, facts-dossier.md (source correction maintenance note), scripts/image-pool.json, AGENTS.md (accepted review lessons), and new src/assets/images/blog/heroes/rora-nurse-station-pexels-6129151.webp. Prior project-owned and unrelated changes preserved. Existing shared workflow and Dot settings now include general blog and trendjacking review standards and exact-artifact synchronization. No code changes to templates or gating scripts. Article and two inbound links committed, pushed and verified live in 6405749a. IndexNow and GSC sitemap now recorded DONE by Claude in the working manifest. Dot took over due project quota; preserve this state for project handoff.
+## Codex review of revision `fff7a85c`
 
+Source SHA-256 `fff7a85c3d106ce121202521815bdcdf5a5b5ad4b99dd8fa938fe05966bcebe6`
 
-## Founder-authorized release check (Dec 23, 17:25 IST)
+[Rendered local revision](http://127.0.0.1:4591/articles/rural-obstetrics-readiness-act-nurse-training/?review=fff7a85c) · [Article source](../../../../src/data/article/rural-obstetrics-readiness-act-nurse-training.md) · [Desktop](desktop.jpeg) · [Mobile](mobile.jpeg) · [GEO report](GEO-ANALYSIS.md) · [Independent read](cold-read.json) · [Brief](../2026-12-rural-obstetrics-readiness-act-nurse-training.md)
 
-Founder instructed to take the article live. Top-level GovInfo XML latestAction was rechecked: Dec 18 Presented to President, Dec 14 House passed; no signature in official history. CMS Federal Register November 10 proposal and eCFR rule text verified unchanged; no final-rule action found. Keep the dated status and all conditional wording.
+**Local review only.** Pradeep authorized “change the status sentence and all dependent would/conditional wording, updateDate, preserve all other text and photo.” The December 30 launch hold runs through January 27. Its change log records this narrow factual correction. The measurement window stays unchanged. The article was already live, so draft remains false. No deployment, staging, commit, push or indexing. Previous evidence remains available in Git at `50301c01`.
 
-Final GSC pull: page,date 2026-10-09 through 2026-12-14, 7,985 final rows, official change-log helper arithmetic. CMS CARE Nov11 34 to 87 impressions, position 6.01 to 11.36, mixed; Nov16 57 to 66 impressions, 6.57 to 13.42, worse; overlap and <10 clicks both windows, no causal verdict. Nov16 exact nine-page image batch 443 to 397 impressions, position 6.43 to 11.07, worse; site median +15.06%, relative -25.44 percentage points, overlapping, two clicks each. Recorded 11 entries for the required target and nine-page batch. C-0896 Nov6 already judged Dec9 insufficient data (18 to 42 impressions; no open hold). Dec12 overtime page left alone, due Jan11. Both approved inbound sentences added to their exact proposed placements only.
+### Source decision and changed claims
 
-At first publication the status sentence and body copy remained exactly as approved (draft flip was not substantive). Pre-publish and supplemental checklist evidence above remains current; rerun current gate after links and flip, build with live routing. Deployment verified: public URL HTTP 200, rendered hero and article, canonical/indexable page, sitemap and both inbound links. Founder approved the live text on December 23; no text changes authorized. At that release stage IndexNow/GSC awaited the live image-eyeball confirmation and release follow-up; the current working manifest now records all three complete.
+- [White House signing list](https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/) names S. 380 among the bills signed December 30. The [Congress.gov bill](https://www.congress.gov/bill/119th-congress/senate-bill/380) and its actions were checked directly via API v3 on December 31. Two actions for December 30 read “Signed by President.” One has type BecameLaw. A separate repeat request still returned no laws field. No public law number inferred.
+- [Congressional Record](https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7114.htm) supports December 14 passage. [GovInfo BILLSTATUS](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s380.xml) ends at December 18 presentation and is cited for that event only. The White House notice is directly accessible without an API key.
+- [Enrolled section 2](https://www.govinfo.gov/content/pkg/BILLS-119s380enr/html/BILLS-119s380enr.htm) covers emergency training, collaboration and telehealth in areas lacking specialty care or dedicated units. Its amendment to [42 USC 254c-1b](https://www.law.cornell.edu/uscode/text/42/254c-1b) authorizes $15 million annually for rural obstetric networks for FY 2028–32. The earlier authorization is $3 million annually through FY 2027. [31 USC 1102](https://www.law.cornell.edu/uscode/text/31/1102) gives the October 1 start. “Congress must still approve the spending before any of that money becomes available.” No grant availability, equipment or relief payment promised. The separate conditional allocation is not an award to a hospital.
+- [Texas A&M Health](https://vitalrecord.tamu.edu/special-delivery-aggies-work-to-support-obstetrics-in-rural-communities/) reports state funding, a birth simulator and team practice. The independent verifier read the program page. Chrome in the separate QA session encountered Cloudflare 403. LinkedIn returned 999 and the search listing matched the author URL. The direct link checker found zero hard failures. No vendor comparison or new product claim.
 
-## December 23 live-review follow-up
+### Before and after
 
-At the first live review the published article text was approved and unchanged. GitHub script test identified an invalid image-family name; the existing registry entry is classified as ward-team, with no image or validator change. Run the entire `npm run test:scripts` suite before every push, in addition to the publish gate. The structured-data absolute image URL repair is a separate task requiring approval. That fix was pushed as 73ab11e7 with 094f1bd0; all GitHub checks now pass.
+The last article change in Git was `318449c6`. Compared with HEAD, git diff --numstat reports 11 lines added and 12 removed. A Python count of body tokens after stripping HTML tags and Markdown link destinations gives 2,081 before and 2,070 after. Link occurrences remain 58, blockquotes zero and unique blog destinations three. The URL set lost no external source. No sections, tools, examples, sales language, search synonyms unrelated to the status, or CTAs were removed.
 
+| Original | Disposition |
+| --- | --- |
+| “would expand”, “What Would … Fund?” and its jump | Changed to present tense and “What Does the Rural Obstetrics Readiness Act Authorize?” so grants are distinct from spending. |
+| Passage in the opening and presentation in the body | Replaced with signing in the opening. Preserved the two earlier dates and links in source 1. Removed “awaiting signature” and the obsolete December 23 status. |
+| “would help”, “would raise”, “would still have to vote” | Revised grant purpose, dated authorizations and the spending caveat. Replaced pending-bill references in the takeaway, coverage limits and last FAQ. |
+| “without waiting for S. 380” | State-supported training can be requested without waiting for federal funding. Remaining “would” uses describe people, choices or potential expenses. |
+| Protected content | Python range comparisons confirmed author through first four takeaways, the nurse example, February program account through CMS FAQ, method note and sources 2 onward. Title, URL, publication date, metadata, staffing table, Our Take, CTA and photo file are unchanged. Only updateDate added to front matter. |
 
-## Founder’s second live review — published 094f1bd0
+### Pre-publish and AEO checklist
 
-- Key Takeaways: removed “On a day off, the nurse has no patients to hand over.” The second bullet now ends at 42 hours, directly supporting its two-hour overtime point. Verified absent in the live HTML. The other bullets and all operational facts remain unchanged.
-- The federal training rule presents all four conditions in a genuine ordered list with exactly four visible items: outside regular hours, voluntary attendance, unrelated topic, and no work for the hospital during class. A reader can count them on one pass. The relevant source and exceptions have not changed.
-- Both reusable rules are in founder-feedback-themes.md and pre-publish-checklist.md, published in the same push. Check every sentence for reader usefulness, strictly one point per Key Takeaway; numbered conditions/steps/rules/exceptions for three or more, one condition per sentence.
-- Focused reread of the corrected source confirms the two changes are clearer and preserve the original decisions, arithmetic, links and approved Our Take. The previous independent cold-read and GEO scores are baseline only; this review is a revision comparison and live verification. No article text changed by this follow-up.
+- **Intent and clarity.** Key takeaway one begins “Four hours can fit without overtime.” The excerpt opens “Four hours of training on a day off can fit inside a 36-hour week without overtime under the weekly rule.” The lead opens “The President signed the Rural Obstetrics Readiness Act into law on December 30, 2026.” The excerpt summarizes the answer and overlaps the first takeaway by design. The title asks when training means overtime. “Suppose a Texas emergency nurse” signals illustration. No claims about typical manager behavior, customer outcomes or firsthand experience.
+- **Themes.** Reviewed C1–C16 with W1–W3 for the hours/table, R1 for the grant policy and L1 for legal Newsroom coverage. V1, competitor, alternatives, pricing and buyer-guide items do not apply. Five takeaways cover the threshold, two hours over, simultaneous relief, Texas access and absence of a relief guarantee. The summary, single founder box and action list remain aligned. “If the unit cannot spare them” retains the fallback and “If the team needs the extra practice” retains the reason to spend more.
+- **Numbers and action.** “This example is illustrative, not a customer result.” The cells show 3 × 12 = 36, totals of 40 and 42, then zero and two. “The two nurses still work 12 hours each” separates their time from eight relief hours. The four training conditions are individually numbered. The 8-and-80 example separates existing daily overtime from added class time. Five numbered actions precede three FAQs and eight source groups. The policy and hours examples use separate headings and legal references.
+- **Source and link context.** First mentions link the weekly threshold, Texas A&M, enrolled Act, signing, networks, fiscal-year start, UNT, federal training rule, Texas extra-day rules, FLSA, assignment rule, 8 and 80 and CMS. Matching anchors cover the workweek, cross-unit coverage, nights and the earlier CMS article. A Python link count found three unique blog destinations here, one in CMS CARE and two in C-0896. The two live inbound paths already exist. No sibling changed.
+- **Service boundary.** “The hospital arranges relief for part of a shift and calculates pay.” The service plans 12-hour shifts. The free-start phrase “30-day free pilot, counted from your first schedule” matches the registry and the See how it works button. The booking link remains in that box. Current positioning and free-start rollout supersede the old on-page playbook's retired-pilot wording. No portal, payroll or 8-and-80 feature implied. The about page identifies both co-founders. The byline names Apollo Hospitals and IIM Trichy.
+- **Independent passes.** Proofreader READY against self-scheduling problems, after-hours callout coverage and night-shift coverage. Fact-check PASS for each changed paragraph, new source and preserved product statements. Both reconfirmed the final source hash. After clarification the cold reader understood the spending caveat in one pass. Advisory score 77. Remaining questions concern credit units, award terms and workday boundaries. The reader also reread relief and cost examples. Those passages are protected. Actual attendance, rates and grant terms require local inputs.
+- **Visual and technical.** The PSA gate and Astro build produced 318 pages. Chrome at 1280 × 900 and 390 × 844 showed no horizontal overflow. Phone table width 342 px. The image warning is a skipped Unsplash lookup for a local file. Source search for 6129151 found this article only. The 44,842-byte illustrative photo shows two nurses at a station. Original credit and license are in the brief. Founder review remains open. See GEO for the existing empty alt, relative schema image and CMS FAQ omission. No change to templates or the photo.
+- **Commands.** Ran publish-gate status before edits, publish-gate after edits, check-blog, check-links, scoped Prettier, the supplemental auto-publish check with the API key unset, cold-read record, the local Astro build, browser inspection, hash and link checks and the linked seo-geo assessment. The full script suite and exact review hash assertions are required again before any commit. The manifest is authoritative for the current rows.
+
+### Go-live review
+
+Only pre-publish-checklist.md and a YouTube checklist were found by git ls-files. No standalone article go-live checklist surfaced. Applied the release phases of publish-pipeline, the Newsroom steps and the After publishing section together with aeo-publish-gate.md.
+
+1. Hold for Pradeep to inspect the local hero. Claude then reads the diff and reruns tests, records the final check and returns it for explicit founder approval. Existing approval and indexing records are stale. No one signed on the founder's or Claude's behalf.
+2. At release recheck law number, status and any date-sensitive CMS language, especially if approval follows January 1. Preserve the hold and log the actual release date. Refresh reviews after any change, including a different image. Repeat the full script suite and exact hash comparisons before committing.
+3. Only after authorization and deployment, verify the live result and obtain founder live review. Wait for a separate instruction for indexing. No sharing, paid probes or tracking changes. A new pillar drift baseline, routing smoke test and new tool links are outside this correction.
+
+### Project files changed
+
+```text
+.publish/rural-obstetrics-readiness-act-nurse-training.json
+docs/seo/briefs/2026-12-rural-obstetrics-readiness-act-nurse-training.md
+docs/seo/briefs/2026-12-rural-obstetrics-readiness-act-nurse-training/GEO-ANALYSIS.md
+docs/seo/briefs/2026-12-rural-obstetrics-readiness-act-nurse-training/REVIEW.md
+docs/seo/briefs/2026-12-rural-obstetrics-readiness-act-nurse-training/cold-read.json
+docs/seo/briefs/2026-12-rural-obstetrics-readiness-act-nurse-training/desktop.jpeg
+docs/seo/briefs/2026-12-rural-obstetrics-readiness-act-nurse-training/mobile.jpeg
+docs/seo/change-log/2026-12-30-two-offer-launch.md
+docs/seo/facts-dossier.md
+docs/seo/logs/facts-dossier-log.md
+src/data/article/rural-obstetrics-readiness-act-nurse-training.md
+```
