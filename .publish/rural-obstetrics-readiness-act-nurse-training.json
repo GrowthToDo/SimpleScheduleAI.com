@@ -75,14 +75,16 @@
     "indexNow": {
       "value": "DONE",
       "setBy": "claude",
-      "setAt": "2026-12-23T12:46:51.941Z",
-      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+      "setAt": "2026-12-31T04:39:23.275Z",
+      "seq": 10,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
     },
     "gscSitemap": {
       "value": "DONE",
       "setBy": "claude",
-      "setAt": "2026-12-23T12:46:51.998Z",
-      "contentHash": "cdd87b3d1305096cf3d5492cc55a09a3f1ec4e4c6083f6e15023b785a640c82b"
+      "setAt": "2026-12-31T04:39:23.423Z",
+      "seq": 11,
+      "contentHash": "6a2ed1d333f78a5f4c75196cf8a75120f88c327de0b92c4e227d1ce18d4af847"
     },
     "imageEyeball": {
       "value": "OK",

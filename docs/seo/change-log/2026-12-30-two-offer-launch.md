@@ -27,8 +27,8 @@ The local revision covers enactment, directly dependent wording and sources, and
 The original title, photo, offer, CTA and measurement window stay in place.
 Released December 31, 2026 on Pradeep's approval, as a logged exception to the hold. Two
 sentences were also corrected before release: the $15 million is tied to the rural obstetric
-networks, and the 42 CFR 485.649 training rule "applies from January 1, 2027". Not submitted
-to IndexNow or Google Search Console. Account for this edit when judging the page.
+networks, and the 42 CFR 485.649 training rule "applies from January 1, 2027". Submitted to Bing (URL submission)
+and Google (sitemap) the same day. Account for this edit when judging the page.
 
 ## What changed site-wide
 
