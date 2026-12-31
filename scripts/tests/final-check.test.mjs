@@ -166,3 +166,52 @@ test('rows without seq: a timestamp tie does not count as in order', () => {
   m.recorded.founderApproval.setAt = new Date(Date.parse(m.recorded.claudeFinalCheck.setAt) + 1000).toISOString();
   assert.equal(manifestStatus(m, H).green, true);
 });
+
+// Codex review 2026-12-31: equal seq numbers, or identical timestamps on rows without seq, passed.
+// Order now needs strictly later evidence; a tie or a missing value never proves it.
+import { recordedAfter } from '../lib/manifest.mjs';
+
+test('order needs strictly later evidence', () => {
+  assert.equal(recordedAfter({ seq: 2 }, { seq: 1 }), true);
+  assert.equal(recordedAfter({ seq: 1 }, { seq: 1 }), false);
+  const t = '2026-12-31T10:00:00.000Z';
+  assert.equal(recordedAfter({ setAt: t }, { setAt: t }), false);
+  assert.equal(recordedAfter({ setAt: '2026-12-31T10:00:01.000Z' }, { setAt: t }), true);
+  assert.equal(recordedAfter({}, { setAt: t }), false);
+  assert.equal(recordedAfter({ seq: 2 }, {}), false);
+});
+
+test('the full gate refuses a final check that ties with a review', () => {
+  const m = reviewed();
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(manifestStatus(m, H).green, true);
+  const last = Math.max(...['proofread', 'factCheck', 'geoReview', 'imageEyeball'].map((f) => m.recorded[f].seq));
+  m.recorded.claudeFinalCheck.seq = last; // ties with the last review; approval still comes after
+  assert.equal(manifestStatus(m, H).green, false);
+});
+
+test('timestamps are compared as times, and a bad timestamp proves nothing', () => {
+  // 10:00 in India is 04:30 UTC, so it is EARLIER than 05:00 UTC, though the string sorts later.
+  assert.equal(recordedAfter({ setAt: '2026-12-31T10:00:00+05:30' }, { setAt: '2026-12-31T05:00:00Z' }), false);
+  assert.equal(recordedAfter({ setAt: '2026-12-31T05:00:00Z' }, { setAt: '2026-12-31T10:00:00+05:30' }), true);
+  assert.equal(recordedAfter({ setAt: 'not a date' }, { setAt: '2026-12-31T05:00:00Z' }), false);
+  assert.equal(recordedAfter({ setAt: '2026-12-31T05:00:00Z' }, { setAt: '' }), false);
+});
+
+test('the full gate never accepts an image check on a missing hero', () => {
+  const m = reviewed();
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  rec(m, 'founderApproval', 'YES', 'founder');
+  m.recorded.imageEyeball.imageHash = 'missing';
+  assert.equal(manifestStatus(m, { ...H, imageHash: 'missing' }).green, false);
+});
+
+test('a final check goes stale when any local image of the post changes', () => {
+  const m = reviewed();
+  rec(m, 'claudeFinalCheck', 'PASS', 'claude');
+  m.recorded.claudeFinalCheck.assetsHash = 'a1';
+  rec(m, 'founderApproval', 'YES', 'founder');
+  assert.equal(manifestStatus(m, { ...H, assetsHash: 'a1' }).green, true);
+  assert.equal(manifestStatus(m, { ...H, assetsHash: 'a2' }).green, false);
+});

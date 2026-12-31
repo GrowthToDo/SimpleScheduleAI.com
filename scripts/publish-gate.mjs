@@ -3,7 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseFrontmatter, contentHash, verdictHash, resolvePost, scanInboundLinks } from './lib/publish-shared.mjs';
+import {
+  parseFrontmatter,
+  contentHash,
+  verdictHash,
+  resolvePost,
+  scanInboundLinks,
+  assetsFingerprint,
+} from './lib/publish-shared.mjs';
 import { checkFacts } from './lib/facts-rules.mjs';
 import {
   loadManifest,
@@ -280,7 +287,21 @@ async function main() {
   const currentHash = contentHash(fileText);
   const currentVerdictHash = verdictHash(fileText);
   const currentImageHash = imageFingerprint(fileText, root);
-  const hashes = { mechanicalHash: currentHash, verdictHash: currentVerdictHash, imageHash: currentImageHash };
+  const readLocal = (p) => {
+    const abs = path.join(root, p);
+    return fs.existsSync(abs) ? fs.readFileSync(abs) : null;
+  };
+  const currentAssetsHash = assetsFingerprint(
+    fileText,
+    readLocal,
+    path.relative(root, filePath).split(path.sep).join('/')
+  );
+  const hashes = {
+    mechanicalHash: currentHash,
+    verdictHash: currentVerdictHash,
+    imageHash: currentImageHash,
+    assetsHash: currentAssetsHash,
+  };
 
   if (setArgRaw) {
     const [rawField, value] = setArgRaw.split('=');
@@ -298,7 +319,13 @@ async function main() {
       process.exit(2);
     }
     const manifest = loadManifest(slug, root, collection);
-    const extra = field === 'imageEyeball' ? { imageHash: currentImageHash } : {};
+    // The final check also fingerprints every local image the post shows (founder 2026-12-31).
+    const extra =
+      field === 'imageEyeball'
+        ? { imageHash: currentImageHash }
+        : field === 'claudeFinalCheck'
+          ? { assetsHash: currentAssetsHash }
+          : {};
     setRecorded(manifest, field, value, byArg || 'unknown', currentVerdictHash, extra);
     saveManifest(manifest, root);
     process.exit(printStatus(manifest, hashes) ? 0 : 1);
@@ -311,9 +338,7 @@ async function main() {
   }
 
   const { manifest, hash, vHash } = await runMechanical(target, root, { network, externalTools });
-  process.exit(
-    printStatus(manifest, { mechanicalHash: hash, verdictHash: vHash, imageHash: currentImageHash }) ? 0 : 1
-  );
+  process.exit(printStatus(manifest, { ...hashes, mechanicalHash: hash, verdictHash: vHash }) ? 0 : 1);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

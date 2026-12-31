@@ -110,3 +110,49 @@ export function scanInboundLinks(slug, collection, root = process.cwd()) {
   }
   return { count: sources.length, sources };
 }
+
+/**
+ * Repo paths of the local images a post shows (founder 2026-12-31: a swapped screenshot needs a fresh final
+ * check): `~/assets/...` and `/src/assets/...` (src/assets), root-relative paths such as
+ * `/images/blog/x.png` or the same on simplescheduleai.com (public/), and, given the post's repo path,
+ * `./` and `../` paths. Remote URLs on other hosts are skipped. Sorted and unique.
+ * Known limit (logged, not fixed): a path with a space written as `<...>` or `~/assets/x shot.png`.
+ */
+export function localImageRefs(text, postPath) {
+  const out = new Set();
+  const t = String(text).replace(/https?:\/\/(?:www\.)?simplescheduleai\.com(?=\/)/gi, '');
+  const ext = String.raw`\.(?:png|jpe?g|webp|gif|svg|avif)(?![\p{L}\p{N}_])`;
+  const chars = String.raw`[^\s"'<>\[\]!?#]*?`;
+  const safeDecode = (x) => {
+    try {
+      return decodeURI(x);
+    } catch {
+      return x;
+    }
+  };
+  for (const m of t.matchAll(new RegExp(String.raw`~\/assets\/${chars}${ext}`, 'giu')))
+    out.add('src/' + safeDecode(m[0].slice(2)));
+  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\p{N}_:/.~-])\/${chars}${ext}`, 'giu'))) {
+    const ref = safeDecode(m[0]);
+    out.add(ref.startsWith('/src/assets/') ? ref.slice(1) : 'public' + ref);
+  }
+  if (postPath) {
+    const dir = path.posix.dirname(String(postPath).replace(/\\/g, '/'));
+    for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\p{N}_/.~-])\.{1,2}\/${chars}${ext}`, 'giu')))
+      out.add(path.posix.normalize(path.posix.join(dir, safeDecode(m[0]))));
+  }
+  return [...out].sort();
+}
+
+/**
+ * One fingerprint of the bytes of every local image a post shows. `readBytes(path)` returns the bytes
+ * (Buffer or string) or null when the file is not there; a missing image is written into the fingerprint.
+ */
+export function assetsFingerprint(text, readBytes, postPath) {
+  const lines = localImageRefs(text, postPath).map((p) => {
+    const b = readBytes(p);
+    return `${p}\t${b === null || b === undefined ? 'missing' : contentHash(b)}`;
+  });
+  const missing = lines.some((l) => l.endsWith('\tmissing'));
+  return (missing ? 'missing:' : '') + contentHash(lines.join('\n'));
+}

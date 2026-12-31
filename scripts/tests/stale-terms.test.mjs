@@ -25,7 +25,42 @@ const INDEXNOW_CMD =
 const GO_AHEAD = /\bseparate\s+go[- ]?ahead\b/i;
 // ...and that separate go-ahead must not be the one to publish (Codex review 2026-12-31: "separate go-ahead to
 // publish, then submit the GSC sitemap automatically" passed), and the submit is never "automatic".
-const PUBLISH_GO_AHEAD = /\bgo[- ]?ahead\s+(?:to|for)\s+(?:publish|publishing|the publish|go(?:ing)? live|launch)/i;
+// ...and a go-ahead "for/to/on" something must name indexing, not the publish or the content (Codex reviews
+// 2026-12-31: "to publish", "for the article", "for publication" were each read as indexing permission).
+// An allow list, so a new word for publishing cannot slip through. This check is a safety net for
+// guidance text, not proof of approval: the founder's go-ahead is given in chat.
+// The whole clause after "go-ahead to/for/on", up to the next punctuation (Codex, 2026-12-31: a
+// four-word window missed "to submit the newly written article").
+const GO_AHEAD_OBJECT = /\bgo[- ]?ahead\s+(?:to|for|on)\s+([^.;,:!?\n]+)/gi;
+const DET = String.raw`(?:(?:the|this|that|a|an|his|its|each|every)\s+)?`;
+const INDEXING_OBJECT = new RegExp(String.raw`^${DET}(?:indexnow|gsc|google|search|sitemap|index\w*)`, 'i');
+// When the head of the object is itself indexing ("indexing this article", "the IndexNow submission of
+// this post"), naming the content after it is fine.
+const INDEXING_HEAD = new RegExp(
+  String.raw`^${DET}(?:index(?!now)\w*|(?:indexnow|gsc|google|search|sitemap)\s+(?:re)?submissions?)\b`,
+  'i'
+);
+// "submit" and a bare "submission" must say where to, as a phrase ("to Google", "via IndexNow"), or submit
+// the sitemap itself. A keyword alone is not enough ("submit the Google article"), nor is a place that is
+// not a search index ("submission to the editor", "in the Google doc") (Codex, 2026-12-31).
+const SUBMIT_VERB = new RegExp(String.raw`^${DET}(?:re)?submi(?:t|ssions?)\b`, 'i');
+const DEST_NAME = String.raw`(?:indexnow|gsc|google(?:\s+search(?:\s+console)?)?|bing(?:\s+webmaster(?:\s+tools)?)?|search\s+console|(?:the\s+)?(?:index|sitemap))`;
+const NOT_AN_INDEX = String.raw`(?!\s+(?:docs?|documents?|sheets?|drive|slides|forms?|folders?|accounts?|team|editors?)\b)`;
+const DESTINATION = new RegExp(String.raw`\b(?:to|into|via|through)\s+(?:the\s+)?${DEST_NAME}\b${NOT_AN_INDEX}`, 'i');
+const SUBMITS_SITEMAP = new RegExp(
+  String.raw`^${DET}(?:re)?submit\s+(?:the\s+)?(?:(?:gsc|xml|google)\s+)?sitemaps?\b`,
+  'i'
+);
+// Otherwise the object must be about indexing and must not name the content: "for the Google article" is
+// publish permission, not indexing permission.
+const CONTENT_OBJECT =
+  /\b(?:article|post|page|publication|content|draft|piece|blog|story|copy|launch|doc|document|sheet|slide|drive)s?\b/i;
+const publishGoAhead = (t) =>
+  [...t.matchAll(GO_AHEAD_OBJECT)].some(({ 1: o }) => {
+    if (INDEXING_HEAD.test(o)) return false;
+    if (SUBMIT_VERB.test(o)) return !(DESTINATION.test(o) || SUBMITS_SITEMAP.test(o));
+    return !INDEXING_OBJECT.test(o) || CONTENT_OBJECT.test(o);
+  });
 const AUTOMATIC = /\b(?:re)?submit\w*\b[^.;]{0,60}\bautomatic(?:ally)?\b|\bautomatic(?:ally)?\s+(?:re)?submit/i;
 const WITHOUT_GO_AHEAD = /\bwithout\b[^.;]{0,40}\bgo[- ]?ahead\b/i;
 const FORBIDS_WITHOUT = /\b(?:never|do not|don't|not)\b[^.;]{0,60}\bwithout\b/i;
@@ -50,7 +85,7 @@ export function indexNowProblems(text) {
   return instructionUnits(text).filter(({ text: t }) => {
     if (t.includes('stale-ok') || !INDEXNOW_CMD.test(t)) return false;
     if (WITHOUT_GO_AHEAD.test(t) && !FORBIDS_WITHOUT.test(t)) return true;
-    if (PUBLISH_GO_AHEAD.test(t) || AUTOMATIC.test(t)) return true;
+    if (publishGoAhead(t) || AUTOMATIC.test(t)) return true;
     return !GO_AHEAD.test(t);
   });
 }
@@ -156,6 +191,22 @@ test('the IndexNow check catches submit-on-publish steps and spares go-ahead lin
     // Codex review 2026-12-31: the separate go-ahead is the one to publish
     "Get the founder's separate go-ahead to publish, then submit the GSC sitemap automatically.",
     "After the founder's separate go-ahead, submit to IndexNow automatically on every deploy.",
+    "After the founder's separate go-ahead for the article, submit the GSC sitemap.",
+    "Run `npm run indexnow` after the founder's separate go-ahead on the post.",
+    // Codex 2026-12-31: anything other than indexing after "go-ahead for/to/on" is not indexing permission
+    "After the founder's separate go-ahead for publication, submit the GSC sitemap.",
+    "After the founder's separate go-ahead to submit the article, run npm run indexnow.",
+    "After the founder's separate go-ahead to submit the newly written article, run npm run indexnow.",
+    "After the founder's separate go-ahead to submit the Google article, run npm run indexnow.",
+    "After the founder's separate go-ahead to submit the IndexNow article, run npm run indexnow.",
+    "After the founder's separate go-ahead for submission to the editor, run npm run indexnow.",
+    "After the founder's separate go-ahead to submit the article in the Google doc, run npm run indexnow.",
+    "After the founder's separate go-ahead to submit the article to the Google doc, run npm run indexnow.",
+    "After the founder's separate go-ahead for the Google doc, submit the GSC sitemap.",
+    "Resubmit the GSC sitemap only on the founder's separate go-ahead to submit it.",
+    "After the founder's separate go-ahead for the Google article, submit the GSC sitemap.",
+    "Run npm run indexnow only on the founder's separate go-ahead to resubmit the post.",
+    "Run `npm run indexnow` after the founder's separate go-ahead for the content.",
   ])
     assert.ok(flag(l), 'should flag: ' + l);
   for (const l of [
@@ -165,6 +216,18 @@ test('the IndexNow check catches submit-on-publish steps and spares go-ahead lin
     '- IndexNow: 38 URLs -> HTTP 200 OK.',
     "Never run `npm run indexnow` without the founder's separate go-ahead.",
     "Resubmit the GSC sitemap only on the founder's separate go-ahead.",
+    "Submit the GSC sitemap only on the founder's separate go-ahead for indexing.",
+    "Run `npm run indexnow` only on the founder's separate go-ahead for IndexNow.",
+    "Resubmit the GSC sitemap only on the founder's separate go-ahead to submit it to GSC.",
+    "Resubmit the GSC sitemap only on the founder's separate go-ahead to resubmit the GSC sitemap.",
+    "Run npm run indexnow only on the founder's separate go-ahead to submit the new URLs via IndexNow.",
+    "Run npm run indexnow only on the founder's separate go-ahead for submission to IndexNow.",
+    "Resubmit the GSC sitemap only on the founder's separate go-ahead to submit it to Google Search Console.",
+    "Run npm run indexnow only on the founder's separate go-ahead to submit the newly written article to IndexNow.",
+    "Run `npm run indexnow` only on the founder's separate go-ahead for the IndexNow submission.",
+    "Submit the GSC sitemap only on the founder's separate go-ahead to submit the sitemap to Google.",
+    "Submit the GSC sitemap only on the founder's separate go-ahead for indexing this article.",
+    "Run npm run indexnow only on the founder's separate go-ahead for the IndexNow submission of this post.",
     // Codex review 2026-12-31: the condition after the command, wrapped, with a curly apostrophe
     'Submit the GSC sitemap\nonly after the founder\u2019s\nseparate go-ahead.',
     'Submit the GSC sitemap ' + '(stale-ok: quoted old step) after publishing.',

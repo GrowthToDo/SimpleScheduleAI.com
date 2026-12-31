@@ -111,10 +111,19 @@ export function setRecorded(manifest, field, value, by, contentHash, extra = {})
   };
 }
 
-/** True when row `b` was recorded after row `e` (by seq; setAt for older rows without one). */
-function recordedAfter(b, e) {
+/**
+ * True only with evidence that row `b` was recorded strictly after row `e`: a higher seq, or for older
+ * rows without seq a later setAt. A tie or a missing value proves nothing, so it is false (Codex review
+ * 2026-12-31: equal seqs and identical timestamps both passed).
+ */
+export function recordedAfter(b, e) {
+  if (!b || !e) return false;
   if (Number.isInteger(b.seq) && Number.isInteger(e.seq)) return b.seq > e.seq;
-  return b.setAt >= e.setAt; // a tie cannot prove order, so it fails
+  // Compared as times, not strings: offsets differ ("+05:30" vs "Z"), and a bad value proves nothing.
+  const tb = typeof b.setAt === 'string' ? Date.parse(b.setAt) : NaN;
+  const te = typeof e.setAt === 'string' ? Date.parse(e.setAt) : NaN;
+  if (Number.isNaN(tb) || Number.isNaN(te)) return false;
+  return tb > te;
 }
 
 /**
@@ -144,7 +153,7 @@ export function getScore(manifest, name) {
  *   an already-recorded proofread/factCheck/etc. verdict.
  */
 export function manifestStatus(manifest, hashes) {
-  const { mechanicalHash, verdictHash, imageHash } =
+  const { mechanicalHash, verdictHash, imageHash, assetsHash } =
     typeof hashes === 'string' ? { mechanicalHash: hashes, verdictHash: hashes } : hashes;
   const rows = [];
   let green = true;
@@ -161,6 +170,10 @@ export function manifestStatus(manifest, hashes) {
     // When the caller knows the hero image (publish-gate always passes it), the
     // image check must have been recorded against these exact bytes.
     if (fresh && f === 'imageEyeball' && imageHash !== undefined) fresh = e.imageHash === imageHash;
+    // The final check covers the post's local images too: a swapped screenshot stales it (founder 2026-12-31).
+    if (fresh && f === 'claudeFinalCheck' && assetsHash !== undefined) fresh = e.assetsHash === assetsHash;
+    // A hero file that is not there was never seen, whatever the row says (Codex review 2026-12-31).
+    if (fresh && f === 'imageEyeball' && (imageHash === 'missing' || e.imageHash === 'missing')) fresh = false;
     let ok = !!e && ACCEPTED[f].includes(e.value) && fresh;
     let why;
     if (ok && f === 'claudeFinalCheck' && e.setBy !== FINAL_CHECK_BY) {
@@ -170,7 +183,7 @@ export function manifestStatus(manifest, hashes) {
     if (ok && MUST_FOLLOW[f]) {
       for (const before of MUST_FOLLOW[f]) {
         const b = manifest.recorded[before];
-        if (b && recordedAfter(b, e)) {
+        if (b && !recordedAfter(e, b)) {
           ok = false;
           why =
             f === 'founderApproval'
