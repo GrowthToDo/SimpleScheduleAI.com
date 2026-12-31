@@ -174,7 +174,7 @@ These shipped on a live post once and are now prevented. Some are gated by `chec
 ### 3.6 Worked examples, excerpts and example links (added 2026-12-21, founder's live review)
 
 Apply these while drafting. The founder's quotes and the before-and-after wording are in
-`docs/seo/founder-feedback-examples.md` (C12, C14, W1).
+`docs/seo/founder-feedback-examples.md` (C12, C14, W1, W4).
 
 - **The excerpt makes one step.** Who stops doing what, and what happens to the others. Roster
   assumptions (shift length, nurses per shift) wait for the body.

@@ -2,7 +2,7 @@
 
 The examples, cases and founder's words behind each theme in `founder-feedback-themes.md`, moved here word for word on 30 Dec 2026 when that file was cut to a rule plus a check per theme. Each old theme sits under the new theme that now carries its rule. Read an entry when a rule alone is unclear, or before changing a theme. Add new examples under the right heading in the same session the feedback arrives.
 
-Some old themes fed more than one new theme. T4's worked-example and table parts now live in W1, its research part in R1, and its excerpt part in C12; T2's excerpt part is in C12; T18's second half is in C4 and its first half in V1. Each old theme's full text appears once, under its main new theme, with these pointers in the headings.
+Some old themes fed more than one new theme. T4's worked-example and table parts now live in W4 (its point on units that work differently is in W1), its research part in R1, and its excerpt part in C12; T2's excerpt part is in C12; T18's second half is in C4 and its first half in V1. Each old theme's full text appears once, under its main new theme, with these pointers in the headings.
 
 ## Core: every post
 
@@ -24,7 +24,7 @@ The excerpt and Key Takeaways are read before the body, so a figure there must
 explain itself in the same sentence or be replaced by its plain meaning.
 ("Budget two night nurses at 2,080 hours each" in an excerpt: "where is 2080 number coming from?")
 
-### C2. The reader's words, not ours (was T4) (T4's worked-example and table parts: W1; research part: R1; excerpt part: C12)
+### C2. The reader's words, not ours (was T4) (T4's worked-example and table parts: W4; units-choices part: W1; research part: R1; excerpt part: C12)
 
 **T4. The reader's words, not stat-speak or formal register.**
 Read each abstract noun and ask whether a DON says it aloud.
@@ -292,6 +292,10 @@ Scheduling, callouts and staffing calls at a Critical Access Hospital can sit wi
 **T33. Finish every worked number: say what it counts toward and what happens to it next.**
 Name the object of every "counts", point ahead to a worked example that comes later, compare several cases in one table with the same columns, and keep one term and one unit per number. A table already showing 8 x $20 = $160 does not need numbered steps repeating it; cut the steps. Spend the words on the reader's next question instead: where the money goes, where it shows up, and what it does at the end.
 (Same review; examples in `FOUNDER-NOTES.md`.)
+
+### W4. Every derived number shows its working and its source (was the worked-example and table parts of T4)
+
+Text in T4 under C2 (the worked-example and derived-table paragraphs).
 
 ### W3. Table cells stand alone and differ visibly (was T17)
 

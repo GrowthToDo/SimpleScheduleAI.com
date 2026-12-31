@@ -34,6 +34,30 @@ export function groupsWithoutTrigger(text) {
   return out;
 }
 
+// Which themes each trigger covers. A trigger covers the themes after it until the
+// next trigger, so a deleted trigger silently hands its themes to the group above
+// (Codex, 2026-12-31). Pinning the map makes that fail. Change it on purpose only.
+const GROUPS = {
+  'Worked numbers': ['W1', 'W2', 'W4'],
+  Tables: ['W3'],
+  Comparisons: ['V1'],
+  'Research and policy': ['R1'],
+  'Legal, tax, Newsroom and rule comparisons': ['L1'],
+};
+
+export function groupMap(text) {
+  const groups = text.split(/^## /m).find((s) => s.startsWith('Groups')) || '';
+  const out = {};
+  let cur = null;
+  for (const line of groups.split('\n')) {
+    const t = line.match(/^\*\*([A-Z][a-z][^*]*)\.\*\* Applies /);
+    if (t) out[(cur = t[1])] = [];
+    const m = line.match(/^\*\*([A-Z]\d+)\. /);
+    if (m) (out[cur ?? '(no trigger)'] ??= []).push(m[1]);
+  }
+  return out;
+}
+
 const text = fs.readFileSync(THEMES, 'utf8');
 
 test('at most 25 themes', () => {
@@ -57,6 +81,10 @@ test('every group theme sits under an "Applies when" trigger', () => {
   assert.deepEqual(groupsWithoutTrigger(text), []);
 });
 
+test('each trigger covers exactly its own themes', () => {
+  assert.deepEqual(groupMap(text), GROUPS);
+});
+
 test('every old theme is carried by a theme and kept in the examples file', () => {
   const ex = fs.readFileSync(EXAMPLES, 'utf8');
   const titles =
@@ -76,4 +104,12 @@ test('fixtures: the parsers catch a long theme and a group with no trigger', () 
   assert.deepEqual(groupsWithoutTrigger(bad), ['W1']);
   const good = `## Groups\n\n**Tables.** Applies when the post has a table.\n\n**W3. X (was T17).**\nRule. Check: y.\n`;
   assert.deepEqual(groupsWithoutTrigger(good), []);
+  // A later trigger removed: its theme falls under the earlier group and the map fails.
+  const noTables = text.replace(/^\*\*Tables\.\*\* Applies [^\n]*\n/m, '');
+  assert.notEqual(noTables, text, 'fixture did not remove the Tables trigger');
+  assert.deepEqual(groupsWithoutTrigger(noTables), []); // the old check alone misses it
+  assert.notDeepEqual(groupMap(noTables), GROUPS);
+  // A trigger whose text wraps onto a second line still counts.
+  const wrapped = `## Groups\n\n**Tables.** Applies when the post\nhas a table.\n\n**W3. X (was T17).**\nRule. Check: y.\n`;
+  assert.deepEqual(groupMap(wrapped), { Tables: ['W3'] });
 });

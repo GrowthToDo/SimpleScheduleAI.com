@@ -32,7 +32,7 @@ why this reader needs it here. If you cannot, cut it or move it.
 **C2. The reader's words, not ours (was T4).**
 Use what a DON says aloud, with the person in the sentence instead of an
 abstract noun. Our product vocabulary ("rule problems", "short rest", "unit
-qualifications") is jargon too: say what happened. Check: read each abstract
+qualifications") and study terms are jargon too: say what happened. Check: read each abstract
 noun and product term and ask whether a nurse manager would say it about her
 week.
 
@@ -52,7 +52,7 @@ the thing.
 **C5. Say the part the reader would have to rebuild (was T22, T28, T29).**
 Spell out a rule's exception (which cases are excluded, which still count), the
 alternative a benefit beats ("close to home" compared with what), and the step
-behind a "so", with both numbers and how they compare. Check: read every "works
+behind a "so" (with both numbers and how they compare, when it rests on numbers). Check: read every "works
 both ways", every comparative and every "so", and confirm the reader supplies
 nothing.
 
@@ -73,11 +73,7 @@ A load-bearing figure says the same thing in every post that uses it. Check:
 grep the corpus for each one and reconcile any difference before publishing.
 
 **C9. Product claims match the capability inventory, in both directions (was T20, T24, T26).**
-Say what the inventory supports, no more and no less. Check: for each
-limitation, confirm we really do not do the adjacent thing. Read each how-to
-passage beside the product section: would a reader think we do it for them?
-Answer every reader checklist or vendor question about ourselves, and say so
-where the answer is no or partly.
+Say what the inventory supports, no more, no less. Never set a reader test we would fail, or a self-check only buying software passes. Check: confirm each limitation we state is true; read each how-to beside the product section (would a reader think we do it?); answer every checklist or vendor question about ourselves, saying no or partly where true.
 
 **C10. Educational posts: where we appear and what we say (was T6).**
 "Remove product claims" means the self-serve app (product mode: /product, the
@@ -92,11 +88,7 @@ heading is answered, not followed by a blunt declarative. Check: read the H2s
 alone, then the first sentence under each.
 
 **C12. Summaries match the body, and are read last (was T25, excerpt parts of T2 and T4).**
-The excerpt takes one step: it answers the title and leaves roster assumptions
-for the body. A figure in the excerpt or Key Takeaways explains itself in the
-same sentence. Check: after the last body edit, read the excerpt, Key
-Takeaways, FAQ and Our Take against the body; none may drop the item that
-matters most to its question.
+Excerpts take one step: answer the title, say who stops doing what and what the others do when roles change, and leave roster assumptions for the body. Check: after the final edit, read excerpt, Key Takeaways, FAQ and Our Take against the body; none may contradict it or drop what matters most, and each figure explains itself in its sentence.
 
 **C13. Match live posts of the same type (was T9, T15).**
 Same sections, the same kind of content in each, and a similar number of
@@ -105,11 +97,7 @@ linked. Check: before drafting, diff against two or three live same-type posts;
 before shipping, count unique `/blog/` links here and in them.
 
 **C14. Links: named, at first mention, on the right words (was T8, T13, T14).**
-Link inline, never bracketed numbers. Link every named source at first
-mention, Key Takeaways included, on words naming the destination's subject;
-never end on a bare "See [page].". For a link-only approval, link existing words
-without adding or rewriting a sentence; if no honest anchor exists, ask before
-making a copy change. Check: run step 3 of the pass.
+Link inline, never bracketed numbers. Link each named source at first mention, Key Takeaways included, on words naming its subject, in a sentence saying what the page gives the reader; never a bare "See [page].". A link-only approval links existing words and changes no sentence; with no honest anchor, ask before changing copy. Check: run step 3 of the pass.
 
 **C15. Dates are honest (was T12).**
 No future placeholders, and update dates move only for substantive updates.
@@ -123,20 +111,20 @@ one, unless a source or the founder names that role on purpose.
 
 ## Groups: read only when the trigger applies
 
-**Worked numbers.** Applies when the post works through numbers or has a table
-of derived numbers.
+**Worked numbers.** Applies when the post works out any number, even one in a
+prose sentence, or has a table of derived numbers.
 
-**W1. A worked example the reader can track (was T30, worked-example and table parts of T4).**
-Numbered steps, one number per step, every starting value stated, every number
-in a formula named with what one unit covers, and a total shown as the sum of
-its named parts. Derived numbers in a table get a "how it is worked out" column.
-Check: cover the prose and rebuild each total from the page alone.
+**W1. A worked example the reader can track (was T30, the choices part of T4).**
+Numbered steps, one number per step, every starting value stated, every formula number named with what one unit covers, and a total as the sum of its named parts. Where units do it differently, offer the choices, not our arithmetic as fact; say yearly counts as weekends ("one weekend in three"). Check: rebuild each total from the page alone.
 
 **W2. Finish every worked number (was T33).**
 Name the object of every "counts", compare cases in one table with the same
 columns, and keep one term and one unit per number. A table already showing 8 x
 $20 = $160 does not need numbered steps repeating it; cut the steps. Check: the
 reader can say where each amount goes and what it does at the end.
+
+**W4. Every derived number shows its working and its source (was the worked-example and table parts of T4).**
+Any number we work out, even one in a prose sentence, shows its steps where it appears, and every claimed reaction gives its reason. In a table, the working goes in a "how it is worked out" column, with a line saying which rows are the source's and which are ours. Check: point to the step behind each derived number.
 
 **Tables.** Applies when the post has a table.
 
@@ -163,8 +151,9 @@ terms of art ("expansion adults"). Say once, plainly, who was compared with
 whom, and what each number means for one hospital or county. Check: every
 count names its noun ("3 of the 14 closed hospitals").
 
-**Legal, tax and Newsroom.** Applies to a Newsroom article or a post on tax or
-legal rules.
+**Legal, tax, Newsroom and rule comparisons.** Applies to a Newsroom article, a
+post on tax or legal rules, or any post that sets two rules with similar outcomes
+side by side (a hospital policy beside a law, say).
 
 **L1. Name the rule in the heading when two rules produce similar outcomes (was T32).**
 The heading names the legal arrangement, not a shared threshold. Keep each
