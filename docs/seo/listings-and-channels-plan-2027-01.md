@@ -95,6 +95,12 @@ service listings). Then a row in `backlink-ledger.md`.
     copy. For each: check the status from its vendor login or the confirmation email, chase the ones
     that have gone quiet, and when one goes live switch it to the software listing (paste blocks in
     `listings-update-guide.md`, service line without a price).
+    **Worked 2027-01-02:** none of the seven was live (site search, slug URLs and `site:` search on
+    each). Founder: start fresh with the software. SoftwareSuggest (account existed, no software
+    ever added) and Exafol submitted fresh; TheToolBus resubmitted (free queue); ebool's November
+    listing found pending in its account and its text switched to the software; business-software.com
+    form refilled and sent (founder typed the CAPTCHA). Startup Stash is now paid only ($19 review, listings
+    $299 up), so skipped. Foundigy resubmitted (free queue).
 
 ### E. Instagram and short videos
 

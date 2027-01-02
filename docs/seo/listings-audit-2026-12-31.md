@@ -461,6 +461,39 @@ approval (a pending company is not selectable). Plan: name SimpleScheduleAI, rel
 01, additional image 03, short description from `gf_short`, description the software text, URL
 /product, category Health System Operational Solutions.
 
+**November listings, restarted 2027-01-02** (item 15b; founder: "start fresh"). A public check found
+none of the seven live (each site's search, likely slug URLs, `site:` search). What was done:
+
+- **SoftwareSuggest:** the vendor account existed (founder signed in with an emailed code) but no
+  software or service profile had ever been added, so the November ledger row overstated it. Added
+  fresh: /product URL (fixed after submission; changes go through their support), primary category
+  Nurse Scheduling plus Employee Scheduling, Employee Shift Scheduling, Healthcare HR; 13 features,
+  all shipped (no compliance, labor law or credential boxes); English; free trial yes, API no, AI
+  yes; support email and training; Web App, cloud, SMBs, monthly and yearly; short text (236) and
+  software long text; 5 screenshots recompressed under 150 KB; LinkedIn page; plan "Per user" $10
+  User/Month with the yearly price, free managers, trial from go-live, guided setup; the two registry
+  FAQs; one short description per category. Status "Unapproved" (their review, up to 3 business days).
+- **Exafol:** no account needed; submitted with the software text, key and other features, three use
+  cases and a "made for" block written only from checked claims (none of the November kit's section 4
+  lines that are no longer verified), Healthcare and Hospitals, small business, web, free trial and
+  subscription. Reference ADD-MYE7F4TZ-CB7207, review 2 to 3 business days.
+- **ebool:** the November free listing is in the account (pradeep@, order #2516, 2026-11-17), still
+  "Pending review" in the ~6 month free queue. Its text said "three scored draft schedules" and "22
+  automated rule checks"; replaced with the 494-character software text, features and Covina address.
+  No website field in the editor. No duplicate filed.
+- **TheToolBus:** resubmitted on the free queue ("several weeks"): /product, Business Tools, Paid,
+  the 236-character text.
+- **business-software.com:** contact form refilled with the software and /product; the founder typed
+  the CAPTCHA and confirmed it sent. They reply within 2 business days to complete the listing.
+- **Startup Stash:** no free route now ($19 editor review; listings $299, $599, $999), and the entry
+  flow writes the page with AI. Skipped.
+- **Foundigy:** Google Form submitted 2027-01-02 ("Your response has been recorded"), on the founder's
+  go-ahead and his personal Google account (the form records it with the uploads). /product, launched
+  2026-12-30, Covina, team 1-5, bootstrapped, pre-revenue, found via AI, two-paragraph software text,
+  offer "30-day free trial counted from go-live". Logo and 3 screenshots uploaded by the founder
+  (Google's file window). Free queue is slow; $15 fast track not bought.
+
+
 ---
 
 ## Not live: nothing to fix
@@ -474,6 +507,8 @@ approval (a pending company is not selectable). Plan: name SimpleScheduleAI, rel
 - **Submitted 2026-11-06, not published:** business-software.com, Foundigy, TheToolBus, Startup Stash.
 - **2027-01-02, founder:** these seven are pending, not closed. Each now has a follow-up item in the
   listings plan (item 15b): check status, chase, switch to the software listing once live.
+- **2027-01-02, worked:** none of the seven was live. Founder: start fresh with the software. Results
+  per site are in section 14 ("November listings, restarted").
 - **Product Hunt:** no product page (launch deferred). The maker profile URL is not recorded.
 - **theorg.com:** no page.
 - **SoftwareWorld:** could not be read (Cloudflare check); the November sprint notes say a listing costs $99.
