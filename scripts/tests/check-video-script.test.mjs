@@ -109,6 +109,31 @@ test('stock openers, closers, fear bait and mocking managers fail', () => {
   assert.ok(has(fails({ beats: swap('Clueless DONs make this worse.') }), /never at managers/));
 });
 
+test('off-limits topics fail, across line breaks and spellings; look-alike words pass', () => {
+  const swap = (line) => BEATS.map((b, i) => (i === 4 ? [b[0], line, b[2], b[3]] : b));
+  for (const line of [
+    'The union would never allow this.',
+    'Nurses are ready to UNIONIZE over it.',
+    'Half the unit went on<br>strike last spring.',
+    'This is political, whatever anyone says.',
+    'Picketing outside the ER again.',
+    'A walk-out over weekends.',
+  ])
+    assert.ok(has(fails({ beats: swap(line) }), /off-limits topic/), line);
+  assert.ok(has(fails({ hook: 'After the election, who covers nights?' }), /off-limits topic/));
+  for (const line of [
+    'A class reunion weekend, and three requests for Saturday off.',
+    'Striking a balance between weekends and nights.',
+    'A conservative estimate: two shifts a month.',
+  ])
+    assert.ok(!has(fails({ beats: swap(line) }), /off-limits topic/), line);
+});
+
+test('voice must be the one AI voice or none; founder voice-over fails', () => {
+  assert.ok(has(fails({ fm: { voice: 'founder' } }), /"voice:" must be one of: kokoro, none$/));
+  assert.ok(!has(fails({ fm: { voice: 'kokoro' } }), /"voice:" must be one of/));
+});
+
 test('AI in a nurse-facing hook fails, spelled any way; "AI decides" fails for nurses and warns for buyers', () => {
   for (const hook of ['AI fixed my schedule', 'A.I. fixed my schedule', 'The algorithm picked me again'])
     assert.ok(has(fails({ fm: { audience: 'bedside-nurse' }, hook }), /nurse-facing/), hook);

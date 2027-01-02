@@ -24,7 +24,7 @@ const ENUMS = {
   audience: ['nurse-manager', 'executive', 'bedside-nurse'],
   content_type: ['humour/pov', 'teaching', 'manager toolkit', 'executive maths', 'product'],
   offer: ['none', 'software', 'service', 'both'],
-  voice: ['kokoro', 'founder', 'none'],
+  voice: ['kokoro', 'none'], // founder 2027-01-02: one AI voice everywhere, no founder voice-over
   ai_disclosure: ['not-needed', 'required'],
   status: ['idea', 'scripted', 'copy checked', 'video checked', 'approved', 'posted'],
 };
@@ -52,6 +52,9 @@ const FEAR_BAIT = [
 ];
 const MOCKS_LEADERS =
   /\b(clueless|useless|lazy|incompetent|idiot\w*)\s+(nurse )?(managers?|dons?|directors?|admins?|administrators?|executives?|ceos?)\b|\b(managers|administrators|executives|admin) (are|be) like\b/i;
+// Founder 2027-01-02: nothing controversial. No politics, unions or strikes (satire on managers is MOCKS_LEADERS).
+const OFF_LIMITS =
+  /\b(unions?|unioni[sz]\w*|collective bargaining|(on|nurses'?|nursing) strikes?|strike votes?|walk-?outs?|picket\w*|democrats?|republicans?|GOP|elections?|partisan|politic(s|al|ians?)|trump|biden)\b/i;
 const AI_IN_HOOK = /\bA\.?\s?I\b|\bartificial intelligence\b|\balgorithm/i;
 const AI_DECIDES =
   /\b(A\.?\s?I|the algorithm|the software|the app)\s+(builds?|decides?|makes?|picks?|chooses?|replaces?|runs?|schedules?)\b/i;
@@ -240,6 +243,9 @@ export function checkVideoScript(text, { library = [] } = {}) {
   }
   const mock = flat.match(MOCKS_LEADERS);
   if (mock) fails.push(`"${mock[0]}": jokes aim at the situation, never at managers or leaders`);
+  const offLimits = flat.match(OFF_LIMITS);
+  if (offLimits)
+    fails.push(`"${offLimits[0]}": off-limits topic (politics, unions, strikes); keep clear of controversy`);
 
   // AI wording
   const nurseFacing = audience === 'bedside-nurse' || ctype === 'humour/pov';

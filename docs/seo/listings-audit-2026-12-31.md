@@ -356,6 +356,14 @@ website /product, price $10 per month subscription, Route logo, screenshots 01 t
 origin United States, "fully-managed-service" tag removed. AlternativeTo: "An admin will take a
 look and approve them". Recheck the live page.
 
+**2027-01-02, later: live.** AlternativeTo granted developer access (email "You now have developer
+access to Simple Schedule AI"; edits now publish straight away, company details such as origin are
+still checked by their crew). The live About page now shows the name SimpleScheduleAI, the app
+tagline and long description, origin United States, "Subscription that costs $10 per month", the
+/product link, the Route icon and the screenshots with captions; tags no longer include
+fully-managed-service. One field left as it was: "Since 2026" (the first software version was
+December 2025, the company was founded in 2024); change it only if the founder wants a year there.
+
 ## 12. SourceForge (sourceforge.net/software/product/SimpleScheduleAI/) and Slashdot, kept as service listings
 
 | Field | Shows now | Fix |
@@ -483,6 +491,8 @@ some for AI answers.
   SimpleScheduleAI. We will notify you via email once this is complete"; no credits used), with the
   website, /product, LinkedIn, founding year, Covina and the software description in the comments.
   A claim as founder (visible to other users) was filed too; the founder ticked the Contribution Policy and submitted ("We have received your request, we will update you over email").
+  2027-01-02, later: Tracxn emailed "Your account has been created" (account active). That is the
+  account only; the curated profile is still pending their email.
 
 **Maryland and New Jersey rural health vendor directories: checked 2027-01-02. Maryland parked, New Jersey asked by email.**
 
