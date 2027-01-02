@@ -84,8 +84,16 @@ service listings). Then a row in `backlink-ledger.md`.
     and HPN Source Guide submitted; the Idaho RHT vendor form skipped because it needs a registered
     legal name (none yet). GoodFirms software listing then submitted. Later the same day: LinkedIn
     Product Page submitted for LinkedIn review, TrustRadius vendor access requested (may fail its
-    10-employee rule), AVIA company profile pending approval. Details in the listings audit
+    10-employee rule), AVIA company profile pending approval, Montana RHTP vendor directory
+    submitted. Details in the listings audit
     sections 11 to 14 and the backlink ledger.
+
+15b. **Pending, not closed (founder 2027-01-02): the seven listings submitted in November that never
+    went live.** SoftwareSuggest, Exafol, ebool (submitted 2026-11-17) and business-software.com,
+    Foundigy, TheToolBus, Startup Stash (submitted 2026-11-06). All went in with November service
+    copy. For each: check the status from its vendor login or the confirmation email, chase the ones
+    that have gone quiet, and when one goes live switch it to the software listing (paste blocks in
+    `listings-update-guide.md`, service line without a price).
 
 ### E. Instagram and short videos
 
@@ -123,8 +131,6 @@ service listings). Then a row in `backlink-ledger.md`.
 
 ## Not in these two days
 
-- SoftwareSuggest, Exafol, ebool, business-software.com, Foundigy, TheToolBus, Startup Stash: not
-  published yet; check each the day it goes live.
 - ITQlick, TopBestAlternatives, Elion, TechnologyCounter: never submitted; new submissions only if
   the founder wants them.
 - Product Hunt: the launch stays deferred.

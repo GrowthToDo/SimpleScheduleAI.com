@@ -421,6 +421,15 @@ set the profile type "I work for a solution company", Pradeep Pandey, Founder, o
 SimpleScheduleAI, website. AVIA says an administrator approves the new company profile; the
 product profile gets filled after that.
 
+**Montana RHTP Vendor and Subcontractor Directory: submitted 2027-01-02.** State form on
+mt.accessgov.com; no legal name or registration asked. Company SimpleScheduleAI, contact Pradeep
+Pandey, website /product, pradeep@ email, phone typed by the founder (public on the DPHHS page).
+Primary services: the software description ($10 and $100 per user, managers free, 30-day trial from
+go-live), the service line without a price, and "we have not built in other states' staffing laws".
+Interest: workforce development and technology innovation, as vendor or subcontractor. The state
+prints websites as plain text, so no link; value is rural hospital buyers and primes seeing us.
+Check the directory page for the entry in a few days.
+
 ---
 
 ## Not live: nothing to fix
@@ -432,6 +441,8 @@ product profile gets filled after that.
   months). Their submitted text came from the November kit, so check it against the paste blocks the
   day each goes live.
 - **Submitted 2026-11-06, not published:** business-software.com, Foundigy, TheToolBus, Startup Stash.
+- **2027-01-02, founder:** these seven are pending, not closed. Each now has a follow-up item in the
+  listings plan (item 15b): check status, chase, switch to the software listing once live.
 - **Product Hunt:** no product page (launch deferred). The maker profile URL is not recorded.
 - **theorg.com:** no page.
 - **SoftwareWorld:** could not be read (Cloudflare check); the November sprint notes say a listing costs $99.
