@@ -99,6 +99,10 @@ export const footerData = {
     },
   ],
   secondaryLinks: [],
-  socialLinks: [],
+  socialLinks: [
+    { ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/company/simplescheduleai' },
+    { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: 'https://www.youtube.com/@SimpleScheduleAI' },
+    { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/simplescheduleai/' },
+  ],
   footNote: `Built for Critical Access Hospitals in Texas.`,
 };

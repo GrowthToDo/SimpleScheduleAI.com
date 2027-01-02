@@ -461,6 +461,11 @@ approval (a pending company is not selectable). Plan: name SimpleScheduleAI, rel
 01, additional image 03, short description from `gf_short`, description the software text, URL
 /product, category Health System Operational Solutions.
 
+**Instagram: account created 2027-01-02** (listings plan item 16):
+https://www.instagram.com/simplescheduleai/. Business profile, Software category, Route-mark photo,
+147-character bio covering both offers, no public contact info. Website link (tagged, homepage) added by the founder in the phone app. Footer icons and `sameAs` now list Instagram and YouTube (plan item 19). No posts yet; the first short videos are plan
+item 17.
+
 **Tracxn, PitchBook, Serchen: worked 2027-01-02.** Company-data profiles; low value for buyers,
 some for AI answers.
 

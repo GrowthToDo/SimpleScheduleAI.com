@@ -104,9 +104,13 @@ service listings). Then a row in `backlink-ledger.md`.
 
 ### E. Instagram and short videos
 
-16. **Create the account** (founder; Claude cannot create accounts): handle `@simplescheduleai` if
-    free, a professional account in the Software category, logo = the Route mark, the website link,
-    and a bio Claude writes (150 characters at most, product-true, no customer claims).
+16. **Create the account. Done 2027-01-02:** https://www.instagram.com/simplescheduleai/ (sign-up
+    on pradeep@, password, birth date and code by the founder). Business profile, category Software
+    (shown), Route-mark photo, public contact info declined (the form pre-filled the founder's
+    personal phone). Bio (147 of 150 characters): "AI-native nurse scheduling for Critical Access
+    Hospitals: software your team runs, or our team runs it for you. 23 rules checked on every
+    schedule." Website link added by the founder in the phone app, title "simplescheduleai.com": `https://simplescheduleai.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio` (checked live 2027-01-02: goes to the homepage with all three tags; with one link Instagram shows the address, not the title).
+
 17. **First batch of short videos**, 9:16, about 20 to 30 seconds each, one product truth per
     video, posted to both Instagram Reels and YouTube Shorts:
     1. The AI builds a fair draft: weekends, holidays and extra shifts shared across the whole team, not loaded onto the same few nurses (registry `promise-coverage`).
@@ -128,6 +132,9 @@ service listings). Then a row in `backlink-ledger.md`.
     (`src/layouts/Layout.astro`, which has LinkedIn, Crunchbase and G2 today), and YouTube and
     Instagram links to the footer. Swap the `/ask` video IDs if step 1 finds them out of date. Local
     build, founder look, then push on his go-ahead.
+    **YouTube and Instagram done 2027-01-02:** both added to `sameAs` and, with LinkedIn, as footer
+    icons (`socialLinks` in `src/navigation.ts`, empty before). Fixed listings still to add as they go
+    live.
 20. Old preview sites still in Google results ("free for 60 days", "13 compliance and safety rules"):
     the founder asks Google's "Remove outdated content" tool to drop them.
 21. The site's `public/icon.svg` is still the old blue grid logo; replace it with the Route mark.
