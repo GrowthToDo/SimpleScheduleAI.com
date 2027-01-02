@@ -170,6 +170,7 @@ function evaluateScenario(sc) {
     sitemap: new Set(sc.sitemap ?? sc.paths),
     linkStatus,
     httpHome: sc.httpHome,
+    outside: sc.outside ?? null,
   });
   return { pages, site, issues: evaluate({ pages, site, clicksOf: () => 0 }) };
 }
@@ -321,6 +322,7 @@ const BAD = {
     }),
   'org-missing-home': (s) => (s.over['/'] = { jsonld: [] }),
   'internal-link-broken': (s) => (s.extraLinkStatus['/blog/beta'] = { status: 404, location: null }),
+  'outside-link-gone': (s) => (s.outside = new Map([['https://example.org/source', { state: 'gone', status: 404 }]])),
   'link-not-checked': (s) => (s.extraLinkStatus['/blog/beta'] = { status: 0, location: null }),
   'page-read-partly': (s) => (s.over['/about'] = { extraBody: `<p>${'x'.repeat(1_100_000)}</p>` }),
   'internal-link-redirects': (s) =>
@@ -1550,6 +1552,7 @@ test('every check says whether its fix edits a live page; site settings, redirec
     'cookie-no-secure',
     'no-compression',
     'internal-link-broken',
+    'outside-link-gone',
     'sitemap-not-linked',
   ])
     assert.ok(!edits.has(id), id);

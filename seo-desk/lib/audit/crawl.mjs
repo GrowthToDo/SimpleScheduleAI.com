@@ -2,7 +2,8 @@
 //
 // Only https://simplescheduleai.com/... is ever requested (and, for the "does the plain http
 // address move to https" check, exactly http://simplescheduleai.com/). Redirects are followed by
-// hand, at most five, and a redirect that leaves the site is recorded but never followed. One
+// hand, at most five, and a redirect that leaves the site is recorded but never followed. (Links to
+// other sites are asked about in outside.mjs, and nowhere else.) One
 // request at a time with a short pause between them, so the audit is polite to the live site.
 // Pages are read with a small tolerant parser (regular expressions over tags, no dependency).
 

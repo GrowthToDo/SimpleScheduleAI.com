@@ -11,6 +11,7 @@ import { readJson, writeJson, dataDir } from '../store.mjs';
 import { todayIso, windows, addDays } from '../dates.mjs';
 import { plain, plainError } from '../text.mjs';
 import { fetchPage, checkLink, SITE_ORIGIN, HTTP_HOME, pathOfUrl } from './crawl.mjs';
+import { checkOutsideLinks } from './outside.mjs';
 import {
   CHECKS,
   GROUPS,
@@ -48,6 +49,8 @@ const emptyFetch = (url, error) => ({
 
 // pages: paths (or {page}) of the live pages. clicksByPage: {path: clicks} or a Map. The run never
 // throws: a page that fails is an issue, and a stop request ends it early with stopped: true.
+// outsideFetch: the fetch used to ask other sites about the links our pages carry. Without it, no other
+// site is asked and the outside link check does not count as run.
 export async function runAudit({
   pages,
   fetchImpl = fetch,
@@ -59,6 +62,7 @@ export async function runAudit({
   sleep,
   now = () => new Date(),
   clicksRange = null,
+  outsideFetch = null,
 } = {}) {
   const startedAt = now().toISOString();
   const opts = {
@@ -132,6 +136,23 @@ export async function runAudit({
     progress({ phase: 'links', done: i + 1, total: targets.length, page: targets[i] });
   }
 
+  // Links to other sites. A finding needs the site to say "not found"; no answer is only counted.
+  let outside = null;
+  if (outsideFetch && !stopped) {
+    outside = await checkOutsideLinks(
+      built.flatMap((p) => p.outsideTargets),
+      {
+        fetchImpl: outsideFetch,
+        signal,
+        ...(pauseMs !== undefined ? { pauseMs } : {}),
+        ...(timeoutMs !== undefined ? { timeoutMs } : {}),
+        onProgress: (p) => progress({ phase: 'outside', ...p }),
+      }
+    );
+    if (!outside.complete) stopped = true;
+  }
+  const outsideStates = [...(outside?.results.values() ?? [])].map((r) => r.state);
+
   // The plain http address: one request.
   let httpHome = null;
   if (!stopped && !signal?.aborted) {
@@ -148,6 +169,11 @@ export async function runAudit({
     auditedPages: built.map((p) => p.path),
     linkTargetsChecked,
     linkTargetsSkipped: Math.max(0, wanted.length - targets.length),
+    outside: outside && {
+      checked: outsideStates.length,
+      gone: outsideStates.filter((s) => s === 'gone').length,
+      unsure: outsideStates.filter((s) => s === 'unsure').length,
+    },
     stopped,
     stoppedEarly: stopped,
     // The rules this run used (checks.mjs RULES_VERSION), so a later reader knows it used today's.
@@ -160,7 +186,14 @@ export async function runAudit({
 
   // A run that was stopped has not read every page or checked every link, so the checks that need
   // the whole picture (which pages nothing links to) are left out.
-  const site = buildSite({ pages: built, sitemap: new Set(paths), linkStatus, httpHome, complete: !stopped });
+  const site = buildSite({
+    pages: built,
+    sitemap: new Set(paths),
+    linkStatus,
+    httpHome,
+    complete: !stopped,
+    outside: outside?.complete ? outside.results : null,
+  });
   const issues = evaluate({ pages: built, site, clicksOf });
   progress({ phase: 'checks', done: 1, total: 1 });
   const audited = new Set(built.map((p) => p.path));
@@ -183,6 +216,7 @@ export function checksRunOf(site) {
   return CHECKS.map((c) => c.id).filter((id) => {
     if (id === 'sitemap-not-linked') return site?.complete !== false;
     if (id === 'http-not-redirecting') return Boolean(h && !h.error && h.status);
+    if (id === 'outside-link-gone') return Boolean(site?.outside);
     return true;
   });
 }
@@ -339,6 +373,7 @@ export async function runAuditJob({
   limitMs = AUDIT_LIMIT_MS,
   pauseMs,
   timeoutMs,
+  outsideFetch = null,
 } = {}) {
   if (running) return { ok: false, note: 'The technical audit is already running.' };
   running = true;
@@ -354,7 +389,7 @@ export async function runAuditJob({
     const limit = AbortSignal.timeout(limitMs);
     const stop = signal ? AbortSignal.any([signal, limit]) : limit;
     log(`Reading ${live.length} pages from the live site, one at a time. This takes a few minutes.`);
-    const steps = { pages: 10, links: 50 };
+    const steps = { pages: 10, links: 50, outside: 100 };
     const gsc = readJson('snap/gsc.json', null);
     const result = await runAudit({
       pages: live.map((p) => p.page),
@@ -362,13 +397,15 @@ export async function runAuditJob({
       clicksByPage: clicksFromGsc(gsc),
       clicksRange: clicksRangeOf(gsc),
       signal: stop,
+      outsideFetch,
       ...(pauseMs !== undefined ? { pauseMs } : {}),
       ...(timeoutMs !== undefined ? { timeoutMs } : {}),
       onProgress: ({ phase, done, total }) => {
         if (phase === 'http') return;
         const every = steps[phase];
         if (every && done % every === 0) {
-          log(phase === 'pages' ? `Read ${done} of ${total} pages.` : `Checked ${done} of ${total} links.`);
+          if (phase === 'pages') log(`Read ${done} of ${total} pages.`);
+          else log(`Checked ${done} of ${total} links${phase === 'outside' ? ' to other sites' : ''}.`);
         } else if (phase === 'checks') log('Running the checks.');
       },
     });

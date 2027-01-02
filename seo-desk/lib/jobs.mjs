@@ -101,7 +101,7 @@ export const JOBS = [
     key: 'audit',
     label: 'Run the technical audit',
     description:
-      'Reads every live page from the public site, one at a time, and checks titles, descriptions, headings, links, structured data, security and page weight. It costs nothing and writes no file in the repo. It takes a few minutes.',
+      'Reads every live page from the public site, one at a time, and checks titles, descriptions, headings, links, structured data, security and page weight. It also asks the other sites our pages link to whether those pages still open. It costs nothing and writes no file in the repo. It takes a few minutes.',
     inProcess: true,
     writes: [],
     cost: null,
@@ -320,7 +320,13 @@ export function createJobs({
     if (def.inProcess) {
       const runner = key === 'audit' ? auditRun : indexAll;
       Promise.resolve()
-        .then(() => runner({ log: (line) => keep(plain(line)), signal: stop.signal }))
+        .then(() =>
+          runner({
+            log: (line) => keep(plain(line)),
+            signal: stop.signal,
+            ...(key === 'audit' ? { outsideFetch: fetch } : {}),
+          })
+        )
         .then(
           (r) => finish(Boolean(r?.ok), null, null, r?.note ? plain(r.note) : undefined),
           (e) => finish(false, null, null, `It stopped on an error: ${plainError(e)}`)

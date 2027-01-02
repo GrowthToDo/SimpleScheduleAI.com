@@ -7,6 +7,7 @@
 // or of the pages together (the http address, the sitemap against the links).
 
 import { extract, pathOfUrl, SITE_HOST } from './crawl.mjs';
+import { outsideTargetOf } from './outside.mjs';
 import { plain } from '../text.mjs';
 
 export const GROUPS = [
@@ -72,8 +73,13 @@ export function buildPage(fetched, pathArg) {
   const hasDoc = fetched.status === 200 && isHtml && Boolean(fetched.html);
   const doc = hasDoc ? extract(fetched.html, fetched.finalUrl || fetched.url) : null;
   const targets = new Set();
+  const outside = new Set();
   for (const l of doc?.links ?? []) {
-    if (!l.internal) continue;
+    if (!l.internal) {
+      const t = outsideTargetOf(l.href);
+      if (t) outside.add(t);
+      continue;
+    }
     const t = pathOfUrl(l.href);
     if (/^\/(admin|api|cdn-cgi)(\/|$)/.test(t) || normPath(t) === path) continue;
     targets.add(t);
@@ -89,12 +95,21 @@ export function buildPage(fetched, pathArg) {
     isPost: POST_RE.test(path),
     offHost: Boolean(fetched.finalUrl) && hostOf(fetched.finalUrl) !== SITE_HOST,
     internalTargets: [...targets],
+    outsideTargets: [...outside],
   };
 }
 
 // pages: built pages. sitemap: Set of normalised paths. linkStatus: Map of link target path to
 // {status, location}. httpHome: {status, location, error} for http://simplescheduleai.com/, or null.
-export function buildSite({ pages, sitemap, linkStatus = new Map(), httpHome = null, complete = true }) {
+// outside: Map of address on another site to {state, status} (outside.mjs), or null when not checked.
+export function buildSite({
+  pages,
+  sitemap,
+  linkStatus = new Map(),
+  httpHome = null,
+  complete = true,
+  outside = null,
+}) {
   const byPath = new Map(pages.map((p) => [p.path, p]));
   const inbound = new Map();
   for (const p of pages) {
@@ -124,6 +139,7 @@ export function buildSite({ pages, sitemap, linkStatus = new Map(), httpHome = n
     linkStatus,
     httpHome,
     complete,
+    outside,
     titles: group((d) => d.title),
     descriptions: group((d) => d.description),
     home: byPath.get('/') ?? null,
@@ -669,6 +685,15 @@ const GUIDE = {
     steps: [
       'Open each page listed here and find the links named in the detail.',
       'Change each link to the right address, or bring back the page it pointed at.',
+    ],
+  },
+  'outside-link-gone': {
+    effort: 'quick win',
+    impact: 'medium',
+    steps: [
+      'Open each page listed here and find the links named in the detail.',
+      'Look for the new address of the same source on the site it came from, or use a saved copy from web.archive.org.',
+      'Change the link. If the source is gone for good, find another source for the sentence, or take the sentence out.',
     ],
   },
   'link-not-checked': {
@@ -1384,6 +1409,19 @@ export const CHECKS = [
         if (s && s.status >= 400) bad.push(`${t} (${s.status})`);
       }
       return bad.length ? `Links to ${few(bad)}.` : false;
+    })
+  ),
+  def(
+    'outside-link-gone',
+    'links',
+    'medium',
+    'Link to a page on another site that is gone',
+    (n) => these(n, 'links to a page on another site that is gone', 'link to pages on other sites that are gone'),
+    'A reader who checks our source lands on an error page, so the claim beside it looks unsupported.',
+    'Change each link to the new address of the same source, or to a saved copy of it.',
+    onPage((p, d, site) => {
+      const gone = (p.outsideTargets ?? []).filter((t) => site.outside?.get(t)?.state === 'gone');
+      return gone.length ? `Links to ${few(gone)}.` : false;
     })
   ),
   def(

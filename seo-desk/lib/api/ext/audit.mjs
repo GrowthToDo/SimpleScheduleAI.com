@@ -150,6 +150,8 @@ function present(model, run, prev) {
         : 'Clicks on each page are Google clicks from Search Console over the 28 days the desk had when the audit ran.',
       linkTargetsChecked: run.linkTargetsChecked ?? 0,
       linkTargetsSkipped: run.linkTargetsSkipped ?? 0,
+      // Links to other sites: {checked, gone, unsure}, or null for a run that did not check them.
+      outside: run.outside ?? null,
     },
     comparison: comparison
       ? {

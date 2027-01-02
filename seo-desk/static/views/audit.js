@@ -152,6 +152,9 @@ export function auditSection(ctx, data, jobs) {
         `${plural(a.pagesChecked, 'page', 'pages')} checked on ${a.startedText}: ${countsText(a.counts)}.`,
         a.linkTargetsSkipped
           ? ` ${plural(a.linkTargetsSkipped, 'linked address was', 'linked addresses were')} not checked, to keep the run short.`
+          : '',
+        a.outside
+          ? ` Links to other sites: ${a.outside.checked} checked, ${a.outside.gone} gone. ${a.outside.unsure} gave no clear answer, often because the site blocks automatic checks, so they are not counted as broken.`
           : ''
       ),
       a.stoppedNote ? h('p', { class: 'banner banner-warn', role: 'status' }, a.stoppedNote) : null,
