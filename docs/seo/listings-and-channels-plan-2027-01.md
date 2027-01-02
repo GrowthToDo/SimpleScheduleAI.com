@@ -78,6 +78,11 @@ service listings). Then a row in `backlink-ledger.md`.
     exists).
     **2027-01-02:** the founder could not find the GoodFirms profile; a fresh software submission
     goes on the new-listings shortlist.
+    **2027-01-02 (later):** plan changed: AlternativeTo, SourceForge and Slashdot now carry the
+    software listing (same pattern as G2 and Capterra). AlternativeTo edit submitted (waits for its
+    admin); SourceForge claim submitted; GoodFirms account started. New places to list: CB Insights
+    and HPN Source Guide submitted; the Idaho RHT vendor form skipped because it needs a registered
+    legal name (none yet). Details in the listings audit sections 11 to 13 and the backlink ledger.
 
 ### E. Instagram and short videos
 

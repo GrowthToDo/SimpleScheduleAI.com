@@ -346,6 +346,16 @@ same image is on G2, Capterra, GetApp, Software Advice and SaaSHub.
 | Screenshots | 0 | Add the new set |
 | Pending edit | "Pradeep pandey updated Simple Schedule AI 6 days ago" but the old text still shows | The 25 Dec edit may be in moderation or lost; check before redoing |
 
+**2027-01-02: switched to the software listing, waiting for AlternativeTo's admin.** Founder
+decision: software directories carry the software; a second entry under the same name would be
+merged as a duplicate. Edits by non-developers wait for review, which is why the 25 Dec edit never
+showed. Developer access requested with pradeep@simplescheduleai.com and the email link confirmed;
+AlternativeTo still has to switch it on. Submitted edit: name SimpleScheduleAI, app tagline, the
+7-paragraph app long description (1,978 characters, ends with the service line, no service price),
+website /product, price $10 per month subscription, Route logo, screenshots 01 to 05 with captions,
+origin United States, "fully-managed-service" tag removed. AlternativeTo: "An admin will take a
+look and approve them". Recheck the live page.
+
 ## 12. SourceForge (sourceforge.net/software/product/SimpleScheduleAI/) and Slashdot, kept as service listings
 
 | Field | Shows now | Fix |
@@ -360,6 +370,14 @@ same image is on G2, Capterra, GetApp, Software Advice and SaaSHub.
 | Website | Plain text, no clickable link | Add the homepage link if the form allows |
 | Slashdot | Slashdot's own rewrite of the text, incl. "located in Texas" and a filler line we did not write | Follows the SourceForge record; recheck after the edit |
 
+**2027-01-02: claim submitted; the record switches to the software once approved.** The founder
+created the SourceForge account (username ssaiteam; account country India with his Indian phone,
+which SourceForge does not publish; the listing keeps the Covina address). Claim form submitted by
+the founder after Claude filled it. SourceForge's 18 Dec reminder says one claim covers SourceForge,
+Slashdot and Top Business Software. After approval: app long description, $10 per user pricing
+(annual price, managers free, 30-day free trial), web/SaaS, tick the features the software does,
+screenshots 01 to 05, website /product, service line without a price.
+
 ## 13. GoodFirms
 
 The ledger logged a GoodFirms software listing on 2026-08-23. Today the site search finds no
@@ -370,6 +388,15 @@ if it does, change the pilot from 2 months to 30 days.
 **2027-01-02: the founder could not find SimpleScheduleAI on GoodFirms either.** Treat the August
 listing as gone; a fresh submission, now as the software, goes on the new-listings shortlist for
 his approval.
+
+**2027-01-02: fresh software listing built and submitted; GoodFirms reviews it.** The founder created the account; Claude
+filled all 8 steps: app tagline, short and long descriptions (long ends with the service line, no
+service price), Employee Scheduling category, Hospital & Health Care, web-based, no compliance badges
+claimed, 5 features the software does, screenshots 01 to 05 with captions, pricing $10 per user
+(monthly and annual, 30-day trial, no card), no open API. Support: email (support@simplescheduleai.com, the founder's change), Monday to Friday 8:00 to
+12:00 US Central (founder 2027-01-02; that is 6:30 to 10:30 PM IST in US daylight time). The founder
+submitted it. Note: /product says "our support team stays a call away" while this listing says email
+only; reword /product after the 27 Jan hold, or add booked calls.
 
 ---
 
