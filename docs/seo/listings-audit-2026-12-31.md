@@ -430,6 +430,37 @@ Interest: workforce development and technology innovation, as vendor or subcontr
 prints websites as plain text, so no link; value is rural hospital buyers and primes seeing us.
 Check the directory page for the entry in a few days.
 
+**SHRM HR Vendor Directory: stalled 2027-01-02.** Sign-up form filled (SimpleScheduleAI, Pradeep
+Pandey, pradeep@, /product); the founder added the phone and submitted. SHRM then asks for a call with
+its marketing team to confirm the listing, with no slot open for about two months. The founder emailed
+them about it. Free tier shows the name only (website link is paid). Wait for their reply.
+
+**Software Finder: profile submitted 2027-01-02** (vendor account created by the founder's go-ahead;
+terms accepted, marketing emails unticked). Not listed before, so added manually (not the AI
+generator). Company: slug simplescheduleai, founded 2024, HQ Covina, 512 logo. Profile: category Human
+Resources Software; the 974-character software text; specifications Employee Self-Service Portal and
+Leave Management only (Labor Compliance and Mobile App left off); tags Employee Scheduling Software,
+AI Powered Workforce Management Software; the 5 screenshots, 01 main; no video yet (YouTube draft is
+private); meta title "SimpleScheduleAI Nurse Scheduling Software" (the field strips ":" and "$"), meta
+description without a price; features: fair draft, 23 rules, callout shortlist agency last, nurse
+portal; FAQs from the registry (`faq-accounts`, `setup-timeline` + `free-start` software cells); plan
+"Per user", $10 seat/month, subtitle "Or $100 per user per year. Managers are free.", included: 30-day
+trial from go-live no card, managers free no setup fees, guided setup, nurse portal. Review invites
+skipped (no customers). Editorial review, "2 working days". **Open:** the website field only accepts
+a bare domain, so it is simplescheduleai.com (the service homepage); after approval, try /product in
+the profile editor, else ask their support. Add the product video once public. Link type: sponsored
+nofollow per the shortlist; check once live.
+
+**Digital.Health: company submitted 2027-01-02, status Pending.** Account created on the founder's
+go-ahead (he typed the password; role Startup Team). Company: SimpleScheduleAI, founded 2024, logo,
+741-character description (software, Texas focus with the other-states line, 23 rules, callout
+shortlist, nurse portal, one service line without a price), keywords nurse scheduling, staff
+scheduling, critical access hospital, rural hospital, Covina CA, URLs /product, LinkedIn, Crunchbase.
+Editorial review 2 to 5 business days. **Open:** the product profile can only be created after
+approval (a pending company is not selectable). Plan: name SimpleScheduleAI, released 2024, main image
+01, additional image 03, short description from `gf_short`, description the software text, URL
+/product, category Health System Operational Solutions.
+
 ---
 
 ## Not live: nothing to fix

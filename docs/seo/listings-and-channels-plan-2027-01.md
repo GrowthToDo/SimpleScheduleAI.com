@@ -85,7 +85,8 @@ service listings). Then a row in `backlink-ledger.md`.
     legal name (none yet). GoodFirms software listing then submitted. Later the same day: LinkedIn
     Product Page submitted for LinkedIn review, TrustRadius vendor access requested (may fail its
     10-employee rule), AVIA company profile pending approval, Montana RHTP vendor directory
-    submitted. Details in the listings audit
+    submitted, Software Finder profile and Digital.Health company submitted, SHRM stalled on a
+    confirmation call. Details in the listings audit
     sections 11 to 14 and the backlink ledger.
 
 15b. **Pending, not closed (founder 2027-01-02): the seven listings submitted in November that never
