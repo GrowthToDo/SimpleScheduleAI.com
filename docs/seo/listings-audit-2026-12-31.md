@@ -461,6 +461,29 @@ approval (a pending company is not selectable). Plan: name SimpleScheduleAI, rel
 01, additional image 03, short description from `gf_short`, description the software text, URL
 /product, category Health System Operational Solutions.
 
+**Maryland and New Jersey rural health vendor directories: checked 2027-01-02. Maryland parked, New Jersey asked by email.**
+
+- **Maryland** (health.maryland.gov, Rural Health Vendor Directory, 325 vendors listed, with each
+  vendor's email and website shown as text). Entry is a Google Form linked from the Rural Health
+  Transformation Program page ("To be listed in the Directory, please complete this form"). Its
+  first required field is "Vendor/Company Legal Name", plus phone and street address, so it is
+  parked until a company is registered, like Idaho. The rest is short: vendor type
+  Technology/Software, areas of expertise, a 100-character description, public listing yes/no.
+- **New Jersey** (nj.gov, RHT Resource Directory, a PDF, latest version 2026-10-01). No form: the
+  list came from a survey of vendors at the 2025-12-04 NJDOH networking session and "will be
+  updated if new information is provided"; questions go to RHTP.Application@doh.nj.gov. The only
+  route is an email asking to be added. Sent 2027-01-02 from pradeep@ on the founder's go:
+
+  > Subject: Request to be added to the NJ RHT Resource Directory
+  >
+  > Hello, could SimpleScheduleAI be added to the next version of the Rural Health Transformation
+  > Program Vendor Resource Directory? SimpleScheduleAI is AI-native nurse scheduling software for
+  > small and rural hospitals. It builds a fair nurse schedule, checks it against 23 safety and
+  > fairness rules, and ranks replacements when a nurse calls out. Our focus is Texas, and we have
+  > not built in other states' staffing laws. Website: https://simplescheduleai.com/product.
+  > Contact: Pradeep Pandey, Founder, pradeep@simplescheduleai.com. If there is a form for new
+  > vendors, I would be glad to fill it in. Thank you, Pradeep Pandey
+
 **November listings, restarted 2027-01-02** (item 15b; founder: "start fresh"). A public check found
 none of the seven live (each site's search, likely slug URLs, `site:` search). What was done:
 
