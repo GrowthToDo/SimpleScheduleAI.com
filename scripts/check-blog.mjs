@@ -34,6 +34,7 @@ import { dirname, resolve, basename } from 'node:path';
 import { checkFacts } from './lib/facts-rules.mjs';
 import { checkPositioning } from './lib/positioning-rules.mjs';
 import { overusedFamily, familyOf } from './lib/image-pool.mjs';
+import { AI_TONE_PHRASES, AI_TONE_WORDS } from './lib/ai-tone.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const POSTS_DIR = resolve(__dirname, '../src/data/post');
@@ -47,49 +48,7 @@ const PASS = `${COLOR.green}✓${COLOR.reset}`;
 const FAIL = `${COLOR.red}✗${COLOR.reset}`;
 const WARN = `${COLOR.yellow}⚠${COLOR.reset}`;
 
-// AI-tone phrases that must not appear in our voice. Per checklist, verbatim
-// Capterra/G2 reviewer quotes are exempted. We detect blockquote regions and
-// skip them. Our paraphrasing must still avoid the phrase. This is the FULL
-// checklist list.
-const AI_TONE_PHRASES = [
-  'delve',
-  'dive into',
-  "it's worth noting",
-  'in conclusion',
-  'in summary',
-  'robust',
-  'leverage',
-  'game-changing',
-  'seamless',
-  'comprehensive solution',
-  'transformative',
-  'at the end of the day',
-  'unlock',
-  'harness',
-  'navigating',
-  'streamline',
-  'serves as',
-  'stands as',
-  'marks a',
-  'represents a',
-  // Added 2026-08-10 from the no-ai-slop pattern list (github.com/petergyang/
-  // no-ai-slop). Multi-word only; single words live in AI_TONE_WORDS below
-  // because substring matching false-positives on them.
-  'cutting-edge',
-  'paradigm shift',
-  'game changer',
-  'this is huge',
-];
-
-// Single-word AI vocabulary, matched as EXPLICIT VERB FORMS only. Two false
-// positives from the 2026-08-10 regression run forced this precision: a greedy
-// stem caught "underutilized" (fine word) and, worse, "utilization review",
-// which is a real hospital department and the subject of an entire article.
-// The slop is the verb "utilize" standing in for "use"; the noun
-// "utilization" is domain vocabulary and must pass. Same exemptions as
-// AI_TONE_PHRASES: verbatim blockquotes and the canonical author bio.
-const AI_TONE_WORDS =
-  /\b(fosters?|fostered|fostering|utilizes?|utilized|utilizing|facilitates?|facilitated|facilitating|empowers?|empowered|empowering|supercharges?|supercharging|supercharged)\b/i;
+// AI-tone phrases and words: shared list in scripts/lib/ai-tone.mjs.
 
 // Founder word bans: reader-facing vocabulary the founder has rejected by
 // name. This list exists because "arithmetic" was rejected verbally, never

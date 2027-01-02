@@ -34,7 +34,9 @@ page"): every page has ONE main offer. The other offer appears only as one label
 line (the `cross-offer` row) or, on buyer guides and the /pricing "Two ways to buy"
 block, as a labelled comparison block. Guardrails: never attach one offer's price to
 the other offer's benefits; never put "no per-nurse fees" next to a per-user price;
-"under two minutes" stays on /product only; service-only promises (our scheduling team
+"under two minutes" is a software claim: it may appear anywhere the copy is about the software
+(/product, software listings, the product video, software short videos, the labelled software
+line), never in copy about the service (founder 2027-01-01); service-only promises (our scheduling team
 checks every draft, the 1-hour and 3-hour callout times, nurses never log in) never sit
 in a software sentence, and the nurse portal never sits in a service sentence. Texas
 Critical Access Hospitals (25 beds or fewer) are the FOCUS of both offers, not a limit:

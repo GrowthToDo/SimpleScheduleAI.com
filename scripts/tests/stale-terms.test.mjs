@@ -107,7 +107,9 @@ const TERMS = [
   },
   { re: /134-167 word/i, why: 'no word-count capsule target; answer first in 40 to 70 words (writing-rules)' },
 ];
-// "Under two minutes" is a /product claim only (founder ruling 2026-12-28).
+// "Under two minutes" is a software claim (founder 2026-12-28; widened 2027-01-01 to any copy about
+// the software, such as listings and videos). On the site it stays on /product, the one page whose
+// main offer is the software; a software-led post would need this list widened first.
 const TWO_MIN = /\bunder (two|2) minutes\b/i;
 const TWO_MIN_ALLOWED = new Set([
   'src/pages/product.astro',
