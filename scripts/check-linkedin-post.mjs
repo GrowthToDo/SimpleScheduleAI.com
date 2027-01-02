@@ -16,7 +16,7 @@ import { checkPositioning } from './lib/positioning-rules.mjs';
 // Product claims that were once true or once written and are wrong today. Each names
 // its source. Matched on the copy with line breaks folded to spaces, so a phrase split
 // across two lines is still caught.
-const RETIRED = [
+export const RETIRED = [
   {
     re: /\bmanaged[- ]service\b/i,
     why: 'never our own label; say "AI-native nurse scheduling service" (positioning-registry)',
@@ -43,11 +43,11 @@ const RETIRED = [
   { re: /\blive demo\b/i, why: 'say "interactive demo" (registry)' },
 ];
 
-const TWO_MIN = /\bunder (two|2) minutes\b/i;
-const DASH = /[\u2013\u2014]| -- /;
+export const TWO_MIN = /\bunder (two|2) minutes\b/i;
+export const DASH = /[\u2013\u2014]| -- /;
 // Mathematical bold/italic letters (the 𝗯𝗼𝗹𝗱 trick): screen readers spell them out.
 const UNICODE_STYLED = /[\u{1D400}-\u{1D7FF}]/u;
-const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+export const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 
 export function parseDraft(text) {
   const fm = {};
