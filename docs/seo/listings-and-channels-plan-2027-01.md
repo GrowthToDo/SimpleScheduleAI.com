@@ -59,7 +59,8 @@ service video second, titled as an explainer. The upload text for both is in
     details in `listings-audit-2026-12-31.md` section 3). Open: retire 1108519 (support request,
     founder's go first), video once public, and, on the G2 side of the same record (description and 5 screenshots done 2027-01-01), the seller
     name and fake integrations (add to the G2 ticket; draft in the audit).
-13. SaaSHub (our only followed directory link). Open question: keep Gautham as a founder?
+13. SaaSHub (our only followed directory link). Gautham stays listed as a founder (founder 2027-01-02).
+    **Done 2027-01-02, checked on the live page** (details in the listings audit section 6). Nothing open.
 
 For each listing: new logo, the approved images in order, the paste text, and, where there is a
 video field, the YouTube link from step 3 or 4 (product video on software listings, service video on
@@ -118,7 +119,7 @@ service listings). Then a row in `backlink-ledger.md`.
 
 ## Open questions for the founder
 
-1. SaaSHub lists "Pradeep Pandey, Gautham" as founders. Keep Gautham?
+1. SaaSHub lists "Pradeep Pandey, Gautham" as founders. Keep Gautham? **Answered 2027-01-02: keep him.**
 2. G2 shows your LinkedIn headline, which names your current employer. Keep it?
 3. (Settled 2027-01-01: youtube.com/@SimpleScheduleAI, owned by the account signed in to the founder's Chrome.)
 4. The Instagram handle, if `@simplescheduleai` is taken.

@@ -225,11 +225,21 @@ trial, old screenshots, "Windows" in the AI summary). Add to that table:
 
 ## 6. SaaSHub (saashub.com/simplescheduleai)
 
+**Done 2027-01-02 (software listing), checked on the live page.** Done by Claude in the founder's
+Chrome after he logged in: tagline "AI-native nurse scheduling software, built for Critical Access
+Hospitals."; the app long description (1,978 characters, 7 paragraphs); state spelled California;
+price note "per user, or $100 per user per year; managers free"; pricing URL UTM-tagged
+(saashub-software, a nofollow link); Route logo; the 5 new screenshots with captions as titles and the
+two July ones removed; the 9 paste-block features; platform Web in place of Windows; four Q&A answers
+rewritten for the software (unique, why choose, audience, technologies; no credentialing, no roster
+range, Texas as focus). The founder story answer was kept as it was, and the "biggest customers"
+question stays blank. The followed "Visit website" link still points at the homepage. The founders field stays "Pradeep Pandey, Gautham" (founder decision 2027-01-02: keep Gautham).
+
 | Field | Shows now | Fix |
 | --- | --- | --- |
 | Logo | Old grid logo | Route mark |
 | Screenshots | "Product Hero" and "Interactive Demo" (2026-07-29), identical to the July files | New set |
-| Founders | "Pradeep Pandey, Gautham" | Founder to confirm |
+| Founders | "Pradeep Pandey, Gautham" | Keep (founder 2027-01-02) |
 | Description | "an AI-native nurse scheduling service ... we build and operate it for you" | App long description |
 | Description | "credential matching" | Remove |
 | Description | "It produces three scored draft options" | One draft plus a Cost option |
@@ -359,7 +369,7 @@ if it does, change the pilot from 2 months to 30 days.
 
 ## Questions for the founder
 
-1. SaaSHub lists "Pradeep Pandey, Gautham" as founders. Keep Gautham?
+1. SaaSHub lists "Pradeep Pandey, Gautham" as founders. Keep Gautham? **Answered 2027-01-02: keep him.**
 2. (Settled 2026-12-31: Core and Plus are the tier names on /pricing, so SourceForge is right.)
 3. (Settled 2027-01-01: both videos go on the existing YouTube channel; see
    `listings-and-channels-plan-2027-01.md`.)
