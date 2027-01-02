@@ -461,6 +461,24 @@ approval (a pending company is not selectable). Plan: name SimpleScheduleAI, rel
 01, additional image 03, short description from `gf_short`, description the software text, URL
 /product, category Health System Operational Solutions.
 
+**Tracxn, PitchBook, Serchen: worked 2027-01-02.** Company-data profiles; low value for buyers,
+some for AI answers.
+
+- **PitchBook:** "Review your profile" request form (name, business email, phone, company,
+  privacy-policy box). Claude filled name, pradeep@ and company; the founder typed the phone, ticked
+  the box and submitted ("Thank you!"). PitchBook researches and builds the profile; expect a sales
+  follow-up. Full platform is subscriber-only, so the profile can only be checked through their free
+  preview search.
+- **Serchen:** no existing listing to claim, and a new listing now goes straight to "Premium
+  Membership: $49.95 a month" before submission. Its free tier also carries no website link.
+  Skipped, like Startup Stash.
+- **Tracxn:** free Lite account created 2027-01-02 on the founder's OK (pradeep@, code and terms by
+  the founder, marketing emails off, geography United States). No existing profile, so a curation
+  request was raised from My Claims ("We have received your request to curate company profile for
+  SimpleScheduleAI. We will notify you via email once this is complete"; no credits used), with the
+  website, /product, LinkedIn, founding year, Covina and the software description in the comments.
+  A claim as founder (visible to other users) was filed too; the founder ticked the Contribution Policy and submitted ("We have received your request, we will update you over email").
+
 **Maryland and New Jersey rural health vendor directories: checked 2027-01-02. Maryland parked, New Jersey asked by email.**
 
 - **Maryland** (health.maryland.gov, Rural Health Vendor Directory, 325 vendors listed, with each
