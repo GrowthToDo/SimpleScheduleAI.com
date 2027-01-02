@@ -258,6 +258,12 @@ question stays blank. The followed "Visit website" link still points at the home
 
 ## 7. Crunchbase (crunchbase.com/organization/simplescheduleai)
 
+**Done 2027-01-02, checked on the live page.** Done by Claude in the founder's Chrome after his
+login: short description = company one-liner; long description = company About block; founded 2024
+(was 2026; the site schema says 2024); headquarters added (Covina, California, 440 N Barranca Ave
+#3696, 91723); industry Service Industry removed and Software added (Crunchbase has no Health Care IT
+tag). Route logo saved in a second save and live on the page.
+
 | Field | Shows now | Fix |
 | --- | --- | --- |
 | Logo | Grey placeholder | Route mark |
@@ -268,6 +274,12 @@ question stays blank. The followed "Visit website" link still points at the home
 | Location, founded | Not visible on the free view | Check in edit mode: Covina, CA; 2026 |
 
 ## 8. F6S (f6s.com/company/simplescheduleai1)
+
+**Claim requested 2027-01-02, nothing edited yet.** Editing needs the page claimed with a
+company email. With the founder's OK, Claude entered pradeep@simplescheduleai.com in the claim form;
+F6S answered "We'll get right back to you". Once it is claimed: company one-liner and About, location
+Covina, founded 2024 (page shows 2026), Route logo, replace the old "Under a Minute" video, rename the
+member account.
 
 | Field | Shows now | Fix |
 | --- | --- | --- |
@@ -281,6 +293,11 @@ question stays blank. The followed "Visit website" link still points at the home
 
 ## 9. Wellfound (wellfound.com/company/simplescheduleai; the page is noindex)
 
+**Done 2027-01-02, checked on the live page.** Done by Claude in the founder's Chrome after his
+login: company name "SimpleScheduleAI" (0 "SimplescheduleAI" left on the page); pitch = company
+one-liner (Wellfound drops the final period); About us = company About block; Route logo; location
+Covina, Los Angeles County (Texas removed); blog and LinkedIn URLs added. Founder line unchanged.
+
 | Field | Shows now | Fix |
 | --- | --- | --- |
 | Name | "SimplescheduleAI" (title, heading, jobs line) | "SimpleScheduleAI" |
@@ -291,6 +308,15 @@ question stays blank. The followed "Visit website" link still points at the home
 | Founder | "Pradeep Pandey, Founder" | Fine (guide says co-founder; founder's choice) |
 
 ## 10. BuildVoyage (buildvoyage.com/products/simplescheduleai)
+
+**Done 2027-01-02, checked on the live page.** Done by Claude in the founder's Chrome after his
+login: tagline = app tagline; description rewritten (887 characters: 23 rules, callout shortlist,
+nurse portal, price with managers free, no setup fees, 30-day trial, the service line without a
+price; "22 rule checks" and "full audit trail" gone); website = /product (the link is
+"ugc nofollow noopener"); price note with managers free; Route logo; screenshots 02 (fair schedule
+draft) and 03 (callout shortlist), the site's maximum of 2. Open, founder to decide: image 02 shows
+the app's own status chip "Every shift covered", a phrase retired as a claim on 2026-12-22. The
+same image is on G2, Capterra, GetApp, Software Advice and SaaSHub.
 
 | Field | Shows now | Fix |
 | --- | --- | --- |
@@ -340,6 +366,10 @@ The ledger logged a GoodFirms software listing on 2026-08-23. Today the site sea
 "SimpleScheduleAI", the likely addresses redirect to the homepage, and its nurse-scheduling category
 page is a 404. Founder to check from the GoodFirms vendor login whether the listing still exists;
 if it does, change the pilot from 2 months to 30 days.
+
+**2027-01-02: the founder could not find SimpleScheduleAI on GoodFirms either.** Treat the August
+listing as gone; a fresh submission, now as the software, goes on the new-listings shortlist for
+his approval.
 
 ---
 

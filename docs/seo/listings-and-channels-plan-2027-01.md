@@ -71,9 +71,13 @@ service listings). Then a row in `backlink-ledger.md`.
 ### D. Listings sweep, part 2
 
 14. Crunchbase, F6S (also claim the page; location Covina, CA), Wellfound (spelling), BuildVoyage.
+    **2027-01-02:** Crunchbase, Wellfound and BuildVoyage done and checked live; F6S claim requested
+    (edits wait for F6S). Details in the listings audit sections 7 to 10.
 15. Service listings: AlternativeTo, SourceForge and Slashdot (claim it; add the website link and the
     service images), GoodFirms (the founder checks from the vendor login whether the profile
     exists).
+    **2027-01-02:** the founder could not find the GoodFirms profile; a fresh software submission
+    goes on the new-listings shortlist.
 
 ### E. Instagram and short videos
 
