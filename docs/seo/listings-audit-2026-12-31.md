@@ -398,6 +398,29 @@ claimed, 5 features the software does, screenshots 01 to 05 with captions, prici
 submitted it. Note: /product says "our support team stays a call away" while this listing says email
 only; reword /product after the 27 Jan hold, or add booked calls.
 
+## 14. New software listings: LinkedIn Product Page, TrustRadius, AVIA (2027-01-02)
+
+**LinkedIn Product Page: submitted; LinkedIn reviews it.** Built by Claude on the company page
+(admin id 113351400) as the flagship product, so its name is locked to "SimpleScheduleAI". Category
+Employee Scheduling Software; the same 974-character software description as GoodFirms (ends with
+the service line, no service price); screenshots 01 to 05 with captions (01 primary); free trial
+available, no free version; one plan "Software, per user", $10.00 per user per month, details give
+the $100 annual price, managers free, no setup fees, 30-day trial from go-live, no card. Intended
+for Nursing Manager, Director of Nursing, Hospital Administrator, Chief Executive Officer. LinkedIn
+also asked, for its own categorising (not shown on the page), for keywords (nurse scheduling,
+hospital staff scheduling, critical access hospital), competing companies (QGenda, ShiftMed,
+Aladtec by TCP) and similar products (the same three). LinkedIn warns review times are long.
+
+**TrustRadius: vendor access requested.** The founder made the account (pradeep@); Claude filled the
+request: company not yet listed, name SimpleScheduleAI, homepage, LinkedIn page. TrustRadius states
+a listed company needs a LinkedIn page with at least 10 employees on LinkedIn, which we likely do not
+meet, so a refusal is possible. If approved, list the software with the demo at /simulator.
+
+**AVIA Marketplace: company profile pending AVIA approval.** The founder made the account; Claude
+set the profile type "I work for a solution company", Pradeep Pandey, Founder, organization
+SimpleScheduleAI, website. AVIA says an administrator approves the new company profile; the
+product profile gets filled after that.
+
 ---
 
 ## Not live: nothing to fix

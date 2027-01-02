@@ -82,7 +82,10 @@ service listings). Then a row in `backlink-ledger.md`.
     software listing (same pattern as G2 and Capterra). AlternativeTo edit submitted (waits for its
     admin); SourceForge claim submitted; GoodFirms account started. New places to list: CB Insights
     and HPN Source Guide submitted; the Idaho RHT vendor form skipped because it needs a registered
-    legal name (none yet). Details in the listings audit sections 11 to 13 and the backlink ledger.
+    legal name (none yet). GoodFirms software listing then submitted. Later the same day: LinkedIn
+    Product Page submitted for LinkedIn review, TrustRadius vendor access requested (may fail its
+    10-employee rule), AVIA company profile pending approval. Details in the listings audit
+    sections 11 to 14 and the backlink ledger.
 
 ### E. Instagram and short videos
 
