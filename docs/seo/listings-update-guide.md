@@ -213,6 +213,9 @@ fees" on an app listing; em-dashes.
 
 ## The sweep (next)
 
+**The working plan for 1 and 2 January 2027, with YouTube, Instagram and the LinkedIn banners
+added, is `listings-and-channels-plan-2027-01.md`.**
+
 1. Done 2026-12-30: the paste blocks above; the three older kits now point here.
 2. Open every listing in one sitting, in the order of the table, fix it from the paste blocks, and
    log it in `docs/seo/backlink-ledger.md`. Claude can read and check; the founder does every edit

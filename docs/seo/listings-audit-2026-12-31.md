@@ -90,7 +90,78 @@ The founder is signed in as administrator. Profile is "20% Complete" (to do: scr
 | Integrations | 5 shown: CloudSync, DataVault, FlowKit, NexaTools, PulseAPI | We have none. Check "Preview as Buyer": if buyers see them, ask G2 support to remove them |
 | Overview by | founder's LinkedIn headline, which names his current employer | Founder's choice; flagged only |
 
+**Founder decision 2027-01-01:** G2 holds this as a *service* listing (only service categories can be
+requested for it; the nearest are "Other Healthcare Services" and "Healthcare Service"). Keep it as
+the service listing: service paste block, service price, 30-day free pilot, category "Other
+Healthcare Services" in place of "Healthcare Staffing Services". Add a second, free *software*
+listing in G2's "Medical Staff Scheduling" category (there is no Nurse Scheduling category on G2)
+with the app paste blocks. "Overview by" headline: keep it (founder). Approved G2 category changes
+also apply on Capterra, GetApp and Software Advice (G2's request page, 2027-01-01).
+
+**Done 2027-01-01 (service listing):** see the backlink-ledger row of that date. The software
+listing did not need creating: G2 already shows `g2.com/products/simplescheduleai` (seller
+"SimplescheduleAI", Medical Staff Scheduling, $10 per user, no description, last updated
+2026-11-28), synced from the Gartner record and not editable from our G2 account. Fix it through the
+Gartner vendor login with GetApp, Software Advice and Capterra. Still open with G2 support: seller
+name, the five fake integrations, removing Healthcare Staffing Services.
+
+**G2 support request: SENT by the founder 2027-01-01** via the profile-edit form
+(support.g2.com/s/contact-support-profile-edits), "Both" (vendor + product details). G2's team is
+offline until 2027-01-04 and replies within 2 to 3 business days. Text sent:
+
+> Hello, I manage the SimpleScheduleAI service listing (g2.com/products/simple-schedule-ai-simplescheduleai).
+> Three requests: (1) Please change the seller name from "Simple Schedule AI" to "SimpleScheduleAI", to
+> match the product name and our website. (2) The profile lists five integrations (CloudSync, DataVault,
+> FlowKit, NexaTools, PulseAPI). We have no integrations with these products and no reviews, so please
+> remove them. (3) Please remove the category "Healthcare Staffing Services". We are a nurse scheduling
+> service, not a staffing agency, and the removal form's Submit button stays disabled for us. "Other
+> Healthcare Services" is now our main category. Thank you.
+
 ## 3. GetApp (getapp.com/all-software/a/simplescheduleai/)
+
+**Done 2027-01-01 (software listing on all three Gartner sites).** The Gartner vendor portal
+(app.g2digitalmarkets.com) is now read-only and hands over to my.G2. The software record is
+edited at my.g2.com/simplescheduleai/, one editor for Capterra, GetApp and Software Advice (the G2
+service listing is a different record, my.g2.com/simple-schedule-ai-simplescheduleai/). Done by
+Claude in the founder's Chrome, each page checked after a reload:
+
+- Shared fields: Route logo (`docs/brand/logo-square-512.png`); On-Premise off, Hosted on;
+  24/7 (Live rep) unticked; seller year founded 2024, HQ Covina, CA, United States, seller
+  description = the company About block; pricing description rewritten (every nurse on the roster
+  is a user, managers free, 30-day free trial from go-live, no card); pricing URL UTM-tagged
+  (g2-software); free trial 30 days; tier "Per user per month pricing" $10 with the 7 app
+  "What's included" bullets. Categories (Medical Staff Scheduling main, Nurse Scheduling) were
+  already right.
+- Capterra: default and category descriptions = the 940-character long and 80-character short.
+- GetApp: summary (159 characters), the full long description, tagline, 5 benefit lines.
+- Software Advice: a 4-paragraph description (1,121 characters) that says there are no customers yet.
+- Screenshots: images 01 to 05 with the approved captions on each of the three sites (GetApp and
+  Software Advice had their own two July images; both replaced).
+- Live check the same day: all three public pages show $10, the free trial, "23 rules" and
+  "AI-native"; none shows "India" or "SimplescheduleAI". On Capterra, 24/7 (Live rep) and
+  On-Premise show a cross and Hosted a tick.
+
+Still open: the seller name reads "SimplescheduleAI" in my.G2 and cannot be edited there (part of
+the G2 support request); the seller LinkedIn field shows only "www.linkedin.com"; target buyers
+left at 11-50 employees and 11-50 users (typical customers not checked); AI Capabilities is a paid
+field and stays empty; no video until the YouTube link is public; old Capterra product 1108519 is
+still to retire (needs a support request, founder's go first). The G2 side of this same record,
+g2.com/products/simplescheduleai, is edited separately ("Edit in G2.com", which opens the public page
+in setup mode).
+
+**Done 2027-01-01 (G2 software listing, g2.com/products/simplescheduleai):** the full app long
+description (7 paragraphs, 1,978 characters, the same text as GetApp) and images 01 to 05 with the
+approved captions as descriptions. Checked on the live page after a reload: description, "Screenshots
+(5)" and the $10 per user per month tier all show. Still open here: seller name "SimplescheduleAI"
+and the same five made-up integrations (CloudSync, DataVault, FlowKit, NexaTools, PulseAPI). The
+support request sent today names only the service listing, so these need adding to that ticket once
+G2 replies (after 2027-01-04). Banner, CTA, video, downloads, demo and integrations need the paid
+Starter plan. Draft for the founder to add to the ticket:
+
+> One more listing of ours has the same two problems: the SimpleScheduleAI software listing
+> (g2.com/products/simplescheduleai). Please change its seller name from "SimplescheduleAI" to
+> "SimpleScheduleAI" and remove the five integrations it shows (CloudSync, DataVault, FlowKit,
+> NexaTools, PulseAPI). We have no integrations with these products and no reviews. Thank you.
 
 Readable in Chrome. Last updated "October 2026". Category: Medical Scheduling, Nurse Scheduling.
 
@@ -115,6 +186,8 @@ Readable in Chrome. Last updated "October 2026". Category: Medical Scheduling, N
 
 ## 4. Software Advice
 
+**Done 2027-01-01:** see the note at the top of section 3. The table below is the before state.
+
 The two addresses logged in August (`/medical/simplescheduleai-profile/`, `/scheduling/simplescheduleai-profile/`)
 now return 404. The live page is https://www.softwareadvice.com/product/560696-SimplescheduleAI/
 (on page 3 of the Nurse Scheduling category). Regional copies: softwareadvice.co.uk and .com.au, id 560696.
@@ -136,6 +209,9 @@ now return 404. The live page is https://www.softwareadvice.com/product/560696-S
 | Features | Includes Shift Swapping, Time Off Requests, Sick Leave Tracking | True for the app; keep |
 
 ## 5. Capterra (US product 10053102, plus old product 1108519)
+
+**Done 2027-01-01 for product 10053102:** see the note at the top of section 3. The country no
+longer shows as India on the live page. Old product 1108519 is still open.
 
 Cloudflare blocked both Claude and the agents today. The text was checked in the founder's Chrome
 on 2026-12-30: see the Capterra table in `listings-update-guide.md` (country India, on-premise,
@@ -285,5 +361,6 @@ if it does, change the pilot from 2 months to 30 days.
 
 1. SaaSHub lists "Pradeep Pandey, Gautham" as founders. Keep Gautham?
 2. (Settled 2026-12-31: Core and Plus are the tier names on /pricing, so SourceForge is right.)
-3. Do we have the product video on YouTube? Several listings take only a YouTube link.
+3. (Settled 2027-01-01: both videos go on the existing YouTube channel; see
+   `listings-and-channels-plan-2027-01.md`.)
 4. G2 shows your LinkedIn headline, which names your current employer. Fine to keep?
